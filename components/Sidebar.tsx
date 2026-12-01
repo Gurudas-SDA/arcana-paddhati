@@ -63,7 +63,7 @@ import {
   guardRouterPushes,
   isMenuEntry,
   main as mainEl,
-  menuDepth,
+  menuGapEntries,
   patchState,
   pushPlace,
   setView,
@@ -1003,14 +1003,14 @@ export default function Sidebar({
           (target && main
             ? Math.abs(target.getBoundingClientRect().top - main.getBoundingClientRect().top) > 8
             : false);
-        if (moves) { if (onLeave) noteMenuGap(menuDepth()); pushPlace(`#${anchor}`); }
+        if (moves) { if (onLeave) noteMenuGap(menuGapEntries()); pushPlace(`#${anchor}`); }
         // The scroll-spy re-reads the hash (also when it is unchanged).
         window.dispatchEvent(new HashChangeEvent("hashchange"));
         target?.scrollIntoView({ block: "start" });
         return !!moves;
       }
       if (main && main.scrollTop > 0) {
-        if (onLeave) noteMenuGap(menuDepth());
+        if (onLeave) noteMenuGap(menuGapEntries());
         pushPlace(window.location.pathname);
         main.scrollTo({ top: 0 });
         return true;
@@ -1048,7 +1048,7 @@ export default function Sidebar({
         const target = document.getElementById(anchor);
         const main = mainEl();
         const moves = hashId() !== anchor || (target && main ? Math.abs(target.getBoundingClientRect().top - main.getBoundingClientRect().top) > 8 : false);
-        if (moves) { if (onLeave) noteMenuGap(menuDepth()); pushPlace(`#${anchor}`); }
+        if (moves) { if (onLeave) noteMenuGap(menuGapEntries()); pushPlace(`#${anchor}`); }
         window.dispatchEvent(new HashChangeEvent("hashchange"));
         target?.scrollIntoView({ block: "start" });
         if (onLeave) onLeave();
@@ -1067,7 +1067,7 @@ export default function Sidebar({
     const main = mainEl();
     if (onLeave && main && main.scrollTop > 0) {
       onLeave();
-      noteMenuGap(menuDepth());
+      noteMenuGap(menuGapEntries());
       pushPlace(window.location.pathname);
       main.scrollTo({ top: 0 });
     } else {
@@ -1144,7 +1144,7 @@ export default function Sidebar({
       const open = { ...parseParts(partsSnapshot()), [id]: true };
       // V89 (Vraja Lila msg 7859, Nr.2 B): the chapter chosen with the arrow is a place of the path; the menu's entries lie under it
       // (the menu stays open on the new place), so «Вернуться» / «Вперёд» step over them (lib/pathSteps.ts noteMenuGap).
-      const gapDepth = menuDepth();
+      const gapDepth = menuGapEntries();
       if (bookTarget(sectionId)) {
         saveNavScroll();
         let navigated = false;

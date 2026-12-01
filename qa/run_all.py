@@ -197,6 +197,8 @@ SUITES = [
          devices=None, fast=True, server=False),
     dict(id="s_v98", file="suites/s_v98_collapse_contents.py", title="V98 Vraja Lila msg 2967/2969: последняя кнопка «Аа» (rotate-cw) = «Свернуть содержание» / «Collapse contents» — ничего не сбрасывает (тема, размер, режим, переводы, язык), сворачивает всё содержание, переходит на обложку (Страницы + Лента), иконка rotate-cw 18 px",
          devices=["pixel7"], fast=True, fast_devices=["pixel7"]),
+    dict(id="s_v115", file="suites/s_v115_path_steps_menu.py", title="V115 Vraja Lila msg 3399/8878: «Вернуться» / «Вперёд» переносят по шагам пути — содержание, оставшееся открытым при выборе подраздела, не добавляет лишний шаг: «Вернуться» ×3 из главы 9 = начало главы 7 (не обложка), «Вперёд» = 7.1 без открытого содержания; контроль (содержание закрывается между выборами)",
+         devices=["pixel7", "desktop"], fast=True, fast_devices=["pixel7"]),
     dict(id="s_v99", file="suites/s_v99_compact_aa_short_screens.py", title="V99 Vraja Lila msg 2980: «Аа» — kompaktāks logs TIKAI zemos ekrānos (augstums <= 700 px), ietilpst bez ritināšanas ar pēdējo pogu; augstās ierīcēs (iPhone 14, iPad, dators, Pixel 7) izmēri nemainīti",
          devices=None, fast=True),
     dict(id="s_v100", file="suites/s_v100_notes_one_color_ios_menu.py", title="V100 Vraja Lila: viens fragments = viens izcēlums, viena krāsa, viena piezīme (krāsas maiņa aizstāj, vecie dublikāti apvienoti); iPhone: krāsu panelis nepārklājas ar iOS izvēlni (Copy/Look Up)",

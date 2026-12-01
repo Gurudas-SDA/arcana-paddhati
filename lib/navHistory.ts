@@ -518,6 +518,13 @@ export function menuDepth(s: State = state()): number {
   return typeof d === "number" && d >= 1 ? Math.floor(d) : 1;
 }
 
+/** V115: menu entries that really lie in the history between two places. The menu opened ON the place (apDepth 0: one entry
+ *  for both) adds none; menuDepth() above is for closing the menu and still counts 1 there. */
+export function menuGapEntries(s: State = state()): number {
+  if (s?.apMenu !== true || s.apDepth === 0) return 0;
+  return menuDepth(s);
+}
+
 export function isMenuEntry(s: State = state()): boolean {
   return s?.apMenu === true;
 }
