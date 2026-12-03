@@ -16,6 +16,7 @@ import {
   isMenuEntry,
   main as mainEl,
   menuDepth,
+  menuGapEntries,
   patchState,
   placeKey,
   pushOverlay,
@@ -428,7 +429,7 @@ export default function AppShell({
     setNavFailed(false);
     if (navigating) {
       // V82: the menu's entries stay under the chosen place; «Вернуться» jumps over them (lib/pathSteps.ts).
-      noteMenuGap(menuDepth());
+      noteMenuGap(menuGapEntries());
       setLeaving(true);
       tapsLocked.current = true;
       const place = href ? placeOf(href) : null;
