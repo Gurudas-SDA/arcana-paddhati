@@ -699,7 +699,7 @@ def run(args):
         # A121 (Satkirti 26.10 msg 6811–6818): the ārati chapters moved to the part «Арати» (id "arati")
         part = next((p for p in b["parts"] if p["id"] == "arati"), {"sections": []})
         for sid, n, first in (("mangala-arati-songs", 5, "saṁsāra-dāvānala-līḍha-loka-"),
-                              ("gaura-arati-songs", 2, "jaya jaya gorācāṅdera āratiko śobhā")):
+                              ("gaura-arati-songs", 2, "jaya jaya gorācānder ārotiko śobhā")):
             s = secs.get(sid)
             if not s or sid not in part["sections"] or len(s["subsections"]) != n:
                 c.hit(fn, sid, f"missing / not in part «Арати» / {len(s['subsections']) if s else 0} songs (expected {n})")
