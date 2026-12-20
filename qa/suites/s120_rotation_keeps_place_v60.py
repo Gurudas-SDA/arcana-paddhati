@@ -4,6 +4,7 @@
 Criteria (register V60): the same chapter (URL) and the same reading place (the same text block at the reading line)
 after the turn and after turning back; «Листать» and «Прокручивать».
 # tehniskais slieksnis Lipikāra, nav S noteikums: same block text; settle 3000 ms + scroll offset still for 3 x 500 ms + up to 10 s until the block is back; place measured at 20 % of the viewport height.
+# tehniskais slieksnis Lipikāra, nav S noteikums: +40 px solis, ja punkts spraugā (2026-12-21, s120 gaura-arati-songs)
 usage: python s120_rotation_keeps_place_v60.py <base-url>
 """
 import json
@@ -45,6 +46,12 @@ def mid_scroll(pg, scroll):
       const h = (sec === m ? m.scrollHeight - m.clientHeight : sec.scrollHeight - m.clientHeight) - sp;
       m.scrollTop = start + Math.max(0, h) * 0.5; m.dispatchEvent(new Event('scroll')); }""")
     pg.wait_for_timeout(1200)
+    # +40 px step while the reading line (20 %) falls in a gap between blocks (no text block there); up to 10 tries, then measure
+    for _ in range(10):
+        if pg.evaluate(f"({PLACE})()")["text"]:
+            break
+        pg.evaluate("() => { const m = document.querySelector('.app-main'); m.scrollTop += 40; m.dispatchEvent(new Event('scroll')); }")
+        pg.wait_for_timeout(600)
 
 
 def turn(pg):
