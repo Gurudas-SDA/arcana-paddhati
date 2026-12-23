@@ -35,7 +35,7 @@ CAPTIONS = [  # (image, RU, EN)
     ("00", "Шри Панча-таттва", "Śrī Pañca-tattva"),
     ("01", "Шрила Джаганнатха дас Бабаджи Махарадж", "Śrīla Jagannātha dāsa Bābājī Mahārāja"),
     ("02", "Шрила Саччидананда Бхактивинода Тхакур", "Śrīla Saccidānanda Bhaktivinoda Ṭhākura"),
-    ("03", "Шрила Гаура Кишора дас Бабаджи Махарадж", "Śrīla Gaura Kiśora dāsa Bābājī Mahārāja"),
+    ("03", "Шрила Гауракишора дас Бабаджи Махарадж", "Śrīla Gaura Kiśora dāsa Bābājī Mahārāja"),
     ("04", "Прабхупада Шрила Бхактисиддханта Сарасвати Тхакур", "Prabhupāda Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura"),
     ("05", "Шрила Бхакти Прагьяна Кешава Госвами Махарадж", "Śrīla Bhakti Prajñāna Keśava Gosvāmī Mahārāja"),
     ("06", "Шрила А. Ч. Бхактиведанта Свами Прабхупада", "Śrīla AC Bhaktivedānta Svāmī Prabhupāda"),
