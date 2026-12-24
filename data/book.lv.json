@@ -3480,7 +3480,7 @@
             },
             {
               "type": "instruction",
-              "content": "Daudziniet ⟦aparādha-šodhanas mantras⟧ (lūgšanas, kurās lūdz piedošanu par apvainojumiem)."
+              "content": "Daudziniet ⟦aparādha-kṣamāpanas mantras⟧ (lūgšanas, kurās lūdz piedošanu par apvainojumiem)."
             }
           ]
         }
@@ -4630,7 +4630,7 @@
     {
       "id": "prayers-forgiveness",
       "title": "Lūgšanas piedot apvainojumus",
-      "subtitle": "aparādha-kṣamāpana-mantras",
+      "subtitle": "aparādha-kṣamāpana-mantra",
       "page": "60",
       "content": [
         {
@@ -4699,29 +4699,7 @@
           "wbw": "pratijñā — apsolījums; tava — Tavs; govinda — ak, Govinda; na — nekad ne; me — Mans; bhaktaḥ — bhakta; praṇaśyati — iet bojā; iti — to; saṁsmṛtya — atceroties; saṁsmṛtya — atkal un atkal; prāṇān — dzīvības dvašu; samdhārayāmy — spēju uzturēt; aham — es."
         }
       ],
-      "subsections": [
-        {
-          "id": "short-version-forgiveness",
-          "title": "Saīsinātā lūgšana piedot apvainojumus",
-          "content": [
-            {
-              "type": "subtitle",
-              "content": "aparādha-śodhana"
-            },
-            {
-              "type": "verse",
-              "sanskrit": "aṅga-hīnaṁ kriyā-hīnaṁ\nvidhi-hīnaṁ ca yad bhavet\nastu tat sarvam acchidraṁ\nkṛṣṇa-kārṣṇa-prasādataḥ\n\nyat kiñcit vaiguṇyaṁ jātaṁ\ntad doṣa-praśamanāya\nśrī-kṛṣṇa-smaraṇaṁ karomi",
-              "translation": "Lai Krišnas un Viņa bhaktu žēlastība dzēš visas kļūdas, ko esam pieļāvuši, ievērojot godināšanas noteikumus un veicot godināšanas darbības. Tagad es atceros Krišnu, lai novērstu visus iespējamos trūkumus. [Sat-krijā-sāra-dīpikā]",
-              "wbw": "aṅga-hīnaṁ — nepilnīgs sastāvdaļās; kriyā-hīnaṁ — nepilnīgs godināšanas darbībās; vidhi-hīnaṁ — nepilnīgs noteikumu ievērošanā; ca — un; yad — viss, kas; bhavet — varētu būt; astu — lai kļūst; tat — tas; sarvam — viss; acchidraṁ — nevainojams; kṛṣṇa-kārṣṇa-prasādataḥ — ar Krišnas un Viņa bhaktu žēlastību; yat — jebkāds; kiñcit — kaut kāds; vaiguṇyaṁ — trūkums; jātaṁ — ir radies; tad — tas; doṣa-praśamanāya — kļūdas novēršanai; śrī-kṛṣṇa-smaraṇaṁ — Šrī Krišnas atcerēšanos; karomi — es veicu."
-            },
-            {
-              "type": "verse",
-              "sanskrit": "hare kṛṣṇa hare kṛṣṇa kṛṣṇa kṛṣṇa hare hare\nhare rāma hare rāma rāma rāma hare hare",
-              "translation": ""
-            }
-          ]
-        }
-      ]
+      "subsections": []
     },
     {
       "id": "main-worship-sixteen-items",

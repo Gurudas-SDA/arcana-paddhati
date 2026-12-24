@@ -3548,7 +3548,7 @@
             },
             {
               "type": "instruction",
-              "content": "Chante die ⟦aparādha-śodhana mantras⟧ (Gebete um Vergebung für Vergehen)."
+              "content": "Chante die ⟦aparādha-kṣamāpana mantras⟧ (Gebete um Vergebung für Vergehen)."
             }
           ]
         }
@@ -4698,7 +4698,7 @@
     {
       "id": "prayers-forgiveness",
       "title": "Gebete um Vergebung für Vergehen",
-      "subtitle": "aparādha-kṣamāpana-mantras",
+      "subtitle": "aparādha-kṣamāpana-mantra",
       "page": "60",
       "content": [
         {
@@ -4767,29 +4767,7 @@
           "wbw": "pratijñā — Versprechen; tava — Dein; govinda — O Govinda; na — niemals; me — Mein; bhaktaḥ — Gottgeweihter; praṇaśyati — geht zugrunde; iti — dies; saṁsmṛtya — mich erinnernd; saṁsmṛtya — immer wieder; prāṇān — Lebenslüfte; samdhārayāmy — vermag ich zu bewahren; aham — ich."
         }
       ],
-      "subsections": [
-        {
-          "id": "short-version-forgiveness",
-          "title": "Kurzfassung der Bitte um Vergebung für Vergehen",
-          "content": [
-            {
-              "type": "subtitle",
-              "content": "aparādha-śodhana"
-            },
-            {
-              "type": "verse",
-              "sanskrit": "aṅga-hīnaṁ kriyā-hīnaṁ\nvidhi-hīnaṁ ca yad bhavet\nastu tat sarvam acchidraṁ\nkṛṣṇa-kārṣṇa-prasādataḥ\n\nyat kiñcit vaiguṇyaṁ jātaṁ\ntad doṣa-praśamanāya\nśrī-kṛṣṇa-smaraṇaṁ karomi",
-              "translation": "Möge die Barmherzigkeit von Krsna und Seinen Gottgeweihten alle Fehler zunichtemachen, die uns bei der Befolgung der Regeln der Verehrung und bei der Ausführung der Verehrungshandlungen unterlaufen sind. Ich erinnere mich nun an Krsna, um alle etwaigen Mängel zunichtezumachen. [Sat-kriya-sara-dipika]",
-              "wbw": "aṅga-hīnaṁ — unvollständig in den Bestandteilen; kriyā-hīnaṁ — unvollständig in den Verehrungshandlungen; vidhi-hīnaṁ — unvollständig in den vorgeschriebenen Regeln; ca — und; yad — was auch immer; bhavet — sein mag; astu — möge werden; tat — das; sarvam — alles; acchidraṁ — fehlerlos; kṛṣṇa-kārṣṇa-prasādataḥ — durch die Barmherzigkeit Krsnas und Seiner Gottgeweihten; yat — was auch immer; kiñcit — irgendein; vaiguṇyaṁ — Mangel; jātaṁ — entstanden ist; tad — jener; doṣa-praśamanāya — zur Beseitigung des Fehlers; śrī-kṛṣṇa-smaraṇaṁ — das Erinnern an Śrī Krsna; karomi — vollziehe ich."
-            },
-            {
-              "type": "verse",
-              "sanskrit": "hare kṛṣṇa hare kṛṣṇa kṛṣṇa kṛṣṇa hare hare\nhare rāma hare rāma rāma rāma hare hare",
-              "translation": ""
-            }
-          ]
-        }
-      ]
+      "subsections": []
     },
     {
       "id": "main-worship-sixteen-items",

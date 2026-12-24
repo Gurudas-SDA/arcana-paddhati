@@ -3548,7 +3548,7 @@
             },
             {
               "type": "instruction",
-              "content": "Pakartokite ⟦aparādha-śodhana mantras⟧ (maldas, prašant atleidimo už įžeidimus)."
+              "content": "Pakartokite ⟦aparādha-kṣamāpana mantras⟧ (maldas, prašant atleidimo už įžeidimus)."
             }
           ]
         }
@@ -4698,7 +4698,7 @@
     {
       "id": "prayers-forgiveness",
       "title": "Maldos prašant atleidimo už įžeidimus",
-      "subtitle": "aparādha-kṣamāpana-mantras",
+      "subtitle": "aparādha-kṣamāpana-mantra",
       "page": "60",
       "content": [
         {
@@ -4767,29 +4767,7 @@
           "wbw": "pratijñā — pažadas; tava — Tavo; govinda — o Govinda; na — niekada; me — Mano; bhaktaḥ — bhaktas; praṇaśyati — žūsta; iti — tai; saṁsmṛtya — prisimindamas; saṁsmṛtya — vėl ir vėl; prāṇān — gyvybės orą; samdhārayāmy — galiu išlaikyti; aham — aš"
         }
       ],
-      "subsections": [
-        {
-          "id": "short-version-forgiveness",
-          "title": "Trumpa malda prašant atleidimo už įžeidimus",
-          "content": [
-            {
-              "type": "subtitle",
-              "content": "aparādha-śodhana"
-            },
-            {
-              "type": "verse",
-              "sanskrit": "aṅga-hīnaṁ kriyā-hīnaṁ\nvidhi-hīnaṁ ca yad bhavet\nastu tat sarvam acchidraṁ\nkṛṣṇa-kārṣṇa-prasādataḥ\n\nyat kiñcit vaiguṇyaṁ jātaṁ\ntad doṣa-praśamanāya\nśrī-kṛṣṇa-smaraṇaṁ karomi",
-              "translation": "Tegul Kṛṣṇos ir Jo bhaktų malonė panaikina visas klaidas, kurias padarėme laikydamiesi garbinimo taisyklių ir atlikdami garbinimo veiksmus. Dabar prisimenu Kṛṣṇą, kad panaikinčiau visus galimus trūkumus. [Sat-kriya-sara-dipika]",
-              "wbw": "aṅga-hīnaṁ — stokojantis sudedamųjų dalių; kriyā-hīnaṁ — stokojantis garbinimo veiksmų; vidhi-hīnaṁ — stokojantis nustatytų taisyklių; ca — ir; yad — kas; bhavet — tebūna; astu — tebūna; tat — tai; sarvam — visa; acchidraṁ — be trūkumų; kṛṣṇa-kārṣṇa-prasādataḥ — Kṛṣṇos ir Jo bhaktų malone; yat — kas; kiñcit — bet koks; vaiguṇyaṁ — trūkumas; jātaṁ — atsirado; tad — to; doṣa-praśamanāya — trūkumui panaikinti; śrī-kṛṣṇa-smaraṇaṁ — Śrī Kṛṣṇos atminimą; karomi — atlieku"
-            },
-            {
-              "type": "verse",
-              "sanskrit": "hare kṛṣṇa hare kṛṣṇa kṛṣṇa kṛṣṇa hare hare\nhare rāma hare rāma rāma rāma hare hare",
-              "translation": ""
-            }
-          ]
-        }
-      ]
+      "subsections": []
     },
     {
       "id": "main-worship-sixteen-items",

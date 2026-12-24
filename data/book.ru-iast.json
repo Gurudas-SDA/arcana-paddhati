@@ -3750,7 +3750,7 @@
             },
             {
               "type": "instruction",
-              "content": "Прочитайте ⟦мантры апарадха-шодхана⟧ (молитвы, испрашивающие прощения за оскорбления)."
+              "content": "Прочитайте ⟦мантры апарадха-кшамапана⟧ (молитвы, испрашивающие прощения за оскорбления)."
             }
           ]
         }
@@ -4903,7 +4903,7 @@
     {
       "id": "prayers-forgiveness",
       "title": "Молитвы о прощении оскорблений",
-      "subtitle": "aparādha-kṣamāpana-mantras",
+      "subtitle": "aparādha-kṣamāpana-mantra",
       "page": "60",
       "content": [
         {
@@ -4970,30 +4970,7 @@
           "wbw": "pratijñā — обещание; tava — Твое; govinda — о Говинда; na — не; me — Мой; bhaktaḥ — преданный; praṇaśyati — погибает; iti — это; saṁsmṛtya — памятуя; saṁsmṛtya — вновь и вновь; prāṇān — жизненные силы; samdhārayāmy — способен сохранять; aham — я."
         }
       ],
-      "subsections": [
-        {
-          "id": "short-version-forgiveness",
-          "title": "Краткая молитва о прощении оскорблений",
-          "content": [
-            {
-              "type": "subtitle",
-              "content": "aparādha-śodhana"
-            },
-            {
-              "type": "verse",
-              "sanskrit": "aṅga-hīnaṁ kriyā-hīnaṁ\nvidhi-hīnaṁ ca yad bhavet\nastu tat sarvam acchidraṁ\nkṛṣṇa-kārṣṇa-prasādataḥ\n\nyat kiñcit vaiguṇyaṁ jātaṁ\ntad doṣa-praśamanāya\nśrī-kṛṣṇa-smaraṇaṁ karomi",
-              "translation": "Пусть милость Кришны и Его преданных устранит все ошибки, допущенные нами при соблюдении правил поклонения и совершении обрядов поклонения. Теперь я вспоминаю Кришну, чтобы устранить все возможные недостатки. [Сат-крия-сара-дипика]",
-              "wbw": "aṅga-hīnaṁ — лишенное необходимых составляющих; kriyā-hīnaṁ — несовершенное в обрядах поклонения; vidhi-hīnaṁ — несовершенное в соблюдении предписаний; ca — и; yad — все, что; bhavet — может быть; astu — пусть станет; tat — то; sarvam — все; acchidraṁ — безупречным; kṛṣṇa — Кришны; kārṣṇa — Его преданных; prasādataḥ — по милости; yat — какой бы; kiñcit — ни был; vaiguṇyaṁ — недостаток; jātaṁ — возник; tad — тот; doṣa-praśamanāya — для устранения ошибки; śrī — Шри; kṛṣṇa — Кришне; smaraṇaṁ — памятование; karomi — я совершаю."
-            },
-            {
-              "type": "verse",
-              "sanskrit": "hare kṛṣṇa hare kṛṣṇa kṛṣṇa kṛṣṇa hare hare\nhare rāma hare rāma rāma rāma hare hare",
-              "translation": "",
-              "wbw": "hare — о Хара; kṛṣṇa — о Кришна; hare — о Хара; kṛṣṇa — о Кришна; kṛṣṇa — о Кришна; kṛṣṇa — о Кришна; hare — о Хара; hare — о Хара; hare — о Хара; rāma — о Рама; hare — о Хара; rāma — о Рама; rāma — о Рама; rāma — о Рама; hare — о Хара; hare — о Хара."
-            }
-          ]
-        }
-      ]
+      "subsections": []
     },
     {
       "id": "main-worship-sixteen-items",

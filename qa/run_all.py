@@ -225,6 +225,8 @@ SUITES = [
          devices=None, fast=True, server=False),
     dict(id="a164", file="suites/s_a164_gaura_arati_bengali.py", title="A164 Satkirti msg 9139 18.12: «Шри Гаура-арати» — kā dzied bengāļi (dakhiṇe, nitāicānd, korena …) 14 vietās, visās valodās (sanskrit + wbw)",
          devices=None, fast=True, server=False),
+    dict(id="a200", file="suites/s_a200_aparadha_shodhana_removed.py", title="A200 Satkirti msg 9656 24.12: «Молитвы о прощении оскорблений» — apakšsadaļa «Краткая молитва…» (aparādha-śodhana) izņemta, apakšvirsraksts bez -s (mantra), «Порядок арчаны» saite → aparādha-kṣamāpana, visās 12 valodās",
+         devices=None, fast=True, server=False),
     dict(id="s146", file="suites/s146_a143_tone_arrows.py", title="A143 Satkirti msg 7447–7450 04.11: bultas pie pantiem, kas dziedami citā tonī (Maṅgala-ārati 2,4,6,8 ↑; 5,7,9 →; Vibhāvarī-śeṣa 3,5,7 ↑) + «jaya jaya paurṇamāsī, ābhīra-nāgarī» visās valodās",
          devices=["iphone14", "desktop"], fast=True, fast_devices=["iphone14", "desktop"]),
     dict(id="s142", file="suites/s142_mangalacarana_two_slokas_removed.py", title="A140 Satkirti msg 7403 03.11 (A133 «Убрать»): «Мангалачарана» — pranāmā Bhaktiprajñāna Keśava divas lieka šlokas (gaurāśraya-vigrahāya…, prabhupādāntaraṅgāya…) izņemtas visās valodās; šlokas 9–10 paliek",

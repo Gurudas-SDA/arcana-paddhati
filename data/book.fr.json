@@ -3480,7 +3480,7 @@
             },
             {
               "type": "instruction",
-              "content": "Récitez les ⟦mantras aparādha-śodhana⟧ (Prières pour obtenir le pardon des offenses)."
+              "content": "Récitez les ⟦mantras aparādha-kṣamāpana⟧ (Prières pour obtenir le pardon des offenses)."
             }
           ]
         }
@@ -4630,7 +4630,7 @@
     {
       "id": "prayers-forgiveness",
       "title": "Prières pour obtenir le pardon des offenses",
-      "subtitle": "aparādha-kṣamāpana-mantras",
+      "subtitle": "aparādha-kṣamāpana-mantra",
       "page": "60",
       "content": [
         {
@@ -4699,29 +4699,7 @@
           "wbw": "pratijñā — promesse; tava — Votre; govinda — Ô Govinda; na — ne ... jamais; me — Mon; bhaktaḥ — dévot; praṇaśyati — périra; iti — cela; saṁsmṛtya — me le rappelant; saṁsmṛtya — encore et encore; prāṇān — souffles vitaux; samdhārayāmy — je parviens à préserver; aham — je."
         }
       ],
-      "subsections": [
-        {
-          "id": "short-version-forgiveness",
-          "title": "Version abrégée des prières pour obtenir le pardon des offenses",
-          "content": [
-            {
-              "type": "subtitle",
-              "content": "aparādha-śodhana"
-            },
-            {
-              "type": "verse",
-              "sanskrit": "aṅga-hīnaṁ kriyā-hīnaṁ\nvidhi-hīnaṁ ca yad bhavet\nastu tat sarvam acchidraṁ\nkṛṣṇa-kārṣṇa-prasādataḥ\n\nyat kiñcit vaiguṇyaṁ jātaṁ\ntad doṣa-praśamanāya\nśrī-kṛṣṇa-smaraṇaṁ karomi",
-              "translation": "Puisse la miséricorde de Kṛṣṇa et de Ses dévots effacer toutes les erreurs que nous avons commises en observant les règles de l’adoration et en accomplissant les actes d’adoration. Je me souviens maintenant de Kṛṣṇa afin qu’Il efface tous les défauts qui pourraient subsister. [Sat-kriya-sara-dipika]",
-              "wbw": "aṅga-hīnaṁ — incomplet dans ses éléments; kriyā-hīnaṁ — incomplet dans les actes d’adoration; vidhi-hīnaṁ — incomplet dans l’observance des règles prescrites; ca — et; yad — tout ce qui; bhavet — pourrait être; astu — puisse devenir; tat — cela; sarvam — tout; acchidraṁ — sans défaut; kṛṣṇa-kārṣṇa-prasādataḥ — par la miséricorde de Kṛṣṇa et de Ses dévots; yat — quel que soit; kiñcit — quelque; vaiguṇyaṁ — défaut; jātaṁ — est apparu; tad — ce; doṣa-praśamanāya — pour l’effacement de la faute; śrī-kṛṣṇa-smaraṇaṁ — le souvenir de Śrī Kṛṣṇa; karomi — j’accomplis."
-            },
-            {
-              "type": "verse",
-              "sanskrit": "hare kṛṣṇa hare kṛṣṇa kṛṣṇa kṛṣṇa hare hare\nhare rāma hare rāma rāma rāma hare hare",
-              "translation": ""
-            }
-          ]
-        }
-      ]
+      "subsections": []
     },
     {
       "id": "main-worship-sixteen-items",

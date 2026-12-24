@@ -3480,7 +3480,7 @@
             },
             {
               "type": "instruction",
-              "content": "Промовте ⟦мантри апарадга-шодгана⟧ (Молитви про прощення образ)."
+              "content": "Промовте ⟦мантри апарадга-кшамапана⟧ (Молитви про прощення образ)."
             }
           ]
         }
@@ -4630,7 +4630,7 @@
     {
       "id": "prayers-forgiveness",
       "title": "Молитви про прощення образ",
-      "subtitle": "апарадга-кшамапана-мантрас",
+      "subtitle": "апарадга-кшамапана-мантра",
       "page": "60",
       "content": [
         {
@@ -4699,29 +4699,7 @@
           "wbw": "pratijñā — обіцянка; tava — Твоя; govinda — о Ґовіндо; na — не; me — Мій; bhaktaḥ — відданий; praṇaśyati — загине; iti — це; saṁsmṛtya — пам’ятаючи; saṁsmṛtya — знову й знову; prāṇān — життєві сили; samdhārayāmy — здатний підтримувати; aham — я."
         }
       ],
-      "subsections": [
-        {
-          "id": "short-version-forgiveness",
-          "title": "Скорочений варіант молитви про прощення образ",
-          "content": [
-            {
-              "type": "subtitle",
-              "content": "апарадга-шодгана"
-            },
-            {
-              "type": "verse",
-              "sanskrit": "aṅga-hīnaṁ kriyā-hīnaṁ\nvidhi-hīnaṁ ca yad bhavet\nastu tat sarvam acchidraṁ\nkṛṣṇa-kārṣṇa-prasādataḥ\n\nyat kiñcit vaiguṇyaṁ jātaṁ\ntad doṣa-praśamanāya\nśrī-kṛṣṇa-smaraṇaṁ karomi",
-              "translation": "Нехай милість Крішни та Його відданих усуне всі помилки, яких ми припустилися, дотримуючись правил поклоніння та виконуючи обряди поклоніння. Тепер я згадую Крішну, щоб усунути всі можливі недоліки. [Сат-крія-сара-діпіка]",
-              "wbw": "aṅga-hīnaṁ — позбавлене необхідних складових; kriyā-hīnaṁ — недосконале в обрядах поклоніння; vidhi-hīnaṁ — недосконале в дотриманні приписів; ca — і; yad — все, що; bhavet — може бути; astu — нехай стане; tat — те; sarvam — усе; acchidraṁ — бездоганним; kṛṣṇa-kārṣṇa-prasādataḥ — з милості Крішни та Його відданих; yat — який би; kiñcit — не був; vaiguṇyaṁ — недолік; jātaṁ — виник; tad — той; doṣa-praśamanāya — для усунення помилки; śrī-kṛṣṇa-smaraṇaṁ — пам’ятування про Шрі Крішну; karomi — я звершую."
-            },
-            {
-              "type": "verse",
-              "sanskrit": "hare kṛṣṇa hare kṛṣṇa kṛṣṇa kṛṣṇa hare hare\nhare rāma hare rāma rāma rāma hare hare",
-              "translation": ""
-            }
-          ]
-        }
-      ]
+      "subsections": []
     },
     {
       "id": "main-worship-sixteen-items",

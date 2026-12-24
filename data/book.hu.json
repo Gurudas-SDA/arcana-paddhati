@@ -3548,7 +3548,7 @@
             },
             {
               "type": "instruction",
-              "content": "Énekeld el az ⟦aparādha-śodhana mantrákat⟧ (A sértések miatti bocsánatkérő imák)."
+              "content": "Énekeld el az ⟦aparādha-kṣamāpana mantrákat⟧ (A sértések miatti bocsánatkérő imák)."
             }
           ]
         }
@@ -4698,7 +4698,7 @@
     {
       "id": "prayers-forgiveness",
       "title": "Sértésekért bocsánatot kérő imák",
-      "subtitle": "aparādha-kṣamāpana-mantrák",
+      "subtitle": "aparādha-kṣamāpana-mantra",
       "page": "60",
       "content": [
         {
@@ -4767,29 +4767,7 @@
           "wbw": "pratijñā — ígéret; tava — a Te; govinda — ó, Govinda; na — soha nem; me — az Én; bhaktaḥ — bhakta; praṇaśyati — elpusztul; iti — erre; saṁsmṛtya — emlékezve; saṁsmṛtya — újra és újra; prāṇān — életlevegőket; samdhārayāmy — képes vagyok fenntartani; aham — én."
         }
       ],
-      "subsections": [
-        {
-          "id": "short-version-forgiveness",
-          "title": "Rövid bocsánatkérés a sértésekért",
-          "content": [
-            {
-              "type": "subtitle",
-              "content": "aparādha-śodhana"
-            },
-            {
-              "type": "verse",
-              "sanskrit": "aṅga-hīnaṁ kriyā-hīnaṁ\nvidhi-hīnaṁ ca yad bhavet\nastu tat sarvam acchidraṁ\nkṛṣṇa-kārṣṇa-prasādataḥ\n\nyat kiñcit vaiguṇyaṁ jātaṁ\ntad doṣa-praśamanāya\nśrī-kṛṣṇa-smaraṇaṁ karomi",
-              "translation": "Krsna és bhaktái kegye tegye semmissé mindazokat a hibákat, amelyeket az imádat szabályainak követése és az imádat cselekedeteinek végzése során elkövettünk. Most Krsna emlékét idézem fel, hogy minden esetleges hibát semmissé tegyen. [Sat-kriya-sara-dipika]",
-              "wbw": "aṅga-hīnaṁ — összetevőiben hiányos; kriyā-hīnaṁ — az imádat cselekedeteiben hiányos; vidhi-hīnaṁ — az előírt szabályokban hiányos; ca — és; yad — bármi; bhavet — lehet; astu — legyen; tat — az; sarvam — mind; acchidraṁ — hibátlan; kṛṣṇa-kārṣṇa-prasādataḥ — Krsna és bhaktái kegyéből; yat — bármi; kiñcit — bármely; vaiguṇyaṁ — tökéletlenség; jātaṁ — keletkezett; tad — az; doṣa-praśamanāya — a hiba semmissé tételéért; śrī-kṛṣṇa-smaraṇaṁ — Sri Krsnára való emlékezés; karomi — végzem."
-            },
-            {
-              "type": "verse",
-              "sanskrit": "hare kṛṣṇa hare kṛṣṇa kṛṣṇa kṛṣṇa hare hare\nhare rāma hare rāma rāma rāma hare hare",
-              "translation": ""
-            }
-          ]
-        }
-      ]
+      "subsections": []
     },
     {
       "id": "main-worship-sixteen-items",
