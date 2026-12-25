@@ -54,6 +54,6 @@ for b in fx["blocks"]:
         exp = [old[i] for i in b["new_order"]]
         check(where, "secība pēc plāna (24а: no vienkāršiem uz cildenajiem)", cur == exp, f"plāns {b['new_order']}")
     n_changed += bool(b["changed"])
-check("fixture", "25 bloki mainās", n_changed == 25, n_changed)
+check("fixture", "26 bloki mainās", n_changed == 26, n_changed)
 print(f"A204 secība: {sum(res)}/{len(res)} PASS", flush=True)
 sys.exit(0 if all(res) else 1)
