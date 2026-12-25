@@ -116,6 +116,54 @@
       "by": "Gurudas (v7.3 uzdevums, p.7: «ja neatrod — atstāj izņēmumu un ziņo»)"
     },
     {
+      "check": "L12",
+      "file": "book.ru-iast.json",
+      "match": "tulasi-leaves-flowers :: trūkst: timecode",
+      "reason": "CA № 4730: taimkods avotā nav noteikts (iepriekš citāts bija «more», L12 to neskatīja). A204 (S 9801/9805, noteikums 24а: no vienkāršiem uz cildenajiem) to nolika pirmo pēc plāna. Dzēst, kad taimkods izmērīts.",
+      "since": "2026-12-25",
+      "by": "A204 (Mantrī, Lipikāra apstiprinājums gaidāms)"
+    },
+    {
+      "check": "L12",
+      "file": "book.ru-iast.json",
+      "match": "guru-arcana-procedure :: trūkst: timecode",
+      "reason": "CA № 1043: taimkods avotā nav noteikts (iepriekš citāts bija «more», L12 to neskatīja). A204 (S 9801/9805, noteikums 24а: no vienkāršiem uz cildenajiem) to nolika pirmo pēc plāna. Dzēst, kad taimkods izmērīts.",
+      "since": "2026-12-25",
+      "by": "A204 (Mantrī, Lipikāra apstiprinājums gaidāms)"
+    },
+    {
+      "check": "L12",
+      "file": "book.ru-iast.json",
+      "match": "maha-prasad-distribution :: trūkst: timecode",
+      "reason": "CA № 9854: taimkods avotā nav noteikts (iepriekš citāts bija «more», L12 to neskatīja). A204 (S 9801/9805, noteikums 24а: no vienkāršiem uz cildenajiem) to nolika pirmo pēc plāna. Dzēst, kad taimkods izmērīts.",
+      "since": "2026-12-25",
+      "by": "A204 (Mantrī, Lipikāra apstiprinājums gaidāms)"
+    },
+    {
+      "check": "L12",
+      "file": "book.ru.json",
+      "match": "tulasi-leaves-flowers :: trūkst: timecode",
+      "reason": "CA № 4730: taimkods avotā nav noteikts (iepriekš citāts bija «more», L12 to neskatīja). A204 (S 9801/9805, noteikums 24а: no vienkāršiem uz cildenajiem) to nolika pirmo pēc plāna. Dzēst, kad taimkods izmērīts.",
+      "since": "2026-12-25",
+      "by": "A204 (Mantrī, Lipikāra apstiprinājums gaidāms)"
+    },
+    {
+      "check": "L12",
+      "file": "book.ru.json",
+      "match": "guru-arcana-procedure :: trūkst: timecode",
+      "reason": "CA № 1043: taimkods avotā nav noteikts (iepriekš citāts bija «more», L12 to neskatīja). A204 (S 9801/9805, noteikums 24а: no vienkāršiem uz cildenajiem) to nolika pirmo pēc plāna. Dzēst, kad taimkods izmērīts.",
+      "since": "2026-12-25",
+      "by": "A204 (Mantrī, Lipikāra apstiprinājums gaidāms)"
+    },
+    {
+      "check": "L12",
+      "file": "book.ru.json",
+      "match": "maha-prasad-distribution :: trūkst: timecode",
+      "reason": "CA № 9854: taimkods avotā nav noteikts (iepriekš citāts bija «more», L12 to neskatīja). A204 (S 9801/9805, noteikums 24а: no vienkāršiem uz cildenajiem) to nolika pirmo pēc plāna. Dzēst, kad taimkods izmērīts.",
+      "since": "2026-12-25",
+      "by": "A204 (Mantrī, Lipikāra apstiprinājums gaidāms)"
+    },
+    {
       "check": "L21",
       "file": "check.json",
       "match": "01 :: контур не проверен",

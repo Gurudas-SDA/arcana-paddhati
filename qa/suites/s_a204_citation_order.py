@@ -1,0 +1,59 @@
+"""A204 — Satkirti msg 9801, 9805 (25.12.2026); «Стандарты» noteikums 24а burtiski:
+«24а. Цитаты в «Настроении Гурудева» идут от простых к возвышенным: сначала те, что настраивают читателя на настроение Гурудева, последней — самая возвышенная, если такая есть. Возвышенную цитату (например, молитву Уддхавы гопи) никогда не ставим первой. Так — во всех разделах «Настроение Гурудева». (25.12.2026, Саткирти msg 9801/9805)»
+Pārbaude: katram «Настроение Гурудева» blokam (type=mood: galvenais + more[]) visās grāmatas valodās citātu secība = plāns (new_order),
+un citātu multikopa (katra ieraksta SHA1: quote, translation, source, verse… visi lauki) pirms = pēc.
+Fixture s_a204_citation_order.json: SHA1 ierakstiem VECAJĀ secībā (pirms A204) + new_order no plāna `Отчёты/_исходники/2026.12.25_А204 Порядок цитат — план.json`.
+Tehniski: plāns izlemts S 9801/9805 uzdevumam; bloks prayers-forgiveness plānā nav un netiek pārbaudīts.
+usage: python s_a204_citation_order.py
+"""
+import hashlib
+import json
+import os
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.join(HERE, "..", "..")
+fx = json.load(open(os.path.join(HERE, "s_a204_citation_order.json"), encoding="utf-8"))
+res = []
+
+
+def check(where, name, ok, info=""):
+    res.append(bool(ok))
+    if not ok:
+        print(f"  [FAIL] {where} {name} {info}".rstrip(), flush=True)
+
+
+def h(e):
+    return hashlib.sha1(json.dumps(e, sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:12]
+
+
+def nodes(b):
+    for s in b["sections"]:
+        yield s
+        for u in s.get("subsections") or []:
+            yield u
+
+
+books = {}
+for lang in fx["blocks"][0]["old"]:
+    pass
+n_changed = 0
+for b in fx["blocks"]:
+    for lang, old in b["old"].items():
+        if lang not in books:
+            books[lang] = {n["id"]: n for n in nodes(json.load(open(os.path.join(ROOT, "data", "book.json" if lang == "en" else f"book.{lang}.json"), encoding="utf-8")))}
+        n = books[lang].get(b["target"])
+        where = f"{lang}/{b['target']}"
+        mm = [c for c in n["content"] if c.get("type") == "mood"] if n else []
+        check(where, "viens mood bloks", len(mm) == 1, len(mm))
+        if len(mm) != 1:
+            continue
+        m = mm[0]
+        cur = [h({k: v for k, v in m.items() if k not in ("more", "type")})] + [h(e) for e in (m.get("more") or [])]
+        check(where, "multikopa pirms = pēc", sorted(cur) == sorted(old), "citāti mainīti/pazuduši")
+        exp = [old[i] for i in b["new_order"]]
+        check(where, "secība pēc plāna (24а: no vienkāršiem uz cildenajiem)", cur == exp, f"plāns {b['new_order']}")
+    n_changed += bool(b["changed"])
+check("fixture", "25 bloki mainās", n_changed == 25, n_changed)
+print(f"A204 secība: {sum(res)}/{len(res)} PASS", flush=True)
+sys.exit(0 if all(res) else 1)

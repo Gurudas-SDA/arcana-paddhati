@@ -1294,7 +1294,8 @@ def run(args):
         if len(qs) != 5:
             c.hit(name(f), "waking-the-lord/mood", "citātu skaits %d (vajag 5)" % len(qs))
             continue
-        q5 = qs[4]
+        # A204 (S 9801/9805, noteikums 24а): citātu secība — no vienkāršiem uz cildenajiem; CA № 735 vairs nav obligāti 5. vietā — meklē pēc avota.
+        q5 = next((q for q in qs if (q.get("source") or {}).get("nr") == "735"), qs[4])
         src5 = q5.get("source") or {}
         if "praṇāma" not in (q5.get("quote") or ""):
             c.hit(name(f), "waking-the-lord/mood/more/3/quote", "5. citātā nav «praṇāma»")
