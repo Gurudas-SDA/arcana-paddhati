@@ -116,6 +116,7 @@ function AltQuote({ m, num, labels }: { m: MoodQuote; num: number; labels: MoodL
         translation={m.translation || undefined}
         num={num}
         source={m.source}
+        verse={m.verse}
         labels={labels}
       />
     </div>
@@ -142,10 +143,13 @@ function QuoteBody({
   translation,
   num,
   source,
+  verse,
   labels,
 }: {
   quote: string;
   translation?: string;
+  /** A203 (S 9792): the prayer Gurudev speaks about, shown under his words and set apart from them (not part of his quote). */
+  verse?: { sanskrit: string; translation: string; ref: string };
   /** «Стандарты» 21а: number of the quote in the opened block (1 … N); none in the print panel. */
   num?: number;
   source?: MoodSource;
@@ -178,6 +182,20 @@ function QuoteBody({
       ) : (
         <div lang="en" className="mood-quote space-y-3">
           <Paragraphs text={quote} className="text-[15px] leading-7 text-[#2C1810]" />
+        </div>
+      )}
+      {verse && (
+        <div data-mood-verse="" className="mood-verse mt-4 ml-1 border-l-2 border-dotted border-[var(--ap-gold)] bg-[#FDF8F0] py-2 pl-4 pr-2">
+          <p lang="sa-Latn" className="mood-verse-sa text-[15px] font-semibold italic leading-7 text-[#2C1810]">
+            {verse.sanskrit.split("\n").map((line, i) => (
+              <React.Fragment key={i}>
+                {i > 0 && <br />}
+                {line}
+              </React.Fragment>
+            ))}
+          </p>
+          <p className="mood-verse-tr mt-2 text-[15px] leading-7 text-[#2C1810]">{verse.translation}</p>
+          <p className="mood-verse-ref mt-1 text-[12px] leading-5 text-[#5C3D2E]">{verse.ref}</p>
         </div>
       )}
       {source && (

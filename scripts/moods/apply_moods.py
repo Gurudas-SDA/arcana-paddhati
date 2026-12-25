@@ -8,6 +8,8 @@ scripts/moods/moods.json holds one entry per target (sub)section:
    "more": [{"candidate", "label", "quote", "translation": {lang: text}, "machine": [langs], "source"}, ...]}
 `more` = the other candidate quotes for that block (the app shows them all after the chosen one in the overlay; best first; print/Kindle
 show them only in the appendix, scripts/formats/build_formats.py).
+A `more` entry may carry `verse: {sanskrit, ref: {lang: text}, translation: {lang: text}}` (A203, S 9792) — the prayer Gurudev
+speaks about, shown under his words, set apart from them (written to the book as {sanskrit, translation, ref}).
 The block is put at the start of the target's content in ALL language files:
   {"type": "mood", "quote", "translation", ["translation_note": "machine"], "source",
    ["more": [{"quote", "translation", ["translation_note": "machine"], "source"}, ...]]}
@@ -77,6 +79,13 @@ def main():
                 if lang != "en" and lang in a.get("machine", []):
                     alt["translation_note"] = "machine"
                 alt["source"] = src_for(a["source"], lang)
+                v = a.get("verse")
+                if v:
+                    # A203 (S 9792): a prayer (Sanskrit + translation, no word-by-word) under the quote.
+                    if lang not in v["translation"]:
+                        continue   # no translation of the prayer yet -> the whole quote waits (as for the quote itself)
+                    alt["verse"] = {"sanskrit": v["sanskrit"], "translation": v["translation"][lang],
+                                    "ref": v["ref"].get(lang) or v["ref"]["en"]}
                 more.append(alt)
             if more:
                 block["more"] = more

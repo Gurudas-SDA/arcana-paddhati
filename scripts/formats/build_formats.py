@@ -595,6 +595,10 @@ class Edition:
         else:
             out = [f'<p class="ml">{esc(ui["mood.words"])}</p>',
                    f'<div lang="en">{paras(it.get("quote", ""), "mq")}</div>']
+        v = it.get("verse")
+        if v:   # A203 (S 9792): the prayer under Gurudev's words, set apart (not part of his quote)
+            out.append('<div class="mv"><p class="mv-sa" lang="sa-Latn">' + "<br/>".join(esc(x) for x in v["sanskrit"].split("\n"))
+                       + f'</p><p class="mv-tr">{esc(v["translation"])}</p><p class="mv-ref">{esc(v["ref"])}</p></div>')
         src = it.get("source")
         if src:
             line = " · ".join(x for x in [src.get("title"), src.get("date"),
@@ -680,6 +684,10 @@ b.sa { font-weight: 700; font-style: normal; }
 .mood .mn { font-weight: 400; text-transform: none; letter-spacing: 0; }
 .mood .mq { color: #2C1810; margin: 0 0 0.4em 0; }
 .mood .mt { font-style: italic; margin: 0 0 0.4em 0; }
+.mood .mv { margin: 0.5em 0 0.5em 0.3em; padding: 0.15em 0 0.15em 0.7em; border-left: 1.5pt solid #D9C28F; }
+.mood .mv-sa { font-style: italic; font-weight: 600; margin: 0 0 0.3em 0; }
+.mood .mv-tr { margin: 0 0 0.2em 0; }
+.mood .mv-ref { font-size: 0.78em; color: #5C3D2E; margin: 0; }
 .mood .gap { color: #8B6508; }
 .mood .ms { font-size: 0.78em; color: #5C3D2E; border-top: 0.5pt solid #E3CFA8; padding-top: 0.35em; margin: 0.6em 0 0 0; }
 .srcnote { font-size: 0.85em; font-style: italic; color: #5C3D2E; }

@@ -31,6 +31,8 @@ export interface MoodQuote {
   /** "machine" when `translation` is a machine translation. */
   translation_note?: string;
   source?: MoodSource;
+  /** A203 (S 9792): the prayer Gurudev speaks about — Sanskrit (IAST, lines "\n"), its translation, the reference. Shown under his words, set apart. */
+  verse?: { sanskrit: string; translation: string; ref: string };
 }
 
 export interface ContentItem {

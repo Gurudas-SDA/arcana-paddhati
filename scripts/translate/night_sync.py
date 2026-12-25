@@ -542,6 +542,8 @@ def mood_jobs(targets):
         jobs.append((("m", mi), m["quote"], m.get("translations", {})))
         for ai, alt in enumerate(m.get("more", [])):
             jobs.append((("a", mi, ai), alt["quote"], alt.get("translation", {})))
+            if alt.get("verse"):   # A203: a prayer (verse) shown under the quote; its EN translation (vedabase) -> other languages
+                jobs.append((("v", mi, ai), alt["verse"]["translation"]["en"], alt["verse"].get("translation", {})))
     return jobs
 
 
@@ -581,6 +583,12 @@ def run_moods(lang, targets, key_i):
                 m.setdefault("translations", {})[lang] = t
                 if lang not in m.setdefault("machine", []):
                     m["machine"].append(lang)
+            elif ref[0] == "v":
+                if lang == "uk":
+                    sys.path.insert(0, HERE)
+                    import uk_plain
+                    t = uk_plain.plain(t)
+                moods[ref[1]]["more"][ref[2]]["verse"].setdefault("translation", {})[lang] = t
             else:
                 if lang == "uk":
                     sys.path.insert(0, HERE)
