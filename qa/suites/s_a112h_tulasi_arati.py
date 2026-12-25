@@ -109,7 +109,7 @@ for fn in ("book.ru-iast.json", "book.json"):
     s, ar = sub(fn)
     lf = next(x for x in s["subsections"] if x["id"] == "tulasi-leaves-flowers")
     ml = next(x for x in lf["content"] if x["type"] == "mood")
-    check(fn, "n главная цитата «…we worship Gaurāṅga Mahāprabhu» на месте в «Сборе листьев», всего 2", ml["source"]["nr"] == "5823" and ml["quote"].startswith("…we worship Gaurāṅga") and 1 + len(ml.get("more") or []) == 2)
+    check(fn, "n «…we worship Gaurāṅga Mahāprabhu» (CA 5823) в «Сборе листьев» последняя (A204, S 9801, 24а), всего 2", ml["source"]["nr"] == "4730" and (ml.get("more") or [{}])[-1].get("source", {}).get("nr") == "5823" and (ml.get("more") or [{}])[-1].get("quote", "").startswith("…we worship Gaurāṅga") and 1 + len(ml.get("more") or []) == 2)
     check(fn, "n в «Сборе листьев» нет CA 7603/895/3332", not any(x["source"].get("nr") in NEW for x in [ml] + (ml.get("more") or [])))
     ms = [x for x in ar["content"] if x["type"] == "mood"]
     check(fn, "n в «Туласи-арати» один блок «Настроение», 3 цитаты (L13 ≤ 6)", len(ms) == 1 and 1 + len(ms[0].get("more") or []) == 3)
