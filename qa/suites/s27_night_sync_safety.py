@@ -161,9 +161,10 @@ try:
     argya = [os.path.basename(f) for f in glob.glob(os.path.join(REPO, "data", "book*.json"))
              if re.search(r"⟦[Aa]rgya-", open(f, encoding="utf-8").read())]
     chk("4 «Arghya-pātra» (never «Argya-pātra») in every book", not argya, argya)
+    # «padya-pañcaka» (padya = verse, A207 S 9851) is a different word and stays short
     # v7.8.4 (live verifier 08.10): ch3 unnumbered row — DE / FR «Padya-pātra», ES «padya-pātra» lacked the long ā
     padya = [os.path.basename(f) for f in glob.glob(os.path.join(REPO, "data", "book*.json"))
-             if re.search(r"⟦[Pp]adya-", open(f, encoding="utf-8").read())]
+             if re.search(r"⟦[Pp]adya-(?!pañcak)", open(f, encoding="utf-8").read())]
     chk("4 «Pādya-pātra» (never «Padya-pātra») in every book", not padya, padya)
 finally:
     shutil.rmtree(tmp, ignore_errors=True)
