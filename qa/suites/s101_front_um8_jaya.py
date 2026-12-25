@@ -85,7 +85,7 @@ WBW_EN = ["of Lord Kṛṣṇa", "the holy name", "form", "character, pastimes a
 WBW_RU = ["Господа Кришны", "святое имя", "облик", "качества, игры и так далее", "в тщательное обсуждение или воспевание",
           "и памятование", "постепенно", "язык", "и ум", "вовлекая", "живя", "во Врадже", "к Господу Кришне",
           "привязанным", "личностям", "следуя", "время", "нужно использовать", "всё", "такова", "наставления", "суть"]
-NRS = ["7717", "812", "554", "137", "447"]
+NRS = ["7717", "812", "554", "447", "137"]  # A204 (S 9801/9805, 24а): 4. un 5. citāts apmainīti (iepriekš 137, 447); tie paši 5 citāti
 FRONT = ["upadesha-sara", "parampara", "jaya-dhvani-front", "mangalacarana", "introduction"]
 GG2016 = [
     "Śrī Śrī Guru-Gaurāṅga-Gāndharvikā-Giridhārī-Rādhā-Vinoda-bihārījī kī jaya!",
