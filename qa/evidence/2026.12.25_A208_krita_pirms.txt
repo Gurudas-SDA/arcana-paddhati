@@ -1,0 +1,101 @@
+  [FAIL] book.json a izņemtā rindkopa nav
+  [PASS] book.json mood citāts atrasts vienreiz
+  [FAIL] book.json b citāts = kopsavilkums + «\n\n» 
+  [FAIL] book.json b nav «[…]»
+  [FAIL] book.json c tulkojums sākas ar kopsavilkumu
+  [FAIL] book.json c tulkojumā nav «[…]»
+  [FAIL] book.json d timecode = 09:32 00:00
+  [FAIL] book.ru.json a izņemtā rindkopa nav
+  [PASS] book.ru.json mood citāts atrasts vienreiz
+  [FAIL] book.ru.json b citāts = kopsavilkums + «\n\
+  [FAIL] book.ru.json b nav «[…]»
+  [FAIL] book.ru.json c tulkojums sākas ar kopsavilk
+  [FAIL] book.ru.json c tulkojumā nav «[…]»
+  [FAIL] book.ru.json d timecode = 09:32 00:00
+  [FAIL] book.ru-iast.json a izņemtā rindkopa nav
+  [PASS] book.ru-iast.json mood citāts atrasts vienr
+  [FAIL] book.ru-iast.json b citāts = kopsavilkums +
+  [FAIL] book.ru-iast.json b nav «[…]»
+  [FAIL] book.ru-iast.json c tulkojums sākas ar kops
+  [FAIL] book.ru-iast.json c tulkojumā nav «[…]»
+  [FAIL] book.ru-iast.json d timecode = 09:32 00:00
+  [FAIL] book.uk.json a izņemtā rindkopa nav
+  [PASS] book.uk.json mood citāts atrasts vienreiz
+  [FAIL] book.uk.json b citāts = kopsavilkums + «\n\
+  [FAIL] book.uk.json b nav «[…]»
+  [FAIL] book.uk.json c tulkojums sākas ar kopsavilk
+  [FAIL] book.uk.json c tulkojumā nav «[…]»
+  [FAIL] book.uk.json d timecode = 09:32 00:00
+  [FAIL] book.de.json a izņemtā rindkopa nav
+  [PASS] book.de.json mood citāts atrasts vienreiz
+  [FAIL] book.de.json b citāts = kopsavilkums + «\n\
+  [FAIL] book.de.json b nav «[…]»
+  [FAIL] book.de.json c tulkojums sākas ar kopsavilk
+  [FAIL] book.de.json c tulkojumā nav «[…]»
+  [FAIL] book.de.json d timecode = 09:32 00:00
+  [FAIL] book.es.json a izņemtā rindkopa nav
+  [PASS] book.es.json mood citāts atrasts vienreiz
+  [FAIL] book.es.json b citāts = kopsavilkums + «\n\
+  [FAIL] book.es.json b nav «[…]»
+  [FAIL] book.es.json c tulkojums sākas ar kopsavilk
+  [FAIL] book.es.json c tulkojumā nav «[…]»
+  [FAIL] book.es.json d timecode = 09:32 00:00
+  [FAIL] book.fr.json a izņemtā rindkopa nav
+  [PASS] book.fr.json mood citāts atrasts vienreiz
+  [FAIL] book.fr.json b citāts = kopsavilkums + «\n\
+  [FAIL] book.fr.json b nav «[…]»
+  [FAIL] book.fr.json c tulkojums sākas ar kopsavilk
+  [FAIL] book.fr.json c tulkojumā nav «[…]»
+  [FAIL] book.fr.json d timecode = 09:32 00:00
+  [FAIL] book.hu.json a izņemtā rindkopa nav
+  [PASS] book.hu.json mood citāts atrasts vienreiz
+  [FAIL] book.hu.json b citāts = kopsavilkums + «\n\
+  [FAIL] book.hu.json b nav «[…]»
+  [FAIL] book.hu.json c tulkojums sākas ar kopsavilk
+  [FAIL] book.hu.json c tulkojumā nav «[…]»
+  [FAIL] book.hu.json d timecode = 09:32 00:00
+  [FAIL] book.it.json a izņemtā rindkopa nav
+  [PASS] book.it.json mood citāts atrasts vienreiz
+  [FAIL] book.it.json b citāts = kopsavilkums + «\n\
+  [FAIL] book.it.json b nav «[…]»
+  [FAIL] book.it.json c tulkojums sākas ar kopsavilk
+  [FAIL] book.it.json c tulkojumā nav «[…]»
+  [FAIL] book.it.json d timecode = 09:32 00:00
+  [FAIL] book.lt.json a izņemtā rindkopa nav
+  [PASS] book.lt.json mood citāts atrasts vienreiz
+  [FAIL] book.lt.json b citāts = kopsavilkums + «\n\
+  [FAIL] book.lt.json b nav «[…]»
+  [FAIL] book.lt.json c tulkojums sākas ar kopsavilk
+  [FAIL] book.lt.json c tulkojumā nav «[…]»
+  [FAIL] book.lt.json d timecode = 09:32 00:00
+  [FAIL] book.lv.json a izņemtā rindkopa nav
+  [PASS] book.lv.json mood citāts atrasts vienreiz
+  [FAIL] book.lv.json b citāts = kopsavilkums + «\n\
+  [FAIL] book.lv.json b nav «[…]»
+  [FAIL] book.lv.json c tulkojums sākas ar kopsavilk
+  [FAIL] book.lv.json c tulkojumā nav «[…]»
+  [FAIL] book.lv.json d timecode = 09:32 00:00
+  [FAIL] book.pt.json a izņemtā rindkopa nav
+  [PASS] book.pt.json mood citāts atrasts vienreiz
+  [FAIL] book.pt.json b citāts = kopsavilkums + «\n\
+  [FAIL] book.pt.json b nav «[…]»
+  [FAIL] book.pt.json c tulkojums sākas ar kopsavilk
+  [FAIL] book.pt.json c tulkojumā nav «[…]»
+  [FAIL] book.pt.json d timecode = 09:32 00:00
+  [FAIL] moods.json a izņemtā rindkopa nav
+  [PASS] moods.json Д-1 atrasts vienreiz
+  [FAIL] moods.json d timecode = 09:32 00:00
+  [FAIL] moods.json b citāts ...and I am assisting h
+  [FAIL] moods.json c translations.ru ...и я ему пом
+  [FAIL] moods.json c translations.ru-iast ...и я ем
+  [FAIL] moods.json c translations.lv ...un es viņam
+  [FAIL] moods.json c translations.de ...und ich ass
+  [FAIL] moods.json c translations.fr ...et je l’ass
+  [FAIL] moods.json c translations.es ...y yo lo est
+  [FAIL] moods.json c translations.it ...e io lo ass
+  [FAIL] moods.json c translations.uk ...і я допомаг
+  [FAIL] moods.json c translations.hu ...és én segít
+  [FAIL] moods.json c translations.pt ...e eu O esto
+  [FAIL] moods.json c translations.lt ...ir aš Jam p
+  [FAIL] main_quotes.json a izņemtā rindkopa nav
+  [FAIL] main_quotes.json b offering-bhoga[0] = kops

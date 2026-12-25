@@ -1,0 +1,89 @@
+  [PASS] book.json a izņemtā rindkopa nav
+  [PASS] book.json citāts atrasts vienreiz
+  [PASS] book.json b citāts = kopsavilkums + «\n\n» + otrā rindkopa
+  [PASS] book.json b nav «[…]»
+  [PASS] book.json d timecode = 09:32
+  [PASS] book.ru.json a izņemtā rindkopa nav
+  [PASS] book.ru.json citāts atrasts vienreiz
+  [PASS] book.ru.json b citāts = kopsavilkums + «\n\n» + otrā rindkopa
+  [PASS] book.ru.json b nav «[…]»
+  [PASS] book.ru.json d timecode = 09:32
+  [PASS] book.ru.json c tulkojums ru sākas ar kopsavilkumu + «\n\n», nav «[…]»
+  [PASS] book.ru-iast.json a izņemtā rindkopa nav
+  [PASS] book.ru-iast.json citāts atrasts vienreiz
+  [PASS] book.ru-iast.json b citāts = kopsavilkums + «\n\n» + otrā rindkopa
+  [PASS] book.ru-iast.json b nav «[…]»
+  [PASS] book.ru-iast.json d timecode = 09:32
+  [PASS] book.ru-iast.json c tulkojums ru-iast sākas ar kopsavilkumu + «\n\n», nav «[…]»
+  [PASS] book.uk.json a izņemtā rindkopa nav
+  [PASS] book.uk.json citāts atrasts vienreiz
+  [PASS] book.uk.json b citāts = kopsavilkums + «\n\n» + otrā rindkopa
+  [PASS] book.uk.json b nav «[…]»
+  [PASS] book.uk.json d timecode = 09:32
+  [PASS] book.uk.json c tulkojums uk sākas ar kopsavilkumu + «\n\n», nav «[…]»
+  [PASS] book.de.json a izņemtā rindkopa nav
+  [PASS] book.de.json citāts atrasts vienreiz
+  [PASS] book.de.json b citāts = kopsavilkums + «\n\n» + otrā rindkopa
+  [PASS] book.de.json b nav «[…]»
+  [PASS] book.de.json d timecode = 09:32
+  [PASS] book.de.json c tulkojums de sākas ar kopsavilkumu + «\n\n», nav «[…]»
+  [PASS] book.es.json a izņemtā rindkopa nav
+  [PASS] book.es.json citāts atrasts vienreiz
+  [PASS] book.es.json b citāts = kopsavilkums + «\n\n» + otrā rindkopa
+  [PASS] book.es.json b nav «[…]»
+  [PASS] book.es.json d timecode = 09:32
+  [PASS] book.es.json c tulkojums es sākas ar kopsavilkumu + «\n\n», nav «[…]»
+  [PASS] book.fr.json a izņemtā rindkopa nav
+  [PASS] book.fr.json citāts atrasts vienreiz
+  [PASS] book.fr.json b citāts = kopsavilkums + «\n\n» + otrā rindkopa
+  [PASS] book.fr.json b nav «[…]»
+  [PASS] book.fr.json d timecode = 09:32
+  [PASS] book.fr.json c tulkojums fr sākas ar kopsavilkumu + «\n\n», nav «[…]»
+  [PASS] book.hu.json a izņemtā rindkopa nav
+  [PASS] book.hu.json citāts atrasts vienreiz
+  [PASS] book.hu.json b citāts = kopsavilkums + «\n\n» + otrā rindkopa
+  [PASS] book.hu.json b nav «[…]»
+  [PASS] book.hu.json d timecode = 09:32
+  [PASS] book.hu.json c tulkojums hu sākas ar kopsavilkumu + «\n\n», nav «[…]»
+  [PASS] book.it.json a izņemtā rindkopa nav
+  [PASS] book.it.json citāts atrasts vienreiz
+  [PASS] book.it.json b citāts = kopsavilkums + «\n\n» + otrā rindkopa
+  [PASS] book.it.json b nav «[…]»
+  [PASS] book.it.json d timecode = 09:32
+  [PASS] book.it.json c tulkojums it sākas ar kopsavilkumu + «\n\n», nav «[…]»
+  [PASS] book.lt.json a izņemtā rindkopa nav
+  [PASS] book.lt.json citāts atrasts vienreiz
+  [PASS] book.lt.json b citāts = kopsavilkums + «\n\n» + otrā rindkopa
+  [PASS] book.lt.json b nav «[…]»
+  [PASS] book.lt.json d timecode = 09:32
+  [PASS] book.lt.json c tulkojums lt sākas ar kopsavilkumu + «\n\n», nav «[…]»
+  [PASS] book.lv.json a izņemtā rindkopa nav
+  [PASS] book.lv.json citāts atrasts vienreiz
+  [PASS] book.lv.json b citāts = kopsavilkums + «\n\n» + otrā rindkopa
+  [PASS] book.lv.json b nav «[…]»
+  [PASS] book.lv.json d timecode = 09:32
+  [PASS] book.lv.json c tulkojums lv sākas ar kopsavilkumu + «\n\n», nav «[…]»
+  [PASS] book.pt.json a izņemtā rindkopa nav
+  [PASS] book.pt.json citāts atrasts vienreiz
+  [PASS] book.pt.json b citāts = kopsavilkums + «\n\n» + otrā rindkopa
+  [PASS] book.pt.json b nav «[…]»
+  [PASS] book.pt.json d timecode = 09:32
+  [PASS] book.pt.json c tulkojums pt sākas ar kopsavilkumu + «\n\n», nav «[…]»
+  [PASS] moods.json a izņemtā rindkopa nav
+  [PASS] moods.json citāts atrasts vienreiz
+  [PASS] moods.json b citāts = kopsavilkums + «\n\n» + otrā rindkopa
+  [PASS] moods.json b nav «[…]»
+  [PASS] moods.json d timecode = 09:32
+  [PASS] moods.json c tulkojums ru sākas ar kopsavilkumu + «\n\n», nav «[…]»
+  [PASS] moods.json c tulkojums ru-iast sākas ar kopsavilkumu + «\n\n», nav «[…]»
+  [PASS] moods.json c tulkojums lv sākas ar kopsavilkumu + «\n\n», nav «[…]»
+  [PASS] moods.json c tulkojums de sākas ar kopsavilkumu + «\n\n», nav «[…]»
+  [PASS] moods.json c tulkojums fr sākas ar kopsavilkumu + «\n\n», nav «[…]»
+  [PASS] moods.json c tulkojums es sākas ar kopsavilkumu + «\n\n», nav «[…]»
+  [PASS] moods.json c tulkojums it sākas ar kopsavilkumu + «\n\n», nav «[…]»
+  [PASS] moods.json c tulkojums uk sākas ar kopsavilkumu + «\n\n», nav «[…]»
+  [PASS] moods.json c tulkojums hu sākas ar kopsavilkumu + «\n\n», nav «[…]»
+  [PASS] moods.json c tulkojums pt sākas ar kopsavilkumu + «\n\n», nav «[…]»
+  [PASS] moods.json c tulkojums lt sākas ar kopsavilkumu + «\n\n», nav «[…]»
+  [PASS] main_quotes.json a izņemtā rindkopa nav
+  [PASS] main_quotes.json b offering-bhoga: kopsavilkums + otrā rindkopa
