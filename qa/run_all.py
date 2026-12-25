@@ -231,6 +231,8 @@ SUITES = [
          devices=None, fast=True, server=False),
     dict(id="a205", file="suites/s_a205_tulasi_arati_ca10898.py", title="A205 Satkirti msg 9818/9819 25.12: «Туласи-арати» → «Настроение Гурудева» — citāts CA 10898 (00:32:09), secība 3332, 895, 10898, 7603 (24а), transkripts",
          devices=None, fast=True, server=False),
+    dict(id="a206", file="suites/s_a206_verse_before_quote.py", title="A206 Satkirti msg 9833 25.12: «Арчана Шри Гуру» (CA 6872) — pants Хари-бхакти-виласа 4.344 PIRMS Gurudeva vārdiem (verse.place=before, komponents + print/EPUB), CA 10770 pants joprojām pēc",
+         devices=None, fast=True, server=False),
     dict(id="s146", file="suites/s146_a143_tone_arrows.py", title="A143 Satkirti msg 7447–7450 04.11: bultas pie pantiem, kas dziedami citā tonī (Maṅgala-ārati 2,4,6,8 ↑; 5,7,9 →; Vibhāvarī-śeṣa 3,5,7 ↑) + «jaya jaya paurṇamāsī, ābhīra-nāgarī» visās valodās",
          devices=["iphone14", "desktop"], fast=True, fast_devices=["iphone14", "desktop"]),
     dict(id="s142", file="suites/s142_mangalacarana_two_slokas_removed.py", title="A140 Satkirti msg 7403 03.11 (A133 «Убрать»): «Мангалачарана» — pranāmā Bhaktiprajñāna Keśava divas lieka šlokas (gaurāśraya-vigrahāya…, prabhupādāntaraṅgāya…) izņemtas visās valodās; šlokas 9–10 paliek",

@@ -4,7 +4,7 @@ import React, { useCallback, useEffect, useId, useLayoutEffect, useRef, useState
 import { transcriptLinkProps } from "@/lib/transcripts";
 import { pushOverlay } from "@/lib/navHistory";
 import { createPortal } from "react-dom";
-import type { MoodQuote, MoodSource } from "@/lib/book";
+import type { MoodQuote, MoodSource, MoodVerse } from "@/lib/book";
 import Pill from "@/design-system/Pill";
 import WindowClose from "@/components/WindowClose";
 
@@ -148,8 +148,9 @@ function QuoteBody({
 }: {
   quote: string;
   translation?: string;
-  /** A203 (S 9792): the prayer Gurudev speaks about, shown under his words and set apart from them (not part of his quote). */
-  verse?: { sanskrit: string; translation: string; ref: string };
+  /** A203 (S 9792): the prayer Gurudev speaks about, shown under his words and set apart from them (not part of his quote).
+   *  A206 (S 9833): with `place: "before"` the verse he recites first is shown above his words. */
+  verse?: MoodVerse;
   /** «Стандарты» 21а: number of the quote in the opened block (1 … N); none in the print panel. */
   num?: number;
   source?: MoodSource;
@@ -167,6 +168,24 @@ function QuoteBody({
   // Satkirti 18.10.2026 (msg 4497–4519; «Стандарты» 30, 76): no «machine translation» mark at the quotes in any
   // language — a machine-translated book says so once, at its start (lib/content.ts sectionNote).
   // «Стандарты» 21а (Satkirti 18.10.2026 msg 4527): in the opened block the quotes are numbered 1 … N.
+  const verseBox = verse && (
+    <div
+      data-mood-verse=""
+      data-verse-place={verse.place === "before" ? "before" : "after"}
+      className={`mood-verse ${verse.place === "before" ? "mb-4" : "mt-4"} ml-1 border-l-2 border-dotted border-[var(--ap-gold)] bg-[#FDF8F0] py-2 pl-4 pr-2`}
+    >
+      <p lang="sa-Latn" className="mood-verse-sa text-[15px] font-semibold italic leading-7 text-[#2C1810]">
+        {verse.sanskrit.split("\n").map((line, i) => (
+          <React.Fragment key={i}>
+            {i > 0 && <br />}
+            {line}
+          </React.Fragment>
+        ))}
+      </p>
+      <p className="mood-verse-tr mt-2 text-[15px] leading-7 text-[#2C1810]">{verse.translation}</p>
+      <p className="mood-verse-ref mt-1 text-[12px] leading-5 text-[#5C3D2E]">{verse.ref}</p>
+    </div>
+  );
   return (
     <>
       <p className="mood-label mb-1 text-[11px] font-semibold uppercase tracking-wider text-[var(--ap-gold)]">
@@ -175,6 +194,7 @@ function QuoteBody({
         )}
         {labels.words}
       </p>
+      {verse?.place === "before" && verseBox}
       {translation ? (
         <div className="mood-quote mood-translation space-y-3">
           <Paragraphs text={translation} className="text-[15px] leading-7 text-[#2C1810]" />
@@ -184,20 +204,7 @@ function QuoteBody({
           <Paragraphs text={quote} className="text-[15px] leading-7 text-[#2C1810]" />
         </div>
       )}
-      {verse && (
-        <div data-mood-verse="" className="mood-verse mt-4 ml-1 border-l-2 border-dotted border-[var(--ap-gold)] bg-[#FDF8F0] py-2 pl-4 pr-2">
-          <p lang="sa-Latn" className="mood-verse-sa text-[15px] font-semibold italic leading-7 text-[#2C1810]">
-            {verse.sanskrit.split("\n").map((line, i) => (
-              <React.Fragment key={i}>
-                {i > 0 && <br />}
-                {line}
-              </React.Fragment>
-            ))}
-          </p>
-          <p className="mood-verse-tr mt-2 text-[15px] leading-7 text-[#2C1810]">{verse.translation}</p>
-          <p className="mood-verse-ref mt-1 text-[12px] leading-5 text-[#5C3D2E]">{verse.ref}</p>
-        </div>
-      )}
+      {verse && verse.place !== "before" && verseBox}
       {source && (
         <p className="mood-source mt-4 border-t border-[color:var(--line-hairline)] pt-2 text-[12px] leading-5 text-[#5C3D2E]">
           <span lang={source.lang || "en"}>{sourceLine}</span>
@@ -257,12 +264,15 @@ export default function MoodBlock({
   translation,
   source,
   more,
+  verse,
   title,
   labels,
 }: {
   quote: string;
   translation?: string;
   source?: MoodSource;
+  /** A206 (S 9833): verse of the chosen quote (see QuoteBody). */
+  verse?: MoodVerse;
   /** The other quotes for this block (best first), shown after the chosen one. */
   more?: MoodQuote[];
   /** Title of the (sub)section (header of the overlay). */
@@ -439,7 +449,7 @@ export default function MoodBlock({
         </header>
         <div className="mood-scroll min-h-0 flex-1 overflow-y-auto px-4 py-4 sm:px-6 sm:py-5">
           <div className="rounded-sm border-l-2 border-[var(--ap-gold)] bg-white/60 px-4 py-3 sm:px-5">
-            <QuoteBody quote={quote} translation={translation} num={1} source={source} labels={labels} />
+            <QuoteBody quote={quote} translation={translation} num={1} source={source} verse={verse} labels={labels} />
             {more?.map((m, i) => <AltQuote key={i} m={m} num={i + 2} labels={labels} />)}
           </div>
         </div>
@@ -467,7 +477,7 @@ export default function MoodBlock({
       </Pill>
       {/* Print only: the chosen quote inline (hidden on screen, see .mood-panel in globals.css). */}
       <div className="mood-panel mt-2 rounded-sm border-l-2 border-[var(--ap-gold)] bg-[#FDF8F0] px-4 py-3 sm:px-5">
-        <QuoteBody quote={quote} translation={translation} source={source} labels={labels} />
+        <QuoteBody quote={quote} translation={translation} source={source} verse={verse} labels={labels} />
       </div>
       {open && createPortal(overlay, document.body)}
     </div>

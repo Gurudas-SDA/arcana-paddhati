@@ -10,6 +10,9 @@ scripts/moods/moods.json holds one entry per target (sub)section:
 show them only in the appendix, scripts/formats/build_formats.py).
 A `more` entry may carry `verse: {sanskrit, ref: {lang: text}, translation: {lang: text}}` (A203, S 9792) — the prayer Gurudev
 speaks about, shown under his words, set apart from them (written to the book as {sanskrit, translation, ref}).
+A206 (S 9833): the same `verse` may stand on the MAIN entry (the verse Gurudev recites before the quoted words) with
+`"place": "before"` (shown above his words; print/EPUB too); without `place` it is shown under them. If the verse has no translation
+into a language yet, the main quote is still written (without the verse) — the block must not disappear.
 The block is put at the start of the target's content in ALL language files:
   {"type": "mood", "quote", "translation", ["translation_note": "machine"], "source",
    ["more": [{"quote", "translation", ["translation_note": "machine"], "source"}, ...]]}
@@ -47,6 +50,14 @@ def src_for(src, lang):
     return out
 
 
+def verse_for(v, lang):
+    """The verse of a quote for one language: {sanskrit, translation, ref[, place]}."""
+    out = {"sanskrit": v["sanskrit"], "translation": v["translation"][lang], "ref": v["ref"].get(lang) or v["ref"]["en"]}
+    if v.get("place"):
+        out["place"] = v["place"]
+    return out
+
+
 def main():
     moods = json.load(open(os.path.join(HERE, "moods.json"), encoding="utf-8"))
     for lang in LANGS:
@@ -71,6 +82,8 @@ def main():
             if lang != "en" and lang in m.get("machine", []):
                 block["translation_note"] = "machine"
             block["source"] = src_for(m["source"], lang)
+            if m.get("verse") and lang in m["verse"]["translation"]:   # A206 (S 9833): verse of the main quote
+                block["verse"] = verse_for(m["verse"], lang)
             more = []
             for a in m.get("more", []):
                 if lang != "en" and lang not in a["translation"]:
@@ -84,8 +97,7 @@ def main():
                     # A203 (S 9792): a prayer (Sanskrit + translation, no word-by-word) under the quote.
                     if lang not in v["translation"]:
                         continue   # no translation of the prayer yet -> the whole quote waits (as for the quote itself)
-                    alt["verse"] = {"sanskrit": v["sanskrit"], "translation": v["translation"][lang],
-                                    "ref": v["ref"].get(lang) or v["ref"]["en"]}
+                    alt["verse"] = verse_for(v, lang)
                 more.append(alt)
             if more:
                 block["more"] = more

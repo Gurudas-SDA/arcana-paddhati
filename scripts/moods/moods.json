@@ -1581,6 +1581,20 @@
       "transcript_url": "https://drive.google.com/file/d/1nyhuuS90zl62xfmSOkdw-_PCpwWBYwJ9/view",
       "audio_url": "https://drive.google.com/file/d/1M5FbYuPmCHI6XtoYb_BOM3fcm6ZPKP4X/view"
     },
+    "verse": {
+      "sanskrit": "prathamaṁ tu guruṁ pūjya tataś caiva mamārcanam\nkurvan siddhim avāpnoti hy anyathā niṣphalaṁ bhavet",
+      "ref": {
+        "en": "Hari-bhakti-vilāsa 4.344",
+        "ru": "Хари-бхакти-виласа, 4.344",
+        "ru-iast": "Хари-бхакти-виласа, 4.344"
+      },
+      "translation": {
+        "en": "One should first worship the preceptor and then also myself. Doing so one attains perfection; doing otherwise will be fruitless.",
+        "ru": "Тот, кто поклоняется сначала духовному учителю, а затем поклоняется Мне (Бхагавану), достигает совершенства. В противном случае его поклонение бесполезно.",
+        "ru-iast": "Тот, кто поклоняется сначала духовному учителю, а затем поклоняется Мне (Бхагавану), достигает совершенства. В противном случае его поклонение бесполезно."
+      },
+      "place": "before"
+    },
     "more": [
       {
         "candidate": "BL:6:3",

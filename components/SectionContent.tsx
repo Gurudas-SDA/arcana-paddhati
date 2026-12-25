@@ -529,6 +529,7 @@ function ContentBlock({
           translation={item.translation || undefined}
           source={item.source}
           more={item.more}
+          verse={item.verse}
           title={title}
           labels={labels.mood}
         />
