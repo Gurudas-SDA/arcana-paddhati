@@ -229,6 +229,8 @@ SUITES = [
          devices=None, fast=True, server=False),
     dict(id="a203", file="suites/s_a203_prayers_forgiveness_quotes.py", title="A203 Satkirti msg 9789/9792/9795 25.12: «Молитвы о прощении оскорблений» — 2. citāts CA 10770 + lūgšana ŚB 10.47.63 (IAST + tulkojums, bez wbw/BBT), CA 4480 izņemts, transkripts",
          devices=None, fast=True, server=False),
+    dict(id="a205", file="suites/s_a205_tulasi_arati_ca10898.py", title="A205 Satkirti msg 9818/9819 25.12: «Туласи-арати» → «Настроение Гурудева» — citāts CA 10898 (00:32:09), secība 3332, 895, 10898, 7603 (24а), transkripts",
+         devices=None, fast=True, server=False),
     dict(id="s146", file="suites/s146_a143_tone_arrows.py", title="A143 Satkirti msg 7447–7450 04.11: bultas pie pantiem, kas dziedami citā tonī (Maṅgala-ārati 2,4,6,8 ↑; 5,7,9 →; Vibhāvarī-śeṣa 3,5,7 ↑) + «jaya jaya paurṇamāsī, ābhīra-nāgarī» visās valodās",
          devices=["iphone14", "desktop"], fast=True, fast_devices=["iphone14", "desktop"]),
     dict(id="s142", file="suites/s142_mangalacarana_two_slokas_removed.py", title="A140 Satkirti msg 7403 03.11 (A133 «Убрать»): «Мангалачарана» — pranāmā Bhaktiprajñāna Keśava divas lieka šlokas (gaurāśraya-vigrahāya…, prabhupādāntaraṅgāya…) izņemtas visās valodās; šlokas 9–10 paliek",

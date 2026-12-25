@@ -112,7 +112,7 @@ for fn in ("book.ru-iast.json", "book.json"):
     check(fn, "n «…we worship Gaurāṅga Mahāprabhu» (CA 5823) в «Сборе листьев» последняя (A204, S 9801, 24а), всего 2", ml["source"]["nr"] == "4730" and (ml.get("more") or [{}])[-1].get("source", {}).get("nr") == "5823" and (ml.get("more") or [{}])[-1].get("quote", "").startswith("…we worship Gaurāṅga") and 1 + len(ml.get("more") or []) == 2)
     check(fn, "n в «Сборе листьев» нет CA 7603/895/3332", not any(x["source"].get("nr") in NEW for x in [ml] + (ml.get("more") or [])))
     ms = [x for x in ar["content"] if x["type"] == "mood"]
-    check(fn, "n в «Туласи-арати» один блок «Настроение», 3 цитаты (L13 ≤ 6)", len(ms) == 1 and 1 + len(ms[0].get("more") or []) == 3)
+    check(fn, "n в «Туласи-арати» один блок «Настроение», 4 цитаты (A205: +CA 10898; L13 ≤ 6)", len(ms) == 1 and 1 + len(ms[0].get("more") or []) == 4)
     allq = [ms[0]] + (ms[0].get("more") or []) if ms else []
     for nr, (tc, ru0, ru1, en0, en1) in NEW.items():
         q = next((x for x in allq if x["source"].get("nr") == nr), None)
