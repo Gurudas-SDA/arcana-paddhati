@@ -58,7 +58,7 @@ for fn in GONE:
     if mood:
         allq = [mood[0]["quote"]] + [m["quote"] for m in mood[0].get("more", [])]
         check(fn, "e 1-я цитата («cannot even offer tulasī directly to Guru») на первом месте (A204, 24а)", "cannot even offer tulasī directly to Guru" in allq[0])
-        check(fn, "e Gaurāṅga … right hand — на втором (последнем) месте (A204, 24а; A112m: новых 7603, 895, 3332 здесь нет)", len(allq) == 2 and "we worship Gaurāṅga Mahāprabhu" in allq[1], allq[-1][:60])
+        check(fn, "e Gaurāṅga … right hand — на втором (последнем) месте (A204, 24а; A112m: новых 7603, 895, 3332 здесь нет)", len(allq) == 2 and "We worship Gaurāṅga Mahāprabhu" in allq[1], allq[-1][:60])
         check(fn, "e 2-й цитаты («feet of Caitanya Mahāprabhu. But in rāgānugā-bhakti») нет", not any("But in rāgānugā-bhakti" in q for q in allq))
 import collections
 EXPECT = {"tulasi-arati": {"mood": 1, "instruction": 11, "subtitle": 1, "verse": 4}  # A112h: 2 пункта→1, +3 упачары вместо таблицы, подзаголовок «Порядок проведения:» убран
