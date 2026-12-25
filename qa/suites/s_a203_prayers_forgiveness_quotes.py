@@ -70,8 +70,9 @@ for suf in LANGS:
     check(fn, "c nodaļā nav BBT/ББТ un nav пословного (wbw) pie lūgšanas", not re.search(r"BBT|ББТ", chtxt), "")
     more = mood.get("more") or []
     if suf in ACTIVE:
-        check(fn, "b 2. citāts (more) viens", len(more) == 1, len(more))
-        a = more[0]
+        # A211 (S msg 9897): pēc CA 10770 pievienoti 5 citāti PIRMS tā — CA 10770 (Uddhava) ir pēdējais (24а); pārējo pārbauda s_a211
+        check(fn, "b CA 10770 = pēdējais citāts (more[-1]); A211: kopā 6 more", len(more) == 6 and more[-1]["source"]["nr"] == "10770", len(more))
+        a = more[-1]
         s = a["source"]
         check(fn, "b avots CA 10770, 2026-11-03, 00:27:01", (s["nr"], s["date"], s["timecode"]) == ("10770", "2026-11-03", "00:27:01"), s)
         check(fn, "b transkripta un audio saite", s["transcript_url"].endswith("1twH9oDRCmA20vl9qDjshkfbht1cAgcqm/view")
