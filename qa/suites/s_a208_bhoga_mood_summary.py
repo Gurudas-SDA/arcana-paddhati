@@ -19,7 +19,7 @@ LANGS = ["", ".ru", ".ru-iast", ".uk", ".de", ".es", ".fr", ".hu", ".it", ".lt",
 GONE = re.compile(r"Dh[yj][aā]n\w*[cč]andr|Д[гх]ьян\w*чандр|R[aā]dh[aā]k[aā]nt|Радхакант")
 EN = "It is Gurudeva who offers the bhoga to the Deity, and the pūjārī only assists him — that is the mood."
 RU = "Бхогу Божеству предлагает Гурудев, а пуджари только помогает ему — таково это настроение."
-SECOND_EN = "So this is the, um, ceremony for offering mahā-prasāda correctly"
+SECOND_ENS = ("So this is the ceremony for offering mahā-prasāda correctly", "So this is the, um, ceremony for offering mahā-prasāda correctly")  # A212: nogludināts (en/ru/ru-iast) / vecais (atceltās valodas)
 res = []
 
 
@@ -31,7 +31,7 @@ def check(where, name, ok, info=""):
 def entries(n, out):
     """dicts with a 'quote' of the daršana 2025-11-25 whose second paragraph is SECOND_EN (main quote or «more» item)."""
     if isinstance(n, dict):
-        if isinstance(n.get("quote"), str) and (n.get("source") or {}).get("date") == "2025-11-25" and SECOND_EN in n["quote"]:
+        if isinstance(n.get("quote"), str) and (n.get("source") or {}).get("date") == "2025-11-25" and any(s in n["quote"] for s in SECOND_ENS):
             out.append(n)
         for v in n.values():
             entries(v, out)
@@ -49,7 +49,7 @@ def translations(e):
 
 def check_entry(where, e, lang=None):
     q = e["quote"]
-    check(where, "b citāts = kopsavilkums + «\\n\\n» + otrā rindkopa", q.startswith(EN + "\n\n" + SECOND_EN), q[:60])
+    check(where, "b citāts = kopsavilkums + «\\n\\n» + otrā rindkopa", q.startswith(tuple(EN + "\n\n" + s for s in SECOND_ENS)), q[:60])
     check(where, "b nav «[…]»", "[…]" not in q, "")
     check(where, "d timecode = 09:32", e["source"].get("timecode") == "09:32", e["source"].get("timecode"))
     trs = {lang: e["translation"]} if lang and isinstance(e.get("translation"), str) else translations(e)
@@ -82,6 +82,6 @@ raw = open(sp, encoding="utf-8").read()
 check("main_quotes.json", "a izņemtā rindkopa nav", not GONE.search(raw), "")
 for ctx, qs in json.loads(raw).items():
     for q in qs:
-        if SECOND_EN in q:
-            check("main_quotes.json", f"b {ctx}: kopsavilkums + otrā rindkopa", q.startswith(EN + "\n\n" + SECOND_EN), q[:60])
+        if any(s in q for s in SECOND_ENS):
+            check("main_quotes.json", f"b {ctx}: kopsavilkums + otrā rindkopa", q.startswith(tuple(EN + "\n\n" + s for s in SECOND_ENS)), q[:60])
 sys.exit(0 if all(res) else 1)

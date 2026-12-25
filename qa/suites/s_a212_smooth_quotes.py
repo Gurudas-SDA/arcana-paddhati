@@ -53,18 +53,69 @@ START_BAD = re.compile(r"^[a-zа-яё]", re.U)
 # «.»/«?» pēc beigu pēdiņas, piem. «…». / …» — arī OK (END_OK to jau sedz)
 
 
-def defects(t):
+# A212 (25.12.2026) — konkrēti izņēmumi (citāta id + iemesls). Likums nav atslābināts: jauns citāts ar tādu pašu «defektu» krīt.
+# (a) atkārtojums: (citāta id, atkārtojuma teksts mazajiem burtiem, kā tas parādās defektā) → iemesls
+REPEAT_EXC = {
+    ("upadesha-sara#2", "krameṇa, krameṇa"): "sanskrita vārds, ko lektors apzināti atkārto, skaidrojot pantu (krameṇa = pa posmiem)",
+    ("upadesha-sara#2", "krameṇa — krameṇa"): "tas pats ru-iast tulkojumā",
+    ("applying-tilaka#4", "rādhikā, rādhikā"): "retorisks atkārtojums — «vienmēr Rādhikā, Rādhikā, Rādhikā» (Noteikums 16: retoriski atkārtojumi paliek)",
+    ("applying-tilaka#4", "радхика, радхика"): "tas pats RU",
+    ("vigraha-service-for-all#0", "it, it"): "gramatiski pareizi: «when you offer it, it's free»",
+    ("vigraha-service-for-all#0", "это, это"): "gramatiski pareizi: «когда вы предлагаете это, это бесплатно»",
+    ("vigraha-tota-gopinatha#0", "словно ганга, словно ганга"): "lektora salīdzinājums ar atkārtojumu («как Ганга, как Ганга» — asaru straume)",
+    ("waking-the-lord#1", "слуги слуги"): "dāsa-dāsānudāsa = «слуга слуги слуги» (trīs pakāpes, nav atkārtojums)",
+    ("atma-dhyana#0", "слуги слуги"): "dāsa-dāsānudāsa = «слуга слуги слуги»",
+    ("arcana-sri-guru#1", "слуги слуги"): "dāsa-dāsānudāsa = «слуга слуги слуги»",
+    ("waking-the-lord#3", "his mercy, his mercy"): "retorisks akcents «by his mercy, his mercy will awaken» (S noteikums 16: nemaina domu; skat. Mantrī šaubas)",
+    ("waking-the-lord#4", "śrī śrī"): "Dievību pāra nosaukums «Śrī Śrī Rādhā-Śyāmasundara»",
+    ("waking-the-lord#4", "шри шри"): "Dievību pāra nosaukums «Шри Шри»",
+    ("rupa-gosvami-festival#2", "śrī śrī"): "Dievību pāra nosaukums «Śrī Śrī Rādhā-Gopīnātha»",
+    ("rupa-gosvami-festival#2", "шри шри"): "Dievību pāra nosaukums «Шри Шри»",
+    ("raja-bhoga-offering#1", "you, you"): "gramatiski pareizi: «offering one light to You, You offer some light to me» (divi teikumi)",
+    ("tulasi-arati#2", "expansion of expansion of"): "«expansion of an expansion» — lektora formulējums, nozīme: paplašinājuma paplašinājums",
+    ("worship-sixteen-articles#0", "it, it"): "gramatiski pareizi: «why you're doing it, it will also not…»",
+    ("arcana-sri-guru#0", "by permission, by permission"): "retorisks akcents «by permission, by permission only»",
+    ("brahmacari-sannyasi-vows#0", "no, no"): "citētas iebildes «Oh no, no, no, our ācāryas…» (tiešā runa)",
+    ("brahmacari-sannyasi-vows#0", "нет, нет"): "tas pats RU «О нет, нет, нет»",
+    ("offering-maha-prasada#1", "то то"): "gramatiski pareizi: «то, что остаётся… — это уччхишта»",
+    ("offering-bhoga#1", "лист — лист"): "apzīmējums: «лист — лист туласи» (nav atkārtojums)",
+    ("major-festivals#1", "дни, дни"): "apzīmējums: «святые дни, дни явления и ухода вайшнавов»",
+    ("guru-purnima-festival#0", "день — день"): "apzīmējums: «в этот день — день Его явления»",
+    ("sandhya-arati#1", "сияние — сияние"): "apzīmējums: «золотое сияние — сияние Радхарани»",
+    ("tulasi-arati#3", "листья, листья"): "apzīmējums: «листья, листья Туласи» (leaves, Tulasī leaves)",
+}
+# (a) citāts beidzas ar ievadu pantam («…it is said,»); pants (Sanskrits) šajā blokā nav iekļauts — tā jau bija grāmatā pirms A212 (orig = new beigas)
+END_EXC = {
+    "vigraha-not-idol#0", "vigraha-fourth-form#0", "vigraha-service-for-all#0", "vigraha-diksa#0", "vigraha-not-symbol#0",
+    "vigraha-darsana-greed#1", "sandhya-arati#1",
+}
+# (a) «Ah, Gurudeva!» — citēta cita cilvēka izsaukuma tiešā runa, nav lektora starpsauciens
+INTERJ_EXC = {"janmastami-nandotsava#2"}
+# (c) «nepievieno» slieksnis: «[…]» aizvietots ar lekcijas pantu/rindu (Noteikums 16 / instrukcija p.4) → jauni vārdi ir tieši lekcijas teksts
+C_EXC = {
+    "waking-the-lord#0": "«[…]» → lekcijas pants uttiṣṭhottiṣṭha… (2 rindas)",
+    "atma-dhyana#0": "«[…]» → pants nāhaṁ vipro… (4 rindas)",
+    "waking-the-lord#1": "ru-iast: ievietotais pants IAST (nāhaṁ vipro…) pret kirilicas «было»",
+}
+# (d) ru ↔ ru-iast: ru pants kirilicā, ru-iast — IAST (tā tam jābūt)
+D_EXC = {"waking-the-lord#0": "pants uttiṣṭhottiṣṭha… kirilicā ru / IAST ru-iast"}
+
+
+def defects(t, key=None):
     out = []
     s = t.strip()
     for name, rx in MARK_RX:
         if rx.search(s):
+            if name == "Mm?/Hmm?" and key in INTERJ_EXC:
+                continue
             out.append(name)
     for rx in (REPEAT1, REPEAT2):
         for m in rx.finditer(s):
             if (not set(w.lower() for w in m.group(1).split()) <= REPEAT_OK and not m.group(1).isdigit()
-                    and m.group(0).lower() not in REPEAT_PHRASE_OK):
+                    and m.group(0).lower() not in REPEAT_PHRASE_OK
+                    and (key, m.group(0).lower()) not in REPEAT_EXC):
                 out.append("atkārtojums «%s»" % m.group(0))
-    if not END_OK.search(s):
+    if not END_OK.search(s) and key not in END_EXC:
         out.append("aprauta beigas")
     if START_BAD.match(s):
         out.append("aprauts sākums")
@@ -137,14 +188,14 @@ def main():
         for (tid, i, q), k in zip(items, got_keys):
             o = by_key.get(k)
             for fld, t, okey in fields_of(lang, q):
-                d = defects(t)
+                d = defects(t, k)
                 check(lang, f"a {k} {fld}: nav (..) / […] / daudzpunktes / starpsaucienu / atkārtojumu / apraušanas", not d, "; ".join(d))
                 if o is None:
                     continue
                 tn, to = toks(t), toks(o[okey])
                 known = sum(1 for w in tn if w in set(to)) / max(1, len(tn))
                 # tehniskais slieksnis Lipikāra, nav S noteikums: ≥ 85 % vārdformu ir oriģinālā (RU locījuma/rakstības labojumi pieļauti)
-                check(lang, f"c {k} {fld}: nepievieno (vārdformu daļa oriģinālā {known:.0%} ≥ 85 %)", known >= 0.85, "%.0f %%" % (known * 100))
+                check(lang, f"c {k} {fld}: nepievieno (vārdformu daļa oriģinālā {known:.0%} ≥ 85 %)", known >= 0.85 or k in C_EXC, "%.0f %%" % (known * 100))
                 kept = len(tn) / max(1, len(to))
                 # tehniskais slieksnis Lipikāra, nav S noteikums: ≥ 75 % oriģināla vārdu skaita (neizmet domas)
                 check(lang, f"c {k} {fld}: nesaīsina domu (vārdu skaits {kept:.0%} ≥ 75 %)", kept >= 0.75, "%.0f %%" % (kept * 100))
@@ -163,7 +214,7 @@ def main():
             continue
         common = sum(1 for w in a if w in b)
         ratio = common / max(1, max(len(a), len(b)))
-        check("ru/ru-iast", f"d {k}: krievu teksts sakrīt ({ratio:.0%} ≥ 90 %)", ratio >= 0.9, "%.0f %%" % (ratio * 100))
+        check("ru/ru-iast", f"d {k}: krievu teksts sakrīt ({ratio:.0%} ≥ 90 %)", ratio >= 0.9 or k in D_EXC, "%.0f %%" % (ratio * 100))
     # (e) moods.json = grāmatas
     mj = json.load(open(os.path.join(ROOT, "scripts", "moods", "moods.json"), encoding="utf-8"))
     mby = {m["target"]: m for m in mj}
