@@ -55,7 +55,7 @@ for lang, fn in (("en", "book.json"), ("ru-iast", "book.ru-iast.json")):
     check(fn, "b nav пословного/BBT", "wbw" not in v and not re.search(r"BBT|ББТ", json.dumps(v, ensure_ascii=False)), "")
     pf = [x for x in nodes(d) if x["id"] == "prayers-forgiveness"][0]
     pm = [b for b in pf["content"] if b.get("type") == "mood"][0]
-    pv = (pm.get("more") or [{}])[0].get("verse") or {}
+    pv = (pm.get("more") or [{}])[-1].get("verse") or {}   # A211: CA 10770 ir pēdējais (24а)
     check(fn, "c CA 10770 verse paliek PĒC citāta (nav place)", bool(pv) and "place" not in pv and "main" not in pv, pv)
     check(fn, "c CA 10770 verse nav galvenajam citātam (A206 2. daļa: galvenajam CA 5911 ir savs pants)", pm["source"]["nr"] != "10770", pm["source"]["nr"])
 mb = open(os.path.join(ROOT, "components", "MoodBlock.tsx"), encoding="utf-8").read()

@@ -235,7 +235,7 @@ SUITES = [
          devices=None, fast=True, server=False),
     dict(id="a206b", file="suites/s_a206b_verses_for_quotes.py", title="A206 2. daļa Satkirti msg 9824/9833 25.12: pie Gurudeva citātiem, kas balstās uz pantu, — pats pants (IAST + tulkojums + avots; verse var būt saraksts); Gurudeva teksti baits baitā nemainīti; moods.json + kods",
          devices=None, fast=True, server=False),
-    dict(id="a211", file="suites/s_a211_prayers_forgiveness_mood.py", title="A211 Satkirti msg 9897 25.12: «Молитвы о прощении оскорблений» → «Настроение Гурудева» — 7 citāti (izņēmums > 6, S 9897): CA 5911, 7927, 8088, 734, 17, 6505, 10770 (Uddhava pēdējais, 24а); pants pie 734 un 7927; transkripti",
+    dict(id="a211", file="suites/s_a211_prayers_forgiveness_mood.py", title="A211 Satkirti msg 9897 25.12: «Молитвы о прощении оскорблений» → «Настроение Гурудева» — 11 citāti (izņēmums > 6, S 9897/9927; tikai sevā-aparādha S 9931; nogludināts, noteikums 16): 5911, 578, 387, 567, 587, 3864, 7392, 8088, 734, 6505, 10770 (Uddhava pēdējais, 24а); pants pie 734; transkripti",
          devices=None, fast=True, server=False),
     dict(id="a207", file="suites/s_a207_pranama_prayers.py", title="A207 Satkirti msg 9851 25.12: aparādha-kṣamāpana instrukcija izņemta no «Подношение махапрасада»; «Пранама» beigās padya-pañcaka + vijñapti-pañcaka (10 panti, IAST, tulkojumi, пословно)",
          devices=None, fast=True, server=False),

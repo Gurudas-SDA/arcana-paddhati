@@ -445,8 +445,8 @@ def run(args):
     c = Check("L13", "«Настроение Гурудева»: kopā ar galveno ne vairāk par 6 citātiem")
     for f in ru:
         for ctx_id, m in moods(loaded[f]):
-            # S msg 9897 (25.12.2026): «Если надо, больше чем шесть цитат — как исключение для этой главы» — TIKAI «Молитвы о прощении оскорблений» (prayers-forgiveness): līdz 7
-            lim = 7 if ctx_id == "prayers-forgiveness" else 6
+            # S msg 9897 (25.12.2026): «Если надо, больше чем шесть цитат — как исключение для этой главы» — TIKAI «Молитвы о прощении оскорблений» (prayers-forgiveness): līdz 11 (S 9927: «по максимуму», tikai sevā-aparādha)
+            lim = 11 if ctx_id == "prayers-forgiveness" else 6
             if 1 + len(m.get("more") or []) > lim:
                 c.hit(name(f), ctx_id, f"{1 + len(m.get('more') or [])} citāti (limits {lim})")
     c.report(args.max)

@@ -5,7 +5,7 @@
 Pārbaude data/book*.json, nodaļa id prayers-forgiveness, bloks type=mood:
   a) CA 4480 («So with a great honor… Govinda-kuṇḍa») nav nevienā valodā, nedz transkripta lappuses, nedz saites;
   b) 1. citāts (CA 5911) paliek; 2. citāts = CA 10770 — EN/RU/RU-IAST (aktīvās valodas, lib/languages.json bez replacedBy): burtiski S norādītais
-     (vairākas «(..)» pēc kārtas = viena), source nr/datums/taimkods/transkripta un audio saite;
+     (A211: nogludināts), source nr/datums/taimkods/transkripta un audio saite;
   c) pēc Gurudeva vārdiem lūgšana: 4 rindas IAST + tulkojums + «Шримад-Бхагаватам, 10.47.63» (RU) / EN burtiski no vedabase.io;
      bez пословного (wbw) un bez «BBT»/«ББТ» nekur nodaļā; lūgšana ir atsevišķs lauks `verse` (nav Gurudeva citāta daļa);
   d) transkripta lappuse 10770-en.html ir un lib/transcripts.json uz to norāda; 4480-en.html nav.
@@ -20,14 +20,10 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
 DATA = os.path.join(ROOT, "data")
 LANGS = ["", ".ru", ".ru-iast", ".uk", ".de", ".es", ".fr", ".hu", ".it", ".lt", ".lv", ".pt"]
 ACTIVE = ["", ".ru", ".ru-iast"]  # en, ru, ru-iast (the rest are retired — lib/languages.json «replacedBy»; no translation of the new quote)
-EN_Q = ("So, those who want to enter into the nitya-sevā of Rādhā-Kṛṣṇa, if you think, \"Oh, I'm a gopī, I'm a gopī, I'm already there,\" then it will be "
-        "aparādha, because we are (..) very far away from that level. (..) It is disrespectful, actually. There (..) the mahābhāva of Vraja-gopīs is so high, "
-        "it is inconceivable, even for a great eternal associate like Uddhava. So, what to speak of the very sinful and fallen persons of Kali-yuga? "
-        "So, from the prayers of Uddhava, then we develop some perspective, put some perspective on this subject.")
-RU_Q = ("Итак, если те, кто хочет войти в нитья-севу Радхи и Кришны, думают: «О, я гопи, я гопи, я уже там», — это будет апарадхой, потому что мы (..) очень далеки от "
-        "этого уровня. (..) На самом деле это проявление неуважения. Там (..) махабхава враджа-гопи настолько возвышенна, что непостижима даже для великого вечного "
-        "спутника, такого как Уддхава. Что же тогда говорить о крайне греховных и падших людях Кали-юги? Итак, благодаря молитвам Уддхавы мы начинаем лучше понимать "
-        "этот вопрос и видеть его в правильной перспективе.")
+# A211 (S 9916/9920 «Стандарты» 16): CA 10770 nogludināts (nav «(..)»), teksts — no s_a211_quotes.json; burtiskais oriģināls tur laukos orig_en/orig_ru
+_FX = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "s_a211_quotes.json"), encoding="utf-8"))["q"]["10770"]
+EN_Q = _FX["en"]
+RU_Q = _FX["ru"]
 SA = "vande nanda-vraja-strīṇāṁ\npāda-reṇum abhīkṣṇaśaḥ\nyāsāṁ hari-kathodgītaṁ\npunāti bhuvana-trayam"
 V_EN = ("I repeatedly offer my respects to the dust from the feet of the women of Nanda Mahārāja’s cowherd village. "
         "When these gopīs loudly chant the glories of Śrī Kṛṣṇa, the vibration purifies the three worlds.")  # vedabase.io/en/library/sb/10/47/63/
@@ -71,13 +67,13 @@ for suf in LANGS:
     more = mood.get("more") or []
     if suf in ACTIVE:
         # A211 (S msg 9897): pēc CA 10770 pievienoti 5 citāti PIRMS tā — CA 10770 (Uddhava) ir pēdējais (24а); pārējo pārbauda s_a211
-        check(fn, "b CA 10770 = pēdējais citāts (more[-1]); A211: kopā 6 more", len(more) == 6 and more[-1]["source"]["nr"] == "10770", len(more))
+        check(fn, "b CA 10770 = pēdējais citāts (more[-1]); A211: kopā 10 more", len(more) == 10 and more[-1]["source"]["nr"] == "10770", len(more))
         a = more[-1]
         s = a["source"]
         check(fn, "b avots CA 10770, 2026-11-03, 00:27:01", (s["nr"], s["date"], s["timecode"]) == ("10770", "2026-11-03", "00:27:01"), s)
         check(fn, "b transkripta un audio saite", s["transcript_url"].endswith("1twH9oDRCmA20vl9qDjshkfbht1cAgcqm/view")
               and s["audio_url"].endswith("11I7Q0nIIfQktOWpu0dcf7tuyBE8tq13M/view"), s)
-        check(fn, "b EN citāts burtiski (viena «(..)» pēc kārtas)", a["quote"] == EN_Q, a["quote"][:80])
+        check(fn, "b EN citāts (A211: nogludināts)", a["quote"] == EN_Q, a["quote"][:80])
         if suf == "":
             check(fn, "b EN grāmatā translation tukšs", not a.get("translation"), a.get("translation"))
         else:
