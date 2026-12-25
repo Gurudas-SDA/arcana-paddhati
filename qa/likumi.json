@@ -134,8 +134,8 @@
     {"id": "STD-1.8", "doc": "STD", "section": "§1", "text": "Правописание имён и терминов берём из книг ачарьев, статей Гурудева, purebhakti.com, vedabase.io, Versebase — не из расшифровок лекций; спорное согласуем с Саткирти.",
      "tests": ["lint:L5", "s115:"], "daleji": "automātiski tikai bīju rakstība; pārējā rakstība — avotu pārbaude ar cilvēku"},
 
-    {"id": "STD-2.1", "doc": "STD", "section": "§2", "text": "Слова Гурудева — только дословно, без пересказа и «коротких выдержек»; с источником: лекция, дата, №, таймкод, ссылка на расшифровку.",
-     "tests": ["lint:L12"], "daleji": "avota pilnīgums pārbaudīts; «дословно» — tikai cilvēks (salīdzinājums ar transkriptu)"},
+    {"id": "STD-2.1", "doc": "STD", "section": "§2", "text": "Слова Гурудева приводим без пересказа и «коротких выдержек», с источником: лекция, дата, №, таймкод, ссылка на расшифровку. В «Настроении Гурудева» устную речь сглаживаем: убираем скобки «(..)» и «[…]», многоточия на месте пауз, оговорки, повторы и обрывки фраз; смысл и порядок мыслей не меняем, от себя ничего не добавляем (25.12.2026, msg 9916/9920/9923).",
+     "tests": ["lint:L12", "a212:"], "daleji": "avota pilnīgums pārbaudīts; sagludināšana VISIEM mood citātiem — qa/suites/s_a212_smooth_quotes.py; «дословно» (atbilstība lekcijai) — tikai cilvēks (salīdzinājums ar transkriptu)"},
     {"id": "STD-2.2", "doc": "STD", "section": "§2", "text": "Таймкод — начало блока расшифровки; точную секунду не ищем, пока список цитат не утверждён.",
      "tests": ["lint:L12"], "daleji": "taimkoda esamība pārbaudīta, tā saturs — nē"},
     {"id": "STD-2.3", "doc": "STD", "section": "§2", "text": "Подпись под словами Гурудева: «Шри Према Прайоджана Прабху, «<цикл>», ч. N, <место>, <дата>».",

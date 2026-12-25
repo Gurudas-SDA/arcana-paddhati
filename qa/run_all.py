@@ -237,6 +237,8 @@ SUITES = [
          devices=None, fast=True, server=False),
     dict(id="a211", file="suites/s_a211_prayers_forgiveness_mood.py", title="A211 Satkirti msg 9897 25.12: «Молитвы о прощении оскорблений» → «Настроение Гурудева» — 11 citāti (izņēmums > 6, S 9897/9927; tikai sevā-aparādha S 9931; nogludināts, noteikums 16): 5911, 578, 387, 567, 587, 3864, 7392, 8088, 734, 6505, 10770 (Uddhava pēdējais, 24а); pants pie 734; transkripti",
          devices=None, fast=True, server=False),
+    dict(id="a212", file="suites/s_a212_smooth_quotes.py", title="A212 Satkirti msg 9916/9920/9923 25.12: «Настроение Гурудева» VISĀ grāmatā (EN/RU/ru-iast, arī turpmākie) — runa nogludināta («Стандарты» 16): nav (..), […], daudzpunktes, starpsaucienu, atkārtojumu, apraušanas; avots/CA nr/taimkods/secība/panti nemainīti pret «было»; ru = ru-iast; moods.json = grāmata",
+         devices=None, fast=True, server=False),
     dict(id="a207", file="suites/s_a207_pranama_prayers.py", title="A207 Satkirti msg 9851 25.12: aparādha-kṣamāpana instrukcija izņemta no «Подношение махапрасада»; «Пранама» beigās padya-pañcaka + vijñapti-pañcaka (10 panti, IAST, tulkojumi, пословно)",
          devices=None, fast=True, server=False),
     dict(id="a215", file="suites/s_a215_puspanjali_before_arati.py", title="A215 Satkirti msg 10005/10008/10011/10016 25.12: pirms 4:30 / 12:30 / 7:00 arati instrukcija — puṣpāñjali + eṣa puṣpāñjaliḥ + mūla-mantra; bez ziediem — ūdens no pañca-pātra, meditējot uz ziediem, vai garīgi (3 vietas, 3 valodas)",
