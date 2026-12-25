@@ -239,6 +239,8 @@ SUITES = [
          devices=None, fast=True, server=False),
     dict(id="a207", file="suites/s_a207_pranama_prayers.py", title="A207 Satkirti msg 9851 25.12: aparādha-kṣamāpana instrukcija izņemta no «Подношение махапрасада»; «Пранама» beigās padya-pañcaka + vijñapti-pañcaka (10 panti, IAST, tulkojumi, пословно)",
          devices=None, fast=True, server=False),
+    dict(id="a215", file="suites/s_a215_puspanjali_before_arati.py", title="A215 Satkirti msg 10005/10008/10011/10016 25.12: pirms 4:30 / 12:30 / 7:00 arati instrukcija — puṣpāñjali + eṣa puṣpāñjaliḥ + mūla-mantra; bez ziediem — ūdens no pañca-pātra, meditējot uz ziediem, vai garīgi (3 vietas, 3 valodas)",
+         devices=None, fast=True, server=False),
     dict(id="s146", file="suites/s146_a143_tone_arrows.py", title="A143 Satkirti msg 7447–7450 04.11: bultas pie pantiem, kas dziedami citā tonī (Maṅgala-ārati 2,4,6,8 ↑; 5,7,9 →; Vibhāvarī-śeṣa 3,5,7 ↑) + «jaya jaya paurṇamāsī, ābhīra-nāgarī» visās valodās",
          devices=["iphone14", "desktop"], fast=True, fast_devices=["iphone14", "desktop"]),
     dict(id="s142", file="suites/s142_mangalacarana_two_slokas_removed.py", title="A140 Satkirti msg 7403 03.11 (A133 «Убрать»): «Мангалачарана» — pranāmā Bhaktiprajñāna Keśava divas lieka šlokas (gaurāśraya-vigrahāya…, prabhupādāntaraṅgāya…) izņemtas visās valodās; šlokas 9–10 paliek",
