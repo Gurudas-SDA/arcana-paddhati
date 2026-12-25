@@ -5,7 +5,7 @@ Pārbaude visās 12 valodu datnēs (data/book*.json):
   a) nodaļā «Молитвы о прощении оскорблений» (id prayers-forgiveness) nav apakšsadaļas «Краткая молитва о прощении оскорблений»
      (id short-version-forgiveness; aparādha-śodhana + aṅga-hīnaṁ… + mahā-mantra); palikušas 6 mantras (verse);
   b) nodaļas apakšvirsraksts bez gala «-s» (aparādha-kṣamāpana-mantra; ru.json/uk — kirilicā, hu — «-mantra»);
-  c) «Порядок арчаны» → «Подношение махапрасад»: saite «⟦…aparādha-kṣamāpana…⟧» (nevis «…śodhana…»), tikai sanskrita nosaukums nomainīts;
+  c) «Порядок арчаны» → «Подношение махапрасад»: saite «⟦…aparādha-kṣamāpana…⟧» (nevis «…śodhana…») — A207 (S 9851) to izņēma, tagad saites nav nevienas;
   d) nekur grāmatā nav «aparādha-śodhana» (nedz kirilicā «апарадха-шодхана»).
 usage: python s_a200_aparadha_shodhana_removed.py
 """
@@ -78,12 +78,9 @@ for suf in LANGS:
     else:
         check(fn, "b apakšvirsraksts = «aparādha-kṣamāpana-mantra» bez -s", sub == "aparādha-kṣamāpana-mantra", repr(sub))
     links = instruction_links(d, [])
-    check(fn, "c viena saite uz mantru nosaukumu «Порядок арчаны»", len(links) == 1, links)
-    if links:
-        if suf in LINK:
-            check(fn, f"c saite satur «{LINK[suf]}»", LINK[suf] in links[0], links[0])
-        else:
-            check(fn, "c saite satur «aparādha-kṣamāpana» sanskrita vietā", "aparādha-kṣamāpana" in links[0] and "śodhana" not in links[0] and "šodhana" not in links[0], links[0])
+    # A207 (S 9851): the instruction «Прочитайте ⟦мантры апарадха-кшамапана⟧…» at the end of «Подношение махапрасад» was removed —
+    # the aparādha-kṣamāpana mantras are used only once, in the evening (S: «в конце пуджи… не надо»); so no such link remains (was: exactly one).
+    check(fn, "c (A207) nav saites ⟦…aparādha-kṣamāpana…⟧ «Подношение махапрасад» beigās — nav nevienas", len(links) == 0, links)
     bad = sorted(set(m.group(0) for m in BAD.finditer(raw)))
     check(fn, "d nav «aparādha-śodhana», aṅga-hīnaṁ pants, id short-version-forgiveness", not bad, bad)
 sys.exit(0 if all(res) else 1)
