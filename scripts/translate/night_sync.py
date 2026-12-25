@@ -532,6 +532,11 @@ GLOSSARY:
 """
 
 
+def vlist(v):
+    """A mood quote's verse(s) as a list (`verse` is one verse or, A206 part 2, a list of them)."""
+    return [] if not v else v if isinstance(v, list) else [v]
+
+
 def mood_jobs(targets):
     """[(ref, text)] of the quotes (main + more) of `targets` without a translation into some language."""
     moods = json.load(open(MOODS, encoding="utf-8"))
@@ -540,12 +545,12 @@ def mood_jobs(targets):
         if m["target"] not in targets:
             continue
         jobs.append((("m", mi), m["quote"], m.get("translations", {})))
-        if m.get("verse"):   # A206: the verse of the main quote (shown above it) -> other languages
-            jobs.append((("w", mi), m["verse"]["translation"]["en"], m["verse"].get("translation", {})))
+        for vi, vv in enumerate(vlist(m.get("verse"))):   # A206: the verse(s) of the main quote (shown above it) -> other languages
+            jobs.append((("w", mi, vi), vv["translation"]["en"], vv.get("translation", {})))
         for ai, alt in enumerate(m.get("more", [])):
             jobs.append((("a", mi, ai), alt["quote"], alt.get("translation", {})))
-            if alt.get("verse"):   # A203: a prayer (verse) shown under the quote; its EN translation (vedabase) -> other languages
-                jobs.append((("v", mi, ai), alt["verse"]["translation"]["en"], alt["verse"].get("translation", {})))
+            for vi, vv in enumerate(vlist(alt.get("verse"))):   # A203: a prayer (verse) shown under the quote; its EN translation (vedabase) -> other languages
+                jobs.append((("v", mi, ai, vi), vv["translation"]["en"], vv.get("translation", {})))
     return jobs
 
 
@@ -590,13 +595,13 @@ def run_moods(lang, targets, key_i):
                     sys.path.insert(0, HERE)
                     import uk_plain
                     t = uk_plain.plain(t)
-                moods[ref[1]]["verse"].setdefault("translation", {})[lang] = t
+                vlist(moods[ref[1]]["verse"])[ref[2]].setdefault("translation", {})[lang] = t
             elif ref[0] == "v":
                 if lang == "uk":
                     sys.path.insert(0, HERE)
                     import uk_plain
                     t = uk_plain.plain(t)
-                moods[ref[1]]["more"][ref[2]]["verse"].setdefault("translation", {})[lang] = t
+                vlist(moods[ref[1]]["more"][ref[2]]["verse"])[ref[3]].setdefault("translation", {})[lang] = t
             else:
                 if lang == "uk":
                     sys.path.insert(0, HERE)

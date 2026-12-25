@@ -1,0 +1,1171 @@
+{
+ "note": "A206 part 2 (S 9833): verses for Gurudev's quotes. records = expected verses (en + ru-iast live languages); sha = SHA-256[:16] of Gurudev's texts BEFORE the change (en: quote, ru-iast: translation).",
+ "records": [
+  {
+   "qstart": null,
+   "idx": 11,
+   "target": "vigraha-fourth-form",
+   "nr": "10183",
+   "timecode": "00:34:13",
+   "verses": [
+    {
+     "sanskrit": "deha-dehi-vibhāgo ’yaṁ\nneśvare vidyate kvacit",
+     "translation": {
+      "en": "‘There is no distinction between the body and the soul of the Supreme Personality of Godhead at any time.’",
+      "ru": "„Тело и душа Верховной Личности Бога всегда неотличны друг от друга“.",
+      "ru-iast": "„Тело и душа Верховной Личности Бога всегда неотличны друг от друга“."
+     },
+     "ref": {
+      "en": "Śrī Caitanya-caritāmṛta Antya-līlā 5.123",
+      "ru": "Шри Чайтанья-чаритамрита, Антья-лила, 5.123",
+      "ru-iast": "Шри Чайтанья-чаритамрита, Антья-лила, 5.123"
+     },
+     "place": "before"
+    }
+   ]
+  },
+  {
+   "qstart": null,
+   "idx": 12,
+   "target": "vigraha-service-for-all",
+   "nr": "10183",
+   "timecode": "00:34:14",
+   "verses": [
+    {
+     "sanskrit": "patraṁ puṣpaṁ phalaṁ toyaṁ\nyo me bhaktyā prayacchati\ntad ahaṁ bhakty-upahṛtam\naśnāmi prayatātmanaḥ",
+     "translation": {
+      "en": "If one offers Me with love and devotion a leaf, a flower, a fruit or water, I will accept it.",
+      "ru": "Если человек с любовью и преданностью поднесет Мне листок, цветок, плод или немного воды, Я непременно приму его подношение.",
+      "ru-iast": "Если человек с любовью и преданностью поднесет Мне листок, цветок, плод или немного воды, Я непременно приму его подношение."
+     },
+     "ref": {
+      "en": "Bhagavad-gītā 9.26",
+      "ru": "Бхагавад-гита, 9.26",
+      "ru-iast": "Бхагавад-гита, 9.26"
+     },
+     "place": null
+    }
+   ]
+  },
+  {
+   "qstart": null,
+   "idx": 15,
+   "target": "vigraha-diksa",
+   "nr": "10183",
+   "timecode": "01:02:14",
+   "verses": [
+    {
+     "sanskrit": "ataḥ śrī-kṛṣṇa-nāmādi\nna bhaved grāhyam indriyaiḥ\nsevonmukhe hi jihvādau\nsvayam eva sphuraty adaḥ",
+     "translation": {
+      "en": "‘Therefore material senses cannot appreciate Kṛṣṇa’s holy name, form, qualities and pastimes. When a conditioned soul is awakened to Kṛṣṇa consciousness and renders service by using his tongue to chant the Lord’s holy name and taste the remnants of the Lord’s food, the tongue is purified, and one gradually comes to understand who Kṛṣṇa really is.’",
+      "ru": "„Поэтому материальными чувствами невозможно постичь святое имя Кришны, Его облик, качества и развлечения. Когда обусловленная душа пробуждает в себе сознание Кришны и посвящает себя служению Господу, повторяя языком Его святое имя и вкушая остатки Его трапезы, язык обусловленной души очищается и ей со временем открывается истинное положение Кришны“.",
+      "ru-iast": "„Поэтому материальными чувствами невозможно постичь святое имя Кришны, Его облик, качества и развлечения. Когда обусловленная душа пробуждает в себе сознание Кришны и посвящает себя служению Господу, повторяя языком Его святое имя и вкушая остатки Его трапезы, язык обусловленной души очищается и ей со временем открывается истинное положение Кришны“."
+     },
+     "ref": {
+      "en": "Śrī Caitanya-caritāmṛta Madhya-līlā 17.136 (Bhakti-rasāmṛta-sindhu 1.2.234)",
+      "ru": "Шри Чайтанья-чаритамрита, Мадхья-лила, 17.136 (Бхакти-расамрита-синдху, 1.2.234)",
+      "ru-iast": "Шри Чайтанья-чаритамрита, Мадхья-лила, 17.136 (Бхакти-расамрита-синдху, 1.2.234)"
+     },
+     "place": null
+    }
+   ]
+  },
+  {
+   "qstart": null,
+   "idx": 17,
+   "target": "vigraha-four-madhuris",
+   "nr": "10183",
+   "timecode": "01:25:01",
+   "verses": [
+    {
+     "sanskrit": "līlā premṇā priyādhikyaṁ\nmādhuryaṁ veṇu-rūpayoḥ\nity asādhāraṇaṁ proktaṁ\ngovindasya catuṣṭayam\nevaṁ guṇāś catur-bhedāś\ncatuḥ-ṣaṣṭir udāhṛtāḥ",
+     "translation": {
+      "en": "‘Above Nārāyaṇa, Kṛṣṇa has four specific transcendental qualities — His wonderful pastimes, an abundance of wonderful associates who are very dear to Him [like the gopīs], His wonderful beauty and the wonderful vibration of His flute. Lord Kṛṣṇa is more exalted than ordinary living beings and demigods like Lord Śiva. He is even more exalted than His personal expansion Nārāyaṇa. In all, the Supreme Personality of Godhead has sixty-four transcendental qualities in full.’",
+      "ru": "„Кришна превосходит Нараяну, потому что обладает четырьмя особыми трансцендентными качествами: Своими удивительными лилами, множеством удивительных преданных, которые очень дороги Ему [таких как гопи], Своей удивительной красотой и удивительными звуками, которые Он извлекает из Своей флейты. Господь Кришна занимает более высокое положение, чем обычные живые существа или даже полубоги, подобные Господу Шиве. Его положение даже выше, чем положение Его личной экспансии Нараяны. Итак, Верховный Господь обладает шестьюдесятью четырьмя трансцендентными качествами во всей их полноте“.",
+      "ru-iast": "„Кришна превосходит Нараяну, потому что обладает четырьмя особыми трансцендентными качествами: Своими удивительными лилами, множеством удивительных преданных, которые очень дороги Ему [таких как гопи], Своей удивительной красотой и удивительными звуками, которые Он извлекает из Своей флейты. Господь Кришна занимает более высокое положение, чем обычные живые существа или даже полубоги, подобные Господу Шиве. Его положение даже выше, чем положение Его личной экспансии Нараяны. Итак, Верховный Господь обладает шестьюдесятью четырьмя трансцендентными качествами во всей их полноте“."
+     },
+     "ref": {
+      "en": "Śrī Caitanya-caritāmṛta Madhya-līlā 23.84–85",
+      "ru": "Шри Чайтанья-чаритамрита, Мадхья-лила, 23.84–85",
+      "ru-iast": "Шри Чайтанья-чаритамрита, Мадхья-лила, 23.84–85"
+     },
+     "place": "before"
+    }
+   ]
+  },
+  {
+   "qstart": null,
+   "idx": 20,
+   "target": "vigraha-tota-gopinatha",
+   "nr": "10183",
+   "timecode": "01:48:58",
+   "verses": [
+    {
+     "sanskrit": "bhūmira upara vasi’ nija-nakhe bhūmi likhe\naśru-gaṅgā netre vahe, kichui nā dekhe",
+     "translation": {
+      "en": "Śrī Caitanya Mahāprabhu sat down on the ground and began to mark it with His fingernails. He was blinded by tears, which flowed from His eyes like the Ganges.",
+      "ru": "Придя к Себе, Шри Чайтанья Махапрабху сел на землю и стал рисовать ногтями узоры на полу. Он ничего не видел из-за слез, которые текли из Его глаз, как Ганга.",
+      "ru-iast": "Придя к Себе, Шри Чайтанья Махапрабху сел на землю и стал рисовать ногтями узоры на полу. Он ничего не видел из-за слез, которые текли из Его глаз, как Ганга."
+     },
+     "ref": {
+      "en": "Śrī Caitanya-caritāmṛta Antya-līlā 14.36",
+      "ru": "Шри Чайтанья-чаритамрита, Антья-лила, 14.36",
+      "ru-iast": "Шри Чайтанья-чаритамрита, Антья-лила, 14.36"
+     },
+     "place": null
+    }
+   ]
+  },
+  {
+   "qstart": null,
+   "idx": 27,
+   "target": "waking-the-lord",
+   "nr": "1471",
+   "timecode": "01:00:24",
+   "verses": [
+    {
+     "sanskrit": "śubha dṛṣṭi karo ebe (prabhu) jagatera prati\njāguka hṛdaye mora sumaṅgalā rati",
+     "translation": {
+      "en": "[O Lord!] Bestow Your beneficent glance upon the world, just now. May that most auspicious rati awaken in my heart.",
+      "ru": "О божественная чета! Одарите же мир своим милостивым взглядом! Пробудите в моём сердце всеблагую рати!",
+      "ru-iast": "О божественная чета! Одарите же мир своим милостивым взглядом! Пробудите в моём сердце всеблагую рати!"
+     },
+     "ref": {
+      "en": "Śrī Gaura-Govinda Maṅgala-ārati 4",
+      "ru": "Шри Мангала-арати, 4",
+      "ru-iast": "Шри Мангала-арати, 4"
+     },
+     "place": "before"
+    }
+   ]
+  },
+  {
+   "qstart": null,
+   "idx": 28,
+   "target": "waking-the-lord",
+   "nr": "735",
+   "timecode": "00:18:03",
+   "verses": [
+    {
+     "sanskrit": "nāhaṁ vipro na ca nara-patir nāpi vaiśyo na śūdro\nnāhaṁ varṇī na ca gṛha-patir no vana-stho yatir vā\nkintu prodyan-nikhila-paramānanda-pūrṇāmṛtābdher\ngopī-bhartuḥ pada-kamālāyor dāsa-dāsānudāsaḥ",
+     "translation": {
+      "en": "I am not a brāhmaṇa, kṣatriya, vaiśya or śūdra, nor am I a brahmacārī, gṛhastha, vānaprastha or sannyāsī. Being transcendental to this gross and subtle body, I am the servant of the servant of the servant of the lotus feet of the master of the gopīs, Śrī Kṛṣṇa, who is the ultimate shelter of everyone, full of transcendental bliss and an ocean of unlimited nectar.",
+      "ru": "Я не брахман, не кшатрий, не вайшья и не шудра; я также не брахмачари, не грихастха, не ванапрастха и не санньяси. Будучи трансцендентным к этому грубому и тонкому телу, я являюсь слугой слуги слуги лотосных стоп повелителя гопи, Шри Кришны, который служит высшим прибежищем для всех, исполнен трансцендентного блаженства и является океаном безграничного нектара.",
+      "ru-iast": "Я не брахман, не кшатрий, не вайшья и не шудра; я также не брахмачари, не грихастха, не ванапрастха и не санньяси. Будучи трансцендентным к этому грубому и тонкому телу, я являюсь слугой слуги слуги лотосных стоп повелителя гопи, Шри Кришны, который служит высшим прибежищем для всех, исполнен трансцендентного блаженства и является океаном безграничного нектара."
+     },
+     "ref": {
+      "en": "Padyāvalī 74 (Śrī Caitanya-caritāmṛta Madhya-līlā 13.80)",
+      "ru": "Падьявали, 74 (Шри Чайтанья-чаритамрита, Мадхья-лила, 13.80)",
+      "ru-iast": "Падьявали, 74 (Шри Чайтанья-чаритамрита, Мадхья-лила, 13.80)"
+     },
+     "place": "before"
+    }
+   ]
+  },
+  {
+   "qstart": null,
+   "idx": 30,
+   "target": "waking-the-lord",
+   "nr": "8970",
+   "timecode": "03:32:59",
+   "verses": [
+    {
+     "sanskrit": "maṅgala śrī guru-gaura maṅgala mūrati\nmaṅgala śrī rādhā-kṛṣṇa yugala pīriti",
+     "translation": {
+      "en": "All glories to the auspicious forms of śrī guru and Śrī Gaura. All glories to the divine amorous love of Śrī Śrī Rādhā-Kṛṣṇa.",
+      "ru": "Слава всеблагим образам Шри Гуру и Шри Гауры! Слава всеблагой супружеской любви Шри Шри Радха-Кришны!",
+      "ru-iast": "Слава всеблагим образам Шри Гуру и Шри Гауры! Слава всеблагой супружеской любви Шри Шри Радха-Кришны!"
+     },
+     "ref": {
+      "en": "Śrī Gaura-Govinda Maṅgala-ārati 1",
+      "ru": "Шри Мангала-арати, 1",
+      "ru-iast": "Шри Мангала-арати, 1"
+     },
+     "place": "before"
+    }
+   ]
+  },
+  {
+   "qstart": null,
+   "idx": 31,
+   "target": "waking-the-lord",
+   "nr": "7700",
+   "timecode": "00:58:58",
+   "verses": [
+    {
+     "sanskrit": "vibhāvarī-śeṣa, āloka-praveśa, nidrā chāḍi’ uṭho jīva\nbolo’ hari hari, mukunda murāri, rāma-kṛṣṇa hayagrīva",
+     "translation": {
+      "en": "Night is over, and the light [of dawn] is coming. Arise, O jīva, and give up your sleep! Chant the names of Hari, Mukunda, Murāri, Rāma, Kṛṣṇa, and Hayagrīva!",
+      "ru": "Ночь подошла к концу, занимается заря. Воспрянь, душа, прерви свой сон! Пой имена: Хари, Мукунда, Мурари, Рама, Кришна и Хаягрива!",
+      "ru-iast": "Ночь подошла к концу, занимается заря. Воспрянь, душа, прерви свой сон! Пой имена: Хари, Мукунда, Мурари, Рама, Кришна и Хаягрива!"
+     },
+     "ref": {
+      "en": "Vibhāvarī-śeṣa 1",
+      "ru": "Вибхавари-шеша, 1",
+      "ru-iast": "Вибхавари-шеша, 1"
+     },
+     "place": "before"
+    }
+   ]
+  },
+  {
+   "qstart": null,
+   "idx": 32,
+   "target": "morning-bhoga-arati",
+   "nr": "4830",
+   "timecode": "00:33:50",
+   "verses": [
+    {
+     "sanskrit": "maṅgala niśānta-līlā maṅgala udaye\nmaṅgala ārati jāge bhakata-hṛdaye",
+     "translation": {
+      "en": "All glories to Their niśānta-līlā, which awakens all-auspiciousness. All glories to Their ārati ceremony, which awakens within the hearts of the devotees.",
+      "ru": "Слава их всеблагой нишанта-лиле, знаменующей конец ночи, и их пробуждению, несущему благо всем существам! Слава мангала-арати, пробуждающему сердца преданных!",
+      "ru-iast": "Слава их всеблагой нишанта-лиле, знаменующей конец ночи, и их пробуждению, несущему благо всем существам! Слава мангала-арати, пробуждающему сердца преданных!"
+     },
+     "ref": {
+      "en": "Śrī Gaura-Govinda Maṅgala-ārati 2",
+      "ru": "Шри Мангала-арати, 2",
+      "ru-iast": "Шри Мангала-арати, 2"
+     },
+     "place": "before"
+    }
+   ]
+  },
+  {
+   "qstart": null,
+   "idx": 33,
+   "target": "morning-bhoga-arati",
+   "nr": "4827",
+   "timecode": "01:04:39",
+   "verses": [
+    {
+     "sanskrit": "kusumita sarovare kamala-hillola\nmaṅgala saurabha bahe pavana-kallola",
+     "translation": {
+      "en": "In a pond filled with many varieties of flowers, lotuses sway to and fro. Gently billowing breezes carry their auspicious fragrance in all directions.",
+      "ru": "В пруду разноцветные лилии, кувшинки и лотосы покачиваются на волнах. Легкий ветерок разносит их дивное благоухание, наполняющее всё вокруг чистой радостью и блаженством.",
+      "ru-iast": "В пруду разноцветные лилии, кувшинки и лотосы покачиваются на волнах. Легкий ветерок разносит их дивное благоухание, наполняющее всё вокруг чистой радостью и блаженством."
+     },
+     "ref": {
+      "en": "Śrī Gaura-Govinda Maṅgala-ārati 7",
+      "ru": "Шри Мангала-арати, 7",
+      "ru-iast": "Шри Мангала-арати, 7"
+     },
+     "place": "before"
+    }
+   ]
+  },
+  {
+   "qstart": null,
+   "idx": 37,
+   "target": "srngara-arati",
+   "nr": "387",
+   "timecode": "00:37:09",
+   "verses": [
+    {
+     "sanskrit": "sa vai manaḥ kṛṣṇa-padāravindayor\nvacāṁsi vaikuṇṭha-guṇānuvarṇane\nkarau harer mandira-mārjanādiṣu\nśrutiṁ cakārācyuta-sat-kathodaye\nmukunda-liṅgālaya-darśane dṛśau\ntad-bhṛtya-gātra-sparśe ’ṅga-saṅgamam\nghrāṇaṁ ca tat-pāda-saroja-saurabhe\nśrīmat-tulasyā rasanāṁ tad-arpite\npādau hareḥ kṣetra-padānusarpaṇe\nśiro hṛṣīkeśa-padābhivandane\nkāmaṁ ca dāsye na tu kāma-kāmyayā\nyathottamaśloka-janāśrayā ratiḥ",
+     "translation": {
+      "en": "Mahārāja Ambarīṣa always engaged his mind in meditating upon the lotus feet of Kṛṣṇa, his words in describing the glories of the Lord, his hands in cleansing the Lord’s temple, and his ears in hearing the words spoken by Kṛṣṇa or about Kṛṣṇa. He engaged his eyes in seeing the Deity of Kṛṣṇa, Kṛṣṇa’s temples and Kṛṣṇa’s places like Mathurā and Vṛndāvana, he engaged his sense of touch in touching the bodies of the Lord’s devotees, he engaged his sense of smell in smelling the fragrance of tulasī offered to the Lord, and he engaged his tongue in tasting the Lord’s prasāda. He engaged his legs in walking to the holy places and temples of the Lord, his head in bowing down before the Lord, and all his desires in serving the Lord, twenty-four hours a day. Indeed, Mahārāja Ambarīṣa never desired anything for his own sense gratification. He engaged all his senses in devotional service, in various engagements related to the Lord. This is the way to increase attachment for the Lord and be completely free from all material desires.",
+      "ru": "Махараджа Амбариша всегда держал свой ум сосредоточенным на лотосных стопах Кришны, речь свою он посвящал прославлению Господа, руками убирал храм Кришны, а ушами внимал словам, сказанным Кришной, или повествованиям о Нем. Взор Махараджи Амбариши всегда был обращен на Божества Кришны, храмы Кришны и святые места, такие как Матхура и Вриндаван, где Кришна являл свои игры. Чувство осязания Махараджа Амбариша занимал тем, что прикасался к чистым преданным Господа, носом он вдыхал аромат поднесенных Господу листьев туласи, а языком ощущал вкус прасада. Ноги Махараджа Амбариша использовал для того, чтобы посещать места паломничества и храмы, а голову — чтобы склоняться перед Господом. Все свои желания он направил на служение Господу, которым занимался день и ночь. Махараджа Амбариша не хотел ничего для удовлетворения собственных чувств. Все чувства он занимал преданным служением — различными делами, связанными с Господом. Таков путь, позволяющий усилить привязанность к Господу и полностью избавиться от всех материальных желаний.",
+      "ru-iast": "Махараджа Амбариша всегда держал свой ум сосредоточенным на лотосных стопах Кришны, речь свою он посвящал прославлению Господа, руками убирал храм Кришны, а ушами внимал словам, сказанным Кришной, или повествованиям о Нем. Взор Махараджи Амбариши всегда был обращен на Божества Кришны, храмы Кришны и святые места, такие как Матхура и Вриндаван, где Кришна являл свои игры. Чувство осязания Махараджа Амбариша занимал тем, что прикасался к чистым преданным Господа, носом он вдыхал аромат поднесенных Господу листьев туласи, а языком ощущал вкус прасада. Ноги Махараджа Амбариша использовал для того, чтобы посещать места паломничества и храмы, а голову — чтобы склоняться перед Господом. Все свои желания он направил на служение Господу, которым занимался день и ночь. Махараджа Амбариша не хотел ничего для удовлетворения собственных чувств. Все чувства он занимал преданным служением — различными делами, связанными с Господом. Таков путь, позволяющий усилить привязанность к Господу и полностью избавиться от всех материальных желаний."
+     },
+     "ref": {
+      "en": "Śrīmad-Bhāgavatam 9.4.18–20",
+      "ru": "Шримад-Бхагаватам, 9.4.18–20",
+      "ru-iast": "Шримад-Бхагаватам, 9.4.18–20"
+     },
+     "place": "before"
+    }
+   ]
+  },
+  {
+   "qstart": null,
+   "idx": 40,
+   "target": "raja-bhoga-offering",
+   "nr": "370",
+   "timecode": "01:32:37",
+   "verses": [
+    {
+     "sanskrit": "dīvyad-vṛndāraṇya-kalpa-drumādhaḥ\nśrīmad-ratnāgāra-siṁhāsana-sthau\nśrīmad-rādhā-śrīla-govinda-devau\npreṣṭhālībhiḥ sevyamānau smarāmi",
+     "translation": {
+      "en": "In the shining land of Śrī Vṛndāvana, in a temple composed of jewels, Śrī Rādhā-Govinda are seated on an effulgent throne beneath a kalpa-vṛkṣa tree, accepting service from Their beloved sakhīs. I meditate upon Them.",
+      "ru": "В сияющей земле Шри Вриндавана, в храме из драгоценных камней, Шри Радха-Говинда восседают на ослепительном троне под деревом кальпа-врикша, принимая служение Своих возлюбленных сакхи. Я медитирую на Них.",
+      "ru-iast": "В сияющей земле Шри Вриндавана, в храме из драгоценных камней, Шри Радха-Говинда восседают на ослепительном троне под деревом кальпа-врикша, принимая служение Своих возлюбленных сакхи. Я медитирую на Них."
+     },
+     "ref": {
+      "en": "Śrī Caitanya-caritāmṛta Ādi-līlā 1.16",
+      "ru": "Шри Чайтанья-чаритамрита, Ади-лила, 1.16",
+      "ru-iast": "Шри Чайтанья-чаритамрита, Ади-лила, 1.16"
+     },
+     "place": "before"
+    }
+   ]
+  },
+  {
+   "qstart": null,
+   "idx": 43,
+   "target": "putting-deities-to-rest-noon",
+   "nr": "9049",
+   "timecode": "01:07:12",
+   "verses": [
+    {
+     "sanskrit": "sakhī vinā ei līlā puṣṭa nāhi haya\nsakhī līlā vistāriyā, sakhī āsvādaya",
+     "translation": {
+      "en": "Without the gopīs, these pastimes between Rādhā and Kṛṣṇa cannot be nourished. Only by their cooperation are such pastimes broadcast. It is their business to taste the mellows.",
+      "ru": "«Кроме гопи, никто не может поддерживать игры Радхи и Кришны — они разворачиваются лишь совместными усилиями гопи. Поэтому только гопи наслаждаются сладостью этих лил».",
+      "ru-iast": "«Кроме гопи, никто не может поддерживать игры Радхи и Кришны — они разворачиваются лишь совместными усилиями гопи. Поэтому только гопи наслаждаются сладостью этих лил»."
+     },
+     "ref": {
+      "en": "Śrī Caitanya-caritāmṛta Madhya-līlā 8.203",
+      "ru": "Шри Чайтанья-чаритамрита, Мадхья-лила, 8.203",
+      "ru-iast": "Шри Чайтанья-чаритамрита, Мадхья-лила, 8.203"
+     },
+     "place": "before"
+    }
+   ]
+  },
+  {
+   "qstart": null,
+   "idx": 45,
+   "target": "sandhya-arati",
+   "nr": "4139",
+   "timecode": "00:04:27",
+   "verses": [
+    {
+     "sanskrit": "anarpita-carīṁ cirāt karuṇayāvatīrṇaḥ kalau\nsamarpayitum unnatojjvala-rasāṁ sva-bhakti-śriyam\nhariḥ puraṭa-sundara-dyuti-kadamba-sandīpitaḥ\nsadā hṛdaya-kandare sphuratu vaḥ śacī-nandanaḥ",
+     "translation": {
+      "en": "May the Supreme Lord who is known as the son of Śrīmatī Śacī-devī be transcendentally situated in the innermost chambers of your heart. Resplendent with the radiance of molten gold, He has appeared in the Age of Kali by His causeless mercy to bestow what no incarnation has ever offered before: the most sublime and radiant mellow of devotional service, the mellow of conjugal love.",
+      "ru": "Да проникнет Верховный Господь, божественный сын Шримати Шачи-деви, в самую глубину вашего сердца. Сияя, как расплавленное золото, Он по Своей беспричинной милости нисшел на землю в эпоху Кали, чтобы даровать миру то, чего не давало ни одно из воплощений Господа: высочайшую, лучезарную расу преданного служения — расу супружеской любви.",
+      "ru-iast": "Да проникнет Верховный Господь, божественный сын Шримати Шачи-деви, в самую глубину вашего сердца. Сияя, как расплавленное золото, Он по Своей беспричинной милости нисшел на землю в эпоху Кали, чтобы даровать миру то, чего не давало ни одно из воплощений Господа: высочайшую, лучезарную расу преданного служения — расу супружеской любви."
+     },
+     "ref": {
+      "en": "Śrī Caitanya-caritāmṛta Ādi-līlā 1.4",
+      "ru": "Шри Чайтанья-чаритамрита, Ади-лила, 1.4",
+      "ru-iast": "Шри Чайтанья-чаритамрита, Ади-лила, 1.4"
+     },
+     "place": null
+    }
+   ]
+  },
+  {
+   "qstart": null,
+   "idx": 46,
+   "target": "sandhya-arati",
+   "nr": "48",
+   "timecode": "01:02:58",
+   "verses": [
+    {
+     "sanskrit": "śiva-śuka-nārada preme gada-gada\nbhakativinoda dekhe gorāra sampada",
+     "translation": {
+      "en": "Lord Śiva, Śukadeva Gosvāmī, and Nārada Muni become choked with prema. Thus, Bhaktivinoda Ṭhākura beholds the glories of Śrī Gaurāṅga.",
+      "ru": "Шива, Шукадева Госвами и Нарада-муни поют киртану, и их голоса дрожат от переполняющей их премы. Так Бхактивинода Тхакур созерцает величие Шри Гауранги.",
+      "ru-iast": "Шива, Шукадева Госвами и Нарада-муни поют киртану, и их голоса дрожат от переполняющей их премы. Так Бхактивинода Тхакур созерцает величие Шри Гауранги."
+     },
+     "ref": {
+      "en": "Śrī Gaura-ārati 7",
+      "ru": "Шри Гаура-арати, 7",
+      "ru-iast": "Шри Гаура-арати, 7"
+     },
+     "place": "before"
+    }
+   ]
+  },
+  {
+   "qstart": null,
+   "idx": 47,
+   "target": "sandhya-arati",
+   "nr": "5878",
+   "timecode": "00:09:10",
+   "verses": [
+    {
+     "sanskrit": "dāmodara-rati-vardhana-veśe!\nhari-niṣkuṭa-vṛndāvipineśe!",
+     "translation": {
+      "en": "O You whose attire increases Dāmodara’s affection, O Queen of the Vṛndāvana Forest, You are the pleasure garden of Śrī Hari.",
+      "ru": "О царица Вриндавана, обители развлечений Шри Хари! Своим великолепием, изысканными нарядами — всем своим видом ты всегда усиливаешь любовные чувства Дамодары.",
+      "ru-iast": "О царица Вриндавана, обители развлечений Шри Хари! Своим великолепием, изысканными нарядами — всем своим видом ты всегда усиливаешь любовные чувства Дамодары."
+     },
+     "ref": {
+      "en": "Śrī Rādhā-stuti (Rādhe! jaya jaya mādhava-dayite) 2",
+      "ru": "Шри Радха-стути («Радхе! Джая джая мадхава-даяите»), 2",
+      "ru-iast": "Шри Радха-стути («Радхе! Джая джая мадхава-даяите»), 2"
+     },
+     "place": "before"
+    }
+   ]
+  },
+  {
+   "qstart": null,
+   "idx": 48,
+   "target": "sandhya-arati",
+   "nr": "7990",
+   "timecode": "00:13:33",
+   "verses": [
+    {
+     "sanskrit": "tvat-kuṇḍa-rodhasi vilāsa-pariśrameṇa\nsvedāmbu-cumbi-vadanāmburuha-śriyau vām\nvṛndāvaneśvari! kadā taru-mūla-bhājau\nsamvījayāmi camarī-caya-cāmareṇa?",
+     "translation": {
+      "en": "O Vṛndāvaneśvarī! Due to the exertion of love-sports on the bank of Your pond, drops of perspiration caress the lotus faces of You and Your beloved. As You both relax (upon a jeweled siṁhāsana) in the shade of a tree, when will I fan Your bodies with a cāmara?",
+      "ru": "О Вриндаванешвари! Насладившись любовными играми на берегу твоей кунды, вы присядете отдохнуть на драгоценный трон под сенью древа желаний, и на ваших лотосоподобных лицах будут блестеть капельки пота. Когда же я смогу нежно обмахивать вас чамарой, любуясь вашим прекрасным образом?",
+      "ru-iast": "О Вриндаванешвари! Насладившись любовными играми на берегу твоей кунды, вы присядете отдохнуть на драгоценный трон под сенью древа желаний, и на ваших лотосоподобных лицах будут блестеть капельки пота. Когда же я смогу нежно обмахивать вас чамарой, любуясь вашим прекрасным образом?"
+     },
+     "ref": {
+      "en": "Śrī Gāndharvā-samprārthanāṣṭakam 6",
+      "ru": "Шри Гандхарва-сампрартхана-аштакам, 6",
+      "ru-iast": "Шри Гандхарва-сампрартхана-аштакам, 6"
+     },
+     "place": "before"
+    }
+   ]
+  },
+  {
+   "qstart": null,
+   "idx": 49,
+   "target": "sandhya-arati",
+   "nr": "10565",
+   "timecode": "01:59:17",
+   "verses": [
+    {
+     "sanskrit": "viśākhādi sakhī-gaṇa nānā rāge gāya\npriya-narma-sakhī jato cāmara-ḍhulāya",
+     "translation": {
+      "en": "The sakhīs, led by Viśākhā-devī, sing in various melodies, while other priya-narma-sakhīs fan the Divine Couple with cāmaras.",
+      "ru": "Гопи во главе с Вишакхой поют прекрасные раги [мелодии, соответствующие определенному времени дня], в то время как другие близкие подруги Радхики обмахивают её и Кришну чамарами.",
+      "ru-iast": "Гопи во главе с Вишакхой поют прекрасные раги [мелодии, соответствующие определенному времени дня], в то время как другие близкие подруги Радхики обмахивают её и Кришну чамарами."
+     },
+     "ref": {
+      "en": "Śrī Yugala-ārati 5",
+      "ru": "Шри Югала-арати, 5",
+      "ru-iast": "Шри Югала-арати, 5"
+     },
+     "place": "before"
+    }
+   ]
+  },
+  {
+   "qstart": null,
+   "idx": 53,
+   "target": "tulasi-arati",
+   "nr": "895",
+   "timecode": "01:08:26",
+   "verses": [
+    {
+     "sanskrit": "tvaṁ kīrtyase sātvata-tantra-vidbhir\nlīlābhidhānā kila kṛṣṇa-śaktiḥ\ntavaiva mūrtis tulasī nṛ-loke\nvṛnde! numas te caraṇāravindam",
+     "translation": {
+      "en": "Those conversant in devotional scriptures (the bhakti-tantras) glorify you as Śrī Kṛṣṇa’s pastime potency (līlā-śakti). In this world, you assume the form of the tulasī tree. O Vṛndā, we offer praṇāma to your lotus feet.",
+      "ru": "О Вринда! В бхакти-тантрах великие пандиты называют тебя лила-шакти, духовной энергией, устраивающей развлечения Шри Кришны. А в этом мире ты принимаешь образ почитаемого всеми деревца туласи. О Вринда, в глубоком почтении я склоняюсь к твоим лотосным стопам.",
+      "ru-iast": "О Вринда! В бхакти-тантрах великие пандиты называют тебя лила-шакти, духовной энергией, устраивающей развлечения Шри Кришны. А в этом мире ты принимаешь образ почитаемого всеми деревца туласи. О Вринда, в глубоком почтении я склоняюсь к твоим лотосным стопам."
+     },
+     "ref": {
+      "en": "Śrī Vṛndā-devyaṣṭakam 7",
+      "ru": "Шри Вринда-девьяштакам, 7",
+      "ru-iast": "Шри Вринда-девьяштакам, 7"
+     },
+     "place": "before"
+    }
+   ]
+  },
+  {
+   "qstart": null,
+   "idx": 55,
+   "target": "tulasi-arati",
+   "nr": "7603",
+   "timecode": "02:35:58",
+   "verses": [
+    {
+     "sanskrit": "tvadīya-dūtyena nikuñja-yunor\natyutkayoḥ keli-vilāsa-siddhiḥ\ntvat-saubhagaṁ kena nirucyatāṁ tad\nvṛnde! numas te caraṇāravindam",
+     "translation": {
+      "en": "Your adeptness at acting as a messenger makes it possible for the Youthful Couple of the kuñjas to accomplish Their playful, amorous pastimes, for which They are so eager. Who can properly describe your good fortune? O Vṛndā, we offer praṇāma to your lotus feet.",
+      "ru": "О Вринда! Ты посылаешь к Шри Радхе и Шри Кришне своих находчивых посланниц, которые с помощью разных уловок помогают им встретиться и насладиться своей кели-виласой. Ты и сама нередко берешь на себя роль посланницы, устраняя самые большие препятствия. Благодаря твоим усилиям их встречам всегда сопутствует успех. Кто в этом мире способен описать твою невероятную удачу? О Вринда, в глубоком почтении я склоняюсь к твоим лотосным стопам.",
+      "ru-iast": "О Вринда! Ты посылаешь к Шри Радхе и Шри Кришне своих находчивых посланниц, которые с помощью разных уловок помогают им встретиться и насладиться своей кели-виласой. Ты и сама нередко берешь на себя роль посланницы, устраняя самые большие препятствия. Благодаря твоим усилиям их встречам всегда сопутствует успех. Кто в этом мире способен описать твою невероятную удачу? О Вринда, в глубоком почтении я склоняюсь к твоим лотосным стопам."
+     },
+     "ref": {
+      "en": "Śrī Vṛndā-devyaṣṭakam 5",
+      "ru": "Шри Вринда-девьяштакам, 5",
+      "ru-iast": "Шри Вринда-девьяштакам, 5"
+     },
+     "place": "before"
+    },
+    {
+     "sanskrit": "tulasī-dala-mātreṇa\njalasya culukena vā\nvikrīṇīte svam ātmānaṁ\nbhaktebhyo bhakta-vatsalaḥ",
+     "translation": {
+      "en": "“Śrī Kṛṣṇa, who is very affectionate toward His devotees, sells Himself to a devotee who offers Him merely a tulasī leaf and a palmful of water.”",
+      "ru": "«Шри Кришна, необычайно благосклонный к Своим преданным, готов отдать Себя тому, кто подносит Ему всего лишь листок туласи и пригоршню воды».",
+      "ru-iast": "«Шри Кришна, необычайно благосклонный к Своим преданным, готов отдать Себя тому, кто подносит Ему всего лишь листок туласи и пригоршню воды»."
+     },
+     "ref": {
+      "en": "Śrī Caitanya-caritāmṛta Ādi-līlā 3.104",
+      "ru": "Шри Чайтанья-чаритамрита, Ади-лила, 3.104",
+      "ru-iast": "Шри Чайтанья-чаритамрита, Ади-лила, 3.104"
+     },
+     "place": "before"
+    }
+   ]
+  },
+  {
+   "qstart": null,
+   "idx": 57,
+   "target": "tulasi-leaves-flowers",
+   "nr": "5823",
+   "timecode": "01:06:05",
+   "verses": [
+    {
+     "sanskrit": "rādhā kṛṣṇa-praṇaya-vikṛtir hlādinī śaktir asmād\nekātmānāv api bhuvi purā deha-bhedaṁ gatau tau\ncaitanyākhyaṁ prakaṭam adhunā tad-dvayaṁ caikyam āptaṁ\nrādhā-bhāva-dyuti-suvalitaṁ naumi kṛṣṇa-svarūpam",
+     "translation": {
+      "en": "The loving affairs of Śrī Rādhā and Kṛṣṇa are transcendental manifestations of the Lord’s internal pleasure-giving potency. Although Rādhā and Kṛṣṇa are one in Their identity, previously They separated Themselves. Now these two transcendental identities have again united, in the form of Śrī Kṛṣṇa Caitanya. I bow down to Him, who has manifested Himself with the sentiment and complexion of Śrīmatī Rādhārāṇī although He is Kṛṣṇa Himself.",
+      "ru": "Любовные отношения Шри Радхи и Кришны абсолютно духовны и представляют собой проявление внутренней энергии Господа — энергии наслаждения. Хотя Радха и Кришна по Своей сути одно целое, Они навечно предстали в двух образах. Теперь эти божественные личности воссоединились в образе Шри Кришны Чайтаньи. Я склоняюсь перед Ним, ибо Он — Сам Кришна, который проникся настроением Шримати Радхарани и обрел цвет Ее тела.",
+      "ru-iast": "Любовные отношения Шри Радхи и Кришны абсолютно духовны и представляют собой проявление внутренней энергии Господа — энергии наслаждения. Хотя Радха и Кришна по Своей сути одно целое, Они навечно предстали в двух образах. Теперь эти божественные личности воссоединились в образе Шри Кришны Чайтаньи. Я склоняюсь перед Ним, ибо Он — Сам Кришна, который проникся настроением Шримати Радхарани и обрел цвет Ее тела."
+     },
+     "ref": {
+      "en": "Śrī Caitanya-caritāmṛta Ādi-līlā 1.5",
+      "ru": "Шри Чайтанья-чаритамрита, Ади-лила, 1.5",
+      "ru-iast": "Шри Чайтанья-чаритамрита, Ади-лила, 1.5"
+     },
+     "place": "before"
+    }
+   ]
+  },
+  {
+   "qstart": null,
+   "idx": 58,
+   "target": "worship-sixteen-articles",
+   "nr": "4137",
+   "timecode": "00:35:27",
+   "verses": [
+    {
+     "sanskrit": "atyāhāraḥ prayāsaś ca\nprajalpo niyamāgrahaḥ\njana-saṅgaś ca laulyaṁ ca\nṣaḍbhir bhaktir vinaśyati",
+     "translation": {
+      "en": "One’s devotional service is spoiled when he becomes too entangled in the following six activities: (1) eating more than necessary or collecting more funds than required; (2) overendeavoring for mundane things that are very difficult to obtain; (3) talking unnecessarily about mundane subject matters; (4) practicing the scriptural rules and regulations only for the sake of following them and not for the sake of spiritual advancement, or rejecting the rules and regulations of the scriptures and working independently or whimsically; (5) associating with worldly-minded persons who are not interested in Kṛṣṇa consciousness; and (6) being greedy for mundane achievements.",
+      "ru": "Шесть видов деятельности пагубно отражаются на преданном служении. Преданное служение страдает, если человек: 1) ест слишком много или накапливает вещей и денег больше, чем необходимо; 2) прилагает чрезмерные усилия ради осуществления труднодостижимых мирских целей; 3) без особой необходимости ведет разговоры на мирские темы; 4) выполняет правила и предписания шастр только ради следования им, а не во имя духовного развития, или не выполняет никаких правил и предписаний, а действует независимо, как ему заблагорассудится; 5) общается с людьми мирского склада, которым неинтересно сознание Кришны; 6) жаждет мирских успехов.",
+      "ru-iast": "Шесть видов деятельности пагубно отражаются на преданном служении. Преданное служение страдает, если человек: 1) ест слишком много или накапливает вещей и денег больше, чем необходимо; 2) прилагает чрезмерные усилия ради осуществления труднодостижимых мирских целей; 3) без особой необходимости ведет разговоры на мирские темы; 4) выполняет правила и предписания шастр только ради следования им, а не во имя духовного развития, или не выполняет никаких правил и предписаний, а действует независимо, как ему заблагорассудится; 5) общается с людьми мирского склада, которым неинтересно сознание Кришны; 6) жаждет мирских успехов."
+     },
+     "ref": {
+      "en": "Śrī Upadeśāmṛta 2",
+      "ru": "Шри Упадешамрита, 2",
+      "ru-iast": "Шри Упадешамрита, 2"
+     },
+     "place": "before"
+    }
+   ]
+  },
+  {
+   "qstart": null,
+   "idx": 59,
+   "target": "worship-sixteen-articles",
+   "nr": "47",
+   "timecode": "00:16:14",
+   "verses": [
+    {
+     "sanskrit": "labdhvānugraha ācāryāt\ntena sandarśitāgamaḥ\nmahā-puruṣam abhyarcen\nmūrtyābhimatayātmanaḥ",
+     "translation": {
+      "en": "Having obtained the mercy of his spiritual master, who reveals to the disciple the injunctions of Vedic scriptures, the devotee should worship the Supreme Personality of Godhead in the particular personal form of the Lord the devotee finds most attractive.",
+      "ru": "Обретя милость духовного учителя, который раскрывает ученику суть предписаний Вед, вайшнав должен поклоняться наиболее привлекательному для него образу Верховной Личности Бога.",
+      "ru-iast": "Обретя милость духовного учителя, который раскрывает ученику суть предписаний Вед, вайшнав должен поклоняться наиболее привлекательному для него образу Верховной Личности Бога."
+     },
+     "ref": {
+      "en": "Śrīmad-Bhāgavatam 11.3.48",
+      "ru": "Шримад-Бхагаватам, 11.3.48",
+      "ru-iast": "Шримад-Бхагаватам, 11.3.48"
+     },
+     "place": "before"
+    }
+   ]
+  },
+  {
+   "qstart": null,
+   "idx": 63,
+   "target": "arcana-procedure",
+   "nr": "1940",
+   "timecode": "00:59:15",
+   "verses": [
+    {
+     "sanskrit": "nānopacāra-kṛta-pūjanam ārta-bandhoḥ\npremṇaiva bhakta-hṛdayaṁ sukha-vidrutaṁ syāt\nyāvat kṣud asti jaṭhare jaraṭhā pipāsā\ntāvat sukhāya bhavato nanu bhakṣya-peye",
+     "translation": {
+      "en": "Rāmānanda Rāya continued, ‘As long as there is hunger and thirst within the stomach, varieties of food and drink make one feel very happy. Similarly, when the Lord is worshiped with pure love, the various activities performed in the course of that worship awaken transcendental bliss in the heart of the devotee.’",
+      "ru": "Рамананда Рай продолжал: «„Когда человек испытывает голод и жажду, то любые яства и напитки доставляют ему большое удовольствие. Аналогичным образом, когда Господу поклоняются с чистой любовью, любая деятельность, являющаяся частью этого поклонения, пробуждает в сердце преданного трансцендентное блаженство“».",
+      "ru-iast": "Рамананда Рай продолжал: «„Когда человек испытывает голод и жажду, то любые яства и напитки доставляют ему большое удовольствие. Аналогичным образом, когда Господу поклоняются с чистой любовью, любая деятельность, являющаяся частью этого поклонения, пробуждает в сердце преданного трансцендентное блаженство“»."
+     },
+     "ref": {
+      "en": "Śrī Caitanya-caritāmṛta Madhya-līlā 8.69",
+      "ru": "Шри Чайтанья-чаритамрита, Мадхья-лила, 8.69",
+      "ru-iast": "Шри Чайтанья-чаритамрита, Мадхья-лила, 8.69"
+     },
+     "place": "before"
+    }
+   ]
+  },
+  {
+   "qstart": null,
+   "idx": 66,
+   "target": "offering-maha-prasada",
+   "nr": "49",
+   "timecode": "00:37:56",
+   "verses": [
+    {
+     "sanskrit": "‘duḥkha-madhye kona duḥkha haya gurutara?’\n‘kṛṣṇa-bhakta-viraha vinā duḥkha nāhi dekhi para’",
+     "translation": {
+      "en": "Śrī Caitanya Mahāprabhu asked, “Of all kinds of distress, what is the most painful?” Śrī Rāmānanda Rāya replied, “Apart from separation from the devotee of Kṛṣṇa, I know of no unbearable unhappiness.”",
+      "ru": "Шри Чайтанья Махапрабху спросил: «Из всех страданий какое самое мучительное?». Шри Рамананда Рай ответил: «Я не знаю большей муки, чем разлука с преданным Кришны».",
+      "ru-iast": "Шри Чайтанья Махапрабху спросил: «Из всех страданий какое самое мучительное?». Шри Рамананда Рай ответил: «Я не знаю большей муки, чем разлука с преданным Кришны»."
+     },
+     "ref": {
+      "en": "Śrī Caitanya-caritāmṛta Madhya-līlā 8.248",
+      "ru": "Шри Чайтанья-чаритамрита, Мадхья-лила, 8.248",
+      "ru-iast": "Шри Чайтанья-чаритамрита, Мадхья-лила, 8.248"
+     },
+     "place": "before"
+    }
+   ]
+  },
+  {
+   "qstart": null,
+   "idx": 69,
+   "target": "arcana-sri-guru",
+   "nr": "9756",
+   "timecode": "00:45:13",
+   "verses": [
+    {
+     "sanskrit": "nāhaṁ vipro na ca nara-patir nāpi vaiśyo na śūdro\nnāhaṁ varṇī na ca gṛha-patir no vana-stho yatir vā\nkintu prodyan-nikhila-paramānanda-pūrṇāmṛtābdher\ngopī-bhartuḥ pada-kamālāyor dāsa-dāsānudāsaḥ",
+     "translation": {
+      "en": "I am not a brāhmaṇa, kṣatriya, vaiśya or śūdra, nor am I a brahmacārī, gṛhastha, vānaprastha or sannyāsī. Being transcendental to this gross and subtle body, I am the servant of the servant of the servant of the lotus feet of the master of the gopīs, Śrī Kṛṣṇa, who is the ultimate shelter of everyone, full of transcendental bliss and an ocean of unlimited nectar.",
+      "ru": "Я не брахман, не кшатрий, не вайшья и не шудра; я также не брахмачари, не грихастха, не ванапрастха и не санньяси. Будучи трансцендентным к этому грубому и тонкому телу, я являюсь слугой слуги слуги лотосных стоп повелителя гопи, Шри Кришны, который служит высшим прибежищем для всех, исполнен трансцендентного блаженства и является океаном безграничного нектара.",
+      "ru-iast": "Я не брахман, не кшатрий, не вайшья и не шудра; я также не брахмачари, не грихастха, не ванапрастха и не санньяси. Будучи трансцендентным к этому грубому и тонкому телу, я являюсь слугой слуги слуги лотосных стоп повелителя гопи, Шри Кришны, который служит высшим прибежищем для всех, исполнен трансцендентного блаженства и является океаном безграничного нектара."
+     },
+     "ref": {
+      "en": "Padyāvalī 74 (Śrī Caitanya-caritāmṛta Madhya-līlā 13.80)",
+      "ru": "Падьявали, 74 (Шри Чайтанья-чаритамрита, Мадхья-лила, 13.80)",
+      "ru-iast": "Падьявали, 74 (Шри Чайтанья-чаритамрита, Мадхья-лила, 13.80)"
+     },
+     "place": "before"
+    }
+   ]
+  },
+  {
+   "qstart": null,
+   "idx": 70,
+   "target": "arcana-sri-guru",
+   "nr": "4730",
+   "timecode": "00:33:43",
+   "verses": [
+    {
+     "sanskrit": "sākṣād-dharitvena samasta-śāstrair\nuktas tathā bhāvyata eva sadbhiḥ\nkintu prabhor yaḥ priya eva tasya\nvande guroḥ śrī-caraṇāravindam",
+     "translation": {
+      "en": "Scriptures unanimously proclaim śrī guru to be sākṣāt-hari, directly Śrī Hari. This is a fact jointly corroborated by all saintly persons. Yet at the same time, śrī guru is very dear to Bhagavān. I adore the lotus feet of that śrī gurudeva (who is inconceivably one with and different from Bhagavān).",
+      "ru": "Я возношу молитвы лотосным стопам Шри Гурудева, которого все священные писания провозглашают сакшат-хари, воплощением энергии Шри Хари, а святые считают представителем Господа, неотличным от него. Будучи ближайшим слугой Господа (почитаемым представителем Кришны, который непостижимым образом одновременно един с ним и отличен от него), Шри Гурудев безмерно дорог ему.",
+      "ru-iast": "Я возношу молитвы лотосным стопам Шри Гурудева, которого все священные писания провозглашают сакшат-хари, воплощением энергии Шри Хари, а святые считают представителем Господа, неотличным от него. Будучи ближайшим слугой Господа (почитаемым представителем Кришны, который непостижимым образом одновременно един с ним и отличен от него), Шри Гурудев безмерно дорог ему."
+     },
+     "ref": {
+      "en": "Śrī Gurvāṣṭaka 7",
+      "ru": "Шри Гурваштака, 7",
+      "ru-iast": "Шри Гурваштака, 7"
+     },
+     "place": "before"
+    }
+   ]
+  },
+  {
+   "qstart": null,
+   "idx": 73,
+   "target": "guru-arcana-procedure",
+   "nr": "9396",
+   "timecode": "00:04:13",
+   "verses": [
+    {
+     "sanskrit": "hantāyam adrir abalā hari-dāsa-varyo\nyad rāma-kṛṣṇa-caraṇa-sparaśa-pramodaḥ\nmānaṁ tanoti saha-go-gaṇayos tayor yat\npānīya-sūyavasa-kandara-kandamūlaiḥ",
+     "translation": {
+      "en": "Of all the devotees, this Govardhana Hill is the best! O my friends, this hill supplies Kṛṣṇa and Balarāma, along with Their calves, cows and cowherd friends, with all kinds of necessities — water for drinking, very soft grass, caves, fruits, flowers and vegetables. In this way the hill offers respects to the Lord. Being touched by the lotus feet of Kṛṣṇa and Balarāma, Govardhana Hill appears very jubilant.",
+      "ru": "Холм Говардхана — лучший из всех преданных слуг Господа! Дорогие подруги, этот холм предоставляет Кришне и Балараме, а также Их телятам, коровам и друзьям-пастушкам все необходимое: питьевую воду, мягкую траву, пещеры, плоды, цветы и коренья. Тем самым он выражает Господу почтение. Поскольку лотосные стопы Кришны и Баларамы касались Говардханы, он выглядит очень счастливым.",
+      "ru-iast": "Холм Говардхана — лучший из всех преданных слуг Господа! Дорогие подруги, этот холм предоставляет Кришне и Балараме, а также Их телятам, коровам и друзьям-пастушкам все необходимое: питьевую воду, мягкую траву, пещеры, плоды, цветы и коренья. Тем самым он выражает Господу почтение. Поскольку лотосные стопы Кришны и Баларамы касались Говардханы, он выглядит очень счастливым."
+     },
+     "ref": {
+      "en": "Śrīmad-Bhāgavatam 10.21.18",
+      "ru": "Шримад-Бхагаватам, 10.21.18",
+      "ru-iast": "Шримад-Бхагаватам, 10.21.18"
+     },
+     "place": "before"
+    }
+   ]
+  },
+  {
+   "qstart": null,
+   "idx": 76,
+   "target": "offering-bhoga",
+   "nr": "565",
+   "timecode": "00:03:29",
+   "verses": [
+    {
+     "sanskrit": "patraṁ puṣpaṁ phalaṁ toyaṁ\nyo me bhaktyā prayacchati\ntad ahaṁ bhakty-upahṛtam\naśnāmi prayatātmanaḥ",
+     "translation": {
+      "en": "If one offers Me with love and devotion a leaf, a flower, a fruit or water, I will accept it.",
+      "ru": "Если человек с любовью и преданностью поднесет Мне листок, цветок, плод или немного воды, Я непременно приму его подношение.",
+      "ru-iast": "Если человек с любовью и преданностью поднесет Мне листок, цветок, плод или немного воды, Я непременно приму его подношение."
+     },
+     "ref": {
+      "en": "Bhagavad-gītā 9.26",
+      "ru": "Бхагавад-гита, 9.26",
+      "ru-iast": "Бхагавад-гита, 9.26"
+     },
+     "place": "before"
+    }
+   ]
+  },
+  {
+   "qstart": null,
+   "idx": 86,
+   "target": "maha-prasad-distribution",
+   "nr": "9854",
+   "timecode": "00:09:30",
+   "verses": [
+    {
+     "sanskrit": "dadāti pratigṛhṇāti\nguhyam ākhyāti pṛcchati\nbhuṅkte bhojayate caiva\nṣaḍ-vidhaṁ prīti-lakṣaṇam",
+     "translation": {
+      "en": "Offering gifts in charity, accepting charitable gifts, revealing one’s mind in confidence, inquiring confidentially, accepting prasādam and offering prasādam are the six symptoms of love shared by one devotee and another.",
+      "ru": "Подносить дары и принимать дары, поверять свои мысли и спрашивать о сокровенном, принимать прасад и угощать прасадом — таковы шесть проявлений любви, которую преданные испытывают друг к другу.",
+      "ru-iast": "Подносить дары и принимать дары, поверять свои мысли и спрашивать о сокровенном, принимать прасад и угощать прасадом — таковы шесть проявлений любви, которую преданные испытывают друг к другу."
+     },
+     "ref": {
+      "en": "Śrī Upadeśāmṛta 4",
+      "ru": "Шри Упадешамрита, 4",
+      "ru-iast": "Шри Упадешамрита, 4"
+     },
+     "place": "before"
+    }
+   ]
+  },
+  {
+   "qstart": null,
+   "idx": 88,
+   "target": "mantras-honouring-caranamrita",
+   "nr": "10307",
+   "timecode": "00:21:53",
+   "verses": [
+    {
+     "sanskrit": "arcye viṣṇau śilā-dhīr guruṣu nara-matir vaiṣṇave jāti-buddhir\nviṣṇor vā vaiṣṇavānāṁ kali-mala-mathane pāda-tīrthe ’mbu-buddhiḥ\nśrī-viṣṇor nāmni mantre sakala-kaluṣa-he śabda-sāmānya-buddhir\nviṣṇau sarveśvareśe tad-itara-sama-dhīr yasya vā nārakī saḥ",
+     "translation": {
+      "en": "A person is destined for residence in hell who considers the deity to be merely wood, stone or any metal, who considers the guru, who is an eternal devotee of Bhagavān, to be an ordinary human and thus subject to death, who considers a Vaiṣṇava to belong to a particular caste or creed, who considers caraṇāmṛta, water that has washed the feet of Śrī Viṣṇu and the Vaiṣṇavas, to be ordinary water, though in reality it destroys the evils of the age of Kali, who considers the holy name of Śrī Viṣṇu, which destroy all types of sinful reaction, to be ordinary material sound vibration and who considers the many demigods to be equal to the supreme controller Śrī Viṣṇu.",
+      "ru": "Тому, кто считает, что Божество сделано из камня, дерева или какого-либо другого материала, уготовано жить в аду. Такая же участь постигнет тех, кто считает Шри Гуру, вечного спутника Бхагавана, обычным смертным; кто думает, что вайшнавы принадлежат к определённой касте или вероучению; кто полагает, что чаранамрита, вода, которой омывали стопы Шри Вишну или вайшнавов, и которая уничтожает зло века Кали — всего лишь обычная вода. Туда же отправятся и те, кто думает, что святые имена Шри Вишну, которые разрушают все виды греха — обычные материальные звуки, и что Верховный контролирующий, Бхагаван Шри Вишну — всего лишь один из многочисленных богов этого мира.",
+      "ru-iast": "Тому, кто считает, что Божество сделано из камня, дерева или какого-либо другого материала, уготовано жить в аду. Такая же участь постигнет тех, кто считает Шри Гуру, вечного спутника Бхагавана, обычным смертным; кто думает, что вайшнавы принадлежат к определённой касте или вероучению; кто полагает, что чаранамрита, вода, которой омывали стопы Шри Вишну или вайшнавов, и которая уничтожает зло века Кали — всего лишь обычная вода. Туда же отправятся и те, кто думает, что святые имена Шри Вишну, которые разрушают все виды греха — обычные материальные звуки, и что Верховный контролирующий, Бхагаван Шри Вишну — всего лишь один из многочисленных богов этого мира."
+     },
+     "ref": {
+      "en": "Padma Purāṇa; Padyāvalī 115",
+      "ru": "Падма-пурана; Падьявали, 115",
+      "ru-iast": "Падма-пурана; Падьявали, 115"
+     },
+     "place": "before"
+    }
+   ]
+  },
+  {
+   "qstart": null,
+   "idx": 90,
+   "target": "mantras-honouring-caranamrita",
+   "nr": "387",
+   "timecode": "00:46:14",
+   "verses": [
+    {
+     "sanskrit": "sa vai manaḥ kṛṣṇa-padāravindayor\nvacāṁsi vaikuṇṭha-guṇānuvarṇane\nkarau harer mandira-mārjanādiṣu\nśrutiṁ cakārācyuta-sat-kathodaye\nmukunda-liṅgālaya-darśane dṛśau\ntad-bhṛtya-gātra-sparśe ’ṅga-saṅgamam\nghrāṇaṁ ca tat-pāda-saroja-saurabhe\nśrīmat-tulasyā rasanāṁ tad-arpite\npādau hareḥ kṣetra-padānusarpaṇe\nśiro hṛṣīkeśa-padābhivandane\nkāmaṁ ca dāsye na tu kāma-kāmyayā\nyathottamaśloka-janāśrayā ratiḥ",
+     "translation": {
+      "en": "Mahārāja Ambarīṣa always engaged his mind in meditating upon the lotus feet of Kṛṣṇa, his words in describing the glories of the Lord, his hands in cleansing the Lord’s temple, and his ears in hearing the words spoken by Kṛṣṇa or about Kṛṣṇa. He engaged his eyes in seeing the Deity of Kṛṣṇa, Kṛṣṇa’s temples and Kṛṣṇa’s places like Mathurā and Vṛndāvana, he engaged his sense of touch in touching the bodies of the Lord’s devotees, he engaged his sense of smell in smelling the fragrance of tulasī offered to the Lord, and he engaged his tongue in tasting the Lord’s prasāda. He engaged his legs in walking to the holy places and temples of the Lord, his head in bowing down before the Lord, and all his desires in serving the Lord, twenty-four hours a day. Indeed, Mahārāja Ambarīṣa never desired anything for his own sense gratification. He engaged all his senses in devotional service, in various engagements related to the Lord. This is the way to increase attachment for the Lord and be completely free from all material desires.",
+      "ru": "Махараджа Амбариша всегда держал свой ум сосредоточенным на лотосных стопах Кришны, речь свою он посвящал прославлению Господа, руками убирал храм Кришны, а ушами внимал словам, сказанным Кришной, или повествованиям о Нем. Взор Махараджи Амбариши всегда был обращен на Божества Кришны, храмы Кришны и святые места, такие как Матхура и Вриндаван, где Кришна являл свои игры. Чувство осязания Махараджа Амбариша занимал тем, что прикасался к чистым преданным Господа, носом он вдыхал аромат поднесенных Господу листьев туласи, а языком ощущал вкус прасада. Ноги Махараджа Амбариша использовал для того, чтобы посещать места паломничества и храмы, а голову — чтобы склоняться перед Господом. Все свои желания он направил на служение Господу, которым занимался день и ночь. Махараджа Амбариша не хотел ничего для удовлетворения собственных чувств. Все чувства он занимал преданным служением — различными делами, связанными с Господом. Таков путь, позволяющий усилить привязанность к Господу и полностью избавиться от всех материальных желаний.",
+      "ru-iast": "Махараджа Амбариша всегда держал свой ум сосредоточенным на лотосных стопах Кришны, речь свою он посвящал прославлению Господа, руками убирал храм Кришны, а ушами внимал словам, сказанным Кришной, или повествованиям о Нем. Взор Махараджи Амбариши всегда был обращен на Божества Кришны, храмы Кришны и святые места, такие как Матхура и Вриндаван, где Кришна являл свои игры. Чувство осязания Махараджа Амбариша занимал тем, что прикасался к чистым преданным Господа, носом он вдыхал аромат поднесенных Господу листьев туласи, а языком ощущал вкус прасада. Ноги Махараджа Амбариша использовал для того, чтобы посещать места паломничества и храмы, а голову — чтобы склоняться перед Господом. Все свои желания он направил на служение Господу, которым занимался день и ночь. Махараджа Амбариша не хотел ничего для удовлетворения собственных чувств. Все чувства он занимал преданным служением — различными делами, связанными с Господом. Таков путь, позволяющий усилить привязанность к Господу и полностью избавиться от всех материальных желаний."
+     },
+     "ref": {
+      "en": "Śrīmad-Bhāgavatam 9.4.18–20",
+      "ru": "Шримад-Бхагаватам, 9.4.18–20",
+      "ru-iast": "Шримад-Бхагаватам, 9.4.18–20"
+     },
+     "place": "before"
+    }
+   ]
+  },
+  {
+   "qstart": null,
+   "idx": 93,
+   "target": "maha-abhiseka",
+   "nr": "10079",
+   "timecode": "01:56:25",
+   "verses": [
+    {
+     "sanskrit": "yathā taror mūla-niṣecanena\ntṛpyanti tat-skandha-bhujopaśākhāḥ\nprāṇopahārāc ca yathendriyāṇāṁ\ntathaiva sarvārhaṇam acyutejyā",
+     "translation": {
+      "en": "As pouring water on the root of a tree energizes the trunk, branches, twigs and everything else, and as supplying food to the stomach enlivens the senses and limbs of the body, simply worshiping the Supreme Personality of Godhead through devotional service automatically satisfies the demigods, who are parts of that Supreme Personality.",
+      "ru": "Поливая водой корень дерева, мы снабжаем энергией ствол, большие и маленькие ветки и все остальные части дерева, а отправляя в желудок пищу, даем силу органам чувств и другим частям тела. Точно так же, просто поклоняясь Верховному Господу в процессе преданного служения, человек тем самым удовлетворяет полубогов, которые являются неотъемлемыми частями Господа.",
+      "ru-iast": "Поливая водой корень дерева, мы снабжаем энергией ствол, большие и маленькие ветки и все остальные части дерева, а отправляя в желудок пищу, даем силу органам чувств и другим частям тела. Точно так же, просто поклоняясь Верховному Господу в процессе преданного служения, человек тем самым удовлетворяет полубогов, которые являются неотъемлемыми частями Господа."
+     },
+     "ref": {
+      "en": "Śrīmad-Bhāgavatam 4.31.14",
+      "ru": "Шримад-Бхагаватам, 4.31.14",
+      "ru-iast": "Шримад-Бхагаватам, 4.31.14"
+     },
+     "place": "before"
+    }
+   ]
+  },
+  {
+   "qstart": null,
+   "idx": 95,
+   "target": "prayers-forgiveness",
+   "nr": "5911",
+   "timecode": "00:51:13",
+   "verses": [
+    {
+     "sanskrit": "aparādha-sahasra-bhājanaṁ\npatitaṁ bhīma-bhavārṇavodare\nagatiṁ śaraṇāgataṁ hare\nkṛpayā kevalam ātmasāt-kuru",
+     "translation": {
+      "en": "O Hari, I am an offender, guilty of thousands of offences and therefore punishable. I am drowning in this fearsome ocean of material existence. Lost, I take shelter of Your lotus feet; please make me Your own. You have promised that You will definitely deliver anyone who has taken shelter of You. Please therefore deliver me also.",
+      "ru": "О Хари, я оскорбитель, повинный в тысячах оскорблений и достойный наказания. Я тону в страшном океане материального бытия. Потерявшись, я ищу прибежище у Твоих лотосных стоп; пожалуйста, прими меня как Своего. Ты обещал, что непременно освободишь того, кто принял у Тебя прибежище. Будь же милостив, освободи и меня.",
+      "ru-iast": "О Хари, я оскорбитель, повинный в тысячах оскорблений и достойный наказания. Я тону в страшном океане материального бытия. Потерявшись, я ищу прибежище у Твоих лотосных стоп; пожалуйста, прими меня как Своего. Ты обещал, что непременно освободишь того, кто принял у Тебя прибежище. Будь же милостив, освободи и меня."
+     },
+     "ref": {
+      "en": "Yāmunācārya, Stotra-ratna (Bhajana-rahasya, ch. 3, text 12)",
+      "ru": "Ямуначарья, «Стотра-ратна» («Бхаджана-рахасья», гл. 3, текст 12)",
+      "ru-iast": "Ямуначарья, «Стотра-ратна» («Бхаджана-рахасья», гл. 3, текст 12)"
+     },
+     "place": "before"
+    }
+   ]
+  },
+  {
+   "qstart": null,
+   "idx": 99,
+   "target": "arati-ceremony",
+   "nr": "8970",
+   "timecode": "04:49:00",
+   "verses": [
+    {
+     "sanskrit": "maṅgala niśānta-līlā maṅgala udaye\nmaṅgala ārati jāge bhakata-hṛdaye",
+     "translation": {
+      "en": "All glories to Their niśānta-līlā, which awakens all-auspiciousness. All glories to Their ārati ceremony, which awakens within the hearts of the devotees.",
+      "ru": "Слава их всеблагой нишанта-лиле, знаменующей конец ночи, и их пробуждению, несущему благо всем существам! Слава мангала-арати, пробуждающему сердца преданных!",
+      "ru-iast": "Слава их всеблагой нишанта-лиле, знаменующей конец ночи, и их пробуждению, несущему благо всем существам! Слава мангала-арати, пробуждающему сердца преданных!"
+     },
+     "ref": {
+      "en": "Śrī Gaura-Govinda Maṅgala-ārati 2",
+      "ru": "Шри Мангала-арати, 2",
+      "ru-iast": "Шри Мангала-арати, 2"
+     },
+     "place": "before"
+    }
+   ]
+  },
+  {
+   "qstart": "In rāga-mārga, one has",
+   "idx": 100,
+   "target": "arati-ceremony",
+   "nr": "6944",
+   "timecode": "00:22:39",
+   "verses": [
+    {
+     "sanskrit": "jaya jaya rādhā-kṛṣṇa yugala-milana\nārati karoye lalitādi sakhī-gaṇa",
+     "translation": {
+      "en": "All glories, all glories to the meeting of the Divine Couple, Śrī Śrī Rādhā-Kṛṣṇa. The sakhīs, led by Lalitā-devī, perform Their ārati ceremony.",
+      "ru": "Слава, слава любовным встречам Шри Радхи и Шри Кришны! Желая доставить им удовольствие, сакхи во главе с Лалитой в их честь совершают арати.",
+      "ru-iast": "Слава, слава любовным встречам Шри Радхи и Шри Кришны! Желая доставить им удовольствие, сакхи во главе с Лалитой в их честь совершают арати."
+     },
+     "ref": {
+      "en": "Śrī Yugala-ārati 1",
+      "ru": "Шри Югала-арати, 1",
+      "ru-iast": "Шри Югала-арати, 1"
+     },
+     "place": "before"
+    }
+   ]
+  },
+  {
+   "qstart": null,
+   "idx": 134,
+   "target": "jhulana-yatra",
+   "nr": "1468",
+   "timecode": "01:05:10",
+   "verses": [
+    {
+     "sanskrit": "na pāraye ’haṁ niravadya-saṁyujāṁ\nsva-sādhu-kṛtyaṁ vibudhāyuṣāpi vaḥ\nyā mābhajan durjara-geha-śṛṅkhalāḥ\nsaṁvṛścya tad vaḥ pratiyātu sādhunā",
+     "translation": {
+      "en": "I am not able to repay My debt for your spotless service, even within a lifetime of Brahmā. Your connection with Me is beyond reproach. You have worshiped Me, cutting off all domestic ties, which are difficult to break. Therefore please let your own glorious deeds be your compensation.",
+      "ru": "Я не смогу отплатить вам за ваше чистое, бескорыстное служение, даже если буду пытаться делать это целую жизнь Брахмы. Ваши отношения со Мной чисты и безупречны. Вы поклонялись Мне, совершив почти невозможное — полностью разорвав семейные узы. Пусть же наградой вам станут ваши славные дела.",
+      "ru-iast": "Я не смогу отплатить вам за ваше чистое, бескорыстное служение, даже если буду пытаться делать это целую жизнь Брахмы. Ваши отношения со Мной чисты и безупречны. Вы поклонялись Мне, совершив почти невозможное — полностью разорвав семейные узы. Пусть же наградой вам станут ваши славные дела."
+     },
+     "ref": {
+      "en": "Śrīmad-Bhāgavatam 10.32.22",
+      "ru": "Шримад-Бхагаватам, 10.32.22",
+      "ru-iast": "Шримад-Бхагаватам, 10.32.22"
+     },
+     "place": "before"
+    }
+   ]
+  }
+ ],
+ "sha": {
+  "en|10-abharana|0|7845|01:27:54": "98d9a9065c37f3c5",
+  "en|applying-tilaka|0|8375|00:06:20": "6f1e3fb6972b7346",
+  "en|applying-tilaka|1|8934|≈01:40": "a38cad99cb09bb2a",
+  "en|applying-tilaka|2|7164|01:38:23": "e6918c7363b1f67f",
+  "en|applying-tilaka|3|5729|01:24:32": "1c8cccd7bb35b7d7",
+  "en|applying-tilaka|4|8375|00:08:44": "f1846f9b3f6e4cd6",
+  "en|applying-tilaka|5|6336|00:38:34": "096e573cf13b2098",
+  "en|arati-ceremony|0|440|00:04:44": "2997a0873e374b9f",
+  "en|arati-ceremony|1|4139|00:00:16": "fe645479a53f899d",
+  "en|arati-ceremony|2|8970|04:49:00": "bf55beb534ff1f07",
+  "en|arati-ceremony|3|6944|00:22:39": "043b0254e5393c37",
+  "en|arati-ceremony|4|6944|00:22:39": "e3488ad6cf4db891",
+  "en|arcana-procedure|0|1940|00:59:15": "96c142e56fb61d0c",
+  "en|arcana-procedure|1|7972|00:17:58": "17f117f990c2acc6",
+  "en|arcana-sri-guru|0|6872|00:07:43": "22fe96952e6e9e39",
+  "en|arcana-sri-guru|1|9756|00:45:13": "5dff8290d9f2bc23",
+  "en|arcana-sri-guru|2|4730|00:33:43": "349b7391853c5555",
+  "en|arcana-sri-guru|3|7726|01:51:17": "72e913c5d9045559",
+  "en|atma-dhyana|0|8924|00:44:26": "e69a2ec0566dfe51",
+  "en|atma-dhyana|1|8924|00:44:26": "e0b2771b6b85196c",
+  "en|bhoga-procedure|0||00:32": "cf64178930f48a74",
+  "en|bhoga-procedure|1||02:16": "42509e38b281ac8c",
+  "en|bhoga-procedure|2||04:46": "d9e769e9cfb3cf14",
+  "en|bhoga-procedure|3||05:58": "122d74ef7f3a92e9",
+  "en|bhoga-procedure|4||08:08": "045b97d34ca21de9",
+  "en|bhoga-procedure|5|1327|00:08:04": "654888b8d2c61b7a",
+  "en|brahmacari-sannyasi-vows|0|6557|00:02:45": "149d0e6799d96a71",
+  "en|brahmacari-sannyasi-vows|1|8943|00:04:16": "0d78ff5654892ef4",
+  "en|brahmacari-sannyasi-vows|2|5994|00:26:20": "563467337872bdc0",
+  "en|caturmasya-period|0|6557|00:00:21": "39879609c9e97959",
+  "en|caturmasya-period|1|9643|00:22:52": "7ded16c1078e3627",
+  "en|caturmasya-vows|0|6557|00:04:50": "357ee7d179111689",
+  "en|caturmasya-vows|1|8943|00:01:24": "3b7a7ae904d6e6d8",
+  "en|guru-arcana-procedure|0|1043|01:02:27": "5c2eb5004fed192f",
+  "en|guru-arcana-procedure|1|9396|00:04:13": "f06e3b615431bd77",
+  "en|guru-arcana-procedure|2|378|00:29:32": "5ce7592dc57d78ed",
+  "en|guru-purnima-festival|0|6556|00:04:34": "a9ab161e562815d6",
+  "en|janmastami-nandotsava|0|2276|00:04:38": "9442ddeddb11f7e4",
+  "en|janmastami-nandotsava|1|1472|00:05:26": "e084dba14a40f3c3",
+  "en|janmastami-nandotsava|2|6623|00:10:57": "b48d0cd3ee1fe6db",
+  "en|jhulana-yatra|0|10075|00:00:56": "b849b59024c73586",
+  "en|jhulana-yatra|1|1468|01:05:10": "65cad20183e912d4",
+  "en|kartika-niyama-seva|0|9183|00:04:00": "93c64212a029bd55",
+  "en|kartika-niyama-seva|1|8942|00:11:11": "474639ead2c4fc3d",
+  "en|kartika-niyama-seva|2|8032|00:15:16": "731575bb49056bb5",
+  "en|kartika-niyama-seva|3|5601|00:04:17": "68eedc3e10c0af9a",
+  "en|maha-abhiseka|0|339|00:45:02": "9dfd64ce1a5d61d2",
+  "en|maha-abhiseka|1|10079|01:56:25": "713f009bc132e0f0",
+  "en|maha-abhiseka|2|3490|01:02:11": "d79043e90d100bd1",
+  "en|maha-prasad-distribution|0|9854|00:09:30": "c15e71630eee2f79",
+  "en|maha-prasad-distribution|1|1729|00:09:20": "67a80154ec02084d",
+  "en|major-festivals|0|10080|00:51:16": "4af28b1802603000",
+  "en|major-festivals|1|9739|00:48:21": "ec6d1e6ce4673f0d",
+  "en|mantras-honouring-caranamrita|0|10307|00:21:53": "479fba6125bf6ce3",
+  "en|mantras-honouring-caranamrita|1|8942|00:10:18": "dbe02a9d137b655f",
+  "en|mantras-honouring-caranamrita|2|387|00:46:14": "198033d5444e830a",
+  "en|mantras-honouring-caranamrita|3|5681|01:16:59": "196efe5c8badb3d8",
+  "en|morning-bhoga-arati|0|4830|00:33:50": "9410e834501fec94",
+  "en|morning-bhoga-arati|1|4827|01:04:39": "b1658b4f9305c931",
+  "en|morning-bhoga-arati|2|5976|00:51:14": "2a6c47698a16ee71",
+  "en|morning-bhoga-arati|3|4170|01:31:20": "d21a1b732862a536",
+  "en|morning-bhoga-arati|4|4827|00:56:10": "3543c6ca07985aec",
+  "en|nauka-vilasa|0|10322|00:50:04": "f7db7d3aed5feeb1",
+  "en|nauka-vilasa|1|10322|00:50:42": "3b4cb787efcab75c",
+  "en|offering-bhoga|0|7692|00:21:46": "bce6c634380f4e4b",
+  "en|offering-bhoga|1|565|00:03:29": "887490e7fce23c8d",
+  "en|offering-bhoga|2||02:28": "a081725599b1cbfa",
+  "en|offering-bhoga|3||06:58": "32ef7d29088122f2",
+  "en|offering-bhoga|4||09:32": "995bef28574ada26",
+  "en|offering-maha-prasada|0|49|00:37:56": "2a51dfe4e38fe570",
+  "en|offering-maha-prasada|1|6028|01:40:00": "3fb19f93f3b3c3f6",
+  "en|prayers-forgiveness|0|5911|00:51:13": "372fb16642a067e2",
+  "en|prayers-forgiveness|1|10770|00:27:01": "ed6e5b4708114496",
+  "en|purusottama-masa|0|10176|00:18:40": "f845fea9eef0edbb",
+  "en|purusottama-masa|1|3535|00:05:08": "f7dc324fe683a5db",
+  "en|putting-deities-to-rest-evening|0|1055|00:55:13": "4d34edc0b6eceeba",
+  "en|putting-deities-to-rest-evening|1|533|01:48:44": "877b45194350808b",
+  "en|putting-deities-to-rest-noon|0|1055|00:55:13": "a6b48e5fcad0a9cc",
+  "en|putting-deities-to-rest-noon|1|9049|01:07:12": "461effe9d06b6f64",
+  "en|radhastami-festival|0|7972|00:05:05": "41191021b1853540",
+  "en|raja-bhoga-offering|0|370|01:32:37": "653f016ba77c5b80",
+  "en|raja-bhoga-offering|1|4328|00:00:09": "c2ca53e6891fed84",
+  "en|rupa-gosvami-festival|0|6027|00:04:20": "3dbf82b0b6bdd2fd",
+  "en|rupa-gosvami-festival|1|123|00:02:50": "588588d133d7e28a",
+  "en|rupa-gosvami-festival|2|7894|00:04:56": "61b8b940e142d856",
+  "en|rupa-gosvami-festival|3|2329|00:07:50": "f367302de9cbe343",
+  "en|sandhya-arati|0|47|00:49:26": "1c6d8b686679a2b3",
+  "en|sandhya-arati|1|4139|00:04:27": "df644aaa5910c65d",
+  "en|sandhya-arati|2|48|01:02:58": "56efb2cd00833bf4",
+  "en|sandhya-arati|3|5878|00:09:10": "84bdd0b24755ed33",
+  "en|sandhya-arati|4|7990|00:13:33": "26aec1c80ffb9683",
+  "en|sandhya-arati|5|10565|01:59:17": "feffd12094989a12",
+  "en|sapta-pancakam|0|7247|00:43:46": "a92c3af9bd158885",
+  "en|sapta-pancakam|1|5168|00:11:48": "301a5ab4056bd2fd",
+  "en|sapta-pancakam|2|5836|00:13:47": "eb9f783e893c5aa8",
+  "en|srngara-arati|0|387|00:37:09": "74462baa9932b252",
+  "en|srngara-arati|1|10088|01:25:56": "77d57535c13ae02d",
+  "en|srngara-arati|2|3060|01:17:28": "9592f7825b957275",
+  "en|tulasi-arati|0|3332|00:09:46": "21ea09e353a1fc27",
+  "en|tulasi-arati|1|895|01:08:26": "c65b29f65b87f1f4",
+  "en|tulasi-arati|2|10898|00:32:09": "2b1fc05b6f38d11d",
+  "en|tulasi-arati|3|7603|02:35:58": "89bf8d675359b1ad",
+  "en|tulasi-leaves-flowers|0|4730|00:33:43": "9fe14b1a17529a42",
+  "en|tulasi-leaves-flowers|1|5823|01:06:05": "c1802fe192373a2b",
+  "en|upadesha-sara|0|7717|00:37:49": "fb95c9b2527a1935",
+  "en|upadesha-sara|1|812|00:03:01": "6172cb4d88f4069f",
+  "en|upadesha-sara|2|554|00:21:14": "64147afb256703bb",
+  "en|upadesha-sara|3|447|00:24:00": "dbf7d7f59d8b78db",
+  "en|upadesha-sara|4|137|01:04:48": "5f088f1a009ea1d3",
+  "en|vigraha-darsana-greed|0|10183|01:44:01": "1abfb50abb2c9c8d",
+  "en|vigraha-darsana-greed|1|10183|01:31:45": "bc09dd0921419357",
+  "en|vigraha-diksa|0|10183|00:58:09": "0ed4e1de6ac18c25",
+  "en|vigraha-diksa|1|10183|01:02:14": "0955c69dc4440f4f",
+  "en|vigraha-four-madhuris|0|10183|01:25:01": "860dde7444058b34",
+  "en|vigraha-fourth-form|0|10183|00:31:13": "7087ff486fea136c",
+  "en|vigraha-fourth-form|1|10183|00:34:13": "3b499adef77b050d",
+  "en|vigraha-not-idol|0|10183|00:15:42": "562b7c4de48596bc",
+  "en|vigraha-not-idol|1|10183|00:17:49": "165920748435aba6",
+  "en|vigraha-not-symbol|0|10183|01:09:21": "01407f8b52cf1561",
+  "en|vigraha-sac-cid-ananda|0|10183|00:21:20": "09277178668131f4",
+  "en|vigraha-sac-cid-ananda|1|10183|00:25:01": "3f1f34d486fb22bb",
+  "en|vigraha-service-for-all|0|10183|00:34:14": "f5c84323855ce26a",
+  "en|vigraha-tattva|0|10183|00:11:03": "178d6211cb7bf780",
+  "en|vigraha-three-senses|0|10183|00:46:21": "c64833dc068eb124",
+  "en|vigraha-tota-gopinatha|0|10183|01:48:58": "0bbb1d4f5db024fe",
+  "en|vyasa-puja-meaning|0|10011|": "662beeb6790071b0",
+  "en|vyasa-puja-meaning|1|5168|00:04:46": "56c09d23e8250d6a",
+  "en|vyasa-puja-meaning|2|378|00:19:45": "23cc39cfbcbb1141",
+  "en|vyasa-puja-order|0|3295|00:26:31": "7db692e789d10aaa",
+  "en|vyasa-puja-order|1|5984|00:31:18": "11be498a8d4d6fef",
+  "en|waking-the-lord|0|1471|01:00:24": "4142fea1df94f8d3",
+  "en|waking-the-lord|1|735|00:18:03": "2dd3014fe72c3321",
+  "en|waking-the-lord|2|896|00:27:39": "087c68aff479a43e",
+  "en|waking-the-lord|3|8970|03:32:59": "4d9256e8ce8215af",
+  "en|waking-the-lord|4|7700|00:58:58": "27468e8f07d45ad3",
+  "en|worship-sixteen-articles|0|4137|00:35:27": "0e6705579462e9fb",
+  "en|worship-sixteen-articles|1|47|00:16:14": "7a1a4ffca758121f",
+  "en|worship-sixteen-articles|2|8186|00:15:16": "14249c76d161de91",
+  "ru-iast|10-abharana|0|7845|01:27:54": "3908730e0133ab1e",
+  "ru-iast|applying-tilaka|0|8375|00:06:20": "ded28ee3b18c86d0",
+  "ru-iast|applying-tilaka|1|8934|≈01:40": "9334f96c1fa067c3",
+  "ru-iast|applying-tilaka|2|7164|01:38:23": "834328f37a3410f1",
+  "ru-iast|applying-tilaka|3|5729|01:24:32": "30531d1cfbabdc5e",
+  "ru-iast|applying-tilaka|4|8375|00:08:44": "fe009e98d1e4adf5",
+  "ru-iast|applying-tilaka|5|6336|00:38:34": "7ed3ba7145d12b21",
+  "ru-iast|arati-ceremony|0|440|00:04:44": "6016677d37c7462e",
+  "ru-iast|arati-ceremony|1|4139|00:00:16": "0177a3fcd7803b18",
+  "ru-iast|arati-ceremony|2|8970|04:49:00": "e49b3380bccbce12",
+  "ru-iast|arati-ceremony|3|6944|00:22:39": "397f2403a9090e76",
+  "ru-iast|arati-ceremony|4|6944|00:22:39": "a31aae3ca96659e4",
+  "ru-iast|arcana-procedure|0|1940|00:59:15": "a0f65671f7be924c",
+  "ru-iast|arcana-procedure|1|7972|00:17:58": "98b96cd542252864",
+  "ru-iast|arcana-sri-guru|0|6872|00:07:43": "45882fde69dfcee3",
+  "ru-iast|arcana-sri-guru|1|9756|00:45:13": "4bcd92c6ec5fd073",
+  "ru-iast|arcana-sri-guru|2|4730|00:33:43": "c0358f9d8c389d0b",
+  "ru-iast|arcana-sri-guru|3|7726|01:51:17": "a34e581c6cf0ec04",
+  "ru-iast|atma-dhyana|0|8924|00:44:26": "0d6b9cdd00d60b12",
+  "ru-iast|atma-dhyana|1|8924|00:44:26": "b207921d5bd36e59",
+  "ru-iast|bhoga-procedure|0||00:32": "c2948c84b84d4cf5",
+  "ru-iast|bhoga-procedure|1||02:16": "0d0802523f1d1e6c",
+  "ru-iast|bhoga-procedure|2||04:46": "ca41709bbe8281d8",
+  "ru-iast|bhoga-procedure|3||05:58": "11b13262dd390156",
+  "ru-iast|bhoga-procedure|4||08:08": "bc467a4de2b48a49",
+  "ru-iast|bhoga-procedure|5|1327|00:08:04": "3f6a98183bce8279",
+  "ru-iast|brahmacari-sannyasi-vows|0|6557|00:02:45": "3b16c0f08a5cf15c",
+  "ru-iast|brahmacari-sannyasi-vows|1|8943|00:04:16": "e99032f4e50e08a0",
+  "ru-iast|brahmacari-sannyasi-vows|2|5994|00:26:20": "377a50a2b298a378",
+  "ru-iast|caturmasya-period|0|6557|00:00:21": "dc853feb6811f840",
+  "ru-iast|caturmasya-period|1|9643|00:22:52": "30231a79efa8d5dd",
+  "ru-iast|caturmasya-vows|0|6557|00:04:50": "a12bd9b5e4eb7d80",
+  "ru-iast|caturmasya-vows|1|8943|00:01:24": "86029017fefedc7d",
+  "ru-iast|guru-arcana-procedure|0|1043|01:02:27": "f5034bb7b0a472a7",
+  "ru-iast|guru-arcana-procedure|1|9396|00:04:13": "0bfcb5b3e48be602",
+  "ru-iast|guru-arcana-procedure|2|378|00:29:32": "6fb90b16b961300c",
+  "ru-iast|guru-purnima-festival|0|6556|00:04:34": "560bff27a10446ef",
+  "ru-iast|janmastami-nandotsava|0|2276|00:04:38": "b67a0907a017cf27",
+  "ru-iast|janmastami-nandotsava|1|1472|00:05:26": "0c91443ec3316966",
+  "ru-iast|janmastami-nandotsava|2|6623|00:10:57": "628edd047e0fd523",
+  "ru-iast|jhulana-yatra|0|10075|00:00:56": "bf742bbff4c420c5",
+  "ru-iast|jhulana-yatra|1|1468|01:05:10": "e9a87757e7d80a8c",
+  "ru-iast|kartika-niyama-seva|0|9183|00:04:00": "a4fab5290df7d6d2",
+  "ru-iast|kartika-niyama-seva|1|8942|00:11:11": "7f6e7181b6308dcd",
+  "ru-iast|kartika-niyama-seva|2|8032|00:15:16": "4c73717bfb93e250",
+  "ru-iast|kartika-niyama-seva|3|5601|00:04:17": "ab9c54e55dc21d4f",
+  "ru-iast|maha-abhiseka|0|339|00:45:02": "e02d6c261782f9d8",
+  "ru-iast|maha-abhiseka|1|10079|01:56:25": "19622a5cf7bad828",
+  "ru-iast|maha-abhiseka|2|3490|01:02:11": "ee821d36d1b28325",
+  "ru-iast|maha-prasad-distribution|0|9854|00:09:30": "b3b6d2c20120b20a",
+  "ru-iast|maha-prasad-distribution|1|1729|00:09:20": "53c1310fc21ebbeb",
+  "ru-iast|major-festivals|0|10080|00:51:16": "4d9ecdcaa3425d78",
+  "ru-iast|major-festivals|1|9739|00:48:21": "d466acc531de60ee",
+  "ru-iast|mantras-honouring-caranamrita|0|10307|00:21:53": "fef41a70db61a6d4",
+  "ru-iast|mantras-honouring-caranamrita|1|8942|00:10:18": "d292e4d0d61b721c",
+  "ru-iast|mantras-honouring-caranamrita|2|387|00:46:14": "f9290321f6337851",
+  "ru-iast|mantras-honouring-caranamrita|3|5681|01:16:59": "cefdc9a07995f6b5",
+  "ru-iast|morning-bhoga-arati|0|4830|00:33:50": "b365404ff4bcd4f6",
+  "ru-iast|morning-bhoga-arati|1|4827|01:04:39": "ab945fbb21c5c0cf",
+  "ru-iast|morning-bhoga-arati|2|5976|00:51:14": "90fb886f1467f6f9",
+  "ru-iast|morning-bhoga-arati|3|4170|01:31:20": "b8674433e7dae017",
+  "ru-iast|morning-bhoga-arati|4|4827|00:56:10": "776fb4653e5e45e1",
+  "ru-iast|nauka-vilasa|0|10322|00:50:04": "5e3f672bf5ea85cc",
+  "ru-iast|nauka-vilasa|1|10322|00:50:42": "07c9d61428d58110",
+  "ru-iast|offering-bhoga|0|7692|00:21:46": "53e92f6216e840c0",
+  "ru-iast|offering-bhoga|1|565|00:03:29": "28fb5e77e2998494",
+  "ru-iast|offering-bhoga|2||02:28": "84e5db4028515cfe",
+  "ru-iast|offering-bhoga|3||06:58": "bf9f8a3815cf615b",
+  "ru-iast|offering-bhoga|4||09:32": "76bb890ad329d339",
+  "ru-iast|offering-maha-prasada|0|49|00:37:56": "a135a553f98345ad",
+  "ru-iast|offering-maha-prasada|1|6028|01:40:00": "4d503b9a655df104",
+  "ru-iast|prayers-forgiveness|0|5911|00:51:13": "20b5d15f65f69a4d",
+  "ru-iast|prayers-forgiveness|1|10770|00:27:01": "28ecda52f46471f3",
+  "ru-iast|purusottama-masa|0|10176|00:18:40": "82df96fafffd5cfe",
+  "ru-iast|purusottama-masa|1|3535|00:05:08": "4434c3c82110546f",
+  "ru-iast|putting-deities-to-rest-evening|0|1055|00:55:13": "bee5bc09b1d85a78",
+  "ru-iast|putting-deities-to-rest-evening|1|533|01:48:44": "30c948e410ba74b9",
+  "ru-iast|putting-deities-to-rest-noon|0|1055|00:55:13": "b5effa8d222369ee",
+  "ru-iast|putting-deities-to-rest-noon|1|9049|01:07:12": "87d5b1b7e61ea8c3",
+  "ru-iast|radhastami-festival|0|7972|00:05:05": "1262ac755d407be7",
+  "ru-iast|raja-bhoga-offering|0|370|01:32:37": "df26b94f544bc77f",
+  "ru-iast|raja-bhoga-offering|1|4328|00:00:09": "0ffab3b53d8d4fa9",
+  "ru-iast|rupa-gosvami-festival|0|6027|00:04:20": "4cffc9584937f253",
+  "ru-iast|rupa-gosvami-festival|1|123|00:02:50": "631e1c18817a59b4",
+  "ru-iast|rupa-gosvami-festival|2|7894|00:04:56": "690b693edeb28178",
+  "ru-iast|rupa-gosvami-festival|3|2329|00:07:50": "15f4ea681444ebac",
+  "ru-iast|sandhya-arati|0|47|00:49:26": "0daa4adece61d62a",
+  "ru-iast|sandhya-arati|1|4139|00:04:27": "53b1bb8cef5b2a9c",
+  "ru-iast|sandhya-arati|2|48|01:02:58": "5b8406fe1b1d3121",
+  "ru-iast|sandhya-arati|3|5878|00:09:10": "2a53607c4b9b8cc9",
+  "ru-iast|sandhya-arati|4|7990|00:13:33": "123b4b95638134cb",
+  "ru-iast|sandhya-arati|5|10565|01:59:17": "48e033e55d6e55a4",
+  "ru-iast|sapta-pancakam|0|7247|00:43:46": "6aaaa3fd83cf1017",
+  "ru-iast|sapta-pancakam|1|5168|00:11:48": "7d1154a6c44d35ec",
+  "ru-iast|sapta-pancakam|2|5836|00:13:47": "50ba93e449a83398",
+  "ru-iast|srngara-arati|0|387|00:37:09": "aa43bc8ee08d597d",
+  "ru-iast|srngara-arati|1|10088|01:25:56": "f459f7d23ac6f08c",
+  "ru-iast|srngara-arati|2|3060|01:17:28": "4fe145a06a156921",
+  "ru-iast|tulasi-arati|0|3332|00:09:46": "b3a55a46edbbf2ba",
+  "ru-iast|tulasi-arati|1|895|01:08:26": "4f01baf906f9a820",
+  "ru-iast|tulasi-arati|2|10898|00:32:09": "fa8af1c8f939a780",
+  "ru-iast|tulasi-arati|3|7603|02:35:58": "2b200dff7f5d4ce7",
+  "ru-iast|tulasi-leaves-flowers|0|4730|00:33:43": "4f01099b903a19d6",
+  "ru-iast|tulasi-leaves-flowers|1|5823|01:06:05": "bf8a2e10e665e18b",
+  "ru-iast|upadesha-sara|0|7717|00:37:49": "01d5e1c45db7c07c",
+  "ru-iast|upadesha-sara|1|812|00:03:01": "c810e758bcf9b2f5",
+  "ru-iast|upadesha-sara|2|554|00:21:14": "a61c35a74c94c6ca",
+  "ru-iast|upadesha-sara|3|447|00:24:00": "0a93cb92cdc83cc5",
+  "ru-iast|upadesha-sara|4|137|01:04:48": "b3eb351589bbb594",
+  "ru-iast|vigraha-darsana-greed|0|10183|01:44:01": "cede67e469a29e6e",
+  "ru-iast|vigraha-darsana-greed|1|10183|01:31:45": "0e623175ac8b13a8",
+  "ru-iast|vigraha-diksa|0|10183|00:58:09": "6cbf9a9403287181",
+  "ru-iast|vigraha-diksa|1|10183|01:02:14": "0443e9049a123b2f",
+  "ru-iast|vigraha-four-madhuris|0|10183|01:25:01": "50f3342ed2b60b7c",
+  "ru-iast|vigraha-fourth-form|0|10183|00:31:13": "3da2fe6ac3daf918",
+  "ru-iast|vigraha-fourth-form|1|10183|00:34:13": "2b34242f7b2b6783",
+  "ru-iast|vigraha-not-idol|0|10183|00:15:42": "d15f1abac30d70e3",
+  "ru-iast|vigraha-not-idol|1|10183|00:17:49": "2cb966908e611002",
+  "ru-iast|vigraha-not-symbol|0|10183|01:09:21": "7fc34a05da8d585b",
+  "ru-iast|vigraha-sac-cid-ananda|0|10183|00:21:20": "80c5691f8815ecf9",
+  "ru-iast|vigraha-sac-cid-ananda|1|10183|00:25:01": "56b8ed1f1ae7dd0e",
+  "ru-iast|vigraha-service-for-all|0|10183|00:34:14": "2b357cbfef5d68a5",
+  "ru-iast|vigraha-tattva|0|10183|00:11:03": "df9f8a79776ac28e",
+  "ru-iast|vigraha-three-senses|0|10183|00:46:21": "c4f6e76b739dabac",
+  "ru-iast|vigraha-tota-gopinatha|0|10183|01:48:58": "8a4f92b970589b5c",
+  "ru-iast|vyasa-puja-meaning|0|10011|": "d24a0f7dd8402b92",
+  "ru-iast|vyasa-puja-meaning|1|5168|00:04:46": "752b78a0649624b9",
+  "ru-iast|vyasa-puja-meaning|2|378|00:19:45": "8cac751d0b4fa00d",
+  "ru-iast|vyasa-puja-order|0|3295|00:26:31": "3a0aaa360cba27f2",
+  "ru-iast|vyasa-puja-order|1|5984|00:31:18": "22aa20137374302a",
+  "ru-iast|waking-the-lord|0|1471|01:00:24": "37fb20a3e4c11b0f",
+  "ru-iast|waking-the-lord|1|735|00:18:03": "66bee51f6649688a",
+  "ru-iast|waking-the-lord|2|896|00:27:39": "fedb014c67464e78",
+  "ru-iast|waking-the-lord|3|8970|03:32:59": "ba6f7e12dfc81dee",
+  "ru-iast|waking-the-lord|4|7700|00:58:58": "f1a7308a255db2db",
+  "ru-iast|worship-sixteen-articles|0|4137|00:35:27": "9c58513699ffb2f3",
+  "ru-iast|worship-sixteen-articles|1|47|00:16:14": "9a54c0e4294bb277",
+  "ru-iast|worship-sixteen-articles|2|8186|00:15:16": "e5b0e10f15bf9f33"
+ }
+}

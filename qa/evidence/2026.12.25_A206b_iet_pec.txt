@@ -1,0 +1,6 @@
+A206b — iet PĒC (ar pantiem): 
+  [PASS] apply_moods.py e ģenerators: verse saraksts (has_verse, verse_for)
+  [PASS] night_sync.py e tulkošana: verse saraksts (vlist)
+A206b: 446/446 PASS
+A206: 29/29 PASS
+A204 secība: 1399/1399 PASS

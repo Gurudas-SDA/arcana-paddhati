@@ -32,8 +32,9 @@ export interface MoodQuote {
   translation_note?: string;
   source?: MoodSource;
   /** A203 (S 9792): the prayer Gurudev speaks about — Sanskrit (IAST, lines "\n"), its translation, the reference. Shown under his words
-   *  (`place` absent) or, with `place: "before"` (A206, S 9833), above them — the verse he recites before the quoted words; set apart. */
-  verse?: MoodVerse;
+   *  (`place` absent) or, with `place: "before"` (A206, S 9833), above them — the verse he recites before the quoted words; set apart.
+   *  A206 part 2 (S 9833): a list when the quote rests on several verses (each with its own `place`; shown in the list order). */
+  verse?: MoodVerse | MoodVerse[];
 }
 
 /** A verse shown next to a mood quote (A203 / A206). `place`: "before" = above Gurudev's words; absent = under them. */
@@ -42,6 +43,11 @@ export interface MoodVerse {
   translation: string;
   ref: string;
   place?: "before";
+}
+
+/** The verses of a mood quote as a list (`verse` is one verse or, A206 part 2, a list of them). */
+export function moodVerses(v: MoodVerse | MoodVerse[] | undefined): MoodVerse[] {
+  return !v ? [] : Array.isArray(v) ? v : [v];
 }
 
 export interface ContentItem {
@@ -68,8 +74,8 @@ export interface ContentItem {
   source?: MoodSource;
   /** "mood" block: the other quotes for this block (shown after the chosen one in the overlay, best first). */
   more?: MoodQuote[];
-  /** "mood" block: the verse of the chosen (main) quote — see MoodQuote.verse (A206). */
-  verse?: MoodVerse;
+  /** "mood" block: the verse(s) of the chosen (main) quote — see MoodQuote.verse (A206). */
+  verse?: MoodVerse | MoodVerse[];
   /** "table" block: column headings (the first column labels each row, e.g. the year). */
   header?: string[];
   /** "table" block: rows; `highlight` marks a row (e.g. a year with Puruṣottama-māsa), `badge` is shown with it. */

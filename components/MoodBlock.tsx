@@ -4,6 +4,7 @@ import React, { useCallback, useEffect, useId, useLayoutEffect, useRef, useState
 import { transcriptLinkProps } from "@/lib/transcripts";
 import { pushOverlay } from "@/lib/navHistory";
 import { createPortal } from "react-dom";
+import { moodVerses } from "@/lib/book";
 import type { MoodQuote, MoodSource, MoodVerse } from "@/lib/book";
 import Pill from "@/design-system/Pill";
 import WindowClose from "@/components/WindowClose";
@@ -149,8 +150,9 @@ function QuoteBody({
   quote: string;
   translation?: string;
   /** A203 (S 9792): the prayer Gurudev speaks about, shown under his words and set apart from them (not part of his quote).
-   *  A206 (S 9833): with `place: "before"` the verse he recites first is shown above his words. */
-  verse?: MoodVerse;
+   *  A206 (S 9833): with `place: "before"` the verse he recites first is shown above his words;
+   *  part 2: several verses (a list) — each by its own `place`, in the list order. */
+  verse?: MoodVerse | MoodVerse[];
   /** «Стандарты» 21а: number of the quote in the opened block (1 … N); none in the print panel. */
   num?: number;
   source?: MoodSource;
@@ -168,24 +170,26 @@ function QuoteBody({
   // Satkirti 18.10.2026 (msg 4497–4519; «Стандарты» 30, 76): no «machine translation» mark at the quotes in any
   // language — a machine-translated book says so once, at its start (lib/content.ts sectionNote).
   // «Стандарты» 21а (Satkirti 18.10.2026 msg 4527): in the opened block the quotes are numbered 1 … N.
-  const verseBox = verse && (
+  const verseBox = (v: MoodVerse, key: number) => (
     <div
+      key={key}
       data-mood-verse=""
-      data-verse-place={verse.place === "before" ? "before" : "after"}
-      className={`mood-verse ${verse.place === "before" ? "mb-4" : "mt-4"} ml-1 border-l-2 border-dotted border-[var(--ap-gold)] bg-[#FDF8F0] py-2 pl-4 pr-2`}
+      data-verse-place={v.place === "before" ? "before" : "after"}
+      className={`mood-verse ${v.place === "before" ? "mb-4" : "mt-4"} ml-1 border-l-2 border-dotted border-[var(--ap-gold)] bg-[#FDF8F0] py-2 pl-4 pr-2`}
     >
       <p lang="sa-Latn" className="mood-verse-sa text-[15px] font-semibold italic leading-7 text-[#2C1810]">
-        {verse.sanskrit.split("\n").map((line, i) => (
+        {v.sanskrit.split("\n").map((line, i) => (
           <React.Fragment key={i}>
             {i > 0 && <br />}
             {line}
           </React.Fragment>
         ))}
       </p>
-      <p className="mood-verse-tr mt-2 text-[15px] leading-7 text-[#2C1810]">{verse.translation}</p>
-      <p className="mood-verse-ref mt-1 text-[12px] leading-5 text-[#5C3D2E]">{verse.ref}</p>
+      <p className="mood-verse-tr mt-2 text-[15px] leading-7 text-[#2C1810]">{v.translation}</p>
+      <p className="mood-verse-ref mt-1 text-[12px] leading-5 text-[#5C3D2E]">{v.ref}</p>
     </div>
   );
+  const verses = moodVerses(verse);
   return (
     <>
       <p className="mood-label mb-1 text-[11px] font-semibold uppercase tracking-wider text-[var(--ap-gold)]">
@@ -194,7 +198,7 @@ function QuoteBody({
         )}
         {labels.words}
       </p>
-      {verse?.place === "before" && verseBox}
+      {verses.map((v, i) => v.place === "before" && verseBox(v, i))}
       {translation ? (
         <div className="mood-quote mood-translation space-y-3">
           <Paragraphs text={translation} className="text-[15px] leading-7 text-[#2C1810]" />
@@ -204,7 +208,7 @@ function QuoteBody({
           <Paragraphs text={quote} className="text-[15px] leading-7 text-[#2C1810]" />
         </div>
       )}
-      {verse && verse.place !== "before" && verseBox}
+      {verses.map((v, i) => v.place !== "before" && verseBox(v, i))}
       {source && (
         <p className="mood-source mt-4 border-t border-[color:var(--line-hairline)] pt-2 text-[12px] leading-5 text-[#5C3D2E]">
           <span lang={source.lang || "en"}>{sourceLine}</span>
@@ -271,8 +275,8 @@ export default function MoodBlock({
   quote: string;
   translation?: string;
   source?: MoodSource;
-  /** A206 (S 9833): verse of the chosen quote (see QuoteBody). */
-  verse?: MoodVerse;
+  /** A206 (S 9833): verse(s) of the chosen quote (see QuoteBody). */
+  verse?: MoodVerse | MoodVerse[];
   /** The other quotes for this block (best first), shown after the chosen one. */
   more?: MoodQuote[];
   /** Title of the (sub)section (header of the overlay). */

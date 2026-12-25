@@ -57,13 +57,13 @@ for lang, fn in (("en", "book.json"), ("ru-iast", "book.ru-iast.json")):
     pm = [b for b in pf["content"] if b.get("type") == "mood"][0]
     pv = (pm.get("more") or [{}])[0].get("verse") or {}
     check(fn, "c CA 10770 verse paliek PĒC citāta (nav place)", bool(pv) and "place" not in pv and "main" not in pv, pv)
-    check(fn, "c CA 10770 verse nav galvenajam citātam", "verse" not in pm, "")
+    check(fn, "c CA 10770 verse nav galvenajam citātam (A206 2. daļa: galvenajam CA 5911 ir savs pants)", pm["source"]["nr"] != "10770", pm["source"]["nr"])
 mb = open(os.path.join(ROOT, "components", "MoodBlock.tsx"), encoding="utf-8").read()
-check("MoodBlock.tsx", "d place === \"before\" → verse pirms Gurudeva vārdiem", 'verse?.place === "before" && verseBox' in mb and 'verse.place !== "before" && verseBox' in mb, "")
+check("MoodBlock.tsx", "d place === \"before\" → verse pirms Gurudeva vārdiem", 'v.place === "before" && verseBox' in mb and 'v.place !== "before" && verseBox' in mb, "")
 check("MoodBlock.tsx", "d galvenais citāts saņem verse (overlay + print panelis)", mb.count("verse={verse}") >= 2, mb.count("verse={verse}"))
 check("SectionContent.tsx", "d mood bloka verse nodots komponentam", "verse={item.verse}" in open(os.path.join(ROOT, "components", "SectionContent.tsx"), encoding="utf-8").read(), "")
 bf = open(os.path.join(ROOT, "scripts", "formats", "build_formats.py"), encoding="utf-8").read()
-check("build_formats.py", "d print/EPUB: place before → verse pirms citāta", 'v.get("place") == "before"' in bf and "out.insert(at," in bf, "")
+check("build_formats.py", "d print/EPUB: place before → verse pirms citāta", 'vv.get("place") == "before"' in bf and "out.insert(at," in bf, "")
 check("book.ts", "d tips MoodVerse ar place", "place?: \"before\"" in open(os.path.join(ROOT, "lib", "book.ts"), encoding="utf-8").read(), "")
 print(f"A206: {sum(res)}/{len(res)} PASS", flush=True)
 sys.exit(0 if all(res) else 1)

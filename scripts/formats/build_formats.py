@@ -596,10 +596,12 @@ class Edition:
             out = [f'<p class="ml">{esc(ui["mood.words"])}</p>',
                    f'<div lang="en">{paras(it.get("quote", ""), "mq")}</div>']
         v = it.get("verse")
-        if v:   # A203 (S 9792): the prayer under Gurudev's words, set apart (not part of his quote); A206: place "before" = above them
-            at = 1 if v.get("place") == "before" else len(out)
-            out.insert(at, '<div class="mv"><p class="mv-sa" lang="sa-Latn">' + "<br/>".join(esc(x) for x in v["sanskrit"].split("\n"))
-                       + f'</p><p class="mv-tr">{esc(v["translation"])}</p><p class="mv-ref">{esc(v["ref"])}</p></div>')
+        before = 1   # A206 part 2 (S 9833): `verse` is one verse or a list of them; "before" ones go above Gurudev's words, in the list order
+        for vv in ([] if not v else v if isinstance(v, list) else [v]):   # A203 (S 9792): the prayer under Gurudev's words, set apart (not part of his quote); A206: place "before" = above them
+            at = before if vv.get("place") == "before" else len(out)
+            before += vv.get("place") == "before"
+            out.insert(at, '<div class="mv"><p class="mv-sa" lang="sa-Latn">' + "<br/>".join(esc(x) for x in vv["sanskrit"].split("\n"))
+                       + f'</p><p class="mv-tr">{esc(vv["translation"])}</p><p class="mv-ref">{esc(vv["ref"])}</p></div>')
         src = it.get("source")
         if src:
             line = " · ".join(x for x in [src.get("title"), src.get("date"),

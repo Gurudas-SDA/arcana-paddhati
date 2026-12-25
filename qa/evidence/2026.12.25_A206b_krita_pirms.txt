@@ -1,0 +1,22 @@
+A206b — krīt PIRMS (HEAD ad2a5d2, bez pantiem): 84 FAIL
+  [FAIL] book.json #11 vigraha-fourth-form CA 10183 00:34:13 a pants/panti (IAST, tulkojums, avots, place) 0 no 1
+  [FAIL] book.json #12 vigraha-service-for-all CA 10183 00:34:14 a pants/panti (IAST, tulkojums, avots, place) 0 no 1
+  [FAIL] book.json #15 vigraha-diksa CA 10183 01:02:14 a pants/panti (IAST, tulkojums, avots, place) 0 no 1
+  [FAIL] book.json #17 vigraha-four-madhuris CA 10183 01:25:01 a pants/panti (IAST, tulkojums, avots, place) 0 no 1
+  [FAIL] book.json #20 vigraha-tota-gopinatha CA 10183 01:48:58 a pants/panti (IAST, tulkojums, avots, place) 0 no 1
+  [FAIL] book.json #27 waking-the-lord CA 1471 01:00:24 a pants/panti (IAST, tulkojums, avots, place) 0 no 1
+  [FAIL] book.json #28 waking-the-lord CA 735 00:18:03 a pants/panti (IAST, tulkojums, avots, place) 0 no 1
+  [FAIL] book.json #30 waking-the-lord CA 8970 03:32:59 a pants/panti (IAST, tulkojums, avots, place) 0 no 1
+  [FAIL] book.json #31 waking-the-lord CA 7700 00:58:58 a pants/panti (IAST, tulkojums, avots, place) 0 no 1
+  [FAIL] book.json #32 morning-bhoga-arati CA 4830 00:33:50 a pants/panti (IAST, tulkojums, avots, place) 0 no 1
+  [FAIL] book.json #33 morning-bhoga-arati CA 4827 01:04:39 a pants/panti (IAST, tulkojums, avots, place) 0 no 1
+  [FAIL] book.json #37 srngara-arati CA 387 00:37:09 a pants/panti (IAST, tulkojums, avots, place) 0 no 1
+  [FAIL] book.json #40 raja-bhoga-offering CA 370 01:32:37 a pants/panti (IAST, tulkojums, avots, place) 0 no 1
+  [FAIL] book.json #43 putting-deities-to-rest-noon CA 9049 01:07:12 a pants/panti (IAST, tulkojums, avots, place) 0 no 1
+  [FAIL] book.json #45 sandhya-arati CA 4139 00:04:27 a pants/panti (IAST, tulkojums, avots, place) 0 no 1
+  [FAIL] book.json #46 sandhya-arati CA 48 01:02:58 a pants/panti (IAST, tulkojums, avots, place) 0 no 1
+  [FAIL] book.json #47 sandhya-arati CA 5878 00:09:10 a pants/panti (IAST, tulkojums, avots, place) 0 no 1
+  [FAIL] book.json #48 sandhya-arati CA 7990 00:13:33 a pants/panti (IAST, tulkojums, avots, place) 0 no 1
+  [FAIL] book.json #49 sandhya-arati CA 10565 01:59:17 a pants/panti (IAST, tulkojums, avots, place) 0 no 1
+  [FAIL] book.json #53 tulasi-arati CA 895 01:08:26 a pants/panti (IAST, tulkojums, avots, place) 0 no 1
+A206b: 206/290 PASS
