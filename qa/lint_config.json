@@ -116,6 +116,38 @@
       "by": "Gurudas (v7.3 uzdevums, p.7: «ja neatrod — atstāj izņēmumu un ziņo»)"
     },
     {
+      "check": "L12",
+      "file": "book.ru-iast.json",
+      "match": "tulasi-leaves-flowers :: trūkst: timecode",
+      "reason": "CA transkriptā droša laika nav (meklēts 25.12, mantri_a204b_status.txt); jautāts Valstij 25.12; dzēst, kad taimkods zināms",
+      "since": "2026-12-25",
+      "by": "Lipikāra"
+    },
+    {
+      "check": "L12",
+      "file": "book.ru-iast.json",
+      "match": "guru-arcana-procedure :: trūkst: timecode",
+      "reason": "CA transkriptā droša laika nav (meklēts 25.12, mantri_a204b_status.txt); jautāts Valstij 25.12; dzēst, kad taimkods zināms",
+      "since": "2026-12-25",
+      "by": "Lipikāra"
+    },
+    {
+      "check": "L12",
+      "file": "book.ru.json",
+      "match": "tulasi-leaves-flowers :: trūkst: timecode",
+      "reason": "CA transkriptā droša laika nav (meklēts 25.12, mantri_a204b_status.txt); jautāts Valstij 25.12; dzēst, kad taimkods zināms",
+      "since": "2026-12-25",
+      "by": "Lipikāra"
+    },
+    {
+      "check": "L12",
+      "file": "book.ru.json",
+      "match": "guru-arcana-procedure :: trūkst: timecode",
+      "reason": "CA transkriptā droša laika nav (meklēts 25.12, mantri_a204b_status.txt); jautāts Valstij 25.12; dzēst, kad taimkods zināms",
+      "since": "2026-12-25",
+      "by": "Lipikāra"
+    },
+    {
       "check": "L21",
       "file": "check.json",
       "match": "01 :: контур не проверен",

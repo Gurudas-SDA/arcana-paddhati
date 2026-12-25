@@ -1107,10 +1107,10 @@
   },
   {
    "target": "tulasi-leaves-flowers",
-   "changed": false,
+   "changed": true,
    "new_order": [
-    0,
-    1
+    1,
+    0
    ],
    "keys": [
     "5823 01:06:05",
@@ -1481,11 +1481,11 @@
   },
   {
    "target": "guru-arcana-procedure",
-   "changed": false,
+   "changed": true,
    "new_order": [
-    0,
+    2,
     1,
-    2
+    0
    ],
    "keys": [
     "378 00:29:32",
