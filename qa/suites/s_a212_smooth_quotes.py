@@ -84,11 +84,9 @@ REPEAT_EXC = {
     ("sandhya-arati#1", "сияние — сияние"): "apzīmējums: «золотое сияние — сияние Радхарани»",
     ("tulasi-arati#3", "листья, листья"): "apzīmējums: «листья, листья Туласи» (leaves, Tulasī leaves)",
 }
-# (a) citāts beidzas ar ievadu pantam («…it is said,»); pants (Sanskrits) šajā blokā nav iekļauts — tā jau bija grāmatā pirms A212 (orig = new beigas)
-END_EXC = {
-    "vigraha-not-idol#0", "vigraha-fourth-form#0", "vigraha-service-for-all#0", "vigraha-diksa#0", "vigraha-not-symbol#0",
-    "vigraha-darsana-greed#1", "sandhya-arati#1",
-}
+# (a) citāts beidzas ar ievadu pantam («Krishna said,» / «Rūpa Gosvāmī said:»), un šī paša citāta bloka verse (BG 9.26 / Vidagdha-mādhava) stāv tieši pēc tā — ievads nav aprauts.
+# Pārējie 5 citāti (vigraha-not-idol#0, -fourth-form#0, -diksa#0, -not-symbol#0, -darsana-greed#1) 26.12 saīsināti līdz pēdējam pabeigtajam teikumam (S 9916).
+END_EXC = {"vigraha-service-for-all#0", "sandhya-arati#1"}
 # (a) «Ah, Gurudeva!» — citēta cita cilvēka izsaukuma tiešā runa, nav lektora starpsauciens
 INTERJ_EXC = {"janmastami-nandotsava#2"}
 # (c) «nepievieno» slieksnis: «[…]» aizvietots ar lekcijas pantu/rindu (Noteikums 16 / instrukcija p.4) → jauni vārdi ir tieši lekcijas teksts
@@ -167,7 +165,11 @@ def plain_ru(s):
     return out
 
 
+IAST_VERSE = {}
+
+
 def main():
+    IAST_VERSE.update({"%s#%d" % (t, i): q.get("verse") for t, i, q in moods_of("ru-iast")})
     by_key = {x["key"]: x for x in ORIG}
     for lang in ("en", "ru", "ru-iast"):
         items = moods_of(lang)
@@ -190,6 +192,13 @@ def main():
             for fld, t, okey in fields_of(lang, q):
                 d = defects(t, k)
                 check(lang, f"a {k} {fld}: nav (..) / […] / daudzpunktes / starpsaucienu / atkārtojumu / apraušanas", not d, "; ".join(d))
+                # (a2) 26.12 (S 9916, «Стандарты» 16 «обрывки фраз»): citāts bez sava panta nedrīkst beigties ar ievadu pantam («…it is said,»)
+                vs = q.get("verse") or (IAST_VERSE.get(k) if lang == "ru" else None)  # book.ru.json (pāradresācija uz ru-iast) pantu laukus neglabā
+                vs = vs if isinstance(vs, list) else ([vs] if vs else [])
+                tail = t.strip()[-1:]
+                check(lang, f"a2 {k} {fld}: bez sava panta nebeidzas ar , : ;", bool(vs) or tail not in (",", ":", ";"), repr(t.strip()[-50:]))
+                if k in END_EXC and fld == "quote":
+                    check(lang, f"a2 {k}: ievada pants ir bloka verse un stāv PĒC citāta (place ≠ before)", bool(vs) and all(v.get("place") != "before" for v in vs), "")
                 if o is None:
                     continue
                 tn, to = toks(t), toks(o[okey])
