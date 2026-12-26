@@ -2,6 +2,7 @@
 «То есть везде, где мы должны войти в алтарь, эти три опции должны использоваться» ·
 «У нас есть три опции… не зависит от того, какой арати или пуджу мы совершаем. Перед тем, как зайти в комнату Божеств,
 у нас есть три опции: или постучать, или позвонить, или хлопнуть в ладоши.»
+Secība — msg 10281 (26.12): «Первое, что нужно сделать: постучите, или хлопните в ладоши, или позвоните в колокольчик. Мы так сделаем, такой порядок везде.»
 Iemesls: pagaidu altārī nav pie kā klauvēt un zvaniņa nav blakus.
 Pārbaude data/book.json (EN), book.ru.json, book.ru-iast.json — katrā vietā, kur pūdžārī IEIET Dievību istabā/altārī,
 teikumā ir visas trīs izvēles (zvaniņš / klauvēt / sasist plaukstas):
@@ -26,7 +27,7 @@ SPOTS = [
     ("daily-deity-schedule", "waking-the-lord", lambda t: t.startswith(("Затем", "Then")) and re.search(r"войдите в комнату Божеств|enter the Deity room", t), "1 waking"),
     ("daily-deity-schedule", "raja-bhoga-offering", lambda t: t.startswith("12:25"), "2 raja-bhoga 12:25"),
     ("offering-bhoga", "after-lords-meal", lambda t: t.startswith(("Спустя", "After some time")), "3 after meal"),
-    ("worship-sixteen-articles", "asana-sthapana", lambda t: re.match(r"(Войдите|Enter|Позвоните|Ring)", t), "4 16-articles"),
+    ("worship-sixteen-articles", "asana-sthapana", lambda t: re.match(r"(Войдите|Enter|Постучите|Knock)", t), "4 16-articles"),
     ("main-worship-sixteen-items", "main-worship-preliminary", lambda t: re.search(r"В алтарной|алтарную|In the Deity room|enter the Deity", t) and not t.startswith(("Перед входом", "Outside")), "5 main worship"),
 ]
 res = []
@@ -47,6 +48,8 @@ for fn in ("book.json", "book.ru.json", "book.ru-iast.json"):
         if len(c) == 1:
             miss = [p.pattern for p in pats if not p.search(c[0])]
             check(fn, f"{label}: trīs izvēles (zvaniņš/klauvēt/plaukstas)", not miss, (miss, c[0][:120]))
+            pos = [m.start() if m else -1 for m in (pats[i].search(c[0]) for i in (1, 2, 0))]
+            check(fn, f"{label}: secība klauvēt → plaukstas → zvaniņš (msg 10281)", -1 not in pos and pos == sorted(pos), (pos, c[0][:120]))
     # nemainīgie
     ac = subs[("daily-duties-brahma-muhurta", "sadhararana-acamana")]
     check(fn, "ačamana vispārīgais noteikums nemainīts", any(t.startswith(("Перед тем как войти в комнату Божеств", "Always perform ācamana before entering the Deity room")) for t in ac), ac[-1][:80] if ac else "")
