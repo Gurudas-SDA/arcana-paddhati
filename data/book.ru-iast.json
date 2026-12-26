@@ -4477,25 +4477,171 @@
         },
         {
           "type": "text",
-          "content": "Порядок подношения пищи (⟦бхоги⟧) в течение всего дня остается неизменным."
+          "content": "⟦Бхога⟧ предлагается с мыслью, что ⟦Шрила Гурудев⟧ сам предлагает её ⟦Шриману Махапрабху⟧ и ⟦Шри Шри Радхе-Кришне⟧, — пуджари лишь ассистирует ему."
         },
         {
           "type": "text",
-          "content": "Преданный должен считать себя падшим и недостойным, не обладающим необходимой квалификацией, чтобы предлагать ⟦бхогу⟧ Господу. Ему следует молиться ⟦Гурудеву⟧, зная, что тот является достойным слугой. Следует предложить ⟦Гурудеву асану⟧ и обратиться к нему: «Пожалуйста, предложите эту ⟦бхогу⟧ Божествам, которым Вы поклоняетесь». (Мы просим ⟦гуру⟧ предложить пищу ⟦Радхе⟧ и ⟦Кришне⟧, но не предлагаем ее ему, чтобы он ее съел)."
+          "content": "⟦Гаура-мула-мантра⟧ произносится всегда вместе с ⟦мула-мантрой⟧ ⟦Шри Шри Радхи-Кришны⟧, даже если Господа Чайтаньи на алтаре нет."
         },
         {
           "type": "text",
-          "content": "Хотя пищу предлагает ⟦гуру⟧, ученик, произнося ⟦мантры⟧, медитирует на то, как гуру помогает ему. ⟦Гаура-мула-мантру⟧ всегда произносят вместе с ⟦мула-мантрой Шри Шри Радха-Кришны⟧, даже если ⟦виграха⟧ Господа ⟦Чайтаньи⟧ отсутствует."
+          "content": "Если какого-либо предмета нет, медитируйте на него и, произнося его ⟦мантру⟧, предложите вместо него воду из ⟦панча-патры⟧, трижды слив её в ⟦висарджана-патру⟧."
+        },
+        {
+          "type": "subtitle",
+          "content": "Что значат слова в этой главе:"
+        },
+        {
+          "type": "table",
+          "header": [
+            "Слово",
+            "Значение"
+          ],
+          "rows": [
+            {
+              "cells": [
+                "Упачара",
+                "Предмет, который предлагают Господу: асана, вода, цветы, благовония, лампа и другие"
+              ]
+            },
+            {
+              "cells": [
+                "Падья",
+                "Вода из панча-патры для омовения стоп"
+              ]
+            },
+            {
+              "cells": [
+                "Ачаман",
+                "Вода из панча-патры для омовения рук и уст; перед комнатой Божеств — очищение самого пуджари"
+              ]
+            },
+            {
+              "cells": [
+                "Панча-патра",
+                "Сосуд с чистой водой. Их три — смотрите ниже"
+              ]
+            },
+            {
+              "cells": [
+                "Висарджана-патра",
+                "Сосуд, куда сливают предложенную воду"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "subtitle",
+          "content": "Первая панча-патра — личная."
         },
         {
           "type": "text",
-          "content": "Мы должны предлагать ⟦бхогу⟧ с чувством, что ⟦Шри Гурудев⟧ сам предлагает ее ⟦Шриману Махапрабху⟧ и ⟦Шри Шри Радха-Кришне⟧."
+          "content": "Предназначена для личного ачамана пуджари и очищения рук. Находится вне пространства алтаря."
+        },
+        {
+          "type": "subtitle",
+          "content": "Вторая панча-патра — для очистительных действий."
+        },
+        {
+          "type": "text",
+          "content": "Используется для очищения колокольчика и рук, а также для окропления места поклонения и предметов служения. Находится на алтаре."
+        },
+        {
+          "type": "subtitle",
+          "content": "Третья панча-патра — для подношений."
+        },
+        {
+          "type": "text",
+          "content": "Предназначена для предложения Господу и ⟦Гурудеву⟧ воды для омовения стоп (⟦pādya⟧), омовения рта (⟦ācamanīya⟧), а также для совершения других упачар, предусматривающих использование воды. Находится на алтаре."
         }
       ],
       "subsections": [
         {
-          "id": "bhoga-procedure",
-          "title": "Порядок подношения бхоги",
+          "id": "preparation",
+          "title": "Подготовка",
+          "content": [
+            {
+              "type": "instruction",
+              "content": "Перед комнатой Божеств совершите ачаман, произнося:"
+            },
+            {
+              "type": "verse",
+              "sanskrit": "oṁ keśavāya namaḥ",
+              "wbw": "oṁ — священный слог ом; keśavāya — Кешаве; namaḥ — поклоны."
+            },
+            {
+              "type": "verse",
+              "sanskrit": "oṁ nārāyaṇāya namaḥ",
+              "wbw": "oṁ — священный слог ом; nārāyaṇāya — Нараяне; namaḥ — поклоны."
+            },
+            {
+              "type": "verse",
+              "sanskrit": "oṁ mādhavāya namaḥ",
+              "wbw": "oṁ — священный слог ом; mādhavāya — Мадхаве; namaḥ — поклоны."
+            },
+            {
+              "type": "instruction",
+              "content": "Затем произнесите ⟦мантру⟧ для очищения."
+            },
+            {
+              "type": "verse",
+              "sanskrit": "oṁ apavitraḥ pavitro vā\nsarvāvasthāṁ gato 'pi vā\nyaḥ smaret puṇḍarīkākṣaṁ\nsa bāhyābhyantara-śuciḥ\nśrī viṣṇu śrī viṣṇu śrī viṣṇu",
+              "wbw": "oṁ — священный слог ом; apavitraḥ — оскверненный; pavitro — чистый; vā — или; sarvāvasthāṁ — в любом состоянии; gato — находящийся; 'pi — даже; vā — или; yaḥ — тот, кто; smaret — помнит; puṇḍarīkākṣaṁ — Пундарикакша, лотосоокий Господь; sa — он; bāhya — внешне; abhyantara — внутренне; śuciḥ — чистый; śrī — Шри; viṣṇu — Вишну; śrī — Шри; viṣṇu — Вишну; śrī — Шри; viṣṇu — Вишну."
+            },
+            {
+              "type": "instruction",
+              "content": "Подготовьте тарелки с ⟦бхогой⟧."
+            },
+            {
+              "type": "instruction",
+              "content": "Постучите, или хлопните в ладоши, или позвоните в колокольчик и, прославляя Господа Его именем, войдите в комнату Божеств."
+            },
+            {
+              "type": "instruction",
+              "content": "Закройте занавес алтаря."
+            },
+            {
+              "type": "instruction",
+              "content": "Очистите водой из ⟦панча-патры⟧ руки, затем колокольчик."
+            },
+            {
+              "type": "instruction",
+              "content": "Очистите столик водой из ⟦панча-патры⟧."
+            }
+          ]
+        },
+        {
+          "id": "bhoga-on-altar",
+          "title": "Бхога на алтаре",
+          "content": [
+            {
+              "type": "instruction",
+              "content": "Поставьте ⟦бхогу⟧."
+            },
+            {
+              "type": "instruction",
+              "content": "Положите листик туласи на каждое блюдо, если он ещё не положен."
+            }
+          ]
+        },
+        {
+          "id": "flowers-purification",
+          "title": "Очищение цветов",
+          "content": [
+            {
+              "type": "instruction",
+              "content": "Очистите цветы, произнеся ⟦мантру⟧:"
+            },
+            {
+              "type": "verse",
+              "sanskrit": "oṁ puṣpe puṣpe mahā-puṣpe\nsupuṣpe puṣpa-sambhave\npuṣpa-cayāvakīrṇe ca\nhuṁ phaṭ svāhā",
+              "wbw": "oṁ — священный слог ом; puṣpe — о цветы; puṣpe — о цветы; mahā-puṣpe — о великие цветы; supuṣpe — о благоприятные цветы; puṣpa-sambhave — появившиеся как цветы; puṣpa-caya — множество цветов; avakīrṇe — покрытые; ca — и; huṁ — защитная биджа-мантра хум; phaṭ — защитное возглашение пхат; svāhā — возглас подношения «сваха»."
+            }
+          ]
+        },
+        {
+          "id": "guru-ceremony",
+          "title": "Церемония для Гурудева",
           "content": [
             {
               "type": "mood",
@@ -4510,22 +4656,78 @@
                 "transcript_url": "",
                 "note": "запись Саткирти прабху; транскрипт в архиве проекта",
                 "lang": "ru"
+              }
+            },
+            {
+              "type": "text",
+              "content": "Все действия здесь и в разделе «Подношение Божествам» совершайте, звоня в колокольчик. Цветы, воду и другие предметы можно предлагать внешне или мысленно."
+            },
+            {
+              "type": "instruction",
+              "content": "Предложите ⟦пушпанджали⟧ к лотосным стопам ⟦Гурудева⟧:"
+            },
+            {
+              "type": "verse",
+              "sanskrit": "eṣa puṣpāñjaliḥ aiṁ gurave namaḥ",
+              "wbw": "eṣa — это; puṣpāñjaliḥ — пригоршня цветов; aiṁ — биджа-мантра; gurave — гуру; namaḥ — поклоны."
+            },
+            {
+              "type": "instruction",
+              "content": "Поставьте перед ⟦Гурудевом⟧ небольшую ⟦асану⟧ (если её нет — предложите мысленно). Если есть цветы, можно положить цветок на ⟦асану⟧."
+            },
+            {
+              "type": "verse",
+              "sanskrit": "idaṁ āsanaṁ aiṁ gurave namaḥ",
+              "wbw": "idaṁ — это; āsanaṁ — сиденье; aiṁ — биджа-мантра; gurave — гуру; namaḥ — поклоны."
+            },
+            {
+              "type": "instruction",
+              "content": "Пригласите ⟦Гурудева⟧: «Приди, садись, добро пожаловать»."
+            },
+            {
+              "type": "verse",
+              "sanskrit": "āvāhayāmi sthāpayāmi prabho kṛpayā svāgataṁ kuru",
+              "wbw": "āvāhayāmi — приглашаю; sthāpayāmi — усаживаю; prabho — о Господь; kṛpayā — по милости, пожалуйста; svāgataṁ — добро пожаловать; kuru — окажите, предложите."
+            },
+            {
+              "type": "instruction",
+              "content": "Омойте стопы ⟦Гурудева⟧: трижды слейте воду из ⟦панча-патры⟧ в ⟦висарджана-патру⟧."
+            },
+            {
+              "type": "verse",
+              "sanskrit": "etat pādyaṁ aiṁ gurave namaḥ",
+              "wbw": "etat — это; pādyaṁ — вода для омовения стоп; aiṁ — биджа-мантра; gurave — Гуру; namaḥ — поклоны."
+            },
+            {
+              "type": "instruction",
+              "content": "Так же трижды омойте руки и уста ⟦Гурудева⟧, предложив ачаман — воду из ⟦панча-патры⟧:"
+            },
+            {
+              "type": "verse",
+              "sanskrit": "idaṁ ācamanīyaṁ aiṁ gurave namaḥ",
+              "wbw": "idaṁ — это; ācamanīyaṁ — ачамания, вода для полоскания рта; aiṁ — биджа-мантра; gurave — гуру; namaḥ — поклоны."
+            }
+          ]
+        },
+        {
+          "id": "bhoga-procedure",
+          "title": "Подношение Божествам",
+          "content": [
+            {
+              "type": "mood",
+              "quote": "And now this begins here. You should remove the flute of Kṛṣṇa and do the same thing.\n\nSo first: eṣa puṣpāñjaliḥ klīṁ gaurāya svāhā śrīṁ klīṁ rādhā-kṛṣṇābhyāṁ namaḥ. You offer the flower. Then you offer the āsana: idam āsanaṁ klīṁ gaurāya svāhā śrīṁ klīṁ rādhā-kṛṣṇābhyāṁ namaḥ. Then you invite them to come and take their seat: āvāhayāmi sthāpayāmi prabhu kṛpayā svāgataṁ kuru. Then ringing the bell and taking the ācamana, you wash their feet: etat pādyaṁ klīṁ gaurāya svāhā śrīṁ klīṁ rādhā-kṛṣṇābhyāṁ namaḥ. And you offer water three times to the feet of Rādhā and Kṛṣṇa. Then you wash their hands and mouth: idam ācamanīyaṁ klīṁ gaurāya svāhā śrīṁ klīṁ rādhā-kṛṣṇābhyāṁ namaḥ. And three times you drop the water in the visarjana-pātra.",
+              "translation": "И теперь начинается вот это. Итак, вам следует вынуть флейту Кришны и сделать то же самое.\n\nИтак, сначала: eṣa puṣpāñjaliḥ klīṁ gaurāya svāhā śrīṁ klīṁ rādhā-kṛṣṇābhyāṁ namaḥ. Вы предлагаете цветок. Затем вы предлагаете асану: idam āsanaṁ klīṁ gaurāya svāhā śrīṁ klīṁ rādhā-kṛṣṇābhyāṁ namaḥ. Затем приглашаете Их прийти и занять Свое место: āvāhayāmi sthāpayāmi prabhu kṛpayā svāgataṁ kuru. Затем, звоня в колокольчик и взяв воду для ачамана, вы омываете Их стопы: etat pādyaṁ klīṁ gaurāya svāhā śrīṁ klīṁ rādhā-kṛṣṇābhyāṁ namaḥ. И трижды предлагаете воду к стопам Радхи и Кришны. Затем вы омываете Их руки и уста: idam ācamanīyaṁ klīṁ gaurāya svāhā śrīṁ klīṁ rādhā-kṛṣṇābhyāṁ namaḥ. И трижды капаете воду в висарджана-патру.",
+              "translation_note": "machine",
+              "source": {
+                "title": "Даршан Шри Прем Прайоджана Прабху о подношении бхоги, Вриндаван",
+                "date": "2025-11-25",
+                "nr": "",
+                "timecode": "02:16",
+                "transcript_url": "",
+                "note": "запись Саткирти прабху; транскрипт в архиве проекта",
+                "lang": "ru"
               },
               "more": [
-                {
-                  "quote": "And now this begins here. You should remove the flute of Kṛṣṇa and do the same thing.\n\nSo first: eṣa puṣpāñjaliḥ klīṁ gaurāya svāhā śrīṁ klīṁ rādhā-kṛṣṇābhyāṁ namaḥ. You offer the flower. Then you offer the āsana: idam āsanaṁ klīṁ gaurāya svāhā śrīṁ klīṁ rādhā-kṛṣṇābhyāṁ namaḥ. Then you invite them to come and take their seat: āvāhayāmi sthāpayāmi prabhu kṛpayā svāgataṁ kuru. Then ringing the bell and taking the ācamana, you wash their feet: etat pādyaṁ klīṁ gaurāya svāhā śrīṁ klīṁ rādhā-kṛṣṇābhyāṁ namaḥ. And you offer water three times to the feet of Rādhā and Kṛṣṇa. Then you wash their hands and mouth: idam ācamanīyaṁ klīṁ gaurāya svāhā śrīṁ klīṁ rādhā-kṛṣṇābhyāṁ namaḥ. And three times you drop the water in the visarjana-pātra.",
-                  "translation": "И теперь начинается вот это. Итак, вам следует вынуть флейту Кришны и сделать то же самое.\n\nИтак, сначала: eṣa puṣpāñjaliḥ klīṁ gaurāya svāhā śrīṁ klīṁ rādhā-kṛṣṇābhyāṁ namaḥ. Вы предлагаете цветок. Затем вы предлагаете асану: idam āsanaṁ klīṁ gaurāya svāhā śrīṁ klīṁ rādhā-kṛṣṇābhyāṁ namaḥ. Затем приглашаете Их прийти и занять Свое место: āvāhayāmi sthāpayāmi prabhu kṛpayā svāgataṁ kuru. Затем, звоня в колокольчик и взяв воду для ачамана, вы омываете Их стопы: etat pādyaṁ klīṁ gaurāya svāhā śrīṁ klīṁ rādhā-kṛṣṇābhyāṁ namaḥ. И трижды предлагаете воду к стопам Радхи и Кришны. Затем вы омываете Их руки и уста: idam ācamanīyaṁ klīṁ gaurāya svāhā śrīṁ klīṁ rādhā-kṛṣṇābhyāṁ namaḥ. И трижды капаете воду в висарджана-патру.",
-                  "translation_note": "machine",
-                  "source": {
-                    "title": "Даршан Шри Прем Прайоджана Прабху о подношении бхоги, Вриндаван",
-                    "date": "2025-11-25",
-                    "nr": "",
-                    "timecode": "02:16",
-                    "transcript_url": "",
-                    "note": "запись Саткирти прабху; транскрипт в архиве проекта",
-                    "lang": "ru"
-                  }
-                },
                 {
                   "quote": "Then you take a small conch which is on the tripod, the three legs. Don't drown everything in water. It's just some tiny drops, that if during the time of making the preparations, there were some faults, there was some impurity, anything like this, it has to be removed before offering to Rādhā-Kṛṣṇa. So then you sprinkle the water, and as you're sprinkling, you say very softly: idam naivedyaṁ sa-tulasī-pānīyājalaṁ klīṁ gaurāya svāhā śrīṁ klīṁ rādhā-kṛṣṇābhyāṁ namaḥ. \"I am offering this naivedya, bhoga, along with tulasī leaves and some water.\" Like this. And then you put your hand over the top of the offering and your other hand covering that. You can also cover with your cloth, don't dip it in the dāl. So, you cover your hand like this and you remember Gopāla-mantra eight times. Eight times.",
                   "translation": "Затем вы берете небольшую раковину, которая находится на треножнике с тремя ножками.\n\nНе нужно заливать все водой. Всего несколько маленьких капель: если во время приготовления были допущены какие-то ошибки, возникла какая-то нечистота или что-то подобное, все это должно быть устранено перед подношением Радха-Кришне. Итак, вы окропляете водой и, окропляя, очень тихо произносите: idam naivedyaṁ sa-tulasī-pānīyājalaṁ klīṁ gaurāya svāhā śrīṁ klīṁ rādhā-kṛṣṇābhyāṁ namaḥ. «Я предлагаю эту найведью, бхогу вместе с листьями туласи и небольшим количеством воды». Вот так. Затем вы держите одну руку над подношением, а другой рукой накрываете ее. Можно также накрыть руку тканью, только не окунайте ткань в дал. Итак, вы вот так накрываете руку и вспоминаете Гопала-мантру восемь раз. Восемь раз.",
@@ -4555,20 +4757,6 @@
                   }
                 },
                 {
-                  "quote": "Now this plate with the mahā-prasāda of Rādhā and Kṛṣṇa, before you can give to anyone, you have to distribute to the prominent personalities. So then with the pañca-pātra, you take and you hold at the mouth of Gurudeva, picture of guru is on the altar: idam mahā-prasādam aiṁ gurave namaḥ, and drop it. And then again you hold, and you meditate that you're giving to your guru-paramparā. Who are the guru-paramparā? They're all the sakhīs. Idam mahā-prasādam oṁ sarva-sakhībhyo namaḥ.\n\nThe plate you can take, put the preparations back into the pots, mix with what was not on the altar, everything becomes mahā-prasāda. Wash Kṛṣṇa's plate, put it away, and then you can distribute to all the Vaiṣṇavas.",
-                  "translation": "Итак, эту тарелку с махапрасадом Радхи и Кришны, прежде чем отдавать кому-либо, необходимо сначала распределить между главными личностями. Затем вы берете панча-патру и подносите ее к устам Гурудева — изображение гуру находится на алтаре: idam mahā-prasādam aiṁ gurave namaḥ — и капаете. Затем снова подносите ее и медитируете, что даете махапрасад своей гуру-парампаре. Кто входит в гуру-парампару? Все они сакхи. Idam mahā-prasādam oṁ sarva-sakhībhyo namaḥ.\n\nС тарелки вы можете переложить приготовленные блюда обратно в кастрюли и смешать их с тем, что не находилось на алтаре, — все становится махапрасадом. Вымойте тарелку Кришны, уберите ее, а затем можете раздать все вайшнавам.",
-                  "translation_note": "machine",
-                  "source": {
-                    "title": "Даршан Шри Прем Прайоджана Прабху о подношении бхоги, Вриндаван",
-                    "date": "2025-11-25",
-                    "nr": "",
-                    "timecode": "08:08",
-                    "transcript_url": "",
-                    "note": "запись Саткирти прабху; транскрипт в архиве проекта",
-                    "lang": "ru"
-                  }
-                },
-                {
                   "quote": "He is offering his bhoga to Śrī Kṛṣṇa every day. Or first offering flowers at the feet of Gurudeva, and inviting Gurudeva, \"Please, take your seat,\" and washing the lotus feet of Gurudeva, and then praying for permission to offer that bhoga to Rādhā and Kṛṣṇa, offering flowers at Their lotus feet, offering Them an āsana to sit, and requesting His deities, \"Please come and be seated,\" washing the lotus feet of Rādhā-Kṛṣṇa, washing Their hands and mouth, offering the bhoga with tulasī leaves. He is doing this every day. In his heart he is relishing joy, realizing how Gurudeva in the form of a very dear priya-sakhī of Rādhikā, or maidservant of Rādhikā, Gurudeva is there and under the guidance of that maidservant of Rādhikā, they are actually serving Rādhā-Kṛṣṇa, and Rādhā-Kṛṣṇa are enjoying their offerings.",
                   "translation": "Каждый день он предлагает свою бхогу Шри Кришне. Либо сначала он подносит цветы к стопам Гурудева и приглашает Гурудева: «Пожалуйста, займите Свое место», — омывает лотосные стопы Гурудева, а затем просит разрешения предложить эту бхогу Радхе и Кришне. Он подносит цветы к Их лотосным стопам, предлагает Им асану и обращается к своим Божествам: «Пожалуйста, придите и займите Свои места», — омывает лотосные стопы Радха-Кришны, омывает Их руки и уста и предлагает бхогу с листьями туласи. Он делает это каждый день. В своем сердце он испытывает радость, осознавая, что Гурудев пребывает там в образе очень дорогой прия-сакхи Радхики, или служанки Радхики, и под руководством Гурудева, этой служанки Радхики, они в действительности служат Радха-Кришне, а Радха-Кришна наслаждаются их подношениями.",
                   "source": {
@@ -4584,84 +4772,77 @@
             },
             {
               "type": "instruction",
-              "content": "Сначала очиститесь, совершив ачаман и произнеся следующие ⟦мантры⟧:"
-            },
-            {
-              "type": "verse",
-              "sanskrit": "oṁ keśavāya namaḥ",
-              "wbw": "oṁ — священный слог ом; keśavāya — Кешаве; namaḥ — поклоны."
-            },
-            {
-              "type": "verse",
-              "sanskrit": "oṁ nārāyaṇāya namaḥ",
-              "wbw": "oṁ — священный слог ом; nārāyaṇāya — Нараяне; namaḥ — поклоны."
-            },
-            {
-              "type": "verse",
-              "sanskrit": "oṁ mādhavāya namaḥ",
-              "wbw": "oṁ — священный слог ом; mādhavāya — Мадхаве; namaḥ — поклоны."
+              "content": "Снимите флейту у Кришны."
             },
             {
               "type": "instruction",
-              "content": "Подготовьте тарелки с ⟦бхогой⟧."
-            },
-            {
-              "type": "instruction",
-              "content": "Закройте занавес перед Божествами, протрите столики влажной тканью."
-            },
-            {
-              "type": "instruction",
-              "content": "Вымойте пол."
-            },
-            {
-              "type": "instruction",
-              "content": "Снимите корону и флейту, установите ⟦асаны⟧ и положите на них лепестки цветов."
-            },
-            {
-              "type": "instruction",
-              "content": "Внесите тарелки с подношением."
-            },
-            {
-              "type": "instruction",
-              "content": "Звоня в колокольчик и произнося следующие ⟦мантры⟧, пригласите Божества занять ⟦асаны⟧. Предложите ⟦пушпанджали⟧ (несколько лепестков цветов) лотосным стопам каждого Божества:"
+              "content": "Предложите ⟦пушпанджали⟧ лотосным стопам Божеств:"
             },
             {
               "type": "verse",
               "sanskrit": "eṣa puṣpāñjaliḥ klīṁ gaurāya svāhā\nśrīṁ klīṁ rādhā-kṛṣṇābhyāṁ namaḥ",
-              "translation": "",
               "wbw": "eṣa — это; puṣpāñjaliḥ — пригоршня цветов; klīṁ — биджа-мантра; gaurāya — Гауре; svāhā — возглас подношения «сваха»; śrīṁ — биджа-мантра; klīṁ — биджа-мантра; rādhā-kṛṣṇābhyāṁ — Радхе и Кришне; namaḥ — поклоны."
+            },
+            {
+              "type": "instruction",
+              "content": "Предложите ⟦асану⟧. Если есть цветы, можно положить цветок на ⟦асану⟧."
             },
             {
               "type": "verse",
               "sanskrit": "idaṁ āsanaṁ klīṁ gaurāya svāhā\nśrīṁ klīṁ rādhā-kṛṣṇābhyāṁ namaḥ",
-              "translation": "Предложите асану (место для сидения).",
               "wbw": "idaṁ — это; āsanaṁ — асана, место для сидения; klīṁ — биджа-мантра; gaurāya — Гауре; svāhā — возглас подношения «сваха»; śrīṁ — биджа-мантра; klīṁ — биджа-мантра; rādhā-kṛṣṇābhyāṁ — Радхе и Кришне; namaḥ — поклоны."
+            },
+            {
+              "type": "instruction",
+              "content": "Пригласите Их: «Придите, садитесь, добро пожаловать»."
+            },
+            {
+              "type": "verse",
+              "sanskrit": "āvāhayāmi sthāpayāmi prabho kṛpayā svāgataṁ kuru",
+              "wbw": "āvāhayāmi — приглашаю; sthāpayāmi — усаживаю; prabho — о Господь; kṛpayā — по милости, пожалуйста; svāgataṁ — добро пожаловать; kuru — окажите, предложите."
+            },
+            {
+              "type": "instruction",
+              "content": "Омойте Их стопы: трижды слейте воду из ⟦панча-патры⟧ в ⟦висарджана-патру⟧."
             },
             {
               "type": "verse",
               "sanskrit": "etat pādyaṁ klīṁ gaurāya svāhā\nśrīṁ klīṁ rādhā-kṛṣṇābhyāṁ namaḥ",
-              "translation": "Предложите падью (для омовения лотосных стоп).",
               "wbw": "etat — это; pādyaṁ — падья, вода для омовения лотосных стоп; klīṁ — биджа-мантра; gaurāya — Гауре; svāhā — возглас подношения «сваха»; śrīṁ — биджа-мантра; klīṁ — биджа-мантра; rādhā-kṛṣṇābhyāṁ — Радха-Кришне; namaḥ — поклоны."
+            },
+            {
+              "type": "instruction",
+              "content": "Так же трижды омойте Их руки и уста, предложив ачаман — воду из ⟦панча-патры⟧:"
             },
             {
               "type": "verse",
               "sanskrit": "idaṁ ācamanīyaṁ klīṁ gaurāya svāhā\nśrīṁ klīṁ rādhā-kṛṣṇābhyāṁ namaḥ",
-              "translation": "Предложите ачаман (воду для питья).",
               "wbw": "idaṁ — это; ācamanīyaṁ — вода для ачамана; klīṁ — биджа-мантра; gaurāya — Гауре; svāhā — возглас подношения «сваха»; śrīṁ — биджа-мантра; klīṁ — биджа-мантра; rādhā-kṛṣṇābhyāṁ — Радхе и Кришне; namaḥ — поклоны."
             },
             {
+              "type": "instruction",
+              "content": "Окропите подношение несколькими каплями воды из маленькой раковины (⟦шанкхи⟧) или из ⟦панча-патры⟧ для очищения: капли устраняют недостатки, допущенные при приготовлении. Окропляя, очень тихо произнесите:"
+            },
+            {
               "type": "verse",
-              "sanskrit": "idaṁ naivedyaṁ sa tulasī pānīya jalam klīṁ gaurāya svāhā\nśrīṁ klīṁ rādhā-kṛṣṇābhyāṁ namaḥ",
-              "translation": "Предложите найведью с туласи и водой.",
-              "wbw": "idaṁ — это; naivedyaṁ — найведья, подношение; sa — с; tulasī — туласи; pānīya — питьевая; jalam — вода; klīṁ — биджа-мантра; gaurāya — Гауре; svāhā — возглас подношения «сваха»; śrīṁ — биджа-мантра; klīṁ — биджа-мантра; rādhā-kṛṣṇābhyāṁ — Радхе и Кришне; namaḥ — поклоны."
+              "sanskrit": "idaṁ naivedyaṁ sa-tulasī-pānīya-jalaṁ klīṁ gaurāya svāhā\nśrīṁ klīṁ rādhā-kṛṣṇābhyāṁ namaḥ",
+              "wbw": "idaṁ — это; naivedyaṁ — найведья, подношение; sa — с; tulasī — туласи; pānīya — питьевая; jalaṁ — вода; klīṁ — биджа-мантра; gaurāya — Гауре; svāhā — возглас подношения «сваха»; śrīṁ — биджа-мантра; klīṁ — биджа-мантра; rādhā-kṛṣṇābhyāṁ — Радхе и Кришне; namaḥ — поклоны."
+            },
+            {
+              "type": "text",
+              "content": "«Я предлагаю эту пищу вместе с листьями туласи и водой»."
             },
             {
               "type": "instruction",
-              "content": "На каждое предлагаемое блюдо положите листок туласи. Держите правую руку над тарелкой с ⟦бхогой⟧, положив левую поверх правой, и восемь раз повторите ⟦гопала-мантру⟧."
+              "content": "Держите правую руку над подношением, закрыв её сверху левой ладонью (руки можно укрыть чадаром), и восемь раз повторите ⟦гопала-мантру⟧."
             },
             {
               "type": "instruction",
-              "content": "Выйдите из алтарной комнаты. Десять раз произнесите ⟦гаура-гаятри⟧ и десять раз — ⟦кама-гаятри⟧, а затем немного подождите, пока Господь совершит Свою трапезу."
+              "content": "Выйдите из комнаты Божеств, закройте за собой дверь, сядьте и повторите десять раз ⟦кама-гаятри⟧, затем десять раз ⟦гаура-гаятри⟧. Если время подношения совпало со временем повторения ваших ⟦мантр⟧, можно повторить все свои ⟦мантры⟧ (⟦дикша-гаятри⟧). Закончив читать ⟦мантры⟧, сделайте поклон."
+            },
+            {
+              "type": "instruction",
+              "content": "Примерно через 10 минут возвращайтесь."
             }
           ]
         },
@@ -4671,51 +4852,87 @@
           "content": [
             {
               "type": "instruction",
-              "content": "Спустя некоторое время пуджари стучит, или хлопает в ладоши, или звонит в колокольчик и входит в алтарную комнату. Произнося следующие ⟦мантры⟧, предложите Божествам прополоскать рот:"
+              "content": "Очистите руки водой из ⟦панча-патры⟧ для ачамана. Постучите, или хлопните в ладоши, или позвоните в колокольчик и, прославляя Господа Его именем, войдите в комнату Божеств."
+            },
+            {
+              "type": "instruction",
+              "content": "Трижды хлопните в ладоши над подношением, обозначая завершение предложения Господу."
+            },
+            {
+              "type": "instruction",
+              "content": "Омойте руки и уста ⟦Радхи-Кришны⟧: предложите ачаман — воду из ⟦панча-патры⟧, трижды слив её в ⟦висарджана-патру⟧."
             },
             {
               "type": "verse",
               "sanskrit": "idaṁ ācamanīyaṁ klīṁ gaurāya svāhā\nśrīṁ klīṁ rādhā-kṛṣṇābhyāṁ namaḥ",
-              "translation": "Предложите воду для полоскания рта.",
-              "wbw": "idaṁ — это; ācamanīyaṁ — вода для полоскания рта; klīṁ — биджа-мантра; gaurāya — Гауре; svāhā — возглас подношения «сваха»; śrīṁ — биджа-мантра; klīṁ — биджа-мантра; rādhā-kṛṣṇābhyāṁ — Радхе и Кришне; namaḥ — поклоны."
+              "wbw": "idaṁ — это; ācamanīyaṁ — вода для ачамана; klīṁ — биджа-мантра; gaurāya — Гауре; svāhā — возглас подношения «сваха»; śrīṁ — биджа-мантра; klīṁ — биджа-мантра; rādhā-kṛṣṇābhyāṁ — Радхе и Кришне; namaḥ — поклоны."
+            },
+            {
+              "type": "instruction",
+              "content": "Предложите ⟦тамбулу⟧. Если её нет — медитируйте на неё и предложите вместо неё воду из ⟦панча-патры⟧, трижды слив её в ⟦висарджана-патру⟧."
             },
             {
               "type": "verse",
               "sanskrit": "idaṁ tāmbūlaṁ klīṁ gaurāya svāhā\nśrīṁ klīṁ rādhā-kṛṣṇābhyāṁ namaḥ",
-              "translation": "Предложите тамбулу (бетель).",
               "wbw": "idaṁ — это; tāmbūlaṁ — тамбула, бетелевая смесь; klīṁ — биджа-мантра; gaurāya — Гауре; svāhā — возглас подношения «сваха»; śrīṁ — биджа-мантра; klīṁ — биджа-мантра; rādhā-kṛṣṇābhyāṁ — Радха-Кришне; namaḥ — поклоны."
+            },
+            {
+              "type": "instruction",
+              "content": "Попросите Божества вернуться на свою ⟦асану⟧, показывая жестом руки, и произнесите:"
             },
             {
               "type": "verse",
               "sanskrit": "idaṁ āsanaṁ klīṁ gaurāya svāhā\nśrīṁ klīṁ rādhā-kṛṣṇābhyāṁ namaḥ",
-              "translation": "Предложите асану (место для сидения).",
-              "wbw": "idaṁ — это; āsanaṁ — место для сидения; klīṁ — биджа-мантра; gaurāya — Гауре; svāhā — возглас подношения «сваха»; śrīṁ — биджа-мантра; klīṁ — биджа-мантра; rādhā-kṛṣṇābhyāṁ — Радха-Кришне; namaḥ — поклоны."
+              "wbw": "idaṁ — это; āsanaṁ — асана, место для сидения; klīṁ — биджа-мантра; gaurāya — Гауре; svāhā — возглас подношения «сваха»; śrīṁ — биджа-мантра; klīṁ — биджа-мантра; rādhā-kṛṣṇābhyāṁ — Радхе и Кришне; namaḥ — поклоны."
+            },
+            {
+              "type": "instruction",
+              "content": "Верните флейту Кришне, произнося:"
+            },
+            {
+              "type": "verse",
+              "sanskrit": "eṣa veṇuḥ klīṁ kṛṣṇāya namaḥ",
+              "wbw": "eṣa — это; veṇuḥ — флейта; klīṁ — биджа-мантра; kṛṣṇāya — Кришне; namaḥ — поклоны."
             }
           ]
         },
         {
           "id": "maha-prasad-distribution",
-          "title": "Предложите махапрасад Гурудеву и остальным.",
+          "title": "Предложите махапрасад Гурудеву и остальным",
           "content": [
             {
               "type": "mood",
-              "quote": "Why is Rūpa Gosvāmī saying, oh, this is essential teaching, six exchanges of love and affection with Vaiṣṇavas. Why? Because by serving, by giving something, by receiving something, by opening the heart in confidence, inquiring confidentially, by preparing the bhoga and offering to Rādhā and Krishna and giving mahā-prasādam, and also taking some remnant from the Vaiṣṇava. Then these are the various ways in which the Hlādinī-śakti is transferred to a jīva who is weak and has no power to overcome the anarthas, especially the final anartha, pratiṣṭhā.",
-              "translation": "Почему Рупа Госвами говорит: «О, это важнейшее учение, шесть видов обмена любовью и привязанностью с вайшнавами»? Почему? Потому что, служа, давая что-то, получая что-то, открывая сердце в доверии, спрашивая сокровенное, готовя бхогу и предлагая ее Радхе и Кришне и давая маха-прасадам, а также принимая остатки пищи от вайшнава. Это различные способы, которыми Хладини-шакти передается дживе, которая слаба и не имеет сил преодолеть анартхи, особенно последнюю анартху, пратиштху.",
+              "quote": "Now this plate with the mahā-prasāda of Rādhā and Kṛṣṇa, before you can give to anyone, you have to distribute to the prominent personalities. So then with the pañca-pātra, you take and you hold at the mouth of Gurudeva, picture of guru is on the altar: idam mahā-prasādam aiṁ gurave namaḥ, and drop it. And then again you hold, and you meditate that you're giving to your guru-paramparā. Who are the guru-paramparā? They're all the sakhīs. Idam mahā-prasādam oṁ sarva-sakhībhyo namaḥ.\n\nThe plate you can take, put the preparations back into the pots, mix with what was not on the altar, everything becomes mahā-prasāda. Wash Kṛṣṇa's plate, put it away, and then you can distribute to all the Vaiṣṇavas.",
+              "translation": "Итак, эту тарелку с махапрасадом Радхи и Кришны, прежде чем отдавать кому-либо, необходимо сначала распределить между главными личностями. Затем вы берете панча-патру и подносите ее к устам Гурудева — изображение гуру находится на алтаре: idam mahā-prasādam aiṁ gurave namaḥ — и капаете. Затем снова подносите ее и медитируете, что даете махапрасад своей гуру-парампаре. Кто входит в гуру-парампару? Все они сакхи. Idam mahā-prasādam oṁ sarva-sakhībhyo namaḥ.\n\nС тарелки вы можете переложить приготовленные блюда обратно в кастрюли и смешать их с тем, что не находилось на алтаре, — все становится махапрасадом. Вымойте тарелку Кришны, уберите ее, а затем можете раздать все вайшнавам.",
+              "translation_note": "machine",
               "source": {
-                "title": "2026.03.14_Manaḥ-śikṣā part 20",
-                "date": "2026-03-14",
-                "nr": "9854",
-                "timecode": "00:09:30",
-                "transcript_url": "https://drive.google.com/file/d/1j-sypE0w7UgrOGFYzpl-czE5OibteW0U/view",
-                "audio_url": "https://drive.google.com/file/d/1cE3go00emSXkni6nKX41toRslMaBgCRg/view"
-              },
-              "verse": {
-                "sanskrit": "dadāti pratigṛhṇāti\nguhyam ākhyāti pṛcchati\nbhuṅkte bhojayate caiva\nṣaḍ-vidhaṁ prīti-lakṣaṇam",
-                "translation": "Подносить дары и принимать дары, поверять свои мысли и спрашивать о сокровенном, принимать прасад и угощать прасадом — таковы шесть проявлений любви, которую преданные испытывают друг к другу.",
-                "ref": "Шри Упадешамрита, 4",
-                "place": "before"
+                "title": "Даршан Шри Прем Прайоджана Прабху о подношении бхоги, Вриндаван",
+                "date": "2025-11-25",
+                "nr": "",
+                "timecode": "08:08",
+                "transcript_url": "",
+                "note": "запись Саткирти прабху; транскрипт в архиве проекта",
+                "lang": "ru"
               },
               "more": [
+                {
+                  "quote": "Why is Rūpa Gosvāmī saying, oh, this is essential teaching, six exchanges of love and affection with Vaiṣṇavas. Why? Because by serving, by giving something, by receiving something, by opening the heart in confidence, inquiring confidentially, by preparing the bhoga and offering to Rādhā and Krishna and giving mahā-prasādam, and also taking some remnant from the Vaiṣṇava. Then these are the various ways in which the Hlādinī-śakti is transferred to a jīva who is weak and has no power to overcome the anarthas, especially the final anartha, pratiṣṭhā.",
+                  "translation": "Почему Рупа Госвами говорит: «О, это важнейшее учение, шесть видов обмена любовью и привязанностью с вайшнавами»? Почему? Потому что, служа, давая что-то, получая что-то, открывая сердце в доверии, спрашивая сокровенное, готовя бхогу и предлагая ее Радхе и Кришне и давая маха-прасадам, а также принимая остатки пищи от вайшнава. Это различные способы, которыми Хладини-шакти передается дживе, которая слаба и не имеет сил преодолеть анартхи, особенно последнюю анартху, пратиштху.",
+                  "source": {
+                    "title": "2026.03.14_Manaḥ-śikṣā part 20",
+                    "date": "2026-03-14",
+                    "nr": "9854",
+                    "timecode": "00:09:30",
+                    "transcript_url": "https://drive.google.com/file/d/1j-sypE0w7UgrOGFYzpl-czE5OibteW0U/view",
+                    "audio_url": "https://drive.google.com/file/d/1cE3go00emSXkni6nKX41toRslMaBgCRg/view"
+                  },
+                  "verse": {
+                    "sanskrit": "dadāti pratigṛhṇāti\nguhyam ākhyāti pṛcchati\nbhuṅkte bhojayate caiva\nṣaḍ-vidhaṁ prīti-lakṣaṇam",
+                    "translation": "Подносить дары и принимать дары, поверять свои мысли и спрашивать о сокровенном, принимать прасад и угощать прасадом — таковы шесть проявлений любви, которую преданные испытывают друг к другу.",
+                    "ref": "Шри Упадешамрита, 4",
+                    "place": "before"
+                  }
+                },
                 {
                   "quote": "So for pure devotees tasting mahā-prasāda is very ecstatic. Because, when Rādhikā is cooking, then all Her ecstatic love goes into those preparations. And when Kṛṣṇa tastes that, then what Rādhikā was feeling appears in His heart. And then He has new love for Rādhikā. Then when Kṛṣṇa's remnants are taken back to Rādhikā, and Rādhikā tastes the remnant of Kṛṣṇa, then She has a sphūrti, She has a realization of what Kṛṣṇa was realizing when He was realizing what Rādhikā was realizing when She was cooking. So in this way, through mahā-prasādam, there is very beautiful meeting of the hearts of Rādhā and Kṛṣṇa. And then, when the mañjarīs take the remnant of Rādhikā, then they realize what Rādhikā was realizing, when She was realizing what Kṛṣṇa was realizing, when He was realizing what She was realizing. So in this mood we take prasādam. Then you are really, actually honoring prasādam and not just eating like feeding time at the farm.",
                   "translation": "Итак, чистые преданные испытывают огромный экстаз, вкушая маха-прасад. Ведь когда Радхика готовит, вся Её экстатическая любовь входит в эти блюда. А когда Кришна вкушает их, в Его сердце проявляется то, что чувствовала Радхика. И тогда в Нём пробуждается новая любовь к Радхике. Затем остатки пищи Кришны относят обратно Радхике, и когда Радхика вкушает остатки пищи Кришны, Её озаряет спхурти, к Ней приходит осознание того, что осознавал Кришна, когда Он осознавал то, что чувствовала Радхика во время приготовления пищи. Таким образом, посредством маха-прасада происходит прекрасная встреча сердец Радхи и Кришны. А затем, когда манджари вкушают остатки пищи Радхики, они осознают то, что осознавала Радхика, когда Она осознавала то, что осознавал Кришна, когда Он осознавал то, что Она осознавала. В таком настроении мы принимаем прасад. Тогда вы действительно по-настоящему почитаете прасад, а не просто едите, словно наступило время кормления на ферме.",
@@ -4731,40 +4948,61 @@
               ]
             },
             {
-              "type": "verse",
-              "sanskrit": "idaṁ mahā-prasādaṁ aiṁ gurave namaḥ\nidaṁ mahā-prasādaṁ oṁ sarva sakhībhyo namaḥ\nidaṁ mahā-prasādaṁ oṁ vṛndāyai namaḥ\nidaṁ mahā-prasādaṁ oṁ paurṇamāsyai namaḥ\nidaṁ mahā-prasādaṁ oṁ sarva vaiṣṇavebhyo namaḥ\nidaṁ mahā-prasādaṁ oṁ sarva vaiṣṇavībhyo namaḥ\nidaṁ mahā-prasādaṁ oṁ sarva vrajavāsībhyo namaḥ",
-              "translation": "",
-              "wbw": "idaṁ — это; mahā-prasādaṁ — маха-прасад; aiṁ — биджа-мантра; gurave — гуру; namaḥ — поклоны; idaṁ — это; mahā-prasādaṁ — маха-прасад; oṁ — священный слог ом; sarva — всем; sakhībhyo — сакхи; namaḥ — поклоны; idaṁ — это; mahā-prasādaṁ — маха-прасад; oṁ — священный слог ом; vṛndāyai — Вринде; namaḥ — поклоны; idaṁ — это; mahā-prasādaṁ — маха-прасад; oṁ — священный слог ом; paurṇamāsyai — Паурнамаси; namaḥ — поклоны; idaṁ — это; mahā-prasādaṁ — маха-прасад; oṁ — священный слог ом; sarva — всем; vaiṣṇavebhyo — вайшнавам; namaḥ — поклоны; idaṁ — это; mahā-prasādaṁ — маха-прасад; oṁ — священный слог ом; sarva — всем; vaiṣṇavībhyo — вайшнави; namaḥ — поклоны; idaṁ — это; mahā-prasādaṁ — маха-прасад; oṁ — священный слог ом; sarva — всем; vrajavāsībhyo — враджаваси; namaḥ — поклоны."
+              "type": "instruction",
+              "content": "Прежде чем раздавать ⟦махапрасад⟧, предложите его старшим. Произнесите соответствующую ⟦мантру⟧ один раз. Затем трижды зачерпните ложечкой воду из ⟦панча-патры⟧ и каждый раз вылейте её в ⟦висарджана-патру⟧, совершая таким образом подношение ⟦махапрасада⟧. Повторите эту процедуру для каждой из почитаемых личностей, произнося соответствующую ⟦мантру⟧."
             },
             {
-              "type": "text",
-              "content": "Затем, в завершение, после подношения, мы медитируем на то, как ваш духовный учитель, когда это уместно, принимает остатки трапезы и в ⟦Кришна-лиле⟧, и в ⟦Гаура-лиле⟧ после того, как все спутники приняли пищу."
+              "type": "verse",
+              "sanskrit": "idaṁ mahā-prasādaṁ aiṁ gurave namaḥ\nidaṁ mahā-prasādaṁ oṁ sarva-sakhībhyo namaḥ\nidaṁ mahā-prasādaṁ oṁ vṛndāyai namaḥ\nidaṁ mahā-prasādaṁ oṁ paurṇamāsyai namaḥ\nidaṁ mahā-prasādaṁ oṁ sarva-vaiṣṇavebhyo namaḥ\nidaṁ mahā-prasādaṁ oṁ sarva-vaiṣṇavībhyo namaḥ\nidaṁ mahā-prasādaṁ oṁ sarva-vrajavāsībhyo namaḥ",
+              "wbw": "idaṁ — это; mahā-prasādaṁ — маха-прасад; aiṁ — биджа-мантра; gurave — гуру; namaḥ — поклоны; idaṁ — это; mahā-prasādaṁ — маха-прасад; oṁ — священный слог ом; sarva-sakhībhyo — всем сакхи; namaḥ — поклоны; idaṁ — это; mahā-prasādaṁ — маха-прасад; oṁ — священный слог ом; vṛndāyai — Вринде; namaḥ — поклоны; idaṁ — это; mahā-prasādaṁ — маха-прасад; oṁ — священный слог ом; paurṇamāsyai — Паурнамаси; namaḥ — поклоны; idaṁ — это; mahā-prasādaṁ — маха-прасад; oṁ — священный слог ом; sarva-vaiṣṇavebhyo — всем вайшнавам; namaḥ — поклоны; idaṁ — это; mahā-prasādaṁ — маха-прасад; oṁ — священный слог ом; sarva-vaiṣṇavībhyo — всем вайшнави; namaḥ — поклоны; idaṁ — это; mahā-prasādaṁ — маха-прасад; oṁ — священный слог ом; sarva-vrajavāsībhyo — всем враджаваси; namaḥ — поклоны."
+            },
+            {
+              "type": "instruction",
+              "content": "Затем трижды предложите ⟦Гурудеву⟧ ачаман — воду из ⟦панча-патры⟧, чтобы он омыл руки и уста после почитания ⟦махапрасада⟧."
+            },
+            {
+              "type": "verse",
+              "sanskrit": "idaṁ ācamanīyaṁ aiṁ gurave namaḥ",
+              "wbw": "idaṁ — это; ācamanīyaṁ — ачамания, вода для полоскания рта; aiṁ — биджа-мантра; gurave — гуру; namaḥ — поклоны."
+            },
+            {
+              "type": "instruction",
+              "content": "Попросите ⟦Гурудева⟧ вернуться на свою ⟦асану⟧, показывая жестом руки, и произнесите:"
+            },
+            {
+              "type": "verse",
+              "sanskrit": "idaṁ āsanaṁ aiṁ gurave namaḥ",
+              "wbw": "idaṁ — это; āsanaṁ — сиденье; aiṁ — биджа-мантра; gurave — гуру; namaḥ — поклоны."
+            },
+            {
+              "type": "instruction",
+              "content": "Уберите ⟦асаны⟧ Божеств и ⟦асану⟧ ⟦Гурудева⟧."
             }
           ]
         },
         {
           "id": "concluding-duties",
-          "title": "Заключительные обязанности",
+          "title": "Завершение",
           "content": [
             {
               "type": "instruction",
-              "content": "После подношения пищи, воспевая святое имя Господа в настроении слуги, вымойте водой алтарную комнату. Затем очистите принадлежности, использованные в поклонении Господу."
+              "content": "Унесите ⟦махапрасад⟧ на кухню, если это не было сделано ранее."
             },
             {
               "type": "instruction",
-              "content": "После подношения ⟦бхоги⟧ верните Божествам корону и флейту, откройте занавес и совершите арати."
+              "content": "Окропите водой из ⟦панча-патры⟧ и протрите место, где было предложение."
             },
             {
-              "type": "text",
-              "content": "Примечание: следует понимать, что по милости духовного учителя мы можем заниматься служением Господу в Его ⟦арча-виграхе⟧, например предлагая ⟦бхогу⟧."
+              "type": "instruction",
+              "content": "Откройте занавес и совершите арати."
             },
             {
-              "type": "subtitle",
-              "content": "Другие варианты"
+              "type": "instruction",
+              "content": "Переложите блюда с тарелок в кастрюли."
             },
             {
-              "type": "text",
-              "content": "⟦idaṁ naivedyaṁ⟧\n⟦idaṁ pānīya-jalam⟧\n⟦idaṁ anna-vyañjana-pānīyādikaṁ sarvaṁ⟧\n⟦idaṁ miṣṭānna-pānīyādikam⟧"
+              "type": "instruction",
+              "content": "Вымойте тарелки Кришны и раздайте ⟦махапрасад⟧ вайшнавам."
             }
           ]
         }

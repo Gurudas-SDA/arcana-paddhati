@@ -132,6 +132,14 @@ def nodes(book):
             yield sub
 
 
+# A95, S msg 10431 (26.12.2026): «Порядок подношения бхоги» pārbūvēta — mood citāti pārvietoti uz jaunajām apakšnodaļām (en, ru, ru-iast).
+# Citāti nemainīti, tāpēc tie šeit tiek atpazīti pa VECO atslēgu (apakšnodaļa#№), pēc kuras ir s_a212_orig.json un scripts/moods/moods.json.
+A95_OLD = {("guru-ceremony", 0): ("bhoga-procedure", 0), ("bhoga-procedure", 0): ("bhoga-procedure", 1), ("bhoga-procedure", 1): ("bhoga-procedure", 2),
+           ("bhoga-procedure", 2): ("bhoga-procedure", 3), ("bhoga-procedure", 3): ("bhoga-procedure", 5),
+           ("maha-prasad-distribution", 0): ("bhoga-procedure", 4), ("maha-prasad-distribution", 1): ("maha-prasad-distribution", 0),
+           ("maha-prasad-distribution", 2): ("maha-prasad-distribution", 1)}
+
+
 def moods_of(lang):
     """[(node id, idx, texts dict {quote, source, verse})] — katrs mood bloks, galvenais + more, grāmatas secībā."""
     book = json.load(open(os.path.join(DATA, FILES[lang]), encoding="utf-8"))
@@ -140,7 +148,7 @@ def moods_of(lang):
         for b in n["content"]:
             if b.get("type") == "mood":
                 for i, q in enumerate([b] + list(b.get("more") or [])):
-                    out.append((n["id"], i, q))
+                    out.append(A95_OLD.get((n["id"], i), (n["id"], i)) + (q,))
     return out
 
 
@@ -177,8 +185,13 @@ def main():
         # (b) struktūra
         check(lang, "b citātu skaits kā «было» (%d)" % len(exp), len(items) == len(exp), "%d" % len(items))
         got_keys = ["%s#%d" % (t, i) for t, i, _ in items]
-        check(lang, "b secība (nodaļas un citāta numurs) kā «было»", got_keys == [x["key"] for x in exp],
-              "pirmā atšķirība: " + str(next(((a, b) for a, b in zip(got_keys, [x["key"] for x in exp]) if a != b), "")))
+        exp_keys = [x["key"] for x in exp]
+        # A95: citāts 08:08 (vecais bhoga-procedure#4) tagad stāv maha-prasad-distribution sākumā, t.i., pēc citāta CA 1327 (bhoga-procedure#5)
+        if "bhoga-procedure#4" in exp_keys:
+            ia, ib = exp_keys.index("bhoga-procedure#4"), exp_keys.index("bhoga-procedure#5")
+            exp_keys[ia], exp_keys[ib] = exp_keys[ib], exp_keys[ia]
+        check(lang, "b secība (nodaļas un citāta numurs) kā «было»", got_keys == exp_keys,
+              "pirmā atšķirība: " + str(next(((a, b) for a, b in zip(got_keys, exp_keys) if a != b), "")))
         for (tid, i, q), k in zip(items, got_keys):
             o = by_key.get(k)
             if o is None:

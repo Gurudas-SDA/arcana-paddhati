@@ -8,7 +8,7 @@ Pārbaude data/book.json (EN), book.ru.json, book.ru-iast.json — katrā vietā
 teikumā ir visas trīs izvēles (zvaniņš / klauvēt / sasist plaukstas):
   1 daily-deity-schedule/waking-the-lord (ieejas teikums, kas sākas «Затем»/«Then»; pirmais zvans ārpusē paliek)
   2 daily-deity-schedule/raja-bhoga-offering («12:25»)
-  3 offering-bhoga/after-lords-meal (pirmais bloks)
+  3 offering-bhoga/after-lords-meal (pirmais bloks; A95, S msg 10431: pēc 28. versijas tas ir 26. solis «Очистите руки водой из панча-патры для ачамана. Постучите, или хлопните…»)
   4 worship-sixteen-articles/asana-sthapana (pirmais bloks)
   5 main-worship-sixteen-items/main-worship-preliminary (bloks «В алтарной …» — ieeja altārī)
 Nemainīgs: sadhararana-acamana (vispārīgais ačamana noteikums), «Перед входом в алтарную совершите ачаман»,
@@ -26,7 +26,8 @@ EN3 = [re.compile(p, re.I) for p in (r"ring(?:s)? the bell", r"knock", r"clap yo
 SPOTS = [
     ("daily-deity-schedule", "waking-the-lord", lambda t: t.startswith(("Затем", "Then")) and re.search(r"войдите в комнату Божеств|enter the Deity room", t), "1 waking"),
     ("daily-deity-schedule", "raja-bhoga-offering", lambda t: t.startswith("12:25"), "2 raja-bhoga 12:25"),
-    ("offering-bhoga", "after-lords-meal", lambda t: t.startswith(("Спустя", "After some time")), "3 after meal"),
+    # A95, S msg 10431: pirmais after-lords-meal bloks bija «Спустя»/«After some time», tagad 26. solis
+    ("offering-bhoga", "after-lords-meal", lambda t: t.replace("⟦", "").replace("⟧", "").startswith(("Очистите руки водой из панча-патры для ачамана", "Purify your hands for ācamana")), "3 after meal"),
     ("worship-sixteen-articles", "asana-sthapana", lambda t: re.match(r"(Войдите|Enter|Постучите|Knock)", t), "4 16-articles"),
     ("main-worship-sixteen-items", "main-worship-preliminary", lambda t: re.search(r"В алтарной|алтарную|In the Deity room|enter the Deity", t) and not t.startswith(("Перед входом", "Outside")), "5 main worship"),
 ]

@@ -32,6 +32,14 @@ def nodes(b):
             yield u
 
 
+# A95, S msg 10431 (26.12.2026): «Порядок подношения бхоги» pārbūvēta (en, ru-iast) — mood citāti pārvietoti uz jaunajām apakšnodaļām.
+# SHA atslēgas (apakšnodaļa|№ blokā) šajiem citātiem tiek pārrēķinātas uz vecajām pozīcijām; citāta teksts nemainās.
+A95_OLD = {("guru-ceremony", 0): ("bhoga-procedure", 0), ("bhoga-procedure", 0): ("bhoga-procedure", 1), ("bhoga-procedure", 1): ("bhoga-procedure", 2),
+           ("bhoga-procedure", 2): ("bhoga-procedure", 3), ("bhoga-procedure", 3): ("bhoga-procedure", 5),
+           ("maha-prasad-distribution", 0): ("bhoga-procedure", 4), ("maha-prasad-distribution", 1): ("maha-prasad-distribution", 0),
+           ("maha-prasad-distribution", 2): ("maha-prasad-distribution", 1)}
+
+
 def vlist(v):
     return [] if not v else v if isinstance(v, list) else [v]
 
@@ -54,7 +62,8 @@ for lang, fn in (("en", "book.json"), ("ru-iast", "book.ru-iast.json")):
                 continue
             for i, q in enumerate([m] + (m.get("more") or [])):
                 t = q["quote"] if lang == "en" else q["translation"]
-                k = f"{lang}|{n['id']}|{i}|{q['source']['nr']}|{q['source'].get('timecode')}"
+                oid, oi = A95_OLD.get((n["id"], i), (n["id"], i))
+                k = f"{lang}|{oid}|{oi}|{q['source']['nr']}|{q['source'].get('timecode')}"
                 sha[k] = hashlib.sha256(t.encode()).hexdigest()[:16]
                 if q.get("verse"):
                     with_verse[(lang, n["id"], str(q["source"]["nr"]), q["source"].get("timecode"), q["quote"][:20])] = vlist(q["verse"])

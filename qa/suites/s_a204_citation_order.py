@@ -16,6 +16,25 @@ ROOT = os.path.join(HERE, "..", "..")
 fx = json.load(open(os.path.join(HERE, "s_a204_citation_order.json"), encoding="utf-8"))
 res = []
 
+# A95, S msg 10431 (26.12.2026): nodaļa «Порядок подношения бхоги» pārbūvēta (en, ru, ru-iast) — «Настроение Гурудева» bloki pārvietoti uz
+# jaunajām apakšnodaļām (citāti nemainīti; pārējās valodās — vecā struktūra). Gaidāmie bloki šīm trim valodām:
+#   guru-ceremony = vecā bhoga-procedure[0]; bhoga-procedure = vecā [1, 2, 3, 5]; maha-prasad-distribution = vecā bhoga-procedure[4] + vecā maha-prasad
+#   (secība tāda, kā to dod 24а: no vienkāršiem uz cildenajiem — vecā maha-prasad secība pēc plāna [1, 0]).
+A95_LANGS = ("en", "ru", "ru-iast")
+_bp = next(x for x in fx["blocks"] if x["target"] == "bhoga-procedure")
+_mp = next(x for x in fx["blocks"] if x["target"] == "maha-prasad-distribution")
+_a95 = []
+for _l in A95_LANGS:
+    _o, _m = _bp["old"][_l], _mp["old"][_l]
+    _mp_new = [_m[i] for i in _mp["new_order"]]
+    _a95 += [
+        {"target": "guru-ceremony", "old": {_l: [_o[0]]}, "new_order": [0], "changed": False},
+        {"target": "bhoga-procedure", "old": {_l: [_o[1], _o[2], _o[3], _o[5]]}, "new_order": [0, 1, 2, 3], "changed": False},
+        {"target": "maha-prasad-distribution", "old": {_l: [_o[4]] + _mp_new}, "new_order": [0, 1, 2], "changed": False},
+    ]
+    del _bp["old"][_l], _mp["old"][_l]
+fx["blocks"] += _a95
+
 
 def check(where, name, ok, info=""):
     res.append(bool(ok))

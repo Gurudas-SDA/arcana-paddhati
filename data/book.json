@@ -4465,25 +4465,171 @@
         },
         {
           "type": "text",
-          "content": "The procedure for offering foodstuffs (⟦bhoga⟧) is the same throughout the day."
+          "content": "Bhoga is offered with the thought that ⟦Śrīla Gurudeva⟧ himself offers it to ⟦Śrīman Mahāprabhu⟧ and ⟦Śrī Śrī Rādhā-Kṛṣṇa⟧ — the pūjārī only assists him."
         },
         {
           "type": "text",
-          "content": "The devotee should consider himself fallen and unworthy, not qualified to offer ⟦bhoga⟧ to the Lord, but should pray to ⟦Gurudev⟧, knowing that he is a worthy servant. One should offer ⟦asana⟧ to ⟦Gurudev⟧ and call out to him: \"Please offer this ⟦bhoga⟧ to the Deities you worship.\" (We ask the ⟦Guru⟧ to offer food to ⟦Rādhā⟧ and ⟦Kṛṣṇa⟧, but we do not offer it for him to eat)."
+          "content": "The ⟦gaura-mūla-mantra⟧ is always chanted together with the ⟦mūla-mantra⟧ of ⟦Śrī Śrī Rādhā-Kṛṣṇa⟧, even if Lord Caitanya is not on the altar."
         },
         {
           "type": "text",
-          "content": "Although the ⟦guru⟧ offers food, the disciple, while chanting the ⟦mantras⟧, meditates on being helped by him. The ⟦gaura-mula-mantra⟧ is always chanted along with the ⟦mula-mantra⟧ of ⟦Śrī Śrī Rādhā Kṛṣṇa⟧, even when the ⟦vigraha⟧ of Lord ⟦Caitanya⟧ is not present."
+          "content": "If any article is missing, meditate on it and, while speaking its ⟦mantra⟧, offer water from the ⟦pañca-pātra⟧ in its place, pouring it three times into the ⟦visarjanīya-pātra⟧."
+        },
+        {
+          "type": "subtitle",
+          "content": "What the words in this chapter mean:"
+        },
+        {
+          "type": "table",
+          "header": [
+            "Word",
+            "Meaning"
+          ],
+          "rows": [
+            {
+              "cells": [
+                "Upacāra",
+                "An article offered to the Lord: āsana, water, flowers, incense, a lamp and others"
+              ]
+            },
+            {
+              "cells": [
+                "Pādya",
+                "Water from the pañca-pātra for washing the feet"
+              ]
+            },
+            {
+              "cells": [
+                "Ācamana",
+                "Water from the pañca-pātra for washing the hands and mouth; before the Deity room — the purification of the pūjārī himself"
+              ]
+            },
+            {
+              "cells": [
+                "Pañca-pātra",
+                "A vessel with clean water. There are three — see below"
+              ]
+            },
+            {
+              "cells": [
+                "Visarjanīya-pātra",
+                "A vessel into which the offered water is poured"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "subtitle",
+          "content": "The first pañca-pātra is personal."
         },
         {
           "type": "text",
-          "content": "We should offer the ⟦bhoga⟧ with a feeling that ⟦śrī gurudeva⟧ himself is offering the ⟦bhoga⟧ to ⟦Śrīman Mahāprabhu⟧ and ⟦Śrī Śrī Rādhā-Kṛṣṇa⟧."
+          "content": "It is meant for the pūjārī’s own ācamana and for cleansing the hands. It is kept outside the altar area."
+        },
+        {
+          "type": "subtitle",
+          "content": "The second pañca-pātra is for purifying actions."
+        },
+        {
+          "type": "text",
+          "content": "It is used to cleanse the bell and the hands, and to sprinkle the place of worship and the articles of service. It is kept on the altar."
+        },
+        {
+          "type": "subtitle",
+          "content": "The third pañca-pātra is for offerings."
+        },
+        {
+          "type": "text",
+          "content": "It is meant for offering the Lord and ⟦Gurudeva⟧ water for washing the feet (⟦pādya⟧), for rinsing the mouth (⟦ācamanīya⟧), and for other upacāras that involve water. It is kept on the altar."
         }
       ],
       "subsections": [
         {
-          "id": "bhoga-procedure",
-          "title": "Bhoga Offering Procedure",
+          "id": "preparation",
+          "title": "Preparation",
+          "content": [
+            {
+              "type": "instruction",
+              "content": "Before the Deity room, perform ācamana, saying:"
+            },
+            {
+              "type": "verse",
+              "sanskrit": "oṁ keśavāya namaḥ",
+              "wbw": "oṁ — the sacred syllable oṁ; keśavāya — to Keśava; namaḥ — obeisances."
+            },
+            {
+              "type": "verse",
+              "sanskrit": "oṁ nārāyaṇāya namaḥ",
+              "wbw": "oṁ — the sacred syllable oṁ; nārāyaṇāya — to Nārāyaṇa; namaḥ — obeisances."
+            },
+            {
+              "type": "verse",
+              "sanskrit": "oṁ mādhavāya namaḥ",
+              "wbw": "oṁ — the sacred syllable oṁ; mādhavāya — to Mādhava; namaḥ — obeisances."
+            },
+            {
+              "type": "instruction",
+              "content": "Then say the ⟦mantra⟧ for purification."
+            },
+            {
+              "type": "verse",
+              "sanskrit": "oṁ apavitraḥ pavitro vā\nsarvāvasthāṁ gato 'pi vā\nyaḥ smaret puṇḍarīkākṣaṁ\nsa bāhyābhyantara-śuciḥ\nśrī viṣṇu śrī viṣṇu śrī viṣṇu",
+              "wbw": "oṁ — sacred syllable oṁ; apavitraḥ — contaminated; pavitro — pure; vā — or; sarvāvasthāṁ — in any condition; gato — having entered; 'pi — even; vā — or; yaḥ — whoever; smaret — remembers; puṇḍarīkākṣaṁ — Puṇḍarīkākṣa, the lotus-eyed Lord; sa — he; bāhya — externally; abhyantara — internally; śuciḥ — pure; śrī — Śrī; viṣṇu — Viṣṇu; śrī — Śrī; viṣṇu — Viṣṇu; śrī — Śrī; viṣṇu — Viṣṇu."
+            },
+            {
+              "type": "instruction",
+              "content": "Prepare the plates with ⟦bhoga⟧."
+            },
+            {
+              "type": "instruction",
+              "content": "Knock, or clap your hands, or ring the bell and, glorifying the Lord by His name, enter the Deity room."
+            },
+            {
+              "type": "instruction",
+              "content": "Close the altar curtain."
+            },
+            {
+              "type": "instruction",
+              "content": "Purify your hands with water from the ⟦pañca-pātra⟧, then the bell."
+            },
+            {
+              "type": "instruction",
+              "content": "Purify the small table with water from the ⟦pañca-pātra⟧."
+            }
+          ]
+        },
+        {
+          "id": "bhoga-on-altar",
+          "title": "Bhoga on the altar",
+          "content": [
+            {
+              "type": "instruction",
+              "content": "Place the ⟦bhoga⟧."
+            },
+            {
+              "type": "instruction",
+              "content": "Place a tulasī leaf on each dish, if it has not already been placed."
+            }
+          ]
+        },
+        {
+          "id": "flowers-purification",
+          "title": "Purifying the flowers",
+          "content": [
+            {
+              "type": "instruction",
+              "content": "Purify the flowers by reciting the ⟦mantra⟧:"
+            },
+            {
+              "type": "verse",
+              "sanskrit": "oṁ puṣpe puṣpe mahā-puṣpe\nsupuṣpe puṣpa-sambhave\npuṣpa-cayāvakīrṇe ca\nhuṁ phaṭ svāhā",
+              "wbw": "oṁ — the sacred syllable oṁ; puṣpe — O flowers; puṣpe — O flowers; mahā-puṣpe — O great flowers; supuṣpe — O auspicious flowers; puṣpa-sambhave — arisen as flowers; puṣpa-caya — a multitude of flowers; avakīrṇe — covered; ca — and; huṁ — protective bīja-mantra huṁ; phaṭ — protective exclamation phaṭ; svāhā — offering exclamation “svāhā”."
+            }
+          ]
+        },
+        {
+          "id": "guru-ceremony",
+          "title": "Ceremony for Gurudeva",
           "content": [
             {
               "type": "mood",
@@ -4496,20 +4642,76 @@
                 "timecode": "00:32",
                 "transcript_url": "",
                 "note": "recording of Satkirti prabhu; transcript in the project archive"
+              }
+            },
+            {
+              "type": "text",
+              "content": "All the actions here and in the section “Offering to the Deities” are performed while ringing the bell. Flowers, water and other articles may be offered externally or mentally."
+            },
+            {
+              "type": "instruction",
+              "content": "Offer a ⟦puṣpāñjali⟧ at the lotus feet of ⟦Gurudeva⟧:"
+            },
+            {
+              "type": "verse",
+              "sanskrit": "eṣa puṣpāñjaliḥ aiṁ gurave namaḥ",
+              "wbw": "eṣa — this; puṣpāñjaliḥ — handful of flowers; aiṁ — bīja-mantra; gurave — to the guru; namaḥ — obeisances."
+            },
+            {
+              "type": "instruction",
+              "content": "Place a small ⟦āsana⟧ before ⟦Gurudeva⟧ (if there is none, offer it mentally). If there are flowers, you may place a flower on the ⟦āsana⟧."
+            },
+            {
+              "type": "verse",
+              "sanskrit": "idaṁ āsanaṁ aiṁ gurave namaḥ",
+              "wbw": "idaṁ — this; āsanaṁ — seat; aiṁ — bīja-mantra; gurave — to the guru; namaḥ — obeisances."
+            },
+            {
+              "type": "instruction",
+              "content": "Invite ⟦Gurudeva⟧: “Come, be seated, welcome.”"
+            },
+            {
+              "type": "verse",
+              "sanskrit": "āvāhayāmi sthāpayāmi prabho kṛpayā svāgataṁ kuru",
+              "wbw": "āvāhayāmi — I invite; sthāpayāmi — I seat; prabho — O Lord; kṛpayā — please, by your mercy; svāgataṁ — welcome; kuru — offer, make."
+            },
+            {
+              "type": "instruction",
+              "content": "Wash ⟦Gurudeva⟧’s feet: pour water from the ⟦pañca-pātra⟧ into the ⟦visarjanīya-pātra⟧ three times."
+            },
+            {
+              "type": "verse",
+              "sanskrit": "etat pādyaṁ aiṁ gurave namaḥ",
+              "wbw": "etat — this; pādyaṁ — footbath water; aiṁ — bīja-mantra; gurave — to the guru; namaḥ — obeisances."
+            },
+            {
+              "type": "instruction",
+              "content": "In the same way, wash ⟦Gurudeva⟧’s hands and mouth three times, offering ācamana — water from the ⟦pañca-pātra⟧:"
+            },
+            {
+              "type": "verse",
+              "sanskrit": "idaṁ ācamanīyaṁ aiṁ gurave namaḥ",
+              "wbw": "idaṁ — this; ācamanīyaṁ — mouthwash, water for rinsing the mouth; aiṁ — bīja-mantra; gurave — to the guru; namaḥ — obeisances."
+            }
+          ]
+        },
+        {
+          "id": "bhoga-procedure",
+          "title": "Offering to the Deities",
+          "content": [
+            {
+              "type": "mood",
+              "quote": "And now this begins here. You should remove the flute of Kṛṣṇa and do the same thing.\n\nSo first: eṣa puṣpāñjaliḥ klīṁ gaurāya svāhā śrīṁ klīṁ rādhā-kṛṣṇābhyāṁ namaḥ. You offer the flower. Then you offer the āsana: idam āsanaṁ klīṁ gaurāya svāhā śrīṁ klīṁ rādhā-kṛṣṇābhyāṁ namaḥ. Then you invite them to come and take their seat: āvāhayāmi sthāpayāmi prabhu kṛpayā svāgataṁ kuru. Then ringing the bell and taking the ācamana, you wash their feet: etat pādyaṁ klīṁ gaurāya svāhā śrīṁ klīṁ rādhā-kṛṣṇābhyāṁ namaḥ. And you offer water three times to the feet of Rādhā and Kṛṣṇa. Then you wash their hands and mouth: idam ācamanīyaṁ klīṁ gaurāya svāhā śrīṁ klīṁ rādhā-kṛṣṇābhyāṁ namaḥ. And three times you drop the water in the visarjana-pātra.",
+              "translation": "",
+              "source": {
+                "title": "Darshan of Śrī Prem Prayojan Prabhu on offering bhoga, Vrindavan",
+                "date": "2025-11-25",
+                "nr": "",
+                "timecode": "02:16",
+                "transcript_url": "",
+                "note": "recording of Satkirti prabhu; transcript in the project archive"
               },
               "more": [
-                {
-                  "quote": "And now this begins here. You should remove the flute of Kṛṣṇa and do the same thing.\n\nSo first: eṣa puṣpāñjaliḥ klīṁ gaurāya svāhā śrīṁ klīṁ rādhā-kṛṣṇābhyāṁ namaḥ. You offer the flower. Then you offer the āsana: idam āsanaṁ klīṁ gaurāya svāhā śrīṁ klīṁ rādhā-kṛṣṇābhyāṁ namaḥ. Then you invite them to come and take their seat: āvāhayāmi sthāpayāmi prabhu kṛpayā svāgataṁ kuru. Then ringing the bell and taking the ācamana, you wash their feet: etat pādyaṁ klīṁ gaurāya svāhā śrīṁ klīṁ rādhā-kṛṣṇābhyāṁ namaḥ. And you offer water three times to the feet of Rādhā and Kṛṣṇa. Then you wash their hands and mouth: idam ācamanīyaṁ klīṁ gaurāya svāhā śrīṁ klīṁ rādhā-kṛṣṇābhyāṁ namaḥ. And three times you drop the water in the visarjana-pātra.",
-                  "translation": "",
-                  "source": {
-                    "title": "Darshan of Śrī Prem Prayojan Prabhu on offering bhoga, Vrindavan",
-                    "date": "2025-11-25",
-                    "nr": "",
-                    "timecode": "02:16",
-                    "transcript_url": "",
-                    "note": "recording of Satkirti prabhu; transcript in the project archive"
-                  }
-                },
                 {
                   "quote": "Then you take a small conch which is on the tripod, the three legs. Don't drown everything in water. It's just some tiny drops, that if during the time of making the preparations, there were some faults, there was some impurity, anything like this, it has to be removed before offering to Rādhā-Kṛṣṇa. So then you sprinkle the water, and as you're sprinkling, you say very softly: idam naivedyaṁ sa-tulasī-pānīyājalaṁ klīṁ gaurāya svāhā śrīṁ klīṁ rādhā-kṛṣṇābhyāṁ namaḥ. \"I am offering this naivedya, bhoga, along with tulasī leaves and some water.\" Like this. And then you put your hand over the top of the offering and your other hand covering that. You can also cover with your cloth, don't dip it in the dāl. So, you cover your hand like this and you remember Gopāla-mantra eight times. Eight times.",
                   "translation": "",
@@ -4535,18 +4737,6 @@
                   }
                 },
                 {
-                  "quote": "Now this plate with the mahā-prasāda of Rādhā and Kṛṣṇa, before you can give to anyone, you have to distribute to the prominent personalities. So then with the pañca-pātra, you take and you hold at the mouth of Gurudeva, picture of guru is on the altar: idam mahā-prasādam aiṁ gurave namaḥ, and drop it. And then again you hold, and you meditate that you're giving to your guru-paramparā. Who are the guru-paramparā? They're all the sakhīs. Idam mahā-prasādam oṁ sarva-sakhībhyo namaḥ.\n\nThe plate you can take, put the preparations back into the pots, mix with what was not on the altar, everything becomes mahā-prasāda. Wash Kṛṣṇa's plate, put it away, and then you can distribute to all the Vaiṣṇavas.",
-                  "translation": "",
-                  "source": {
-                    "title": "Darshan of Śrī Prem Prayojan Prabhu on offering bhoga, Vrindavan",
-                    "date": "2025-11-25",
-                    "nr": "",
-                    "timecode": "08:08",
-                    "transcript_url": "",
-                    "note": "recording of Satkirti prabhu; transcript in the project archive"
-                  }
-                },
-                {
                   "quote": "He is offering his bhoga to Śrī Kṛṣṇa every day. Or first offering flowers at the feet of Gurudeva, and inviting Gurudeva, \"Please, take your seat,\" and washing the lotus feet of Gurudeva, and then praying for permission to offer that bhoga to Rādhā and Kṛṣṇa, offering flowers at Their lotus feet, offering Them an āsana to sit, and requesting His deities, \"Please come and be seated,\" washing the lotus feet of Rādhā-Kṛṣṇa, washing Their hands and mouth, offering the bhoga with tulasī leaves. He is doing this every day. In his heart he is relishing joy, realizing how Gurudeva in the form of a very dear priya-sakhī of Rādhikā, or maidservant of Rādhikā, Gurudeva is there and under the guidance of that maidservant of Rādhikā, they are actually serving Rādhā-Kṛṣṇa, and Rādhā-Kṛṣṇa are enjoying their offerings.",
                   "translation": "",
                   "source": {
@@ -4562,84 +4752,77 @@
             },
             {
               "type": "instruction",
-              "content": "First purify yourself by performing ācaman by reciting the following ⟦mantras⟧:"
-            },
-            {
-              "type": "verse",
-              "sanskrit": "oṁ keśavāya namaḥ",
-              "wbw": "oṁ — the sacred syllable oṁ; keśavāya — to Keśava; namaḥ — obeisances."
-            },
-            {
-              "type": "verse",
-              "sanskrit": "oṁ nārāyaṇāya namaḥ",
-              "wbw": "oṁ — the sacred syllable oṁ; nārāyaṇāya — to Nārāyaṇa; namaḥ — obeisances."
-            },
-            {
-              "type": "verse",
-              "sanskrit": "oṁ mādhavāya namaḥ",
-              "wbw": "oṁ — the sacred syllable oṁ; mādhavāya — to Mādhava; namaḥ — obeisances."
+              "content": "Take the flute from Kṛṣṇa."
             },
             {
               "type": "instruction",
-              "content": "Make ⟦bhoga⟧ plates."
-            },
-            {
-              "type": "instruction",
-              "content": "Close Deity curtains, wipe tables with wet cloth."
-            },
-            {
-              "type": "instruction",
-              "content": "Clean floor."
-            },
-            {
-              "type": "instruction",
-              "content": "Remove crown and flute, place ⟦asanas⟧, put flower petals on them."
-            },
-            {
-              "type": "instruction",
-              "content": "Bring in offering plates."
-            },
-            {
-              "type": "instruction",
-              "content": "While ringing the bell and chanting the following ⟦mantras⟧, invite Deities to ⟦āsanaṁ⟧. Offer ⟦puṣpāñjali⟧ (a few flower petals) at the lotus feet of each deity:"
+              "content": "Offer a ⟦puṣpāñjali⟧ at the lotus feet of the Deities:"
             },
             {
               "type": "verse",
               "sanskrit": "eṣa puṣpāñjaliḥ klīṁ gaurāya svāhā\nśrīṁ klīṁ rādhā-kṛṣṇābhyāṁ namaḥ",
-              "translation": "",
               "wbw": "eṣa — this; puṣpāñjaliḥ — handful of flowers; klīṁ — bīja-mantra; gaurāya — to Gaura; svāhā — offering exclamation “svāhā”; śrīṁ — bīja-mantra; klīṁ — bīja-mantra; rādhā-kṛṣṇābhyāṁ — to Rādhā and Kṛṣṇa; namaḥ — obeisances."
+            },
+            {
+              "type": "instruction",
+              "content": "Offer an ⟦āsana⟧. If there are flowers, you may place a flower on the ⟦āsana⟧."
             },
             {
               "type": "verse",
               "sanskrit": "idaṁ āsanaṁ klīṁ gaurāya svāhā\nśrīṁ klīṁ rādhā-kṛṣṇābhyāṁ namaḥ",
-              "translation": "Offer āsana (a seat).",
               "wbw": "idaṁ — this; āsanaṁ — āsana, seat; klīṁ — bīja-mantra; gaurāya — to Gaura; svāhā — offering exclamation “svāhā”; śrīṁ — bīja-mantra; klīṁ — bīja-mantra; rādhā-kṛṣṇābhyāṁ — to Rādhā and Kṛṣṇa; namaḥ — obeisances."
+            },
+            {
+              "type": "instruction",
+              "content": "Invite Them: “Come, be seated, welcome.”"
+            },
+            {
+              "type": "verse",
+              "sanskrit": "āvāhayāmi sthāpayāmi prabho kṛpayā svāgataṁ kuru",
+              "wbw": "āvāhayāmi — I invite; sthāpayāmi — I seat; prabho — O Lord; kṛpayā — please, by your mercy; svāgataṁ — welcome; kuru — offer, make."
+            },
+            {
+              "type": "instruction",
+              "content": "Wash Their feet: pour water from the ⟦pañca-pātra⟧ into the ⟦visarjanīya-pātra⟧ three times."
             },
             {
               "type": "verse",
               "sanskrit": "etat pādyaṁ klīṁ gaurāya svāhā\nśrīṁ klīṁ rādhā-kṛṣṇābhyāṁ namaḥ",
-              "translation": "Offer pādya (washing the lotus feet).",
               "wbw": "etat — this; pādyaṁ — pādya, water for washing the lotus feet; klīṁ — bīja-mantra; gaurāya — to Gaura; svāhā — offering exclamation “svāhā”; śrīṁ — bīja-mantra; klīṁ — bīja-mantra; rādhā-kṛṣṇābhyāṁ — to Rādhā-Kṛṣṇa; namaḥ — obeisances."
+            },
+            {
+              "type": "instruction",
+              "content": "In the same way, wash Their hands and mouth three times, offering ācamana — water from the ⟦pañca-pātra⟧:"
             },
             {
               "type": "verse",
               "sanskrit": "idaṁ ācamanīyaṁ klīṁ gaurāya svāhā\nśrīṁ klīṁ rādhā-kṛṣṇābhyāṁ namaḥ",
-              "translation": "Offer ācamana (sipping water).",
               "wbw": "idaṁ — this; ācamanīyaṁ — water for ācamana; klīṁ — bīja-mantra; gaurāya — to Gaura; svāhā — offering exclamation “svāhā”; śrīṁ — bīja-mantra; klīṁ — bīja-mantra; rādhā-kṛṣṇābhyāṁ — to Rādhā and Kṛṣṇa; namaḥ — obeisances."
             },
             {
+              "type": "instruction",
+              "content": "Sprinkle the offering with a few drops of water from a small conch (⟦śaṅkha⟧) or from the ⟦pañca-pātra⟧ to purify it: the drops remove any flaws that arose during preparation. While sprinkling, say very softly:"
+            },
+            {
               "type": "verse",
-              "sanskrit": "idaṁ naivedyaṁ sa tulasī pānīya jalam klīṁ gaurāya svāhā\nśrīṁ klīṁ rādhā-kṛṣṇābhyāṁ namaḥ",
-              "translation": "Offer naivedya with tulasī and water.",
-              "wbw": "idaṁ — this; naivedyaṁ — naivedya offering; sa — with; tulasī — tulasī; pānīya — drinking; jalam — water; klīṁ — bīja-mantra; gaurāya — to Gaura; svāhā — offering exclamation “svāhā”; śrīṁ — bīja-mantra; klīṁ — bīja-mantra; rādhā-kṛṣṇābhyāṁ — to Rādhā and Kṛṣṇa; namaḥ — obeisances."
+              "sanskrit": "idaṁ naivedyaṁ sa-tulasī-pānīya-jalaṁ klīṁ gaurāya svāhā\nśrīṁ klīṁ rādhā-kṛṣṇābhyāṁ namaḥ",
+              "wbw": "idaṁ — this; naivedyaṁ — naivedya offering; sa — with; tulasī — tulasī; pānīya — drinking; jalaṁ — water; klīṁ — bīja-mantra; gaurāya — to Gaura; svāhā — offering exclamation “svāhā”; śrīṁ — bīja-mantra; klīṁ — bīja-mantra; rādhā-kṛṣṇābhyāṁ — to Rādhā and Kṛṣṇa; namaḥ — obeisances."
+            },
+            {
+              "type": "text",
+              "content": "“I offer this food together with tulasī leaves and water.”"
             },
             {
               "type": "instruction",
-              "content": "Place a Tulasī leaf on each dish offered. Hold the right hand over the ⟦bhoga⟧ plate, place the left hand on top of the right hand and repeat the ⟦gopāla-mantra⟧ 8 times."
+              "content": "Hold your right hand over the offering, covering it from above with your left palm (the hands may be covered with a cādar), and repeat the ⟦gopāla-mantra⟧ eight times."
             },
             {
               "type": "instruction",
-              "content": "Come out of the Deity room. Chant the ⟦gaura-gāyatrī⟧ ten times as well as the ⟦kāma-gāyatrī⟧ ten times and wait for some time for the Lord to take His meal."
+              "content": "Leave the Deity room, close the door behind you, sit down and repeat the ⟦kāma-gāyatrī⟧ ten times, then the ⟦gaura-gāyatrī⟧ ten times. If the time of the offering coincides with the time of your japa, you may repeat all your ⟦mantras⟧ (⟦dīkṣā-gāyatrī⟧). When you finish the ⟦mantras⟧, offer obeisances."
+            },
+            {
+              "type": "instruction",
+              "content": "Return after about 10 minutes."
             }
           ]
         },
@@ -4649,25 +4832,47 @@
           "content": [
             {
               "type": "instruction",
-              "content": "After some time the pujari knocks, or claps his hands, or rings the bell, and enters the Deity room. Invite the Deities to rinse their mouths with the following ⟦mantras⟧:"
+              "content": "Purify your hands for ācamana with water from the ⟦pañca-pātra⟧. Knock, or clap your hands, or ring the bell and, glorifying the Lord by His name, enter the Deity room."
+            },
+            {
+              "type": "instruction",
+              "content": "Clap your hands three times over the offering, marking the completion of the offering to the Lord."
+            },
+            {
+              "type": "instruction",
+              "content": "Wash the hands and mouth of ⟦Rādhā-Kṛṣṇa⟧: offer ācamana — water from the ⟦pañca-pātra⟧, pouring it three times into the ⟦visarjanīya-pātra⟧."
             },
             {
               "type": "verse",
               "sanskrit": "idaṁ ācamanīyaṁ klīṁ gaurāya svāhā\nśrīṁ klīṁ rādhā-kṛṣṇābhyāṁ namaḥ",
-              "translation": "Offer mouthwash.",
-              "wbw": "idaṁ — this; ācamanīyaṁ — water for rinsing the mouth; klīṁ — bīja-mantra; gaurāya — to Gaura; svāhā — offering exclamation “svāhā”; śrīṁ — bīja-mantra; klīṁ — bīja-mantra; rādhā-kṛṣṇābhyāṁ — to Rādhā and Kṛṣṇa; namaḥ — obeisances."
+              "wbw": "idaṁ — this; ācamanīyaṁ — water for ācamana; klīṁ — bīja-mantra; gaurāya — to Gaura; svāhā — offering exclamation “svāhā”; śrīṁ — bīja-mantra; klīṁ — bīja-mantra; rādhā-kṛṣṇābhyāṁ — to Rādhā and Kṛṣṇa; namaḥ — obeisances."
+            },
+            {
+              "type": "instruction",
+              "content": "Offer ⟦tāmbūla⟧. If there is none, meditate on it and offer water from the ⟦pañca-pātra⟧ in its place, pouring it three times into the ⟦visarjanīya-pātra⟧."
             },
             {
               "type": "verse",
               "sanskrit": "idaṁ tāmbūlaṁ klīṁ gaurāya svāhā\nśrīṁ klīṁ rādhā-kṛṣṇābhyāṁ namaḥ",
-              "translation": "Offer tambula (betel).",
               "wbw": "idaṁ — this; tāmbūlaṁ — tāmbūla, betel preparation; klīṁ — bīja-mantra; gaurāya — to Gaura; svāhā — offering exclamation “svāhā”; śrīṁ — bīja-mantra; klīṁ — bīja-mantra; rādhā-kṛṣṇābhyāṁ — to Rādhā-Kṛṣṇa; namaḥ — obeisances."
+            },
+            {
+              "type": "instruction",
+              "content": "Ask the Deities to return to Their ⟦āsana⟧, showing it with a gesture of the hand, and say:"
             },
             {
               "type": "verse",
               "sanskrit": "idaṁ āsanaṁ klīṁ gaurāya svāhā\nśrīṁ klīṁ rādhā-kṛṣṇābhyāṁ namaḥ",
-              "translation": "Offer āsana (a seat).",
-              "wbw": "idaṁ — this; āsanaṁ — seat; klīṁ — bīja-mantra; gaurāya — to Gaura; svāhā — offering exclamation \"svāhā\"; śrīṁ — bīja-mantra; klīṁ — bīja-mantra; rādhā-kṛṣṇābhyāṁ — to Rādhā-Kṛṣṇa; namaḥ — obeisances."
+              "wbw": "idaṁ — this; āsanaṁ — āsana, seat; klīṁ — bīja-mantra; gaurāya — to Gaura; svāhā — offering exclamation “svāhā”; śrīṁ — bīja-mantra; klīṁ — bīja-mantra; rādhā-kṛṣṇābhyāṁ — to Rādhā and Kṛṣṇa; namaḥ — obeisances."
+            },
+            {
+              "type": "instruction",
+              "content": "Return the flute to Kṛṣṇa, saying:"
+            },
+            {
+              "type": "verse",
+              "sanskrit": "eṣa veṇuḥ klīṁ kṛṣṇāya namaḥ",
+              "wbw": "eṣa — this; veṇuḥ — flute; klīṁ — bīja-mantra; kṛṣṇāya — to Kṛṣṇa; namaḥ — obeisances."
             }
           ]
         },
@@ -4677,23 +4882,35 @@
           "content": [
             {
               "type": "mood",
-              "quote": "Why is Rūpa Gosvāmī saying, oh, this is essential teaching, six exchanges of love and affection with Vaiṣṇavas. Why? Because by serving, by giving something, by receiving something, by opening the heart in confidence, inquiring confidentially, by preparing the bhoga and offering to Rādhā and Krishna and giving mahā-prasādam, and also taking some remnant from the Vaiṣṇava. Then these are the various ways in which the Hlādinī-śakti is transferred to a jīva who is weak and has no power to overcome the anarthas, especially the final anartha, pratiṣṭhā.",
+              "quote": "Now this plate with the mahā-prasāda of Rādhā and Kṛṣṇa, before you can give to anyone, you have to distribute to the prominent personalities. So then with the pañca-pātra, you take and you hold at the mouth of Gurudeva, picture of guru is on the altar: idam mahā-prasādam aiṁ gurave namaḥ, and drop it. And then again you hold, and you meditate that you're giving to your guru-paramparā. Who are the guru-paramparā? They're all the sakhīs. Idam mahā-prasādam oṁ sarva-sakhībhyo namaḥ.\n\nThe plate you can take, put the preparations back into the pots, mix with what was not on the altar, everything becomes mahā-prasāda. Wash Kṛṣṇa's plate, put it away, and then you can distribute to all the Vaiṣṇavas.",
               "translation": "",
               "source": {
-                "title": "2026.03.14_Manaḥ-śikṣā part 20",
-                "date": "2026-03-14",
-                "nr": "9854",
-                "timecode": "00:09:30",
-                "transcript_url": "https://drive.google.com/file/d/1j-sypE0w7UgrOGFYzpl-czE5OibteW0U/view",
-                "audio_url": "https://drive.google.com/file/d/1cE3go00emSXkni6nKX41toRslMaBgCRg/view"
-              },
-              "verse": {
-                "sanskrit": "dadāti pratigṛhṇāti\nguhyam ākhyāti pṛcchati\nbhuṅkte bhojayate caiva\nṣaḍ-vidhaṁ prīti-lakṣaṇam",
-                "translation": "Offering gifts in charity, accepting charitable gifts, revealing one’s mind in confidence, inquiring confidentially, accepting prasādam and offering prasādam are the six symptoms of love shared by one devotee and another.",
-                "ref": "Śrī Upadeśāmṛta 4",
-                "place": "before"
+                "title": "Darshan of Śrī Prem Prayojan Prabhu on offering bhoga, Vrindavan",
+                "date": "2025-11-25",
+                "nr": "",
+                "timecode": "08:08",
+                "transcript_url": "",
+                "note": "recording of Satkirti prabhu; transcript in the project archive"
               },
               "more": [
+                {
+                  "quote": "Why is Rūpa Gosvāmī saying, oh, this is essential teaching, six exchanges of love and affection with Vaiṣṇavas. Why? Because by serving, by giving something, by receiving something, by opening the heart in confidence, inquiring confidentially, by preparing the bhoga and offering to Rādhā and Krishna and giving mahā-prasādam, and also taking some remnant from the Vaiṣṇava. Then these are the various ways in which the Hlādinī-śakti is transferred to a jīva who is weak and has no power to overcome the anarthas, especially the final anartha, pratiṣṭhā.",
+                  "translation": "",
+                  "source": {
+                    "title": "2026.03.14_Manaḥ-śikṣā part 20",
+                    "date": "2026-03-14",
+                    "nr": "9854",
+                    "timecode": "00:09:30",
+                    "transcript_url": "https://drive.google.com/file/d/1j-sypE0w7UgrOGFYzpl-czE5OibteW0U/view",
+                    "audio_url": "https://drive.google.com/file/d/1cE3go00emSXkni6nKX41toRslMaBgCRg/view"
+                  },
+                  "verse": {
+                    "sanskrit": "dadāti pratigṛhṇāti\nguhyam ākhyāti pṛcchati\nbhuṅkte bhojayate caiva\nṣaḍ-vidhaṁ prīti-lakṣaṇam",
+                    "translation": "Offering gifts in charity, accepting charitable gifts, revealing one’s mind in confidence, inquiring confidentially, accepting prasādam and offering prasādam are the six symptoms of love shared by one devotee and another.",
+                    "ref": "Śrī Upadeśāmṛta 4",
+                    "place": "before"
+                  }
+                },
                 {
                   "quote": "So for pure devotees tasting mahā-prasāda is very ecstatic. Because, when Rādhikā is cooking, then all Her ecstatic love goes into those preparations. And when Kṛṣṇa tastes that, then what Rādhikā was feeling appears in His heart. And then He has new love for Rādhikā. Then when Kṛṣṇa's remnants are taken back to Rādhikā, and Rādhikā tastes the remnant of Kṛṣṇa, then She has a sphūrti, She has a realization of what Kṛṣṇa was realizing when He was realizing what Rādhikā was realizing when She was cooking. So in this way, through mahā-prasādam, there is very beautiful meeting of the hearts of Rādhā and Kṛṣṇa. And then, when the mañjarīs take the remnant of Rādhikā, then they realize what Rādhikā was realizing, when She was realizing what Kṛṣṇa was realizing, when He was realizing what She was realizing. So in this mood we take prasādam. Then you are really, actually honoring prasādam and not just eating like feeding time at the farm.",
                   "translation": "",
@@ -4709,40 +4926,61 @@
               ]
             },
             {
-              "type": "verse",
-              "sanskrit": "idaṁ mahā-prasādaṁ aiṁ gurave namaḥ\nidaṁ mahā-prasādaṁ oṁ sarva sakhībhyo namaḥ\nidaṁ mahā-prasādaṁ oṁ vṛndāyai namaḥ\nidaṁ mahā-prasādaṁ oṁ paurṇamāsyai namaḥ\nidaṁ mahā-prasādaṁ oṁ sarva vaiṣṇavebhyo namaḥ\nidaṁ mahā-prasādaṁ oṁ sarva vaiṣṇavībhyo namaḥ\nidaṁ mahā-prasādaṁ oṁ sarva vrajavāsībhyo namaḥ",
-              "translation": "",
-              "wbw": "idaṁ — this; mahā-prasādaṁ — mahā-prasāda; aiṁ — bīja-mantra; gurave — to the guru; namaḥ — obeisances; idaṁ — this; mahā-prasādaṁ — mahā-prasāda; oṁ — the sacred syllable oṁ; sarva — to all; sakhībhyo — to the sakhīs; namaḥ — obeisances; idaṁ — this; mahā-prasādaṁ — mahā-prasāda; oṁ — the sacred syllable oṁ; vṛndāyai — to Vṛndā; namaḥ — obeisances; idaṁ — this; mahā-prasādaṁ — mahā-prasāda; oṁ — the sacred syllable oṁ; paurṇamāsyai — to Paurṇamāsī; namaḥ — obeisances; idaṁ — this; mahā-prasādaṁ — mahā-prasāda; oṁ — the sacred syllable oṁ; sarva — to all; vaiṣṇavebhyo — to the Vaiṣṇavas; namaḥ — obeisances; idaṁ — this; mahā-prasādaṁ — mahā-prasāda; oṁ — the sacred syllable oṁ; sarva — to all; vaiṣṇavībhyo — to the Vaiṣṇavīs; namaḥ — obeisances; idaṁ — this; mahā-prasādaṁ — mahā-prasāda; oṁ — the sacred syllable oṁ; sarva — to all; vrajavāsībhyo — to the Vrajavāsīs; namaḥ — obeisances."
+              "type": "instruction",
+              "content": "Before distributing the ⟦mahā-prasāda⟧, offer it to the elders. Say the corresponding ⟦mantra⟧ once. Then three times scoop water from the ⟦pañca-pātra⟧ with the small spoon and each time pour it into the ⟦visarjanīya-pātra⟧, thus making the offering of the ⟦mahā-prasāda⟧. Repeat this procedure for each of the revered persons, saying the corresponding ⟦mantra⟧."
             },
             {
-              "type": "text",
-              "content": "Then at the end, after the offering, we meditate that your spiritual master, where appropriate, are taking the remnants both in ⟦Kṛṣṇa-līlā⟧ and ⟦Gaura-līlā⟧ after all the associates have taken."
+              "type": "verse",
+              "sanskrit": "idaṁ mahā-prasādaṁ aiṁ gurave namaḥ\nidaṁ mahā-prasādaṁ oṁ sarva-sakhībhyo namaḥ\nidaṁ mahā-prasādaṁ oṁ vṛndāyai namaḥ\nidaṁ mahā-prasādaṁ oṁ paurṇamāsyai namaḥ\nidaṁ mahā-prasādaṁ oṁ sarva-vaiṣṇavebhyo namaḥ\nidaṁ mahā-prasādaṁ oṁ sarva-vaiṣṇavībhyo namaḥ\nidaṁ mahā-prasādaṁ oṁ sarva-vrajavāsībhyo namaḥ",
+              "wbw": "idaṁ — this; mahā-prasādaṁ — mahā-prasāda; aiṁ — bīja-mantra; gurave — to the guru; namaḥ — obeisances; idaṁ — this; mahā-prasādaṁ — mahā-prasāda; oṁ — the sacred syllable oṁ; sarva-sakhībhyo — to all sakhīs; namaḥ — obeisances; idaṁ — this; mahā-prasādaṁ — mahā-prasāda; oṁ — the sacred syllable oṁ; vṛndāyai — to Vṛndā; namaḥ — obeisances; idaṁ — this; mahā-prasādaṁ — mahā-prasāda; oṁ — the sacred syllable oṁ; paurṇamāsyai — to Paurṇamāsī; namaḥ — obeisances; idaṁ — this; mahā-prasādaṁ — mahā-prasāda; oṁ — the sacred syllable oṁ; sarva-vaiṣṇavebhyo — to all Vaiṣṇavas; namaḥ — obeisances; idaṁ — this; mahā-prasādaṁ — mahā-prasāda; oṁ — the sacred syllable oṁ; sarva-vaiṣṇavībhyo — to all Vaiṣṇavīs; namaḥ — obeisances; idaṁ — this; mahā-prasādaṁ — mahā-prasāda; oṁ — the sacred syllable oṁ; sarva-vrajavāsībhyo — to all Vrajavāsīs; namaḥ — obeisances."
+            },
+            {
+              "type": "instruction",
+              "content": "Then offer ⟦Gurudeva⟧ ācamana three times — water from the ⟦pañca-pātra⟧ — so that he may wash his hands and mouth after honoring the ⟦mahā-prasāda⟧."
+            },
+            {
+              "type": "verse",
+              "sanskrit": "idaṁ ācamanīyaṁ aiṁ gurave namaḥ",
+              "wbw": "idaṁ — this; ācamanīyaṁ — mouthwash, water for rinsing the mouth; aiṁ — bīja-mantra; gurave — to the guru; namaḥ — obeisances."
+            },
+            {
+              "type": "instruction",
+              "content": "Ask ⟦Gurudeva⟧ to return to his ⟦āsana⟧, showing it with a gesture of the hand, and say:"
+            },
+            {
+              "type": "verse",
+              "sanskrit": "idaṁ āsanaṁ aiṁ gurave namaḥ",
+              "wbw": "idaṁ — this; āsanaṁ — seat; aiṁ — bīja-mantra; gurave — to the guru; namaḥ — obeisances."
+            },
+            {
+              "type": "instruction",
+              "content": "Remove the Deities’ ⟦āsanas⟧ and ⟦Gurudeva⟧’s ⟦āsana⟧."
             }
           ]
         },
         {
           "id": "concluding-duties",
-          "title": "Concluding duties",
+          "title": "Completion",
           "content": [
             {
               "type": "instruction",
-              "content": "After the food offering, while singing the Holy name of the Lord in a mood of servitude, clean the Deity room with water. Then clean the paraphernalia used in the worship of the Lord."
+              "content": "Take the ⟦mahā-prasāda⟧ to the kitchen, if this has not been done earlier."
             },
             {
               "type": "instruction",
-              "content": "After the ⟦bhoga⟧ offering, place the crown and flute back on the Deities, open Deity curtains and perform ārati."
+              "content": "Sprinkle with water from the ⟦pañca-pātra⟧ and wipe the place where the offering was made."
             },
             {
-              "type": "text",
-              "content": "Note: It should be understood that by the mercy of the spiritual master, we are able to engage in the service of the Lord in His ⟦Arcā-vigraha⟧, like offering ⟦bhoga⟧."
+              "type": "instruction",
+              "content": "Open the curtain and perform ārati."
             },
             {
-              "type": "subtitle",
-              "content": "Other variations"
+              "type": "instruction",
+              "content": "Transfer the dishes from the plates into the pots."
             },
             {
-              "type": "text",
-              "content": "⟦idaṁ naivedyaṁ⟧\n⟦idaṁ pānīya-jalam⟧\n⟦idaṁ anna-vyañjana-pānīyādikaṁ sarvaṁ⟧\n⟦idaṁ miṣṭānna-pānīyādikam⟧"
+              "type": "instruction",
+              "content": "Wash Kṛṣṇa’s plates and distribute the ⟦mahā-prasāda⟧ to the Vaiṣṇavas."
             }
           ]
         }
