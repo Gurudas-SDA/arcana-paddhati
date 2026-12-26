@@ -364,38 +364,6 @@
       "by": "Mantrī (A223)"
     },
     {
-      "check": "L1",
-      "file": "book.ru-iast.json",
-      "match": "Шри Шри Радхе-Кришне⟧, — пуджари",
-      "reason": "A95, S msg 10431 (26.12.2026, «готово» 28. versijai): teksts burtiski kā Satkirti apstiprinātajā versijā 28 («Радхе-Кришне», «Радхи-Кришны»). «Стандарты» 8 prasa «Радха-Кришне/-Кришны» — pretruna paziņota Lipikārai (Mantrī statusa fails, sadaļa «neskaidrs»); izņēmums jānoņem, kad S izlems.",
-      "since": "2026-12-26",
-      "by": "Mantrī (A95)"
-    },
-    {
-      "check": "L1",
-      "file": "book.ru-iast.json",
-      "match": "мула-мантрой⟧ ⟦Шри Шри Радхи-Кришны⟧",
-      "reason": "A95, S msg 10431 (26.12.2026, «готово» 28. versijai): teksts burtiski kā Satkirti apstiprinātajā versijā 28 («Радхе-Кришне», «Радхи-Кришны»). «Стандарты» 8 prasa «Радха-Кришне/-Кришны» — pretruna paziņota Lipikārai (Mantrī statusa fails, sadaļa «neskaidrs»); izņēmums jānoņem, kad S izlems.",
-      "since": "2026-12-26",
-      "by": "Mantrī (A95)"
-    },
-    {
-      "check": "L1",
-      "file": "book.ru-iast.json",
-      "match": "Омойте руки и уста ⟦Радхи-Кришны⟧",
-      "reason": "A95, S msg 10431 (26.12.2026, «готово» 28. versijai): teksts burtiski kā Satkirti apstiprinātajā versijā 28 («Радхе-Кришне», «Радхи-Кришны»). «Стандарты» 8 prasa «Радха-Кришне/-Кришны» — pretruna paziņota Lipikārai (Mantrī statusa fails, sadaļa «neskaidrs»); izņēmums jānoņem, kad S izlems.",
-      "since": "2026-12-26",
-      "by": "Mantrī (A95)"
-    },
-    {
-      "check": "L2",
-      "file": "book.ru-iast.json",
-      "match": "Омойте руки и уста ⟦Радхи-Кришны⟧",
-      "reason": "A95, S msg 10431 (26.12.2026, «готово» 28. versijai): teksts burtiski kā Satkirti apstiprinātajā versijā 28 («Радхе-Кришне», «Радхи-Кришны»). «Стандарты» 8 prasa «Радха-Кришне/-Кришны» — pretruna paziņota Lipikārai (Mantrī statusa fails, sadaļa «neskaidrs»); izņēmums jānoņem, kad S izlems. (L2: v28 solī 28 «Радхи-Кришны» bez «Шри Шри»)",
-      "since": "2026-12-26",
-      "by": "Mantrī (A95)"
-    },
-    {
       "check": "L12",
       "file": "book.ru-iast.json",
       "match": "guru-ceremony :: trūkst: nr, transcript_url",
@@ -410,38 +378,6 @@
       "reason": "Daršana ieraksts (Шри Прем Прайоджана Прабху, Vrindāvana, 25.11.2025) — konfidenciāls (Стандарты §6): lekcijas №, transkripta saite un audio saite netiek liktas NEKAD; avots = piezīme «запись Саткирти прабху». A95 (S msg 10431): šie citāti pārvietoti no «bhoga-procedure» uz jaunajām apakšnodaļām; iemesls tas pats, kas esošajiem izņēmumiem (Gurudas v7.3 p.7).",
       "since": "2026-12-26",
       "by": "Mantrī (A95), pēc Gurudas v7.3 p.7"
-    },
-    {
-      "check": "L1",
-      "file": "book.ru.json",
-      "match": "Шри Шри Радхе-Кришне⟧, — пуджари",
-      "reason": "A95, S msg 10431 (26.12.2026, «готово» 28. versijai): teksts burtiski kā Satkirti apstiprinātajā versijā 28 («Радхе-Кришне», «Радхи-Кришны»). «Стандарты» 8 prasa «Радха-Кришне/-Кришны» — pretruna paziņota Lipikārai (Mantrī statusa fails, sadaļa «neskaidrs»); izņēmums jānoņem, kad S izlems.",
-      "since": "2026-12-26",
-      "by": "Mantrī (A95)"
-    },
-    {
-      "check": "L1",
-      "file": "book.ru.json",
-      "match": "мула-мантрой⟧ ⟦Шри Шри Радхи-Кришны⟧",
-      "reason": "A95, S msg 10431 (26.12.2026, «готово» 28. versijai): teksts burtiski kā Satkirti apstiprinātajā versijā 28 («Радхе-Кришне», «Радхи-Кришны»). «Стандарты» 8 prasa «Радха-Кришне/-Кришны» — pretruna paziņota Lipikārai (Mantrī statusa fails, sadaļa «neskaidrs»); izņēmums jānoņem, kad S izlems.",
-      "since": "2026-12-26",
-      "by": "Mantrī (A95)"
-    },
-    {
-      "check": "L1",
-      "file": "book.ru.json",
-      "match": "Омойте руки и уста ⟦Радхи-Кришны⟧",
-      "reason": "A95, S msg 10431 (26.12.2026, «готово» 28. versijai): teksts burtiski kā Satkirti apstiprinātajā versijā 28 («Радхе-Кришне», «Радхи-Кришны»). «Стандарты» 8 prasa «Радха-Кришне/-Кришны» — pretruna paziņota Lipikārai (Mantrī statusa fails, sadaļa «neskaidrs»); izņēmums jānoņem, kad S izlems.",
-      "since": "2026-12-26",
-      "by": "Mantrī (A95)"
-    },
-    {
-      "check": "L2",
-      "file": "book.ru.json",
-      "match": "Омойте руки и уста ⟦Радхи-Кришны⟧",
-      "reason": "A95, S msg 10431 (26.12.2026, «готово» 28. versijai): teksts burtiski kā Satkirti apstiprinātajā versijā 28 («Радхе-Кришне», «Радхи-Кришны»). «Стандарты» 8 prasa «Радха-Кришне/-Кришны» — pretruna paziņota Lipikārai (Mantrī statusa fails, sadaļa «neskaidrs»); izņēmums jānoņem, kad S izlems. (L2: v28 solī 28 «Радхи-Кришны» bez «Шри Шри»)",
-      "since": "2026-12-26",
-      "by": "Mantrī (A95)"
     },
     {
       "check": "L12",

@@ -2,6 +2,8 @@
 «Всё, это готово для книги… за ночь её туда внедрить… главное, чтоб была одна стилистика этой книги…
 У тебя там уже есть какая-то схема всех этих разделов, подразделов… Внедряем её в книгу».
 Pieņemšanas kritēriji: (1) teksts = galīgā versija (29) vārds vārdā (40 numurēti soļi, sadaļas 7.1–7.9); (2) forma = kā pārējās nodaļās
+(vienīgās atšķirības no S versijas 29 teksta — fixture: atsauces ar vietas vārdiem; «Стандарты» 8 «Радхе-Кришне»→«Радха-Кришне», «Радхи-Кришны»→«Радха-Кришны»;
+«Стандарты» 7 — 28. solī «Шри Шри Радха-Кришны»; EN 28. solī «Śrī Śrī Rādhā-Kṛṣṇa»)
 (esošie bloku tipi; sadaļu numurus veido lietotne, tāpēc virsraksti bez «7.x», atsauces uz punktiem — ar vietas vārdiem).
 
 Pārbaude data/book.ru-iast.json, book.ru.json, book.json (EN) pret fixture s_a95_bhoga_offering.json (RU teksts no versijas faila):
