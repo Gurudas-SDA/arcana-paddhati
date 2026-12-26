@@ -4,6 +4,7 @@
 9927: «…осознанная сева-апарадха, она переходит в нама-апарадху. Там очень классные вещи были насчёт сева-апарадхи и нама-апарадхи… ты по максимуму их запиши в муд Гурудева…»
 9931: «как освободиться от нама-апарадхи не пиши, не в тему… Все цитаты касательно сева-апарадхи, служения Божествам… святое имя освобождает — это другие темы… джива-апарадха — не пиши это всё.
       Только что касается сева-апарадхи».
+10169 (A221, 26.12.2026): «Пятая цитата: „скаредным“… нехорошо звучит, замени его на… скупым».
 «Стандарты» 16 (S 9916/9920/9923): в «Настроении Гурудева» устную речь сглаживаем — нет «(..)», «[…]», многоточий на месте пауз, оговорок, повторов, обрывков; смысл и порядок не меняем, ничего не добавляем.
 Pārbaude data/book*.json, nodaļa id prayers-forgiveness, bloks type=mood (fixture s_a211_quotes.json: katram citātam «orig» = oriģināls no CA docx un «en»/«ru» = nogludināts):
   a) en / ru / ru-iast: 11 citāti (izņēmums šai nodaļai, S 9897/9927), secība 5911 (galvenais), 578, 387, 567, 587, 3864, 7392, 8088, 734, 6505, 10770 (24а; Uddhava pēdējais);
@@ -70,6 +71,8 @@ for suf in ACTIVE + RETIRED:
     qs = [m] + list(m.get("more") or [])
     nrs = [q["source"]["nr"] for q in qs]
     chtxt = json.dumps(ch, ensure_ascii=False)
+    if suf in (".ru", ".ru-iast"):
+        check(fn, "h nekur grāmatā nav «скаредн…», 5. citāts «Быть скупым» (S 10169)", "скаредн" not in json.dumps(d, ensure_ascii=False).lower() and len(qs) > 4 and (qs[4].get("translation") or "").startswith("Быть скупым"), "")
     check(fn, "nav CA 4480 / Govinda-kuṇḍa, gājatrī (503), 17, 7927, 5421, 10212", not re.search(r'"nr": "(4480|503|17|7927|5421|10212)"', chtxt) and "Govinda-kuṇḍa" not in chtxt, "")
     if suf in ACTIVE:
         check(fn, "a 11 citāti, secība " + ", ".join(ORDER) + " (24а; Uddhava pēdējais; S 9897/9927 izņēmums > 6)", nrs == ORDER, nrs)
