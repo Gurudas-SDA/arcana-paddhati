@@ -104,8 +104,9 @@ for lang, fn in (("en", "book.json"), ("ru-iast", "book.ru-iast.json")):
 moods = json.load(open(os.path.join(ROOT, "scripts", "moods", "moods.json"), encoding="utf-8"))
 mv = 0
 for r in fx["records"]:
-    m = [x for x in moods if x["target"] == r["target"]][0]
-    q = [x for x in [m] + m.get("more", []) if str(x["source"]["nr"]) == r["nr"] and x["source"].get("timecode") == r["timecode"] and x["quote"].startswith(r.get("qstart") or "")]
+    # A95: moods.json var saturēt vairākus ierakstus vienam mērķim (viens bloks); meklējam visos
+    cand = [y for x in moods if x["target"] == r["target"] for y in [x] + x.get("more", [])]
+    q = [x for x in cand if str(x["source"]["nr"]) == r["nr"] and x["source"].get("timecode") == r["timecode"] and x["quote"].startswith(r.get("qstart") or "")]
     ok = len(q) == 1 and [(v["sanskrit"], v["translation"]["en"], v["translation"]["ru-iast"], v["ref"]["en"], v.get("place")) for v in vlist(q[0].get("verse"))] == \
         [(v["sanskrit"], v["translation"]["en"], v["translation"]["ru-iast"], v["ref"]["en"], v.get("place")) for v in r["verses"]]
     mv += ok

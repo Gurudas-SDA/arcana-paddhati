@@ -239,18 +239,41 @@ def main():
         check("ru/ru-iast", f"d {k}: krievu teksts sakrīt ({ratio:.0%} ≥ 90 %)", ratio >= 0.9 or k in D_EXC, "%.0f %%" % (ratio * 100))
     # (e) moods.json = grāmatas
     mj = json.load(open(os.path.join(ROOT, "scripts", "moods", "moods.json"), encoding="utf-8"))
-    mby = {m["target"]: m for m in mj}
     for lang in ("en", "ru", "ru-iast"):
-        for tid, i, q in moods_of(lang):
-            m = mby.get(tid)
-            if m is None:
-                check(lang, f"e {tid}#{i}: ir moods.json", False, "nav moods.json")
+        book = json.load(open(os.path.join(DATA, FILES[lang]), encoding="utf-8"))
+        node_ids = {n["id"] for n in nodes(book)}
+        # A95 (S msg 10431): ieraksts var būt `relocate` (citā apakšnodaļā, ja valodā ir mezgls `when`); vairāki ieraksti vienam mezglam = viens bloks
+        # moods.json secībā (pirmais galvenais, pārējie «more») — tieši tā, kā to veido scripts/moods/apply_moods.py
+        exp = {}
+        for m in mj:
+            tgt = m["target"]
+            if m.get("relocate") and m["relocate"]["when"] in node_ids:
+                tgt = m["relocate"]["target"]
+            if tgt not in node_ids:
                 continue
-            e = ([m] + list(m.get("more") or []))[i]
-            check(lang, f"e {tid}#{i} quote: moods.json = grāmata", e["quote"] == q["quote"], "moods.json ≠ grāmata")
-            if lang != "en":
-                mt = m["translations"][lang] if i == 0 else e["translation"][lang]
-                check(lang, f"e {tid}#{i} translation: moods.json = grāmata", mt == q["translation"], "moods.json ≠ grāmata")
+            lst = exp.setdefault(tgt, [])
+            if not lst:
+                lst.append((m["quote"], m["translations"].get(lang)))
+                lst += [(a["quote"], a["translation"].get(lang)) for a in m.get("more", [])]
+            else:
+                lst.append((m["quote"], m["translations"].get(lang)))
+        seen = {}
+        for n in nodes(book):
+            for b in n["content"]:
+                if b.get("type") == "mood":
+                    for i, q in enumerate([b] + list(b.get("more") or [])):
+                        tid = n["id"]
+                        e = exp.get(tid, [])
+                        if i >= len(e):
+                            check(lang, f"e {tid}#{i}: ir moods.json", False, "nav moods.json")
+                            continue
+                        check(lang, f"e {tid}#{i} quote: moods.json = grāmata", e[i][0] == q["quote"], "moods.json ≠ grāmata")
+                        if lang != "en":
+                            check(lang, f"e {tid}#{i} translation: moods.json = grāmata", e[i][1] == q["translation"], "moods.json ≠ grāmata")
+                    seen[n["id"]] = 1 + len(b.get("more") or [])
+        for tid, e in exp.items():
+            if tid in seen:
+                check(lang, f"e {tid}: citātu skaits moods.json = grāmata ({len(e)})", seen[tid] == len(e), f"{seen[tid]} ≠ {len(e)}")
     print(f"A212: {sum(res)}/{len(res)} PASS", flush=True)
     sys.exit(0 if all(res) else 1)
 

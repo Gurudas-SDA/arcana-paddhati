@@ -12,7 +12,10 @@ Pārbaude data/book.ru-iast.json, book.ru.json, book.json (EN) pret fixture s_a9
   c) visas mantras secībā (ru-iast/EN — IAST rindas, ru — kirilicas translit.), katrai wbw (bez iekavām un bez «или»/«or» ārpus vā);
   d) ievads: 6 teksti, 4 apakšvirsraksti, vārdu tabula (5 rindas); nav «Другие варианты»/«Other variations», nav vecā ievada;
   e) «Настроение Гурудева»: 13 citāti nemainīti (SHA1 pret commit 8fec99e), izvietojums pa sadaļām; citās valodās nodaļa nemainīta;
-  f) nav atsauču ar punktu numuriem («пункт», «раздел 7.»).
+  f) nav atsauču ar punktu numuriem («пункт», «раздел 7.»);
+  g) wbw («Стандарты» 82): viena vārda viena nozīme visā nodaļā (izņemot homogrāfu «sa»); kuru — «окажите»/«please offer», kṛpayā — «по милости»/«by mercy»;
+  h) scripts/moods/apply_moods.py + moods.json uz datu kopijas dod TIEŠI šo izvietojumu en/ru-iast (ru — līdz verse laukiem, ko ru failā raksta tikai skripts),
+     citās valodās — veco apakšnodaļu struktūru (tulkošanas nakts tr.py palaiž apply_moods.py).
 usage: python s_a95_bhoga_offering.py [data mape]
 """
 import hashlib
@@ -124,6 +127,60 @@ for fn, lang in (("book.ru-iast.json", "ru-iast"), ("book.ru.json", "ru"), ("boo
     # f) atsauces
     if lang != "en":
         check(fn, "f nav «пункт» / «раздел 7.»", not re.search(r"пункт|раздел\w* 7\.", strip(alltxt)), re.findall(r"пункт\w*|раздел\w* 7\.\d", strip(alltxt)))
+
+# g) wbw viena nozīme
+import collections  # noqa: E402
+for fn, lang in (("book.ru-iast.json", "ru-iast"), ("book.ru.json", "ru"), ("book.json", "en")):
+    sec = sec_of(fn)
+    mean = collections.defaultdict(set)
+    for _, b in all_blocks(sec):
+        if b["type"] == "verse":
+            for part in b["wbw"].rstrip(".").split("; "):
+                w, m = part.split(" — ", 1)
+                mean[w].add(m)
+    multi = {w: sorted(m) for w, m in mean.items() if len(m) > 1 and w not in ("sa", translit("sa"))}
+    check(fn, "g viena vārda viena nozīme nodaļā", not multi, multi)
+    for w, want in (("kuru", {"ru-iast": "окажите", "ru": "окажите", "en": "please offer"}), ("kṛpayā", {"ru-iast": "по милости", "ru": "по милости", "en": "by mercy"})):
+        key = translit(w) if lang == "ru" else w
+        check(fn, f"g {w} = «{want[lang]}»", mean.get(key) == {want[lang]}, mean.get(key))
+
+# h) apply_moods.py + moods.json (A95)
+import shutil  # noqa: E402
+import subprocess  # noqa: E402
+import tempfile  # noqa: E402
+tmp = tempfile.mkdtemp(prefix="a95_moods_")
+try:
+    os.makedirs(os.path.join(tmp, "scripts", "moods"))
+    os.makedirs(os.path.join(tmp, "data"))
+    for f in ("apply_moods.py", "moods.json"):
+        shutil.copy(os.path.join(HERE, "..", "..", "scripts", "moods", f), os.path.join(tmp, "scripts", "moods", f))
+    for f in os.listdir(DATA):
+        if re.fullmatch(r"book(\.[a-z-]+)?\.json", f):
+            shutil.copy(os.path.join(DATA, f), os.path.join(tmp, "data", f))
+    r = subprocess.run([sys.executable, os.path.join(tmp, "scripts", "moods", "apply_moods.py")], capture_output=True, text=True, timeout=250)
+    check("apply_moods.py", "h palaižas bez kļūdas", r.returncode == 0, r.stderr[-300:])
+
+    def nostore(o):  # ru failā verse lauku rakstīs tikai skripts
+        if isinstance(o, dict):
+            return {k: nostore(v) for k, v in o.items() if k != "verse"}
+        if isinstance(o, list):
+            return [nostore(v) for v in o]
+        return o
+    for fn in ("book.ru-iast.json", "book.json", "book.ru.json"):
+        got = [x for x in json.load(open(os.path.join(tmp, "data", fn), encoding="utf-8"))["sections"] if x["id"] == SID][0]
+        cur = sec_of(fn)
+        same = (nostore(got) == nostore(cur)) if fn == "book.ru.json" else got == cur
+        check(fn, "h apply_moods.py dod tieši committēto nodaļas izvietojumu (en/ru-iast/ru)", same, "izvietojums atšķiras")
+    for lang in FX["other_langs_sha"]:
+        got = [x for x in json.load(open(os.path.join(tmp, "data", f"book.{lang}.json"), encoding="utf-8"))["sections"] if x["id"] == SID][0]
+        pl = {}
+        for uid, b in all_blocks(got):
+            if b["type"] == "mood":
+                pl[uid] = [[i["source"]["nr"], i["source"]["timecode"]] for i in [b] + b.get("more", [])]
+        check(f"book.{lang}.json", "h apply_moods.py: apakšnodaļas un citātu izvietojums paliek vecais",
+              [u["id"] for u in got["subsections"]] == FX["old_sub_ids"] and pl == FX["old_mood_placement"], (pl, [u["id"] for u in got["subsections"]]))
+finally:
+    shutil.rmtree(tmp, ignore_errors=True)
 
 # citas valodas: nodaļa nemainīta (A95 — tikai RU + ru-iast + EN)
 for lang, want in FX["other_langs_sha"].items():

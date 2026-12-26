@@ -14,6 +14,10 @@ A206 part 2 (S 9833): `verse` may also be a LIST of such verses (a quote that re
 A206 (S 9833): the same `verse` may stand on the MAIN entry (the verse Gurudev recites before the quoted words) with
 `"place": "before"` (shown above his words; print/EPUB too); without `place` it is shown under them. If the verse has no translation
 into a language yet, the main quote is still written (without the verse) — the block must not disappear.
+A95 (S msg 10431, 26.12.2026): an entry may carry `"relocate": {"when": "<node id>", "target": "<node id>"}` — in a language whose book HAS
+the node `when` the quote goes to `relocate.target`, otherwise to `target` (the chapter «Порядок подношения бхоги» has new subsections in
+en/ru/ru-iast only; the other languages keep the old ones). Several entries that resolve to the same node form ONE block in moods.json
+order: the first entry is the block's main quote, the others (entries WITHOUT `more`) follow as its «more» quotes.
 The block is put at the start of the target's content in ALL language files:
   {"type": "mood", "quote", "translation", ["translation_note": "machine"], "source",
    ["more": [{"quote", "translation", ["translation_note": "machine"], "source"}, ...]]}
@@ -75,16 +79,25 @@ def main():
         by_id = {n["id"]: n for n in nodes(book)}
         for n in by_id.values():
             n["content"] = [b for b in n["content"] if b.get("type") != "mood"]
+        n_more = 0
+        groups = {}   # node id -> [moods.json entries that are shown there in this language], moods.json order
         for m in moods:
-            if m["target"] not in by_id:
+            tgt = m["target"]
+            rel = m.get("relocate")
+            if rel and rel["when"] in by_id:
+                tgt = rel["target"]
+            if tgt not in by_id:
                 # A section not yet translated into this language (the app shows the English one, with its mood).
                 continue
             if lang != "en" and lang not in m["translations"]:
                 # New quotes are written in RU + EN by day; the other languages get their (machine) translation
                 # at the night release — until then that language shows no mood block here (no KeyError, no English).
-                print("%s: %s — no translation yet, mood block left out" % (lang, m["target"]))
+                print("%s: %s — no translation yet, mood block left out" % (lang, tgt))
                 continue
-            node = by_id[m["target"]]
+            groups.setdefault(tgt, []).append(m)
+        for tgt, entries in groups.items():
+            m = entries[0]
+            node = by_id[tgt]
             block = {"type": "mood", "quote": m["quote"],
                      "translation": "" if lang == "en" else m["translations"][lang]}
             if lang != "en" and lang in m.get("machine", []):
@@ -93,7 +106,9 @@ def main():
             if m.get("verse") and has_verse(m["verse"], lang):   # A206 (S 9833): verse of the main quote
                 block["verse"] = verse_for(m["verse"], lang)
             more = []
-            for a in m.get("more", []):
+            for a in list(m.get("more", [])) + [dict(e, translation=e["translations"] if "translations" in e else None) for e in entries[1:]]:
+                # an entry merged into this block (A95) has no `more` of its own
+                assert not a.get("more"), "merged mood entry must not have its own `more`: " + str(a.get("candidate"))
                 if lang != "en" and lang not in a["translation"]:
                     continue
                 alt = {"quote": a["quote"], "translation": "" if lang == "en" else a["translation"][lang]}
@@ -112,11 +127,11 @@ def main():
                 more.append(alt)
             if more:
                 block["more"] = more
+                n_more += len(more)
             node["content"].insert(0, block)
         nl = "\n" if raw.endswith("\n") else ""
         open(p, "w", encoding="utf-8", newline="").write(json.dumps(book, ensure_ascii=False, indent=2) + nl)
-        done = [m for m in moods if m["target"] in by_id]
-        print("%s: %d mood blocks, %d more quotes" % (lang, len(done), sum(len(m.get("more", [])) for m in done)))
+        print("%s: %d mood blocks, %d more quotes" % (lang, len(groups), n_more))
 
 
 if __name__ == "__main__":
