@@ -69,5 +69,20 @@ for fn, title, intro, lab in (("book.ru-iast.json", "Брахма-самхита
     check(fn, "c 56: 4th line ends «…vaṁśī priya-sakhi»? (5th printed line starts «sa yatra»)", len(lines) == 9 and lines[0].startswith("śriyaḥ kāntāḥ") and lines[5].startswith("sa yatra"))
     check(fn, "c 56 is the last verse, no «57»", subs[-1] == f"{lab} 56" and f"{lab} 57" not in subs and "57" not in "".join(subs))
     check(fn, "c 56 translation and wbw cover the whole verse (wbw ends «katipaye»)", re.search(r"katipaye — [^;]+$", v56["wbw"]) is not None, v56["wbw"][-80:])
+    if fn.endswith("iast.json"):   # A223 round 2 (coordinator, 26.12.2026): RU text corrections
+        alltxt = " ".join(v["translation"] + " " + v["wbw"] for v in vs)
+        check(fn, "r2.1 5.1 translation = ЧЧ Ади 2.107 burtiski", vs[0]["translation"].startswith("Кришна, Говинда, — верховный властелин. Его тело духовно"), vs[0]["translation"][:60])
+        check(fn, "r2.2 5.30: «Купидон» → «бог(ов) любви»", "Купидон" not in alltxt and "богов любви" in vs[2]["translation"] and "бога любви" in vs[2]["wbw"])
+        t38 = vs[10]
+        check(fn, "r2.4 5.38 = text from «Виграха-таттва» (no «(«Брахма-самхита» 5.38)»; wbw «изначальная форма», refrain as 29–55)",
+              "Брахма-самхита" not in t38["translation"] and t38["translation"].endswith("бальзамом любви.") and "бальзамом" in t38["wbw"] and t38["wbw"].endswith("govindam — Говинду; ādi-puruṣam — изначальную личность; tam — Его; aham — я; bhajāmi — поклоняюсь"), t38["wbw"][-120:])
+        check(fn, "r2.5 no «субстанци/субъективн», no capitalised relative «Котор»/«Чей»", not re.search(r"субстанци|субъективн|Котор|\bЧе[йь]", alltxt), re.findall(r"субстанци\w*|субъективн\w*|Котор\w*", alltxt))
+        check(fn, "r2.5 «форма/формы» not for Govinda's body in 5.31–5.33, 5.37", not re.search(r"форм", " ".join(v["translation"] + v["wbw"] for v in vs[3:6])) and "в Своей форме" not in vs[9]["wbw"])
+        w29 = vs[1]["wbw"]
+        check(fn, "r2.3 5.29 wbw: «множество», «коров сурабхи», «пасущего»", "prakara — множество" in w29 and "surabhīḥ — коров сурабхи" in w29 and "abhipālayantam — пасущего" in w29, w29[:200])
+        w31 = vs[3]["wbw"]
+        check(fn, "r2.3 5.31 wbw accusative: «всегда наслаждающегося», «Шьямасундару», «украшенного драгоценностями»", all(x in w31 for x in ("всегда наслаждающегося", "Шьямасундару", "украшенного драгоценностями", "согнутого", "грациозного", "проявленного")), w31)
+        w33 = vs[5]["wbw"]
+        check(fn, "r2.3 5.33 wbw accusative: «цветущего юностью»", "nava-yauvanam — цветущего юностью" in w33, w33)
 print(f"A223: {sum(results)}/{len(results)} PASS", flush=True)
 sys.exit(0 if all(results) else 1)
