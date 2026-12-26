@@ -346,6 +346,22 @@
       "reason": "«solah» — vraja-bhāṣā/hindi vārds (sešpadsmit), avotā (Versebase, Gīti-guccha) tieši tā; nav ASCII aizvietojums sanskritam. A121.",
       "since": "2026-10-26",
       "by": "Lipikāra (A121)"
+    },
+    {
+      "check": "L18",
+      "file": "book.json",
+      "match": "brahma-samhita/verse :: dhiyo | yad-bhāva-bhāvita-dhiyo",
+      "reason": "«dhiyo» (dhiyaḥ + sandhi, Brahma-saṁhitā 5.36 «yad-bhāva-bhāvita-dhiyo manujās») — īsts sanskrita vārds ar «iyo$» galotni; heiristika paredzēta «-bhiyo» ASCII aizvietojumam. A223.",
+      "since": "2026-12-26",
+      "by": "Mantrī (A223)"
+    },
+    {
+      "check": "L18",
+      "file": "book.ru-iast.json",
+      "match": "brahma-samhita/verse :: dhiyo | yad-bhāva-bhāvita-dhiyo",
+      "reason": "«dhiyo» (dhiyaḥ + sandhi, Brahma-saṁhitā 5.36 «yad-bhāva-bhāvita-dhiyo manujās») — īsts sanskrita vārds ar «iyo$» galotni; heiristika paredzēta «-bhiyo» ASCII aizvietojumam. A223.",
+      "since": "2026-12-26",
+      "by": "Mantrī (A223)"
     }
   ]
 }

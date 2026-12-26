@@ -34,9 +34,9 @@ BASE = sys.argv[1].rstrip("/") if len(sys.argv) > 1 else None
 DATA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "data")
 # A127 (msg 6961): «Джхулана-ятра» before «Ямунаштака»; «Ямунаштака» has no subsection (s121)
 CHAP = ["mangala-arati-songs", "raja-bhoga-arati", "gaura-arati-songs", "kartika-bhajans",
-        "jhulana-yatra-bhajans", "yamunastaka", "gurudeva-mangalacarana"]   # A137 02.11 (msg 7293): + «Мангалачарана Гурудева» last
-TITLES = {"ru-iast": ["Мангала-арати", "Раджа-бхога-арати", "Гаура-арати", "Картика", "Джхулана-ятра", "Ямунаштака", "Мангалачарана Гурудева"],
-          "en": ["Maṅgala-ārati", "Rāja-bhoga-ārati", "Gaura-ārati", "Kārtika", "Jhūlana-yātrā", "Yamunāṣṭaka", "Gurudeva’s Maṅgalācaraṇa"]}
+        "jhulana-yatra-bhajans", "yamunastaka", "brahma-samhita", "gurudeva-mangalacarana"]   # A223 (S 10196): + «Брахма-самхита» between Ямунаштака and Мангалачарана; A137 02.11 (msg 7293): + «Мангалачарана Гурудева» last
+TITLES = {"ru-iast": ["Мангала-арати", "Раджа-бхога-арати", "Гаура-арати", "Картика", "Джхулана-ятра", "Ямунаштака", "Брахма-самхита", "Мангалачарана Гурудева"],
+          "en": ["Maṅgala-ārati", "Rāja-bhoga-ārati", "Gaura-ārati", "Kārtika", "Jhūlana-yātrā", "Yamunāṣṭaka", "Brahma-saṁhitā", "Gurudeva’s Maṅgalācaraṇa"]}
 RAJA = ["song-yasomati-nandana", "song-jaya-yasoda-nandana", "song-jaya-radha-madhava"]
 FIRST = {"song-yasomati-nandana": "yaśomatī-nandana", "song-jaya-yasoda-nandana": "jaya yaśodā-nandana",
          "song-jaya-radha-madhava": "jaya rādhā-mādhava", "song-yamunastakam": "bhrātur antakasya",
@@ -74,7 +74,7 @@ for lang, fn in (("ru-iast", "book.ru-iast.json"), ("en", "book.json")):
           not set(CHAP) & set(fest["sections"]) and not re.search(r"арати|ārati", fest["title"], re.I), (fest["sections"], fest["title"]))
     ids = [s["id"] for s in b["sections"]]
     check(fn, "a chapters together in book order", all(c in ids for c in CHAP)
-          and ids[ids.index(CHAP[0]):ids.index(CHAP[0]) + 7] == CHAP, [i for i in ids if i in CHAP])
+          and ids[ids.index(CHAP[0]):ids.index(CHAP[0]) + 8] == CHAP, [i for i in ids if i in CHAP])
     raja = secs.get("raja-bhoga-arati", {"subsections": []})
     check(fn, "b Раджа-бхога-арати = 3 bhajans in order", [x["id"] for x in raja["subsections"]] == RAJA,
           [x["id"] for x in raja["subsections"]])

@@ -43,8 +43,8 @@ for fn, lang, title, note in (("book.ru-iast.json", "ru-iast", "Мангалач
     secs = {s["id"]: s for s in b["sections"]}
     ids = [s["id"] for s in b["sections"]]
     part = next(p for p in b["parts"] if p["id"] == "arati")["sections"]
-    check(fn, "a chapter is the last of the part «Арати», right after yamunastaka", part[-2:] == ["yamunastaka", CID], part)
-    check(fn, "a chapter follows yamunastaka in the book order", CID in ids and ids.index(CID) == ids.index("yamunastaka") + 1)
+    check(fn, "a chapter is the last of the part «Арати», right after brahma-samhita (A223, S 10196: Брахма-самхита between Ямунаштака and it)", part[-3:] == ["yamunastaka", "brahma-samhita", CID], part)
+    check(fn, "a chapter follows brahma-samhita (after yamunastaka) in the book order (A223, S 10196)", CID in ids and ids.index(CID) == ids.index("brahma-samhita") + 1 and ids.index("brahma-samhita") == ids.index("yamunastaka") + 1)
     c = secs.get(CID)
     if not c:
         continue

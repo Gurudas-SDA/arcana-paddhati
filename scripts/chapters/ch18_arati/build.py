@@ -42,6 +42,9 @@ def song(sid, lang):
     en = lang == "en"
     content = [{"type": "text", "content": s["author"][1 if en else 0]}]
     for i, v in enumerate(s["verses"]):
+        lb = (s.get("labels") or {}).get(i)   # A223: «Текст N» subtitle before a verse (verse numbers of the source, chapter not "numbered")
+        if lb:
+            content.append({"type": "subtitle", "content": lb[1 if en else 0]})
         nb = (s.get("note_before") or {}).get(i)   # A137: a note line before a verse («Дополнительный стих на Картику»)
         if nb:
             content.append({"type": "text", "content": nb[1 if en else 0]})
@@ -74,6 +77,8 @@ def apply(book, lang):
             secs[cid] = {"id": cid, "title": en_t if en else ru_t, "subtitle": None, "page": "",
                          "content": song(songs[0], lang)["content"], "subsections": [],
                          "numbered": numbered({"content": song(songs[0], lang)["content"]})}
+            if SONGS[songs[0]].get("labels"):   # A223: verse numbers are the «Текст N» subtitles
+                secs[cid].pop("numbered")
         elif songs:
             secs[cid] = {"id": cid, "title": en_t if en else ru_t, "subtitle": None, "page": "", "content": [],
                          "subsections": [song(x, lang) for x in songs]}
