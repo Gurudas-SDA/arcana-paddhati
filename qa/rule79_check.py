@@ -177,17 +177,21 @@ def bbt_expected(info, name):
 def bbt_keys():
     ks = set()
     for v in bbt_verses().values():
+        if v.get("en_only"):  # A223: BBT tikai EN (RU BBT nav) — RU atslēgas netiek izslēgtas
+            continue
         ks.update(v["en_keys"])
         ks.update(translit(k) for k in v["en_keys"])
     return ks
 
 
-BBT_PATHS = {pp: u for u, v in bbt_verses().items() for pp in v["paths"]}
+BBT_PATHS = {pp: u for u, v in bbt_verses().items() if not v.get("en_only") for pp in v["paths"]}
+# A223: pants, kam BBT wbw ir tikai EN (vedabase.io/ru/library/bs — nav): EN = BBT burtiski (D8), RU/ru-iast — parastie D3–D7
+BBT_EN_ONLY = {pp: u for u, v in bbt_verses().items() if v.get("en_only") for pp in v["paths"]}
 
 
-def iter_entries(d):
+def iter_entries(d, name=None):
     for sid, path, obj, kind in iter_wbw_holders(d):
-        if sid in LOCKED_SECTIONS or path in BBT_PATHS:
+        if sid in LOCKED_SECTIONS or path in BBT_PATHS or (name == EN_BOOK and path in BBT_EN_ONLY):
             continue
         if (obj.get("wbw") or "").strip():
             for idx, (k, sep, v) in enumerate(split_entries(obj["wbw"])):
@@ -223,7 +227,7 @@ def check_book(d, cv, name, bbt_cache=None):
             if short and not has:
                 R["D2"]["bad"].append(f"{path} :: īsā mantra bez datiem")
     # D3–D7 pa ierakstiem
-    for sid, path, obj, kind, idx, k, sep, v in iter_entries(d):
+    for sid, path, obj, kind, idx, k, sep, v in iter_entries(d, name):
         for part in ("D3", "D4", "D5", "D6", "D7"):
             R[part]["checked"] += 1
         loc = f"{path}[{idx}] {k} — {v}"[:130]
@@ -242,7 +246,7 @@ def check_book(d, cv, name, bbt_cache=None):
     # D8: BBT pantiem wbw = BBT RU burtiski (ru-iast: atslēgas no BBT EN, nozīmes BBT RU; ru: BBT RU kirilica)
     info = bbt_verses()
     for sid, path, obj, kind in iter_wbw_holders(d):
-        u = BBT_PATHS.get(path)
+        u = BBT_PATHS.get(path) or (BBT_EN_ONLY.get(path) if name == EN_BOOK else None)
         if not u or kind != "verse":
             continue
         R["D8"]["checked"] += 1
@@ -345,7 +349,7 @@ def en_info(data_dir):
     """EN (book.json): atsevišķi atzīmēts — tikai saliktenis/iekavu skaits; EN = BBT teksts, netiek labots."""
     d = load(data_dir, "book.json")
     n = br = ili = 0
-    for sid, path, obj, kind, idx, k, sep, v in iter_entries(d):
+    for sid, path, obj, kind, idx, k, sep, v in iter_entries(d, EN_BOOK):
         n += 1
         br += bool(re.search(r"[()\[\]]", k + v))
         ili += bool(re.search(r"\bor\b", v))
