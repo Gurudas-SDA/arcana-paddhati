@@ -1,4 +1,4 @@
-"""A95 — Satkirti msg 10431 (26.12.2026 13:48), «готово» nodaļai «Порядок подношения бхоги», versija 31 (S msg 10442 apstiprināja formu; ievada rindkopa par ačamanu/gāyatrī/āsanu — S msg 10460, formulējums S msg 10466), burtiski:
+"""A95 — Satkirti msg 10431 (26.12.2026 13:48), «готово» nodaļai «Порядок подношения бхоги», versija 32 (S msg 10442 apstiprināja formu; ievada rindkopa par ačamanu/gāyatrī/āsanu — S msg 10460, S paša teksts msg 10472), burtiski:
 «Всё, это готово для книги… за ночь её туда внедрить… главное, чтоб была одна стилистика этой книги…
 У тебя там уже есть какая-то схема всех этих разделов, подразделов… Внедряем её в книгу».
 Pieņemšanas kritēriji: (1) teksts = galīgā versija (29) vārds vārdā (40 numurēti soļi, sadaļas 7.1–7.9); (2) forma = kā pārējās nodaļās
@@ -112,12 +112,13 @@ for fn, lang in (("book.ru-iast.json", "ru-iast"), ("book.ru.json", "ru"), ("boo
     pi = [i for i, (ty, c) in enumerate(cont) if ty == "subtitle" and c in ("Первая панча-патра — личная.", "The first pañca-pātra is personal.")]
     note = cont[pi[0] - 1] if pi and pi[0] > 0 else ("", "")
     if lang != "en":
-        check(fn, "d S 10460: ievadā pirms «Первая панча-патра» rindkopa par ačamanu/gāyatrī ārpus altāra un āsanu", note[0] == "text" and "асан" in note[1] and "гаятри" in note[1] and "вне алтаря" in note[1], note)
-        check(fn, "d S 10466: rindkopas formulējums burtiski (S noraidīja «Личный ачаман пуджари совершает…»)", note == ("text", "Ачаман и чтение гаятри пуджари совершает вне алтаря. Во время служения на алтаре он всегда сидит на асане — специальном коврике."), note)
+        check(fn, "d S 10460: ievadā pirms «Первая панча-патра» rindkopa par ačamanu/gāyatrī un āsanu", note[0] == "text" and "асан" in note[1] and "гаятри" in note[1] and "ачаман" in note[1], note)
+        check(fn, "d S 10472: rindkopas formulējums burtiski (S paša teksts)", note == ("text", "Все действия, связанные с поклонением, включая ачаман, чтение гаятри и непосредственное служение Божествам, следует совершать на асане — коврике, предназначенном для служения."), note)
     else:
         check(fn, "d S 10460: EN ievadā pirms «first pañca-pātra» rindkopa par ācamana/gāyatrī un āsana", note[0] == "text" and "ācamana" in note[1] and "gāyatrī" in note[1] and "āsana" in note[1], note)
-        check(fn, "d S 10466: EN rindkopas formulējums", note == ("text", "The pūjārī performs ācamana and chants gāyatrī outside the altar. While serving on the altar, he always sits on an āsana, a special mat."), note)
-    check(fn, "d S 10466: vecā frāze «Личный ачаман пуджари совершает» nav", "Личный ачаман пуджари совершает" not in json.dumps(sec, ensure_ascii=False), "")
+        check(fn, "d S 10472: EN rindkopas formulējums", note == ("text", "All activities connected with worship, including ācamana, chanting gāyatrī and direct service to the Deities, should be performed on an āsana, a mat intended for service."), note)
+    _all = json.dumps(sec, ensure_ascii=False)
+    check(fn, "d S 10466/10472: vecās frāzes (v30, v31) nav", "Личный ачаман пуджари совершает" not in _all and "Ачаман и чтение гаятри пуджари совершает" not in _all and "performs ācamana and chants" not in _all and "personal ācamana" not in _all, "")
     alltxt = json.dumps(sec, ensure_ascii=False)
     check(fn, "d nav «Другие варианты» / «Other variations»", "Другие варианты" not in alltxt and "Other variations" not in alltxt, "")
     old_markers = ["Порядок подношения пищи", "считать себя падшим", "Вымойте пол", "Мы должны предлагать", "We should offer the", "Clean floor", "падшим и недостойным"]
