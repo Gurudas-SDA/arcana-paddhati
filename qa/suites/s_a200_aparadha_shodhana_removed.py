@@ -5,7 +5,7 @@ Pārbaude visās 12 valodu datnēs (data/book*.json):
   a) nodaļā «Молитвы о прощении оскорблений» (id prayers-forgiveness) nav apakšsadaļas «Краткая молитва о прощении оскорблений»
      (id short-version-forgiveness; aparādha-śodhana + aṅga-hīnaṁ… + mahā-mantra); palikušas 6 mantras (verse);
   b) nodaļas apakšvirsraksts bez gala «-s» (aparādha-kṣamāpana-mantra; ru.json/uk — kirilicā, hu — «-mantra»);
-  c) «Порядок арчаны» → «Подношение махапрасад»: saite «⟦…aparādha-kṣamāpana…⟧» (nevis «…śodhana…») — A207 (S 9851) to izņēma, tagad saites nav nevienas;
+  c) «Порядок арчаны» → «Подношение махапрасад»: saite «⟦…aparādha-kṣamāpana…⟧» (nevis «…śodhana…») — A207 (S 9851) to izņēma; A222 (S 10179): en/ru/ru-iast divas saites tikai lielajās ceremonijās (Маха-абхишека, Порядок Вьяса-пуджи; vietas pārbauda s_a222);
   d) nekur grāmatā nav «aparādha-śodhana» (nedz kirilicā «апарадха-шодхана»).
 usage: python s_a200_aparadha_shodhana_removed.py
 """
@@ -80,7 +80,9 @@ for suf in LANGS:
     links = instruction_links(d, [])
     # A207 (S 9851): the instruction «Прочитайте ⟦мантры апарадха-кшамапана⟧…» at the end of «Подношение махапрасад» was removed —
     # the aparādha-kṣamāpana mantras are used only once, in the evening (S: «в конце пуджи… не надо»); so no such link remains (was: exactly one).
-    check(fn, "c (A207) nav saites ⟦…aparādha-kṣamāpana…⟧ «Подношение махапрасад» beigās — nav nevienas", len(links) == 0, links)
+    # A222 (S 10179): «включи всё-таки после маха-абхишеки и сапта-панчака» — two links in the active languages, placement checked in s_a222.
+    exp = 2 if suf in ("", ".ru", ".ru-iast") else 0
+    check(fn, f"c (A207/A222) saites ⟦…aparādha-kṣamāpana…⟧ — {exp}", len(links) == exp, links)
     bad = sorted(set(m.group(0) for m in BAD.finditer(raw)))
     check(fn, "d nav «aparādha-śodhana», aṅga-hīnaṁ pants, id short-version-forgiveness", not bad, bad)
 sys.exit(0 if all(res) else 1)
