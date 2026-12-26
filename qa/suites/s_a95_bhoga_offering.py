@@ -94,19 +94,27 @@ for fn, lang in (("book.ru-iast.json", "ru-iast"), ("book.ru.json", "ru"), ("boo
     texts = [strip(b["content"]) for b in intro if b["type"] == "text"]
     subt = [b["content"] for b in intro if b["type"] == "subtitle"]
     tbl = [b for b in intro if b["type"] == "table"]
-    check(fn, "d ievads: 6 teksti, 4 apakšvirsraksti, 1 tabula", (len(texts), len(subt), len(tbl)) == (6, 4, 1), (len(texts), len(subt), len(tbl)))
+    check(fn, "d ievads: 7 teksti,4 apakšvirsraksti, 1 tabula", (len(texts), len(subt), len(tbl)) == (7, 4, 1), (len(texts), len(subt), len(tbl)))
     if lang != "en":
         guru_txt = [strip(b["content"]) for u in subs if u["id"] == "guru-ceremony" for b in u["content"] if b["type"] == "text"]
         q22 = [strip(b["content"]) for u in subs if u["id"] == "bhoga-procedure" for b in u["content"] if b["type"] == "text"]
         # ru failā latīņu IAST fragmenti ((pādya), (ācamanīya)) ir kirilicas translit. (kā visā grāmatas ru failā)
-        exp6 = [re.sub(r"\(([a-zāīūṛṣṇṭḍśñḥṁ-]+)\)", lambda m: "(" + translit(m.group(1)) + ")", t) if lang == "ru" else t for t in FX["texts"][:6]]
-        check(fn, "d ievada 6 teksti = versija", texts == exp6, texts)
-        check(fn, "d sadaļu teksti («Церемония для Гурудева» ievads, citāts pie 22. soļa) = versija", guru_txt + q22 == FX["texts"][6:8], guru_txt + q22)
+        exp6 = [re.sub(r"\(([a-zāīūṛṣṇṭḍśñḥṁ-]+)\)", lambda m: "(" + translit(m.group(1)) + ")", t) if lang == "ru" else t for t in FX["texts"][:7]]
+        check(fn, "d ievada 7 teksti = versija", texts == exp6, texts)
+        check(fn, "d sadaļu teksti («Церемония для Гурудева» ievads, citāts pie 22. soļa) = versija", guru_txt + q22 == FX["texts"][7:9], guru_txt + q22)
         check(fn, "d apakšvirsraksti = versija", subt == FX["subtitles"], subt)
         t = tbl[0] if tbl else {"header": [], "rows": []}
         check(fn, "d vārdu tabula = versija", t["header"] == FX["table"]["header"] and [r["cells"] for r in t["rows"]] == FX["table"]["rows"], t)
     else:
         check(fn, "d EN tabula 5 rindas", tbl and len(tbl[0]["rows"]) == 5, "")
+    # S msg 10460 (26.12.2026): «пуджари, когда совершает ачаман, читает гаятри, это вне алтаря, а на алтаре… всегда делает это на асане» — rindkopa ievadā TIEŠI pirms «Первая панча-патра — личная.»
+    cont = [(b["type"], strip(b.get("content", ""))) for b in intro]
+    pi = [i for i, (ty, c) in enumerate(cont) if ty == "subtitle" and c in ("Первая панча-патра — личная.", "The first pañca-pātra is personal.")]
+    note = cont[pi[0] - 1] if pi and pi[0] > 0 else ("", "")
+    if lang != "en":
+        check(fn, "d S 10460: ievadā pirms «Первая панча-патра» rindkopa par ačamanu/gāyatrī ārpus altāra un āsanu", note[0] == "text" and "асан" in note[1] and "гаятри" in note[1] and "вне пространства алтаря" in note[1], note)
+    else:
+        check(fn, "d S 10460: EN ievadā pirms «first pañca-pātra» rindkopa par ācamana/gāyatrī un āsana", note[0] == "text" and "ācamana" in note[1] and "gāyatrī" in note[1] and "āsana" in note[1], note)
     alltxt = json.dumps(sec, ensure_ascii=False)
     check(fn, "d nav «Другие варианты» / «Other variations»", "Другие варианты" not in alltxt and "Other variations" not in alltxt, "")
     old_markers = ["Порядок подношения пищи", "считать себя падшим", "Вымойте пол", "Мы должны предлагать", "We should offer the", "Clean floor", "падшим и недостойным"]
