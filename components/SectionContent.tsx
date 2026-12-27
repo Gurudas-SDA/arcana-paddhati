@@ -579,6 +579,8 @@ function ContentBlock({
       // A95 v39 (hand gestures, Satkirti msg 10773–10782): 1–3 small pictures in a row, each with a caption under it.
       // The row shrinks with the screen (equal columns, never wider than the text column), so on a phone (≈390 px)
       // three pictures sit side by side without overflowing; the caption wraps inside its own column.
+      // width/height (the drawings are 800×600): the place is reserved before a picture loads, so the text does not move
+      // under the reader and a language switch keeps the reading place (s133).
       const imgs = item.images ?? [];
       return (
         <div
@@ -593,7 +595,7 @@ function ContentBlock({
                 <picture>
                   {webp && <source srcSet={`${BASE_PATH}/media/${webp}`} type="image/webp" />}
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={`${BASE_PATH}/media/${im.src}`} alt={im.alt || ""} decoding="async" />
+                  <img src={`${BASE_PATH}/media/${im.src}`} alt={im.alt || ""} width={800} height={600} decoding="async" />
                 </picture>
                 {im.caption && (
                   <figcaption>
