@@ -1,6 +1,11 @@
 """A95 — Satkirti msg 10431 (26.12.2026 13:48), «готово» nodaļai «Порядок подношения бхоги», versija 32 (S msg 10442 apstiprināja formu; ievada rindkopa par ačamanu/gāyatrī/āsanu — S msg 10460, S paša teksts msg 10472), burtiski:
 «Всё, это готово для книги… за ночь её туда внедрить… главное, чтоб была одна стилистика этой книги…
 У тебя там уже есть какая-то схема всех этих разделов, подразделов… Внедряем её в книгу».
+A95 v39 (Satkirti «Закрыто» msg 10809, 27.12.2026; msg 10767, 10773–10782, 10788, 10789, 10794, 10803, 10804): teksts = «2026.12.27_А95 Порядок подношения бхоги — версия 39.md» burtiski
+(izņemot tās pašas «Стандарты» 7/8 adaptācijas): 7.1 — 5.↔6. (rokas/zvaniņš, tad priekškars «звоня в колокольчик»), «śrī viṣṇu» atsevišķs pants + teksts «Произнося…»;
+7.4 ievads «Все действия совершайте, звоня в колокольчик…»; 13., 19. «сопровождая слова мантры жестами рук»; 22. (pūšamā gliemežvāķa riņķi); 29. bez «трижды»; 32. bez «один раз/трижды»;
+ievads 4 rindkopas, bez vārdu tabulas virsraksta; tabula (BEZ galvenes) + 3 panča-patru punkti — nodaļas BEIGĀS pēc 40. soļa; zīmējumi 5+6 (7.1), 1+2+4 (7.4 un 7.5) —
+bloks «image-row» ar tiem pašiem parakstiem; 3. zīmējums netiek lietots. Tālāk (v32) — vēsturiskais apraksts:
 Pieņemšanas kritēriji: (1) teksts = galīgā versija (29) vārds vārdā (40 numurēti soļi, sadaļas 7.1–7.9); (2) forma = kā pārējās nodaļās
 (vienīgās atšķirības no S versijas 29 teksta — fixture: atsauces ar vietas vārdiem; «Стандарты» 8 «Радхе-Кришне»→«Радха-Кришне», «Радхи-Кришны»→«Радха-Кришны»;
 «Стандарты» 7 — 28. solī «Шри Шри Радха-Кришны»; EN 28. solī «Śrī Śrī Rādhā-Kṛṣṇa»)
@@ -120,6 +125,7 @@ for fn, lang in (("book.ru-iast.json", "ru-iast"), ("book.ru.json", "ru"), ("boo
     last = [u for u in subs if u["id"] == "concluding-duties"][0]["content"]
     tail = last[-2:]
     check(fn, "d tabula + punktu saraksts ir nodaļas pašās beigās (pēc 40. soļa)", [b["type"] for b in tail] == ["table", "bullet-list"] and last[-3]["type"] == "instruction", [b["type"] for b in last[-4:]])
+    check(fn, "d 3 panča-patru punkti ar «•» (marker dot), nevis svītrām «–» (v39 PDF; coordinator msg)", len(tail) == 2 and tail[1].get("marker") == "dot", tail[-1:] and {k: v for k, v in tail[-1].items() if k != "content"})
     if len(tail) == 2 and tail[0]["type"] == "table":
         t = tail[0]
         check(fn, "d tabulai NAV galvenes (nedz tumšas, nedz parastas): header = []", t.get("header") == [], t.get("header"))

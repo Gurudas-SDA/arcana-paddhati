@@ -106,6 +106,7 @@ body {
   height: auto;
 }
 
+/*@a95v39*/
 /* "image-row" block (A95 v39): 1–3 line drawings side by side with captions; equal columns, never wider than the
    text column (≈390 px phone: three ~110 px pictures). Line drawings on white: multiply = the white vanishes on
    white / sepia pages; at night the drawing is inverted (white lines) and screened onto the dark page. */
@@ -113,9 +114,9 @@ body {
   --n: 3;
   display: grid;
   grid-template-columns: repeat(var(--n), minmax(0, 1fr));
-  gap: 0.5rem;
-  margin: 1rem auto;
-  max-width: calc(var(--n) * 12.5rem + (var(--n) - 1) * 0.5rem);
+  gap: var(--space-8);
+  margin: var(--space-16) auto;
+  max-width: calc(var(--n) * 12.5rem + (var(--n) - 1) * var(--space-8));
 }
 .image-row figure {
   margin: 0;
@@ -129,7 +130,7 @@ body {
   mix-blend-mode: multiply;
 }
 .image-row figcaption {
-  margin-top: 0.25rem;
+  margin-top: var(--space-4);
   font-size: 12px;
   line-height: 1.3;
   color: #5C3D2E;
@@ -142,6 +143,7 @@ html[data-reader-theme="night"] .image-row img {
 html[data-reader-theme="night"] .image-row figcaption {
   color: var(--rd-muted, #BBAE9A);
 }
+/*@/a95v39*/
 
 /* Smooth transitions */
 .sidebar-transition {

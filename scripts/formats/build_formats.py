@@ -514,7 +514,7 @@ class Edition:
             return '<ol class="list">' + "".join(lis) + "</ol>"
         if t == "bullet-list":
             rows = [l for l in (it.get("content") or "").split("\n") if l.strip()]
-            return '<ul class="bl">' + "".join(f"<li>{inline(r)}</li>" for r in rows) + "</ul>"
+            return f'<ul class="bl{" dot" if it.get("marker") == "dot" else ""}">' + "".join(f"<li>{inline(r)}</li>" for r in rows) + "</ul>"
         if t == "paired-list":
             if it.get("layout") == "vertical":
                 out = []
@@ -725,6 +725,7 @@ ol.list li { padding-left: 2.6em; text-indent: -2.6em; }
 ol.list .n { display: inline-block; width: 2.2em; text-align: right; text-indent: 0; color: #5C3D2E; }
 ul.bl li { padding-left: 1.2em; text-indent: -1.2em; }
 ul.bl li::before { content: "– "; color: #B8860B; }
+ul.bl.dot li::before { content: "•\\00a0\\00a0"; color: #5C3D2E; }
 .instr { padding-left: 1.1em; text-indent: -1.1em; }
 .instr::before { content: "•\\00a0\\00a0"; color: #5C3D2E; }
 .pv-v { margin: 0 0 0.6em 2em; font-style: italic; }

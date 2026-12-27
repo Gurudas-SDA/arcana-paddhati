@@ -85,6 +85,8 @@ export interface ContentItem {
   rows?: TableRow[];
   /** "sources" block (the source line of an intro chapter): links per line of `content`, shown after that line. */
   links?: (SourceLinks | null)[];
+  /** "bullet-list" block: "dot" = «•» like the steps of a chapter (A95 v39); absent = the gold dash «–». */
+  marker?: "dot";
   /** "image-row" block (A95 v39): 1–3 small pictures side by side, each with a caption (Sanskrit parts in ⟦…⟧) and alt text. */
   images?: { src: string; alt?: string; caption?: string }[];
   /** "portrait" block (parampara page): the name under the portrait (`src` = the framed oval picture). */

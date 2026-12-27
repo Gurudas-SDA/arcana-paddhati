@@ -15,6 +15,7 @@
   [PASS] book.ru-iast.json d 7.1: «Произнося «śrī viṣṇu», окропите…» (v39)
   [PASS] book.ru-iast.json d S 10472→v39: asanas rindkopa burtiski
   [PASS] book.ru-iast.json d tabula + punktu saraksts ir nodaļas pašās beigās (pēc 40. soļa)
+  [PASS] book.ru-iast.json d 3 panča-patru punkti ar «•» (marker dot), nevis svītrām «–» (v39 PDF; coordinator msg)
   [PASS] book.ru-iast.json d tabulai NAV galvenes (nedz tumšas, nedz parastas): header = []
   [PASS] book.ru-iast.json d tabulā 5 rindas
   [PASS] book.ru-iast.json d tabula = v39 burtiski
@@ -33,10 +34,10 @@
   [PASS] book.ru-iast.json d bhoga-procedure: attēli secībā kā v39 (3 gab.), alt nav tukšs
   [PASS] book.ru-iast.json d bhoga-procedure: paraksti = v39
   [PASS] book.ru-iast.json d 3. zīmējums netiek lietots; tikai 1, 2, 4, 5, 6
-  [PASS] book.ru-iast.json d attēla fails bhoga/gesture-2-palms-down.jpg eksistē (public/media)
-  [PASS] book.ru-iast.json d attēla fails bhoga/gesture-4-welcome.jpg eksistē (public/media)
   [PASS] book.ru-iast.json d attēla fails bhoga/gesture-6-sprinkle-head.jpg eksistē (public/media)
   [PASS] book.ru-iast.json d attēla fails bhoga/gesture-1-palms-up.jpg eksistē (public/media)
+  [PASS] book.ru-iast.json d attēla fails bhoga/gesture-4-welcome.jpg eksistē (public/media)
+  [PASS] book.ru-iast.json d attēla fails bhoga/gesture-2-palms-down.jpg eksistē (public/media)
   [PASS] book.ru-iast.json d attēla fails bhoga/gesture-5-water-palms.jpg eksistē (public/media)
   [PASS] book.ru-iast.json d S 10466/10472: vecās frāzes (v30, v31) nav
   [PASS] book.ru-iast.json d nav «Другие варианты» / «Other variations»
@@ -63,6 +64,7 @@
   [PASS] book.ru.json d 7.1: «Произнося «śrī viṣṇu», окропите…» (v39)
   [PASS] book.ru.json d S 10472→v39: asanas rindkopa burtiski
   [PASS] book.ru.json d tabula + punktu saraksts ir nodaļas pašās beigās (pēc 40. soļa)
+  [PASS] book.ru.json d 3 panča-patru punkti ar «•» (marker dot), nevis svītrām «–» (v39 PDF; coordinator msg)
   [PASS] book.ru.json d tabulai NAV galvenes (nedz tumšas, nedz parastas): header = []
   [PASS] book.ru.json d tabulā 5 rindas
   [PASS] book.ru.json d tabula = v39 burtiski
@@ -81,10 +83,10 @@
   [PASS] book.ru.json d bhoga-procedure: attēli secībā kā v39 (3 gab.), alt nav tukšs
   [PASS] book.ru.json d bhoga-procedure: paraksti = v39 (kirilicas translit.)
   [PASS] book.ru.json d 3. zīmējums netiek lietots; tikai 1, 2, 4, 5, 6
-  [PASS] book.ru.json d attēla fails bhoga/gesture-2-palms-down.jpg eksistē (public/media)
-  [PASS] book.ru.json d attēla fails bhoga/gesture-4-welcome.jpg eksistē (public/media)
   [PASS] book.ru.json d attēla fails bhoga/gesture-6-sprinkle-head.jpg eksistē (public/media)
   [PASS] book.ru.json d attēla fails bhoga/gesture-1-palms-up.jpg eksistē (public/media)
+  [PASS] book.ru.json d attēla fails bhoga/gesture-4-welcome.jpg eksistē (public/media)
+  [PASS] book.ru.json d attēla fails bhoga/gesture-2-palms-down.jpg eksistē (public/media)
   [PASS] book.ru.json d attēla fails bhoga/gesture-5-water-palms.jpg eksistē (public/media)
   [PASS] book.ru.json d S 10466/10472: vecās frāzes (v30, v31) nav
   [PASS] book.ru.json d nav «Другие варианты» / «Other variations»
@@ -108,6 +110,7 @@
   [PASS] book.json d EN: ievada rindkopa par ācamana/gāyatrī/āsana (v39: «direct service on the altar»)
   [PASS] book.json d EN: 3. rindkopā nav «three times»
   [PASS] book.json d tabula + punktu saraksts ir nodaļas pašās beigās (pēc 40. soļa)
+  [PASS] book.json d 3 panča-patru punkti ar «•» (marker dot), nevis svītrām «–» (v39 PDF; coordinator msg)
   [PASS] book.json d tabulai NAV galvenes (nedz tumšas, nedz parastas): header = []
   [PASS] book.json d tabulā 5 rindas
   [PASS] book.json d EN: 3 punkti
@@ -124,10 +127,10 @@
   [PASS] book.json d bhoga-procedure: attēli secībā kā v39 (3 gab.), alt nav tukšs
   [PASS] book.json d bhoga-procedure: EN paraksti — Sanskrit rinda tā pati
   [PASS] book.json d 3. zīmējums netiek lietots; tikai 1, 2, 4, 5, 6
-  [PASS] book.json d attēla fails bhoga/gesture-2-palms-down.jpg eksistē (public/media)
-  [PASS] book.json d attēla fails bhoga/gesture-4-welcome.jpg eksistē (public/media)
   [PASS] book.json d attēla fails bhoga/gesture-6-sprinkle-head.jpg eksistē (public/media)
   [PASS] book.json d attēla fails bhoga/gesture-1-palms-up.jpg eksistē (public/media)
+  [PASS] book.json d attēla fails bhoga/gesture-4-welcome.jpg eksistē (public/media)
+  [PASS] book.json d attēla fails bhoga/gesture-2-palms-down.jpg eksistē (public/media)
   [PASS] book.json d attēla fails bhoga/gesture-5-water-palms.jpg eksistē (public/media)
   [PASS] book.json d S 10466/10472: vecās frāzes (v30, v31) nav
   [PASS] book.json d nav «Другие варианты» / «Other variations»
@@ -167,4 +170,4 @@
   [PASS] book.hu.json nodaļa paliek iepriekšējā versijā
   [PASS] book.pt.json nodaļa paliek iepriekšējā versijā
   [PASS] book.lt.json nodaļa paliek iepriekšējā versijā
-A95: 169/169 PASS
+A95: 172/172 PASS

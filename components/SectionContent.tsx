@@ -91,14 +91,15 @@ function Inline({ text, link, mantra = false }: { text: string; link?: HsLink; m
 }
 
 /** A "bullet-list" block: one item per line, rendered as a compact bulleted list. */
-function BulletList({ content }: { content: string }) {
+function BulletList({ content, dot = false }: { content: string; dot?: boolean }) {
   const items = content.split("\n").filter((line) => line.trim() !== "");
   return (
-    <ul role="list" className="my-3 ml-5 space-y-0.5 text-[15px] leading-7 text-[#1a1a1a]">
+    <ul role="list" className={dot ? "my-3 space-y-3 text-[15px] leading-7 text-[#1a1a1a]" : "my-3 ml-5 space-y-0.5 text-[15px] leading-7 text-[#1a1a1a]"}>
       {items.map((line, i) => (
-        <li key={i} className="flex gap-2">
-          <span aria-hidden="true" className="shrink-0 select-none text-[var(--ap-gold)]">
-            &ndash;
+        <li key={i} className={dot ? "flex gap-2.5" : "flex gap-2"}>
+          {/* marker "dot" (A95 v39, Satkirti: «•» as the chapter's steps): the same bullet as an "instruction" block */}
+          <span aria-hidden="true" className={dot ? "shrink-0 select-none text-[#5C3D2E]" : "shrink-0 select-none text-[var(--ap-gold)]"}>
+            {dot ? "\u2022" : "\u2013"}
           </span>
           <span className="min-w-0">
             <Inline text={line} />
@@ -412,7 +413,7 @@ function ContentBlock({
       return <NumberedList key={index} content={item.content ?? ""} numbers={item.numbers} hsImage={hsImage} />;
 
     case "bullet-list":
-      return <BulletList key={index} content={item.content ?? ""} />;
+      return <BulletList key={index} content={item.content ?? ""} dot={item.marker === "dot"} />;
 
     case "paired-list":
       if (item.layout === "vertical") {
