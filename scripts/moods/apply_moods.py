@@ -18,6 +18,7 @@ A95 (S msg 10431, 26.12.2026): an entry may carry `"relocate": {"when": "<node i
 the node `when` the quote goes to `relocate.target`, otherwise to `target` (the chapter «Порядок подношения бхоги» has new subsections in
 en/ru/ru-iast only; the other languages keep the old ones). Several entries that resolve to the same node form ONE block in moods.json
 order: the first entry is the block's main quote, the others (entries WITHOUT `more`) follow as its «more» quotes.
+A95q (S msg 10651, 27.12.2026): an entry may carry `"skip_when": "<node id>"` — in a language whose book HAS that node the quote is left out (not shown anywhere).
 The block is put at the start of the target's content in ALL language files:
   {"type": "mood", "quote", "translation", ["translation_note": "machine"], "source",
    ["more": [{"quote", "translation", ["translation_note": "machine"], "source"}, ...]]}
@@ -83,6 +84,9 @@ def main():
         groups = {}   # node id -> [moods.json entries that are shown there in this language], moods.json order
         for m in moods:
             tgt = m["target"]
+            if m.get("skip_when") and m["skip_when"] in by_id:
+                # A95q (S msg 10651): in a language whose book HAS the node `skip_when` (new «Порядок подношения бхоги» structure) the quote is not shown.
+                continue
             rel = m.get("relocate")
             if rel and rel["when"] in by_id:
                 tgt = rel["target"]

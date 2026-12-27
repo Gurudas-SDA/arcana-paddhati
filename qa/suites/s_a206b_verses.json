@@ -1,5 +1,5 @@
 {
- "note": "A206 part 2 (S 9833): verses for Gurudev's quotes. records = expected verses (en + ru-iast live languages); sha = SHA-256[:16] of Gurudev's texts BEFORE the change (en: quote, ru-iast: translation).",
+ "note": "A206 part 2 (S 9833): verses for Gurudev's quotes. records = expected verses (en + ru-iast live languages); sha = SHA-256[:16] of Gurudev's texts BEFORE the change (en: quote, ru-iast: translation). || A95q (S msg 10651, 27.12.2026): izņemti CA 565 00:03:29 (record #76 + sha) un 7.5 «Подношение Божествам» 4 citāti (02:16, 04:46, 05:58, CA 1327 00:08:04).",
  "records": [
   {
    "qstart": null,
@@ -684,29 +684,6 @@
   },
   {
    "qstart": null,
-   "idx": 76,
-   "target": "offering-bhoga",
-   "nr": "565",
-   "timecode": "00:03:29",
-   "verses": [
-    {
-     "sanskrit": "patraṁ puṣpaṁ phalaṁ toyaṁ\nyo me bhaktyā prayacchati\ntad ahaṁ bhakty-upahṛtam\naśnāmi prayatātmanaḥ",
-     "translation": {
-      "en": "If one offers Me with love and devotion a leaf, a flower, a fruit or water, I will accept it.",
-      "ru": "Если человек с любовью и преданностью поднесет Мне листок, цветок, плод или немного воды, Я непременно приму его подношение.",
-      "ru-iast": "Если человек с любовью и преданностью поднесет Мне листок, цветок, плод или немного воды, Я непременно приму его подношение."
-     },
-     "ref": {
-      "en": "Bhagavad-gītā 9.26",
-      "ru": "Бхагавад-гита, 9.26",
-      "ru-iast": "Бхагавад-гита, 9.26"
-     },
-     "place": "before"
-    }
-   ]
-  },
-  {
-   "qstart": null,
    "idx": 86,
    "target": "maha-prasad-distribution",
    "nr": "9854",
@@ -912,11 +889,7 @@
   "en|atma-dhyana|0|8924|00:44:26": "8aba007b6615e53f",
   "en|atma-dhyana|1|8924|00:44:26": "eccb3ce1ac26756e",
   "en|bhoga-procedure|0||00:32": "bbdee56132012c86",
-  "en|bhoga-procedure|1||02:16": "07b0d01a3159de52",
-  "en|bhoga-procedure|2||04:46": "adc337270146634f",
-  "en|bhoga-procedure|3||05:58": "fb6f567684968c12",
   "en|bhoga-procedure|4||08:08": "0fd36e174583efa6",
-  "en|bhoga-procedure|5|1327|00:08:04": "654888b8d2c61b7a",
   "en|brahmacari-sannyasi-vows|0|6557|00:02:45": "6aa59d7bffac7116",
   "en|brahmacari-sannyasi-vows|1|8943|00:04:16": "a39da81ffaac401e",
   "en|brahmacari-sannyasi-vows|2|5994|00:26:20": "4594cf8bc828b3ca",
@@ -956,7 +929,6 @@
   "en|nauka-vilasa|0|10322|00:50:04": "f7db7d3aed5feeb1",
   "en|nauka-vilasa|1|10322|00:50:42": "6896411d26f6973e",
   "en|offering-bhoga|0|7692|00:21:46": "bce6c634380f4e4b",
-  "en|offering-bhoga|1|565|00:03:29": "887490e7fce23c8d",
   "en|offering-bhoga|2||02:28": "ba5034dcb855c874",
   "en|offering-bhoga|3||06:58": "aa6928108ca57be7",
   "en|offering-bhoga|4||09:32": "06b3532685a19597",
@@ -1048,11 +1020,7 @@
   "ru-iast|atma-dhyana|0|8924|00:44:26": "713f21eff7981339",
   "ru-iast|atma-dhyana|1|8924|00:44:26": "218df69ccbbc4779",
   "ru-iast|bhoga-procedure|0||00:32": "bf7231b6db8959ce",
-  "ru-iast|bhoga-procedure|1||02:16": "f7a881053ebcdc81",
-  "ru-iast|bhoga-procedure|2||04:46": "4ea919ef4f3e5bf7",
-  "ru-iast|bhoga-procedure|3||05:58": "3e2ca867fe364409",
   "ru-iast|bhoga-procedure|4||08:08": "cd9d5ff8d6ac4c24",
-  "ru-iast|bhoga-procedure|5|1327|00:08:04": "3f6a98183bce8279",
   "ru-iast|brahmacari-sannyasi-vows|0|6557|00:02:45": "de8b06f52e87169e",
   "ru-iast|brahmacari-sannyasi-vows|1|8943|00:04:16": "0fb3926eb1991252",
   "ru-iast|brahmacari-sannyasi-vows|2|5994|00:26:20": "961451195a8f81cc",
@@ -1092,7 +1060,6 @@
   "ru-iast|nauka-vilasa|0|10322|00:50:04": "5e3f672bf5ea85cc",
   "ru-iast|nauka-vilasa|1|10322|00:50:42": "ece47c13f48cdb04",
   "ru-iast|offering-bhoga|0|7692|00:21:46": "53e92f6216e840c0",
-  "ru-iast|offering-bhoga|1|565|00:03:29": "28fb5e77e2998494",
   "ru-iast|offering-bhoga|2||02:28": "84e5db4028515cfe",
   "ru-iast|offering-bhoga|3||06:58": "9b6db493144bee88",
   "ru-iast|offering-bhoga|4||09:32": "76bb890ad329d339",

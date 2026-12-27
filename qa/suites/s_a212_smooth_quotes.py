@@ -134,8 +134,9 @@ def nodes(book):
 
 # A95, S msg 10431 (26.12.2026): «Порядок подношения бхоги» pārbūvēta — mood citāti pārvietoti uz jaunajām apakšnodaļām (en, ru, ru-iast).
 # Citāti nemainīti, tāpēc tie šeit tiek atpazīti pa VECO atslēgu (apakšnodaļa#№), pēc kuras ir s_a212_orig.json un scripts/moods/moods.json.
-A95_OLD = {("guru-ceremony", 0): ("bhoga-procedure", 0), ("bhoga-procedure", 0): ("bhoga-procedure", 1), ("bhoga-procedure", 1): ("bhoga-procedure", 2),
-           ("bhoga-procedure", 2): ("bhoga-procedure", 3), ("bhoga-procedure", 3): ("bhoga-procedure", 5),
+# A95q (S msg 10651, 27.12.2026): offering-bhoga bez CA 565 (vecā pozīcija 1) — pozīcijas 1–3 = vecās 2–4; 7.5 bhoga-procedure bez citātiem.
+A95_OLD = {("guru-ceremony", 0): ("bhoga-procedure", 0), ("offering-bhoga", 1): ("offering-bhoga", 2), ("offering-bhoga", 2): ("offering-bhoga", 3),
+           ("offering-bhoga", 3): ("offering-bhoga", 4),
            ("maha-prasad-distribution", 0): ("bhoga-procedure", 4), ("maha-prasad-distribution", 1): ("maha-prasad-distribution", 0),
            ("maha-prasad-distribution", 2): ("maha-prasad-distribution", 1)}
 
@@ -187,7 +188,7 @@ def main():
         got_keys = ["%s#%d" % (t, i) for t, i, _ in items]
         exp_keys = [x["key"] for x in exp]
         # A95: citāts 08:08 (vecais bhoga-procedure#4) tagad stāv maha-prasad-distribution sākumā, t.i., pēc citāta CA 1327 (bhoga-procedure#5)
-        if "bhoga-procedure#4" in exp_keys:
+        if "bhoga-procedure#4" in exp_keys and "bhoga-procedure#5" in exp_keys:
             ia, ib = exp_keys.index("bhoga-procedure#4"), exp_keys.index("bhoga-procedure#5")
             exp_keys[ia], exp_keys[ib] = exp_keys[ib], exp_keys[ia]
         check(lang, "b secība (nodaļas un citāta numurs) kā «было»", got_keys == exp_keys,
@@ -247,6 +248,8 @@ def main():
         exp = {}
         for m in mj:
             tgt = m["target"]
+            if m.get("skip_when") and m["skip_when"] in node_ids:   # A95q (S msg 10651): citāts šajā valodā nav grāmatā
+                continue
             if m.get("relocate") and m["relocate"]["when"] in node_ids:
                 tgt = m["relocate"]["target"]
             if tgt not in node_ids:

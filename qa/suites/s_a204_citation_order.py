@@ -29,11 +29,11 @@ for _l in A95_LANGS:
     _mp_new = [_m[i] for i in _mp["new_order"]]
     _a95 += [
         {"target": "guru-ceremony", "old": {_l: [_o[0]]}, "new_order": [0], "changed": False},
-        {"target": "bhoga-procedure", "old": {_l: [_o[1], _o[2], _o[3], _o[5]]}, "new_order": [0, 1, 2, 3], "changed": False},
         {"target": "maha-prasad-distribution", "old": {_l: [_o[4]] + _mp_new}, "new_order": [0, 1, 2], "changed": False},
     ]
     del _bp["old"][_l], _mp["old"][_l]
 fx["blocks"] += _a95
+# A95q (S msg 10651, 27.12.2026): «7.5 „Подношение Божествам“, „Настроение Гурудева“, 4 цитаты: все убираем.» — en/ru/ru-iast bhoga-procedure bez mood bloka.
 
 
 def check(where, name, ok, info=""):
@@ -73,6 +73,9 @@ for b in fx["blocks"]:
         exp = [old[i] for i in b["new_order"]]
         check(where, "secība pēc plāna (24а: no vienkāršiem uz cildenajiem)", cur == exp, f"plāns {b['new_order']}")
     n_changed += bool(b["changed"])
+for _l in A95_LANGS:
+    _n = {n["id"]: n for n in nodes(json.load(open(os.path.join(ROOT, "data", "book.json" if _l == "en" else f"book.{_l}.json"), encoding="utf-8")))}["bhoga-procedure"]
+    check(f"{_l}/bhoga-procedure", "A95q: «Подношение Божествам» bez «Настроение Гурудева» (S 10651)", not [c for c in _n["content"] if c.get("type") == "mood"], "")
 check("fixture", "26 bloki mainās", n_changed == 26, n_changed)
 print(f"A204 secība: {sum(res)}/{len(res)} PASS", flush=True)
 sys.exit(0 if all(res) else 1)

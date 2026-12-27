@@ -16,7 +16,7 @@ Pārbaude data/book.ru-iast.json, book.ru.json, book.json (EN) pret fixture s_a9
   b) 40 soļi (instruction bloki) secībā, RU/ru-iast teksts (bez ⟦⟧) = versija; EN — tikpat soļu, katrs sadaļā pēc versijas;
   c) visas mantras secībā (ru-iast/EN — IAST rindas, ru — kirilicas translit.), katrai wbw (bez iekavām un bez «или»/«or» ārpus vā);
   d) ievads: 6 teksti, 4 apakšvirsraksti, vārdu tabula (5 rindas); nav «Другие варианты»/«Other variations», nav vecā ievada;
-  e) «Настроение Гурудева»: 13 citāti nemainīti (SHA1 pret commit 8fec99e), izvietojums pa sadaļām; citās valodās nodaļa nemainīta;
+  e) «Настроение Гурудева»: 8 citāti nemainīti (S msg 10651, 27.12.2026: «„Порядок подношения бхоги“, 7, „Настроение Гурудева“, 5 цитат: вторую убираем. 7.5 „Подношение Божествам“, „Настроение Гурудева“, 4 цитаты: все убираем.») (SHA1 pret commit 8fec99e), izvietojums pa sadaļām; citās valodās nodaļa nemainīta;
   f) nav atsauču ar punktu numuriem («пункт», «раздел 7.»);
   g) wbw («Стандарты» 82): viena vārda viena nozīme visā nodaļā (izņemot homogrāfu «sa»); kuru — «окажите»/«please offer», kṛpayā — «по милости»/«by mercy»;
   h) scripts/moods/apply_moods.py + moods.json uz datu kopijas dod TIEŠI šo izvietojumu en/ru-iast (ru — līdz verse laukiem, ko ru failā raksta tikai skripts),
@@ -188,7 +188,7 @@ for fn, lang in (("book.ru-iast.json", "ru-iast"), ("book.ru.json", "ru"), ("boo
         place[uid] = [[i["source"]["nr"], i["source"]["timecode"]] for i in items]
         for i in items:
             hashes[i["source"]["nr"] + "|" + i["source"]["timecode"]] = h({k: v for k, v in i.items() if k not in ("type", "more")})
-    check(fn, "e 13 citāti kopā", sum(len(v) for v in place.values()) == 13, {k: len(v) for k, v in place.items()})
+    check(fn, "e 8 citāti kopā (S msg 10651: ievadā 4 — otro (CA 565, 00:03:29) neliekam; 7.5 «Подношение Божествам» — nav «Настроение Гурудева»)", sum(len(v) for v in place.values()) == 8, {k: len(v) for k, v in place.items()})
     check(fn, "e citātu izvietojums pa sadaļām", place == FX["mood_placement"], place)
     check(fn, "e citāti nemainīti burtiski (SHA1 pret 8fec99e)", hashes == FX["mood_hash"][lang], [k for k in hashes if hashes.get(k) != FX["mood_hash"][lang].get(k)])
     check(fn, "e mood bloks katras sadaļas sākumā", all((sec["content"] if uid == "" else [u for u in subs if u["id"] == uid][0]["content"])[0] is b for uid, b in moods), "")

@@ -34,8 +34,9 @@ def nodes(b):
 
 # A95, S msg 10431 (26.12.2026): «Порядок подношения бхоги» pārbūvēta (en, ru-iast) — mood citāti pārvietoti uz jaunajām apakšnodaļām.
 # SHA atslēgas (apakšnodaļa|№ blokā) šajiem citātiem tiek pārrēķinātas uz vecajām pozīcijām; citāta teksts nemainās.
-A95_OLD = {("guru-ceremony", 0): ("bhoga-procedure", 0), ("bhoga-procedure", 0): ("bhoga-procedure", 1), ("bhoga-procedure", 1): ("bhoga-procedure", 2),
-           ("bhoga-procedure", 2): ("bhoga-procedure", 3), ("bhoga-procedure", 3): ("bhoga-procedure", 5),
+# A95q (S msg 10651, 27.12.2026): offering-bhoga bez CA 565 (vecā pozīcija 1) — pārējie pozīcijas 1–3 = vecās 2–4; 7.5 bhoga-procedure bez citātiem.
+A95_OLD = {("guru-ceremony", 0): ("bhoga-procedure", 0), ("offering-bhoga", 1): ("offering-bhoga", 2), ("offering-bhoga", 2): ("offering-bhoga", 3),
+           ("offering-bhoga", 3): ("offering-bhoga", 4),
            ("maha-prasad-distribution", 0): ("bhoga-procedure", 4), ("maha-prasad-distribution", 1): ("maha-prasad-distribution", 0),
            ("maha-prasad-distribution", 2): ("maha-prasad-distribution", 1)}
 
