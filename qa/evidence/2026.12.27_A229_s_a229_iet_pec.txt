@@ -1,0 +1,12 @@
+  [PASS] book.ru-iast.json a no «Текст N»/«Text N» subtitle lines
+  [PASS] book.ru-iast.json a chapter "numbered": true (as Ямунаштака)
+  [PASS] book.ru-iast.json a 29 verses numbered 1, 29–56 (source numbers)
+  [PASS] book.ru-iast.json b intro first block
+  [PASS] book.ru-iast.json a Ямунаштака verses have no «num» (its 1, 2, … stays automatic)
+  [PASS] book.json a no «Текст N»/«Text N» subtitle lines
+  [PASS] book.json a chapter "numbered": true (as Ямунаштака)
+  [PASS] book.json a 29 verses numbered 1, 29–56 (source numbers)
+  [PASS] book.json b intro first block
+  [PASS] book.json a Ямунаштака verses have no «num» (its 1, 2, … stays automatic)
+  [PASS] build_formats.py d PDF/EPUB use the verse "num" field
+11/11 passed

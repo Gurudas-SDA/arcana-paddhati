@@ -24,6 +24,7 @@ Must run AFTER ch16_arati_songs / ch17_kartika_bhajans / ch00a_front if those ar
 """
 import json
 import os
+import re
 import sys
 
 sys.stdout.reconfigure(encoding="utf-8")
@@ -42,14 +43,15 @@ def song(sid, lang):
     en = lang == "en"
     content = [{"type": "text", "content": s["author"][1 if en else 0]}]
     for i, v in enumerate(s["verses"]):
-        lb = (s.get("labels") or {}).get(i)   # A223: «Текст N» subtitle before a verse (verse numbers of the source, chapter not "numbered")
-        if lb:
-            content.append({"type": "subtitle", "content": lb[1 if en else 0]})
+        lb = (s.get("labels") or {}).get(i)   # A223/A229: the verse number of the source (5.29 → 29) → verse "num" (the numbered chapter shows it instead of 1, 2, …)
         nb = (s.get("note_before") or {}).get(i)   # A137: a note line before a verse («Дополнительный стих на Картику»)
         if nb:
             content.append({"type": "text", "content": nb[1 if en else 0]})
-        content.append({"type": "verse", "sanskrit": v["sanskrit"],
-                        "wbw": v["wbw_en" if en else "wbw_ru"], "translation": v["tr_en" if en else "tr_ru"]})
+        blk = {"type": "verse", "sanskrit": v["sanskrit"],
+               "wbw": v["wbw_en" if en else "wbw_ru"], "translation": v["tr_en" if en else "tr_ru"]}
+        if lb:
+            blk["num"] = int(re.search(r"\d+", lb[1 if en else 0]).group())
+        content.append(blk)
     return {"id": sid, "title": s["title"][1 if en else 0], "content": content}
 
 
@@ -77,8 +79,7 @@ def apply(book, lang):
             secs[cid] = {"id": cid, "title": en_t if en else ru_t, "subtitle": None, "page": "",
                          "content": song(songs[0], lang)["content"], "subsections": [],
                          "numbered": numbered({"content": song(songs[0], lang)["content"]})}
-            if SONGS[songs[0]].get("labels"):   # A223: verse numbers are the «Текст N» subtitles
-                secs[cid].pop("numbered")
+            # A229: «Брахма-самхита» is "numbered" like «Ямунаштака»; its verses carry the source numbers in "num" (1, 29–56)
         elif songs:
             secs[cid] = {"id": cid, "title": en_t if en else ru_t, "subtitle": None, "page": "", "content": [],
                          "subsections": [song(x, lang) for x in songs]}

@@ -243,6 +243,8 @@ SUITES = [
          devices=None, fast=True, server=False),
     dict(id="a215", file="suites/s_a215_puspanjali_before_arati.py", title="A215 Satkirti msg 10005/10008/10011/10016 25.12: pirms 4:30 / 12:30 / 7:00 arati instrukcija — puṣpāñjali + eṣa puṣpāñjaliḥ + mūla-mantra; bez ziediem — ūdens no pañca-pātra, meditējot uz ziediem, vai garīgi (3 vietas, 3 valodas)",
          devices=None, fast=True, server=False),
+    dict(id="a229", file="suites/s_a229_brahma_numbers.py", title="A229 Satkirti 27.12 (balss): «Брахма-самхита» — numerācija kā «Ямунаштака»: nav «Текст N»/«Text N» rindu, virs panta skaitlis 1, 29–56 (verse num, nodaļa numbered), PDF/EPUB lieto to pašu",
+         devices=None, fast=True, server=False),
     dict(id="a95", file="suites/s_a95_bhoga_offering.py", title="A95 Satkirti msg 10431 26.12: «Порядок подношения бхоги» pēc galīgās versijas — 40 soļi, mantras, sadaļas 7.2–7.9 (bez numuriem), vārdu tabula, «Настроение Гурудева» 13 citāti nemainīti pa sadaļām, EN tikpat soļu, citās valodās nemainīta",
          devices=None, fast=True, server=False),
     dict(id="s146", file="suites/s146_a143_tone_arrows.py", title="A143 Satkirti msg 7447–7450 04.11: bultas pie pantiem, kas dziedami citā tonī (Maṅgala-ārati 2,4,6,8 ↑; 5,7,9 →; Vibhāvarī-śeṣa 3,5,7 ↑) + «jaya jaya paurṇamāsī, ābhīra-nāgarī» visās valodās",

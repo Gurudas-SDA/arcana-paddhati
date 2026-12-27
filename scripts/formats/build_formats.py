@@ -485,7 +485,7 @@ class Edition:
         for it in items:
             if numbered and it.get("type") == "verse" and it.get("sanskrit"):
                 n += 1
-                nums.append(n)
+                nums.append(it.get("num") or n)   # A229: the verse's own number (Brahma-saṁhitā 5.29 → 29) instead of the running one
             else:
                 nums.append(None)
         out = []

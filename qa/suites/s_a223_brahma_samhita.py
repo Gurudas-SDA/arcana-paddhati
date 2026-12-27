@@ -44,16 +44,14 @@ for fn, title, intro, lab in (("book.ru-iast.json", "Брахма-самхита
     check(fn, f"b title «{title}»", c["title"] == title, c["title"])
     cont = c.get("content") or []
     check(fn, f"b first block text «{intro}»", cont and cont[0]["type"] == "text" and cont[0]["content"] == intro, cont[:1])
-    subs = [x["content"] for x in cont if x["type"] == "subtitle"]
-    check(fn, "b subtitles «%s N» for 1, 29–56" % lab, subs == [f"{lab} {n}" for n in NUMS], subs)
+    # A229 (S 27.12): «Текст N» subtitles replaced by the verse "num" (numbered chapter, as Ямунаштака) — see s_a229
+    subs = [f"{lab} {v.get('num')}" for v in cont if v["type"] == "verse"]
+    check(fn, "b verse numbers (num) for 1, 29–56", subs == [f"{lab} {n}" for n in NUMS], subs)
     vs = [x for x in cont if x["type"] == "verse"]
     check(fn, "b 29 verses", len(vs) == 29, len(vs))
     if len(vs) != 29:
         continue
-    # each subtitle directly before its verse
-    pairs = [(cont[i]["content"], cont[i + 1]["type"]) for i in range(len(cont) - 1) if cont[i]["type"] == "subtitle"]
-    check(fn, "b every «Текст N» is directly followed by its verse", all(t == "verse" for _, t in pairs) and len(pairs) == 29)
-    check(fn, "b chapter not auto-numbered (numbers are the source ones)", not c.get("numbered"))
+    check(fn, "b chapter numbered like Ямунаштака (A229), no subtitle lines", c.get("numbered") is True and not [x for x in cont if x["type"] == "subtitle"])
     for n, v in zip(NUMS, vs):
         check(fn, f"d verse {n}: wbw and translation not empty", len((v.get("wbw") or "").strip()) > 5 and len((v.get("translation") or "").strip()) > 20)
         check(fn, f"d verse {n}: wbw «слово — значение»" + (", bez iekavām un «или» (Стандарты 82)" if fn.endswith("iast.json") else " (BBT burtiski)"),
@@ -67,7 +65,7 @@ for fn, title, intro, lab in (("book.ru-iast.json", "Брахма-самхита
     lines = v56["sanskrit"].split("\n")
     check(fn, "c 56: 9 lines = 8 + one empty line after the 4th", len(lines) == 9 and lines[4] == "" and all(lines[i] for i in (0, 1, 2, 3, 5, 6, 7, 8)), lines)
     check(fn, "c 56: 4th line ends «…vaṁśī priya-sakhi»? (5th printed line starts «sa yatra»)", len(lines) == 9 and lines[0].startswith("śriyaḥ kāntāḥ") and lines[5].startswith("sa yatra"))
-    check(fn, "c 56 is the last verse, no «57»", subs[-1] == f"{lab} 56" and f"{lab} 57" not in subs and "57" not in "".join(subs))
+    check(fn, "c 56 is the last verse, no «57»", subs[-1] == f"{lab} 56" and f"{lab} 57" not in subs)
     check(fn, "c 56 translation and wbw cover the whole verse (wbw ends «katipaye»)", re.search(r"katipaye — [^;]+$", v56["wbw"]) is not None, v56["wbw"][-80:])
     if fn.endswith("iast.json"):   # A223 round 2 (coordinator, 26.12.2026): RU text corrections
         alltxt = " ".join(v["translation"] + " " + v["wbw"] for v in vs)

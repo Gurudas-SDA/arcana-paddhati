@@ -659,7 +659,7 @@ function ContentBlocks({
   const pairedListAt = (i: number) => items[i]?.type === "paired-list" && items[i]?.layout !== "vertical";
   // Running verse numbers of a numbered subsection: 1, 2, … over its verse blocks only.
   let verses = 0;
-  const verseNums = items.map((item) => (numbered && item.type === "verse" && item.sanskrit ? ++verses : undefined));
+  const verseNums = items.map((item) => (numbered && item.type === "verse" && item.sanskrit ? (++verses, item.num ?? verses) : undefined));
   // A143: the first verse of each tone kind in this song carries the words of the mark (a one-time legend).
   const seenTone = new Set<string>();
   const toneNotes = items.map((item) => {
