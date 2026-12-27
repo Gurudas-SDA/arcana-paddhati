@@ -1,0 +1,117 @@
+  [PASS] book.ru-iast.json a apakšnodaļu id secība (7.2–7.9)
+  [PASS] book.ru-iast.json a apakšnodaļu nosaukumi
+  [PASS] book.ru-iast.json b 40 soļi (instruction)
+  [PASS] book.ru-iast.json b soļi pa sadaļām kā versijā
+  [FAIL] book.ru-iast.json b soļu teksts = versija vārds vārdā [2, 5, 6, 13, 19, 22, 29, 32]
+  [PASS] book.ru-iast.json c mantru rindas = versija secībā (44)
+  [FAIL] book.ru-iast.json c mantru bloki = 24 (v39: «śrī viṣṇu» atsevišķi) 23
+  [PASS] book.ru-iast.json c katrai mantrai ir wbw
+  [PASS] book.ru-iast.json c wbw bez iekavām
+  [PASS] book.ru-iast.json c wbw nozīmēs nav «или»/«or»
+  [FAIL] book.ru-iast.json d ievads: tikai 4 teksti (v39 «Вступление»), bez apakšvirsrakstiem/tabulas/punktiem ['text', 'text', 'text', 'subtitle', 'table', 'text', 'subtitle', 'text', 'subtitle', 'text', 'subtitle', 'text']
+  [FAIL] book.ru-iast.json d ievada 4 teksti = v39 ['Бхога предлагается с мыслью, что Шрила Гурудев сам предлагает её Шриману Махапрабху и Шри Шри Радха-Кришне, — пуджари лишь ассистирует ему.', 'Гаура-мула-мантра произносится всегда вместе с мула-мантрой Шри Шри Радха-Кришны, даже если Господа Чайтаньи на алтаре нет.', 'Если какого-либо предмета не
+  [FAIL] book.ru-iast.json d 7.4 ievada teksts «звоня в колокольчик» = v39 ['Все действия здесь и в разделе «Подношение Божествам» совершайте, звоня в колокольчик. Цветы, воду и другие предметы можно предлагать внешне или мысленно.']
+  [PASS] book.ru-iast.json d citāts pie 22. soļa nemainīts
+  [FAIL] book.ru-iast.json d 7.1: «Произнося «śrī viṣṇu», окропите…» (v39) []
+  [FAIL] book.ru-iast.json d S 10472→v39: asanas rindkopa burtiski ['Все действия, связанные с поклонением, включая ачаман, чтение гаятри и непосредственное служение Божествам, следует совершать на асане — коврике, предназначенном для служения.', 'Предназначена для личного ачамана пуджари и очищения рук. Находится вне пространства алтаря.', 'Используется для очищен
+  [FAIL] book.ru-iast.json d tabula + punktu saraksts ir nodaļas pašās beigās (pēc 40. soļa) ['instruction', 'instruction', 'instruction', 'instruction']
+  [FAIL] book.ru-iast.json d 7.1: 5. punkts = «Очистите водой… руки, затем колокольчик», 6. = «Закройте занавес алтаря, звоня в колокольчик» ('Закройте занавес алтаря.', 'Очистите водой из панча-патры руки, затем колокольчик.')
+  [FAIL] book.ru-iast.json d p.29: «слив её» без «трижды» Предложите тамбулу. Если её нет — медитируйте на неё и предложите вместо неё воду из панча-патры, трижды слив её в висарджана-патру.
+  [FAIL] book.ru-iast.json d p.32: v39 teksts bez «один раз»/«трижды зачерпните» Прежде чем раздавать махапрасад, предложите его старшим. Произнесите соответствующую мантру один раз. Затем трижды зачерпните ложечкой воду из панча-патры и каждый раз вылейте её в висарджана-патру, совершая таким образом подношение махапрасада. Повторите эту процедуру для каждой из почитаемых лично
+  [FAIL] book.ru-iast.json d 3 attēlu rindas (7.1, 7.4, 7.5) []
+  [FAIL] book.ru-iast.json d 3. zīmējums netiek lietots; tikai 1, 2, 4, 5, 6 set()
+  [PASS] book.ru-iast.json d S 10466/10472: vecās frāzes (v30, v31) nav
+  [PASS] book.ru-iast.json d nav «Другие варианты» / «Other variations»
+  [PASS] book.ru-iast.json d нет старого текста
+  [PASS] book.ru-iast.json e 13 citāti kopā
+  [PASS] book.ru-iast.json e citātu izvietojums pa sadaļām
+  [PASS] book.ru-iast.json e citāti nemainīti burtiski (SHA1 pret 8fec99e)
+  [PASS] book.ru-iast.json e mood bloks katras sadaļas sākumā
+  [PASS] book.ru-iast.json f nav «пункт» / «раздел 7.»
+  [PASS] book.ru.json a apakšnodaļu id secība (7.2–7.9)
+  [PASS] book.ru.json a apakšnodaļu nosaukumi
+  [PASS] book.ru.json b 40 soļi (instruction)
+  [PASS] book.ru.json b soļi pa sadaļām kā versijā
+  [FAIL] book.ru.json b soļu teksts = versija vārds vārdā [2, 5, 6, 13, 19, 22, 29, 32]
+  [PASS] book.ru.json c mantru rindas = versija secībā (44)
+  [FAIL] book.ru.json c mantru bloki = 24 (v39: «śrī viṣṇu» atsevišķi) 23
+  [PASS] book.ru.json c katrai mantrai ir wbw
+  [PASS] book.ru.json c wbw bez iekavām
+  [PASS] book.ru.json c wbw nozīmēs nav «или»/«or»
+  [FAIL] book.ru.json d ievads: tikai 4 teksti (v39 «Вступление»), bez apakšvirsrakstiem/tabulas/punktiem ['text', 'text', 'text', 'subtitle', 'table', 'text', 'subtitle', 'text', 'subtitle', 'text', 'subtitle', 'text']
+  [FAIL] book.ru.json d ievada 4 teksti = v39 ['Бхога предлагается с мыслью, что Шрила Гурудев сам предлагает её Шриману Махапрабху и Шри Шри Радха-Кришне, — пуджари лишь ассистирует ему.', 'Гаура-мула-мантра произносится всегда вместе с мула-мантрой Шри Шри Радха-Кришны, даже если Господа Чайтаньи на алтаре нет.', 'Если какого-либо предмета не
+  [FAIL] book.ru.json d 7.4 ievada teksts «звоня в колокольчик» = v39 ['Все действия здесь и в разделе «Подношение Божествам» совершайте, звоня в колокольчик. Цветы, воду и другие предметы можно предлагать внешне или мысленно.']
+  [PASS] book.ru.json d citāts pie 22. soļa nemainīts
+  [FAIL] book.ru.json d 7.1: «Произнося «śrī viṣṇu», окропите…» (v39) []
+  [FAIL] book.ru.json d S 10472→v39: asanas rindkopa burtiski ['Все действия, связанные с поклонением, включая ачаман, чтение гаятри и непосредственное служение Божествам, следует совершать на асане — коврике, предназначенном для служения.', 'Предназначена для личного ачамана пуджари и очищения рук. Находится вне пространства алтаря.', 'Используется для очищен
+  [FAIL] book.ru.json d tabula + punktu saraksts ir nodaļas pašās beigās (pēc 40. soļa) ['instruction', 'instruction', 'instruction', 'instruction']
+  [FAIL] book.ru.json d 7.1: 5. punkts = «Очистите водой… руки, затем колокольчик», 6. = «Закройте занавес алтаря, звоня в колокольчик» ('Закройте занавес алтаря.', 'Очистите водой из панча-патры руки, затем колокольчик.')
+  [FAIL] book.ru.json d p.29: «слив её» без «трижды» Предложите тамбулу. Если её нет — медитируйте на неё и предложите вместо неё воду из панча-патры, трижды слив её в висарджана-патру.
+  [FAIL] book.ru.json d p.32: v39 teksts bez «один раз»/«трижды зачерпните» Прежде чем раздавать махапрасад, предложите его старшим. Произнесите соответствующую мантру один раз. Затем трижды зачерпните ложечкой воду из панча-патры и каждый раз вылейте её в висарджана-патру, совершая таким образом подношение махапрасада. Повторите эту процедуру для каждой из почитаемых лично
+  [FAIL] book.ru.json d 3 attēlu rindas (7.1, 7.4, 7.5) []
+  [FAIL] book.ru.json d 3. zīmējums netiek lietots; tikai 1, 2, 4, 5, 6 set()
+  [PASS] book.ru.json d S 10466/10472: vecās frāzes (v30, v31) nav
+  [PASS] book.ru.json d nav «Другие варианты» / «Other variations»
+  [PASS] book.ru.json d нет старого текста
+  [PASS] book.ru.json e 13 citāti kopā
+  [PASS] book.ru.json e citātu izvietojums pa sadaļām
+  [PASS] book.ru.json e citāti nemainīti burtiski (SHA1 pret 8fec99e)
+  [PASS] book.ru.json e mood bloks katras sadaļas sākumā
+  [PASS] book.ru.json f nav «пункт» / «раздел 7.»
+  [PASS] book.json a apakšnodaļu id secība (7.2–7.9)
+  [PASS] book.json a apakšnodaļu nosaukumi
+  [PASS] book.json b 40 soļi (instruction)
+  [PASS] book.json b soļi pa sadaļām kā versijā
+  [PASS] book.json b EN soļi nav tukši
+  [PASS] book.json c mantru rindas = versija secībā (44)
+  [FAIL] book.json c mantru bloki = 24 (v39: «śrī viṣṇu» atsevišķi) 23
+  [PASS] book.json c katrai mantrai ir wbw
+  [PASS] book.json c wbw bez iekavām
+  [PASS] book.json c wbw nozīmēs nav «или»/«or»
+  [FAIL] book.json d ievads: tikai 4 teksti (v39 «Вступление»), bez apakšvirsrakstiem/tabulas/punktiem ['text', 'text', 'text', 'subtitle', 'table', 'text', 'subtitle', 'text', 'subtitle', 'text', 'subtitle', 'text']
+  [FAIL] book.json d EN: ievada rindkopa par ācamana/gāyatrī/āsana (v39: «direct service on the altar») ['All activities connected with worship, including ācamana, chanting gāyatrī and direct service to the Deities, should be performed on an āsana, a mat intended for service.', 'It is meant for the pūjārī’s own ācamana and for cleansing the hands. It is kept outside the altar area.', 'It is used to cl
+  [FAIL] book.json d EN: 3. rindkopā nav «three times» If any article is missing, meditate on it and, while speaking its mantra, offer water from the pañca-pātra in its place, pouring it three times into the visarjanīya-pātra.
+  [FAIL] book.json d tabula + punktu saraksts ir nodaļas pašās beigās (pēc 40. soļa) ['instruction', 'instruction', 'instruction', 'instruction']
+  [FAIL] book.json d EN 7.1: 5. = purify hands/bell; 6. = close curtain ringing the bell ('Close the altar curtain.', 'Purify your hands with water from the pañca-pātra, then the bell.')
+  [FAIL] book.json d EN p.29, p.32 bez «three times» ('Offer tāmbūla. If there is none, meditate on it and offer water from the pañca-pātra in its place, pouring it three times into the visarjanīya-pātra.', 'Before distributing the mahā-prasāda, offer it to the elders. Say the corresponding mantra once. Then three times scoop water from the pañca-pātr
+  [FAIL] book.json d 3 attēlu rindas (7.1, 7.4, 7.5) []
+  [FAIL] book.json d 3. zīmējums netiek lietots; tikai 1, 2, 4, 5, 6 set()
+  [PASS] book.json d S 10466/10472: vecās frāzes (v30, v31) nav
+  [PASS] book.json d nav «Другие варианты» / «Other variations»
+  [PASS] book.json d нет старого текста
+  [PASS] book.json e 13 citāti kopā
+  [PASS] book.json e citātu izvietojums pa sadaļām
+  [PASS] book.json e citāti nemainīti burtiski (SHA1 pret 8fec99e)
+  [PASS] book.json e mood bloks katras sadaļas sākumā
+  [PASS] book.ru-iast.json g viena vārda viena nozīme nodaļā
+  [PASS] book.ru-iast.json g kuru = «окажите»
+  [PASS] book.ru-iast.json g kṛpayā = «по милости»
+  [PASS] book.ru.json g viena vārda viena nozīme nodaļā
+  [PASS] book.ru.json g kuru = «окажите»
+  [PASS] book.ru.json g kṛpayā = «по милости»
+  [PASS] book.json g viena vārda viena nozīme nodaļā
+  [PASS] book.json g kuru = «please offer»
+  [PASS] book.json g kṛpayā = «by mercy»
+  [PASS] apply_moods.py h palaižas bez kļūdas
+  [PASS] book.ru-iast.json h apply_moods.py dod tieši committēto nodaļas izvietojumu (en/ru-iast/ru)
+  [PASS] book.json h apply_moods.py dod tieši committēto nodaļas izvietojumu (en/ru-iast/ru)
+  [PASS] book.ru.json h apply_moods.py dod tieši committēto nodaļas izvietojumu (en/ru-iast/ru)
+  [PASS] book.lv.json h apply_moods.py: apakšnodaļas un citātu izvietojums paliek vecais
+  [PASS] book.de.json h apply_moods.py: apakšnodaļas un citātu izvietojums paliek vecais
+  [PASS] book.fr.json h apply_moods.py: apakšnodaļas un citātu izvietojums paliek vecais
+  [PASS] book.es.json h apply_moods.py: apakšnodaļas un citātu izvietojums paliek vecais
+  [PASS] book.it.json h apply_moods.py: apakšnodaļas un citātu izvietojums paliek vecais
+  [PASS] book.uk.json h apply_moods.py: apakšnodaļas un citātu izvietojums paliek vecais
+  [PASS] book.hu.json h apply_moods.py: apakšnodaļas un citātu izvietojums paliek vecais
+  [PASS] book.pt.json h apply_moods.py: apakšnodaļas un citātu izvietojums paliek vecais
+  [PASS] book.lt.json h apply_moods.py: apakšnodaļas un citātu izvietojums paliek vecais
+  [PASS] book.lv.json nodaļa paliek iepriekšējā versijā
+  [PASS] book.de.json nodaļa paliek iepriekšējā versijā
+  [PASS] book.fr.json nodaļa paliek iepriekšējā versijā
+  [PASS] book.es.json nodaļa paliek iepriekšējā versijā
+  [PASS] book.it.json nodaļa paliek iepriekšējā versijā
+  [PASS] book.uk.json nodaļa paliek iepriekšējā versijā
+  [PASS] book.hu.json nodaļa paliek iepriekšējā versijā
+  [PASS] book.pt.json nodaļa paliek iepriekšējā versijā
+  [PASS] book.lt.json nodaļa paliek iepriekšējā versijā
+A95: 81/116 PASS

@@ -1,0 +1,170 @@
+  [PASS] book.ru-iast.json a apakšnodaļu id secība (7.2–7.9)
+  [PASS] book.ru-iast.json a apakšnodaļu nosaukumi
+  [PASS] book.ru-iast.json b 40 soļi (instruction)
+  [PASS] book.ru-iast.json b soļi pa sadaļām kā versijā
+  [PASS] book.ru-iast.json b soļu teksts = versija vārds vārdā
+  [PASS] book.ru-iast.json c mantru rindas = versija secībā (44)
+  [PASS] book.ru-iast.json c mantru bloki = 24 (v39: «śrī viṣṇu» atsevišķi)
+  [PASS] book.ru-iast.json c katrai mantrai ir wbw
+  [PASS] book.ru-iast.json c wbw bez iekavām
+  [PASS] book.ru-iast.json c wbw nozīmēs nav «или»/«or»
+  [PASS] book.ru-iast.json d ievads: tikai 4 teksti (v39 «Вступление»), bez apakšvirsrakstiem/tabulas/punktiem
+  [PASS] book.ru-iast.json d ievada 4 teksti = v39
+  [PASS] book.ru-iast.json d 7.4 ievada teksts «звоня в колокольчик» = v39
+  [PASS] book.ru-iast.json d citāts pie 22. soļa nemainīts
+  [PASS] book.ru-iast.json d 7.1: «Произнося «śrī viṣṇu», окропите…» (v39)
+  [PASS] book.ru-iast.json d S 10472→v39: asanas rindkopa burtiski
+  [PASS] book.ru-iast.json d tabula + punktu saraksts ir nodaļas pašās beigās (pēc 40. soļa)
+  [PASS] book.ru-iast.json d tabulai NAV galvenes (nedz tumšas, nedz parastas): header = []
+  [PASS] book.ru-iast.json d tabulā 5 rindas
+  [PASS] book.ru-iast.json d tabula = v39 burtiski
+  [PASS] book.ru-iast.json d 3 panča-patru punkti = v39 burtiski
+  [PASS] book.ru-iast.json d 7.1: 5. punkts = «Очистите водой… руки, затем колокольчик», 6. = «Закройте занавес алтаря, звоня в колокольчик»
+  [PASS] book.ru-iast.json d p.29: «слив её» без «трижды»
+  [PASS] book.ru-iast.json d p.32: v39 teksts bez «один раз»/«трижды зачерпните»
+  [PASS] book.ru-iast.json d 3 attēlu rindas (7.1, 7.4, 7.5)
+  [PASS] book.ru-iast.json d attēlu rinda preparation atrodas tūlīt aiz mantras «śrī viṣṇu»
+  [PASS] book.ru-iast.json d preparation: attēli secībā kā v39 (2 gab.), alt nav tukšs
+  [PASS] book.ru-iast.json d preparation: paraksti = v39
+  [PASS] book.ru-iast.json d attēlu rinda guru-ceremony atrodas tūlīt aiz mantras «āvāhayāmi»
+  [PASS] book.ru-iast.json d guru-ceremony: attēli secībā kā v39 (3 gab.), alt nav tukšs
+  [PASS] book.ru-iast.json d guru-ceremony: paraksti = v39
+  [PASS] book.ru-iast.json d attēlu rinda bhoga-procedure atrodas tūlīt aiz mantras «āvāhayāmi»
+  [PASS] book.ru-iast.json d bhoga-procedure: attēli secībā kā v39 (3 gab.), alt nav tukšs
+  [PASS] book.ru-iast.json d bhoga-procedure: paraksti = v39
+  [PASS] book.ru-iast.json d 3. zīmējums netiek lietots; tikai 1, 2, 4, 5, 6
+  [PASS] book.ru-iast.json d attēla fails bhoga/gesture-2-palms-down.jpg eksistē (public/media)
+  [PASS] book.ru-iast.json d attēla fails bhoga/gesture-4-welcome.jpg eksistē (public/media)
+  [PASS] book.ru-iast.json d attēla fails bhoga/gesture-6-sprinkle-head.jpg eksistē (public/media)
+  [PASS] book.ru-iast.json d attēla fails bhoga/gesture-1-palms-up.jpg eksistē (public/media)
+  [PASS] book.ru-iast.json d attēla fails bhoga/gesture-5-water-palms.jpg eksistē (public/media)
+  [PASS] book.ru-iast.json d S 10466/10472: vecās frāzes (v30, v31) nav
+  [PASS] book.ru-iast.json d nav «Другие варианты» / «Other variations»
+  [PASS] book.ru-iast.json d нет старого текста
+  [PASS] book.ru-iast.json e 13 citāti kopā
+  [PASS] book.ru-iast.json e citātu izvietojums pa sadaļām
+  [PASS] book.ru-iast.json e citāti nemainīti burtiski (SHA1 pret 8fec99e)
+  [PASS] book.ru-iast.json e mood bloks katras sadaļas sākumā
+  [PASS] book.ru-iast.json f nav «пункт» / «раздел 7.»
+  [PASS] book.ru.json a apakšnodaļu id secība (7.2–7.9)
+  [PASS] book.ru.json a apakšnodaļu nosaukumi
+  [PASS] book.ru.json b 40 soļi (instruction)
+  [PASS] book.ru.json b soļi pa sadaļām kā versijā
+  [PASS] book.ru.json b soļu teksts = versija vārds vārdā
+  [PASS] book.ru.json c mantru rindas = versija secībā (44)
+  [PASS] book.ru.json c mantru bloki = 24 (v39: «śrī viṣṇu» atsevišķi)
+  [PASS] book.ru.json c katrai mantrai ir wbw
+  [PASS] book.ru.json c wbw bez iekavām
+  [PASS] book.ru.json c wbw nozīmēs nav «или»/«or»
+  [PASS] book.ru.json d ievads: tikai 4 teksti (v39 «Вступление»), bez apakšvirsrakstiem/tabulas/punktiem
+  [PASS] book.ru.json d ievada 4 teksti = v39
+  [PASS] book.ru.json d 7.4 ievada teksts «звоня в колокольчик» = v39
+  [PASS] book.ru.json d citāts pie 22. soļa nemainīts
+  [PASS] book.ru.json d 7.1: «Произнося «śrī viṣṇu», окропите…» (v39)
+  [PASS] book.ru.json d S 10472→v39: asanas rindkopa burtiski
+  [PASS] book.ru.json d tabula + punktu saraksts ir nodaļas pašās beigās (pēc 40. soļa)
+  [PASS] book.ru.json d tabulai NAV galvenes (nedz tumšas, nedz parastas): header = []
+  [PASS] book.ru.json d tabulā 5 rindas
+  [PASS] book.ru.json d tabula = v39 burtiski
+  [PASS] book.ru.json d 3 panča-patru punkti = v39 burtiski
+  [PASS] book.ru.json d 7.1: 5. punkts = «Очистите водой… руки, затем колокольчик», 6. = «Закройте занавес алтаря, звоня в колокольчик»
+  [PASS] book.ru.json d p.29: «слив её» без «трижды»
+  [PASS] book.ru.json d p.32: v39 teksts bez «один раз»/«трижды зачерпните»
+  [PASS] book.ru.json d 3 attēlu rindas (7.1, 7.4, 7.5)
+  [PASS] book.ru.json d attēlu rinda preparation atrodas tūlīt aiz mantras «śrī viṣṇu»
+  [PASS] book.ru.json d preparation: attēli secībā kā v39 (2 gab.), alt nav tukšs
+  [PASS] book.ru.json d preparation: paraksti = v39 (kirilicas translit.)
+  [PASS] book.ru.json d attēlu rinda guru-ceremony atrodas tūlīt aiz mantras «āvāhayāmi»
+  [PASS] book.ru.json d guru-ceremony: attēli secībā kā v39 (3 gab.), alt nav tukšs
+  [PASS] book.ru.json d guru-ceremony: paraksti = v39 (kirilicas translit.)
+  [PASS] book.ru.json d attēlu rinda bhoga-procedure atrodas tūlīt aiz mantras «āvāhayāmi»
+  [PASS] book.ru.json d bhoga-procedure: attēli secībā kā v39 (3 gab.), alt nav tukšs
+  [PASS] book.ru.json d bhoga-procedure: paraksti = v39 (kirilicas translit.)
+  [PASS] book.ru.json d 3. zīmējums netiek lietots; tikai 1, 2, 4, 5, 6
+  [PASS] book.ru.json d attēla fails bhoga/gesture-2-palms-down.jpg eksistē (public/media)
+  [PASS] book.ru.json d attēla fails bhoga/gesture-4-welcome.jpg eksistē (public/media)
+  [PASS] book.ru.json d attēla fails bhoga/gesture-6-sprinkle-head.jpg eksistē (public/media)
+  [PASS] book.ru.json d attēla fails bhoga/gesture-1-palms-up.jpg eksistē (public/media)
+  [PASS] book.ru.json d attēla fails bhoga/gesture-5-water-palms.jpg eksistē (public/media)
+  [PASS] book.ru.json d S 10466/10472: vecās frāzes (v30, v31) nav
+  [PASS] book.ru.json d nav «Другие варианты» / «Other variations»
+  [PASS] book.ru.json d нет старого текста
+  [PASS] book.ru.json e 13 citāti kopā
+  [PASS] book.ru.json e citātu izvietojums pa sadaļām
+  [PASS] book.ru.json e citāti nemainīti burtiski (SHA1 pret 8fec99e)
+  [PASS] book.ru.json e mood bloks katras sadaļas sākumā
+  [PASS] book.ru.json f nav «пункт» / «раздел 7.»
+  [PASS] book.json a apakšnodaļu id secība (7.2–7.9)
+  [PASS] book.json a apakšnodaļu nosaukumi
+  [PASS] book.json b 40 soļi (instruction)
+  [PASS] book.json b soļi pa sadaļām kā versijā
+  [PASS] book.json b EN soļi nav tukši
+  [PASS] book.json c mantru rindas = versija secībā (44)
+  [PASS] book.json c mantru bloki = 24 (v39: «śrī viṣṇu» atsevišķi)
+  [PASS] book.json c katrai mantrai ir wbw
+  [PASS] book.json c wbw bez iekavām
+  [PASS] book.json c wbw nozīmēs nav «или»/«or»
+  [PASS] book.json d ievads: tikai 4 teksti (v39 «Вступление»), bez apakšvirsrakstiem/tabulas/punktiem
+  [PASS] book.json d EN: ievada rindkopa par ācamana/gāyatrī/āsana (v39: «direct service on the altar»)
+  [PASS] book.json d EN: 3. rindkopā nav «three times»
+  [PASS] book.json d tabula + punktu saraksts ir nodaļas pašās beigās (pēc 40. soļa)
+  [PASS] book.json d tabulai NAV galvenes (nedz tumšas, nedz parastas): header = []
+  [PASS] book.json d tabulā 5 rindas
+  [PASS] book.json d EN: 3 punkti
+  [PASS] book.json d EN 7.1: 5. = purify hands/bell; 6. = close curtain ringing the bell
+  [PASS] book.json d EN p.29, p.32 bez «three times»
+  [PASS] book.json d 3 attēlu rindas (7.1, 7.4, 7.5)
+  [PASS] book.json d attēlu rinda preparation atrodas tūlīt aiz mantras «śrī viṣṇu»
+  [PASS] book.json d preparation: attēli secībā kā v39 (2 gab.), alt nav tukšs
+  [PASS] book.json d preparation: EN paraksti — Sanskrit rinda tā pati
+  [PASS] book.json d attēlu rinda guru-ceremony atrodas tūlīt aiz mantras «āvāhayāmi»
+  [PASS] book.json d guru-ceremony: attēli secībā kā v39 (3 gab.), alt nav tukšs
+  [PASS] book.json d guru-ceremony: EN paraksti — Sanskrit rinda tā pati
+  [PASS] book.json d attēlu rinda bhoga-procedure atrodas tūlīt aiz mantras «āvāhayāmi»
+  [PASS] book.json d bhoga-procedure: attēli secībā kā v39 (3 gab.), alt nav tukšs
+  [PASS] book.json d bhoga-procedure: EN paraksti — Sanskrit rinda tā pati
+  [PASS] book.json d 3. zīmējums netiek lietots; tikai 1, 2, 4, 5, 6
+  [PASS] book.json d attēla fails bhoga/gesture-2-palms-down.jpg eksistē (public/media)
+  [PASS] book.json d attēla fails bhoga/gesture-4-welcome.jpg eksistē (public/media)
+  [PASS] book.json d attēla fails bhoga/gesture-6-sprinkle-head.jpg eksistē (public/media)
+  [PASS] book.json d attēla fails bhoga/gesture-1-palms-up.jpg eksistē (public/media)
+  [PASS] book.json d attēla fails bhoga/gesture-5-water-palms.jpg eksistē (public/media)
+  [PASS] book.json d S 10466/10472: vecās frāzes (v30, v31) nav
+  [PASS] book.json d nav «Другие варианты» / «Other variations»
+  [PASS] book.json d нет старого текста
+  [PASS] book.json e 13 citāti kopā
+  [PASS] book.json e citātu izvietojums pa sadaļām
+  [PASS] book.json e citāti nemainīti burtiski (SHA1 pret 8fec99e)
+  [PASS] book.json e mood bloks katras sadaļas sākumā
+  [PASS] book.ru-iast.json g viena vārda viena nozīme nodaļā
+  [PASS] book.ru-iast.json g kuru = «окажите»
+  [PASS] book.ru-iast.json g kṛpayā = «по милости»
+  [PASS] book.ru.json g viena vārda viena nozīme nodaļā
+  [PASS] book.ru.json g kuru = «окажите»
+  [PASS] book.ru.json g kṛpayā = «по милости»
+  [PASS] book.json g viena vārda viena nozīme nodaļā
+  [PASS] book.json g kuru = «please offer»
+  [PASS] book.json g kṛpayā = «by mercy»
+  [PASS] apply_moods.py h palaižas bez kļūdas
+  [PASS] book.ru-iast.json h apply_moods.py dod tieši committēto nodaļas izvietojumu (en/ru-iast/ru)
+  [PASS] book.json h apply_moods.py dod tieši committēto nodaļas izvietojumu (en/ru-iast/ru)
+  [PASS] book.ru.json h apply_moods.py dod tieši committēto nodaļas izvietojumu (en/ru-iast/ru)
+  [PASS] book.lv.json h apply_moods.py: apakšnodaļas un citātu izvietojums paliek vecais
+  [PASS] book.de.json h apply_moods.py: apakšnodaļas un citātu izvietojums paliek vecais
+  [PASS] book.fr.json h apply_moods.py: apakšnodaļas un citātu izvietojums paliek vecais
+  [PASS] book.es.json h apply_moods.py: apakšnodaļas un citātu izvietojums paliek vecais
+  [PASS] book.it.json h apply_moods.py: apakšnodaļas un citātu izvietojums paliek vecais
+  [PASS] book.uk.json h apply_moods.py: apakšnodaļas un citātu izvietojums paliek vecais
+  [PASS] book.hu.json h apply_moods.py: apakšnodaļas un citātu izvietojums paliek vecais
+  [PASS] book.pt.json h apply_moods.py: apakšnodaļas un citātu izvietojums paliek vecais
+  [PASS] book.lt.json h apply_moods.py: apakšnodaļas un citātu izvietojums paliek vecais
+  [PASS] book.lv.json nodaļa paliek iepriekšējā versijā
+  [PASS] book.de.json nodaļa paliek iepriekšējā versijā
+  [PASS] book.fr.json nodaļa paliek iepriekšējā versijā
+  [PASS] book.es.json nodaļa paliek iepriekšējā versijā
+  [PASS] book.it.json nodaļa paliek iepriekšējā versijā
+  [PASS] book.uk.json nodaļa paliek iepriekšējā versijā
+  [PASS] book.hu.json nodaļa paliek iepriekšējā versijā
+  [PASS] book.pt.json nodaļa paliek iepriekšējā versijā
+  [PASS] book.lt.json nodaļa paliek iepriekšējā versijā
+A95: 169/169 PASS

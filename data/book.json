@@ -4473,78 +4473,11 @@
         },
         {
           "type": "text",
-          "content": "If any article is missing, meditate on it and, while speaking its ⟦mantra⟧, offer water from the ⟦pañca-pātra⟧ in its place, pouring it three times into the ⟦visarjanīya-pātra⟧."
-        },
-        {
-          "type": "subtitle",
-          "content": "What the words in this chapter mean:"
-        },
-        {
-          "type": "table",
-          "header": [
-            "Word",
-            "Meaning"
-          ],
-          "rows": [
-            {
-              "cells": [
-                "Upacāra",
-                "An article offered to the Lord: āsana, water, flowers, incense, a lamp and others"
-              ]
-            },
-            {
-              "cells": [
-                "Pādya",
-                "Water from the pañca-pātra for washing the feet"
-              ]
-            },
-            {
-              "cells": [
-                "Ācamana",
-                "Water from the pañca-pātra for washing the hands and mouth; before the Deity room — the purification of the pūjārī himself"
-              ]
-            },
-            {
-              "cells": [
-                "Pañca-pātra",
-                "A vessel with clean water. There are three — see below"
-              ]
-            },
-            {
-              "cells": [
-                "Visarjanīya-pātra",
-                "A vessel into which the offered water is poured"
-              ]
-            }
-          ]
+          "content": "If any article is missing, meditate on it and, while speaking its ⟦mantra⟧, offer water from the ⟦pañca-pātra⟧ in its place, pouring it into the ⟦visarjanīya-pātra⟧."
         },
         {
           "type": "text",
-          "content": "All activities connected with worship, including ācamana, chanting gāyatrī and direct service to the Deities, should be performed on an ⟦āsana⟧, a mat intended for service."
-        },
-        {
-          "type": "subtitle",
-          "content": "The first pañca-pātra is personal."
-        },
-        {
-          "type": "text",
-          "content": "It is meant for the pūjārī’s own ācamana and for cleansing the hands. It is kept outside the altar area."
-        },
-        {
-          "type": "subtitle",
-          "content": "The second pañca-pātra is for purifying actions."
-        },
-        {
-          "type": "text",
-          "content": "It is used to cleanse the bell and the hands, and to sprinkle the place of worship and the articles of service. It is kept on the altar."
-        },
-        {
-          "type": "subtitle",
-          "content": "The third pañca-pātra is for offerings."
-        },
-        {
-          "type": "text",
-          "content": "It is meant for offering the Lord and ⟦Gurudeva⟧ water for washing the feet (⟦pādya⟧), for rinsing the mouth (⟦ācamanīya⟧), and for other upacāras that involve water. It is kept on the altar."
+          "content": "All activities connected with worship, including ācamana, chanting gāyatrī and direct service on the altar, should be performed on an ⟦āsana⟧, a mat intended for service."
         }
       ],
       "subsections": [
@@ -4573,12 +4506,36 @@
             },
             {
               "type": "instruction",
-              "content": "Then say the ⟦mantra⟧ for purification."
+              "content": "Then take a little water in your palm and, holding your hands at heart level, say the ⟦mantra⟧ for purification:"
             },
             {
               "type": "verse",
-              "sanskrit": "oṁ apavitraḥ pavitro vā\nsarvāvasthāṁ gato 'pi vā\nyaḥ smaret puṇḍarīkākṣaṁ\nsa bāhyābhyantara-śuciḥ\nśrī viṣṇu śrī viṣṇu śrī viṣṇu",
-              "wbw": "oṁ — the sacred syllable oṁ; apavitraḥ — contaminated; pavitro — pure; vā — or; sarvāvasthāṁ — in any condition; gato — having entered; 'pi — even; vā — or; yaḥ — whoever; smaret — remembers; puṇḍarīkākṣaṁ — Puṇḍarīkākṣa, the lotus-eyed Lord; sa — he; bāhya — externally; abhyantara — internally; śuciḥ — pure; śrī — Śrī; viṣṇu — Viṣṇu; śrī — Śrī; viṣṇu — Viṣṇu; śrī — Śrī; viṣṇu — Viṣṇu."
+              "sanskrit": "oṁ apavitraḥ pavitro vā\nsarvāvasthāṁ gato 'pi vā\nyaḥ smaret puṇḍarīkākṣaṁ\nsa bāhyābhyantara-śuciḥ",
+              "wbw": "oṁ — the sacred syllable oṁ; apavitraḥ — contaminated; pavitro — pure; vā — or; sarvāvasthāṁ — in any condition; gato — having entered; 'pi — even; vā — or; yaḥ — whoever; smaret — remembers; puṇḍarīkākṣaṁ — Puṇḍarīkākṣa, the lotus-eyed Lord; sa — he; bāhya — externally; abhyantara — internally; śuciḥ — pure."
+            },
+            {
+              "type": "text",
+              "content": "While saying “⟦śrī viṣṇu⟧,” sprinkle this water on your head:"
+            },
+            {
+              "type": "verse",
+              "sanskrit": "śrī viṣṇu śrī viṣṇu śrī viṣṇu",
+              "wbw": "śrī — Śrī; viṣṇu — Viṣṇu; śrī — Śrī; viṣṇu — Viṣṇu; śrī — Śrī; viṣṇu — Viṣṇu."
+            },
+            {
+              "type": "image-row",
+              "images": [
+                {
+                  "src": "bhoga/gesture-5-water-palms.jpg",
+                  "alt": "Palms with water at heart level",
+                  "caption": "⟦oṁ apavitraḥ…⟧ — hold the palms with water at heart level"
+                },
+                {
+                  "src": "bhoga/gesture-6-sprinkle-head.jpg",
+                  "alt": "Hand holding water above the head—sprinkling the head",
+                  "caption": "⟦śrī viṣṇu…⟧ — sprinkle the head"
+                }
+              ]
             },
             {
               "type": "instruction",
@@ -4590,11 +4547,11 @@
             },
             {
               "type": "instruction",
-              "content": "Close the altar curtain."
+              "content": "Purify your hands with water from the ⟦pañca-pātra⟧, then the bell."
             },
             {
               "type": "instruction",
-              "content": "Purify your hands with water from the ⟦pañca-pātra⟧, then the bell."
+              "content": "Close the altar curtain while ringing the bell."
             },
             {
               "type": "instruction",
@@ -4650,7 +4607,7 @@
             },
             {
               "type": "text",
-              "content": "All the actions here and in the section “Offering to the Deities” are performed while ringing the bell. Flowers, water and other articles may be offered externally or mentally."
+              "content": "Perform all actions while ringing the bell. Flowers, water and other articles may be offered externally or mentally."
             },
             {
               "type": "instruction",
@@ -4672,12 +4629,32 @@
             },
             {
               "type": "instruction",
-              "content": "Invite ⟦Gurudeva⟧: “Come, be seated, welcome.”"
+              "content": "Invite ⟦Gurudeva⟧: “Come, be seated, welcome,” accompanying the words of the ⟦mantra⟧ with hand gestures:"
             },
             {
               "type": "verse",
               "sanskrit": "āvāhayāmi sthāpayāmi prabho kṛpayā svāgataṁ kuru",
               "wbw": "āvāhayāmi — I invite; sthāpayāmi — I seat; prabho — O Lord; kṛpayā — by mercy; svāgataṁ — welcome; kuru — please offer."
+            },
+            {
+              "type": "image-row",
+              "images": [
+                {
+                  "src": "bhoga/gesture-1-palms-up.jpg",
+                  "alt": "Two palms open upward",
+                  "caption": "⟦āvāhayāmi⟧"
+                },
+                {
+                  "src": "bhoga/gesture-2-palms-down.jpg",
+                  "alt": "Two palms facing downward",
+                  "caption": "⟦sthāpayāmi⟧"
+                },
+                {
+                  "src": "bhoga/gesture-4-welcome.jpg",
+                  "alt": "Hand gesture: one hand is clenched into a fist, and the other hand rests over the wrist",
+                  "caption": "⟦prabho kṛpayā svāgataṁ kuru⟧"
+                }
+              ]
             },
             {
               "type": "instruction",
@@ -4778,12 +4755,32 @@
             },
             {
               "type": "instruction",
-              "content": "Invite Them: “Come, be seated, welcome.”"
+              "content": "Invite Them: “Come, be seated, welcome,” accompanying the words of the ⟦mantra⟧ with hand gestures:"
             },
             {
               "type": "verse",
               "sanskrit": "āvāhayāmi sthāpayāmi prabho kṛpayā svāgataṁ kuru",
               "wbw": "āvāhayāmi — I invite; sthāpayāmi — I seat; prabho — O Lord; kṛpayā — by mercy; svāgataṁ — welcome; kuru — please offer."
+            },
+            {
+              "type": "image-row",
+              "images": [
+                {
+                  "src": "bhoga/gesture-1-palms-up.jpg",
+                  "alt": "Two palms open upward",
+                  "caption": "⟦āvāhayāmi⟧"
+                },
+                {
+                  "src": "bhoga/gesture-2-palms-down.jpg",
+                  "alt": "Two palms facing downward",
+                  "caption": "⟦sthāpayāmi⟧"
+                },
+                {
+                  "src": "bhoga/gesture-4-welcome.jpg",
+                  "alt": "Hand gesture: one hand is clenched into a fist, and the other hand rests over the wrist",
+                  "caption": "⟦prabho kṛpayā svāgataṁ kuru⟧"
+                }
+              ]
             },
             {
               "type": "instruction",
@@ -4805,7 +4802,7 @@
             },
             {
               "type": "instruction",
-              "content": "Sprinkle the offering with a few drops of water from a small conch (⟦śaṅkha⟧) or from the ⟦pañca-pātra⟧ to purify it: the drops remove any flaws that arose during preparation. While sprinkling, say very softly:"
+              "content": "Sprinkle the offering with a few drops of water from a small conch (⟦śaṅkha⟧) or from the ⟦pañca-pātra⟧ to purify it: the drops remove any flaws that arose during preparation. If circumstances do not permit sprinkling the offering, make circular motions over it with the conch. While sprinkling it, or making circular motions, say very softly:"
             },
             {
               "type": "verse",
@@ -4853,7 +4850,7 @@
             },
             {
               "type": "instruction",
-              "content": "Offer ⟦tāmbūla⟧. If there is none, meditate on it and offer water from the ⟦pañca-pātra⟧ in its place, pouring it three times into the ⟦visarjanīya-pātra⟧."
+              "content": "Offer ⟦tāmbūla⟧. If there is none, meditate on it and offer water from the ⟦pañca-pātra⟧ in its place, pouring it into the ⟦visarjanīya-pātra⟧."
             },
             {
               "type": "verse",
@@ -4931,7 +4928,7 @@
             },
             {
               "type": "instruction",
-              "content": "Before distributing the ⟦mahā-prasāda⟧, offer it to the elders. Say the corresponding ⟦mantra⟧ once. Then three times scoop water from the ⟦pañca-pātra⟧ with the small spoon and each time pour it into the ⟦visarjanīya-pātra⟧, thus making the offering of the ⟦mahā-prasāda⟧. Repeat this procedure for each of the revered persons, saying the corresponding ⟦mantra⟧."
+              "content": "Before distributing the ⟦mahā-prasāda⟧, offer it to the elders. Say the corresponding ⟦mantra⟧ (⟦idaṁ mahā-prasādaṁ…⟧), then scoop water with the small spoon from the ⟦pañca-pātra⟧ and pour it into the ⟦visarjanīya-pātra⟧, thus making the offering of the ⟦mahā-prasāda⟧. Repeat this procedure for each of the revered persons, saying the corresponding ⟦mantra⟧."
             },
             {
               "type": "verse",
@@ -4985,6 +4982,46 @@
             {
               "type": "instruction",
               "content": "Wash Kṛṣṇa’s plates and distribute the ⟦mahā-prasāda⟧ to the Vaiṣṇavas."
+            },
+            {
+              "type": "table",
+              "header": [],
+              "rows": [
+                {
+                  "cells": [
+                    "Upacāra",
+                    "An article offered to the Lord: an āsana, water, flowers, incense, a lamp and other items"
+                  ]
+                },
+                {
+                  "cells": [
+                    "Pādya",
+                    "Water from the pañca-pātra for washing the feet"
+                  ]
+                },
+                {
+                  "cells": [
+                    "Ācamana",
+                    "The pūjārī’s preliminary ritual purification before service, performed with water from the pañca-pātra"
+                  ]
+                },
+                {
+                  "cells": [
+                    "Pañca-pātra",
+                    "A vessel of water into which the sacred rivers are invoked (Gaṅgā, Yamunā, Godāvarī, Sarasvatī and others). There are three —  see below"
+                  ]
+                },
+                {
+                  "cells": [
+                    "Visarjanīya-pātra",
+                    "A vessel into which the offered water is poured"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "bullet-list",
+              "content": "The first pañca-pātra is meant for the pūjārī’s ācamana and for cleansing the hands. It is kept outside the altar area.\nThe second pañca-pātra is used to cleanse the bell and the hands, and to sprinkle the place of worship and the articles of service. It is kept on the altar.\nThe third pañca-pātra is for offering the Lord and ⟦Gurudeva⟧ water for washing the feet (⟦pādya⟧), rinsing the mouth (⟦ācamanīya⟧), and performing other upacāras that involve water. It is kept on the altar."
             }
           ]
         }

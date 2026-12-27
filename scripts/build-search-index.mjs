@@ -22,6 +22,8 @@ function blockText(block) {
         .join(" ");
     case "image":
       return block.alt ?? "";
+    case "image-row":
+      return (block.images ?? []).map((i) => `${i.caption ?? ""} ${i.alt ?? ""}`).join(" ");
     case "portrait":
       return block.caption ?? "";
     case "table":

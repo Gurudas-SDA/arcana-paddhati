@@ -540,7 +540,9 @@ class Edition:
                 tds = "".join((f"<th>{inline(c)}</th>" if i == 0 else f"<td>{inline(c)}</td>") for i, c in enumerate(cells))
                 cls = ' class="hl"' if r.get("highlight") else ""
                 body += f"<tr{cls}>{tds}</tr>"
-            return f'<table class="dt"><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table>'
+            # A95 v39: a table without a header row (header = []) gets no <thead> — never a dark (or any) header band.
+            thead = f"<thead><tr>{head}</tr></thead>" if head else ""
+            return f'<table class="dt">{thead}<tbody>{body}</tbody></table>'
         if t == "mood":
             return self.mood_html(it, epub)
         if t == "sources":  # source line of an intro chapter: one line per lecture + its transcript / audio links
@@ -552,6 +554,12 @@ class Edition:
                     f' · <a href="{esc(l[k])}">{esc(self.ui[lab])}</a>'
                     for k, lab in (("transcript_url", "mood.transcript"), ("audio_url", "mood.audio")) if l and l.get(k)))
             return '<p class="srcnote">' + "<br/>".join(rows) + "</p>"
+        if t == "image-row":  # A95 v39: hand-gesture drawings side by side (1–3), each with its caption
+            figs = "".join(
+                f'<figure class="imr-i"><img src="media/{esc(i.get("src", ""))}" alt="{esc(i.get("alt", ""))}"/>'
+                f'<figcaption>{inline(i.get("caption", ""))}</figcaption></figure>'
+                for i in it.get("images", []))
+            return f'<div class="imr n{len(it.get("images", []))}">{figs}</div>'
         if t == "image":
             return (f'<div class="img"><img src="media/{esc(it.get("src", ""))}" alt="{esc(it.get("alt", ""))}"/></div>')
         content = it.get("content", "")
@@ -696,6 +704,11 @@ b.sa { font-weight: 700; font-style: normal; }
 .srcnote { font-size: 0.85em; font-style: italic; color: #5C3D2E; }
 .srcnote a { color: #8B6508; font-style: normal; }
 .img { text-align: center; }
+.imr { text-align: center; margin: 0.6em 0; break-inside: avoid; page-break-inside: avoid; }
+.imr-i { display: inline-block; vertical-align: top; width: 31%; margin: 0 0.8%; text-align: center; }
+.imr.n2 .imr-i { width: 40%; }
+.imr-i img { width: 100%; height: auto; }
+.imr-i figcaption { font-size: 0.72em; line-height: 1.25; color: #3a3a3a; margin-top: 0.2em; }
 .img img { max-width: 100%; }
 table.pairs { border-collapse: collapse; }
 table.pairs td { vertical-align: top; padding: 0.1em 0; }

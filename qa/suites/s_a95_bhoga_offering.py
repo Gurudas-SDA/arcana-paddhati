@@ -40,6 +40,14 @@ def check(where, name, ok, info=""):
     print(f"  [{'PASS' if ok else 'FAIL'}] {where} {name} {'' if ok else str(info)[:300]}".rstrip(), flush=True)
 
 
+LAT = r"[A-Za-zāīūṛṝḷṅñṭḍṇśṣṁṃḥ][A-Za-zāīūṛṝḷṅñṭḍṇśṣṁṃḥ'’-]*(?: [A-Za-zāīūṛṝḷṅñṭḍṇśṣṁṃḥ'’-]+)*"
+
+
+def ru_fix(t, lang):
+    """ru faila Sanskrit (latīņu IAST fragmenti tekstā) = kirilicas translit., kā visā grāmatas ru failā."""
+    return re.sub(LAT, lambda m: translit(m.group(0)), t) if lang == "ru" else t
+
+
 def strip(t):
     return re.sub(r"[⟦⟧]", "", t or "")
 
@@ -74,7 +82,7 @@ for fn, lang in (("book.ru-iast.json", "ru-iast"), ("book.ru.json", "ru"), ("boo
     want_sub = [(sid, n) for sid, ns in FX["sub_steps"].items() for n in ns]
     check(fn, "b soļi pa sadaļām kā versijā", [s[0] for s in steps] == [w[0] for w in want_sub], [s[0] for s in steps][:5])
     if lang != "en":
-        bad = [n for (sid, n), (_, t) in zip(want_sub, steps) if t != FX["steps"][str(n)]]
+        bad = [n for (sid, n), (_, t) in zip(want_sub, steps) if t != ru_fix(FX["steps"][str(n)], lang)]
         check(fn, "b soļu teksts = versija vārds vārdā", not bad, bad)
     else:
         check(fn, "b EN soļi nav tukši", all(len(t) > 10 for _, t in steps), "")
@@ -83,40 +91,82 @@ for fn, lang in (("book.ru-iast.json", "ru-iast"), ("book.ru.json", "ru"), ("boo
     got = [l for v in verses for l in v["sanskrit"].split("\n")]
     want = [translit(l) for l in FX["mantra_lines"]] if lang == "ru" else FX["mantra_lines"]
     check(fn, "c mantru rindas = versija secībā (44)", got == want, (len(got), len(want)))
-    check(fn, "c mantru bloki = 23", len(verses) == len(FX["mantras"]), len(verses))
+    check(fn, "c mantru bloki = 24 (v39: «śrī viṣṇu» atsevišķi)", len(verses) == len(FX["mantras"]), len(verses))
     check(fn, "c katrai mantrai ir wbw", all(v.get("wbw") for v in verses), "")
     check(fn, "c wbw bez iekavām", not any("(" in v["wbw"] or ")" in v["wbw"] for v in verses), "")
     meanings = [m.split(" — ", 1)[1] for v in verses for m in v["wbw"].rstrip(".").split("; ") if " — " in m]
     bad_or = [m for m in meanings if re.search(r"(^|[ ,])(или|либо|or|either)([ ,]|$)", m) and m not in ("или", "or")]
     check(fn, "c wbw nozīmēs nav «или»/«or»", not bad_or, bad_or)
-    # d) ievads
+    # d) ievads (A95 v39: 4 teksti, bez apakšvirsrakstiem un tabulas; tabula + 3 punkti — nodaļas BEIGĀS pēc 40. soļa)
     intro = [b for b in sec["content"] if b["type"] != "mood"]
     texts = [strip(b["content"]) for b in intro if b["type"] == "text"]
-    subt = [b["content"] for b in intro if b["type"] == "subtitle"]
-    tbl = [b for b in intro if b["type"] == "table"]
-    check(fn, "d ievads: 7 teksti,4 apakšvirsraksti, 1 tabula", (len(texts), len(subt), len(tbl)) == (7, 4, 1), (len(texts), len(subt), len(tbl)))
+    check(fn, "d ievads: tikai 4 teksti (v39 «Вступление»), bez apakšvirsrakstiem/tabulas/punktiem",
+          [b["type"] for b in intro] == ["text"] * 4, [b["type"] for b in intro])
     if lang != "en":
+        check(fn, "d ievada 4 teksti = v39", texts == [ru_fix(t, lang) for t in FX["intro_texts"]], texts)
         guru_txt = [strip(b["content"]) for u in subs if u["id"] == "guru-ceremony" for b in u["content"] if b["type"] == "text"]
         q22 = [strip(b["content"]) for u in subs if u["id"] == "bhoga-procedure" for b in u["content"] if b["type"] == "text"]
-        # ru failā latīņu IAST fragmenti ((pādya), (ācamanīya)) ir kirilicas translit. (kā visā grāmatas ru failā)
-        exp6 = [re.sub(r"\(([a-zāīūṛṣṇṭḍśñḥṁ-]+)\)", lambda m: "(" + translit(m.group(1)) + ")", t) if lang == "ru" else t for t in FX["texts"][:7]]
-        check(fn, "d ievada 7 teksti = versija", texts == exp6, texts)
-        check(fn, "d sadaļu teksti («Церемония для Гурудева» ievads, citāts pie 22. soļa) = versija", guru_txt + q22 == FX["texts"][7:9], guru_txt + q22)
-        check(fn, "d apakšvirsraksti = versija", subt == FX["subtitles"], subt)
-        t = tbl[0] if tbl else {"header": [], "rows": []}
-        check(fn, "d vārdu tabula = versija", t["header"] == FX["table"]["header"] and [r["cells"] for r in t["rows"]] == FX["table"]["rows"], t)
+        check(fn, "d 7.4 ievada teksts «звоня в колокольчик» = v39", guru_txt == [FX["guru_text"]], guru_txt)
+        check(fn, "d citāts pie 22. soļa nemainīts", q22 == ["«Я предлагаю эту пищу вместе с листьями туласи и водой»."], q22)
+        prep = [u for u in subs if u["id"] == "preparation"][0]["content"]
+        vt = [strip(b["content"]) for b in prep if b["type"] == "text"]
+        check(fn, "d 7.1: «Произнося «śrī viṣṇu», окропите…» (v39)", vt == [ru_fix(FX["vishnu_text"], lang)], vt)
+        check(fn, "d S 10472→v39: asanas rindkopa burtiski", texts[3] == ru_fix(FX["intro_texts"][3], lang), texts[3:])
     else:
-        check(fn, "d EN tabula 5 rindas", tbl and len(tbl[0]["rows"]) == 5, "")
-    # S msg 10460 (26.12.2026): «пуджари, когда совершает ачаман, читает гаятри, это вне алтаря, а на алтаре… всегда делает это на асане» — rindkopa ievadā TIEŠI pirms «Первая панча-патра — личная.»
-    cont = [(b["type"], strip(b.get("content", ""))) for b in intro]
-    pi = [i for i, (ty, c) in enumerate(cont) if ty == "subtitle" and c in ("Первая панча-патра — личная.", "The first pañca-pātra is personal.")]
-    note = cont[pi[0] - 1] if pi and pi[0] > 0 else ("", "")
+        check(fn, "d EN: ievada rindkopa par ācamana/gāyatrī/āsana (v39: «direct service on the altar»)",
+              "ācamana" in texts[3] and "gāyatrī" in texts[3] and "āsana" in texts[3] and "on the altar" in texts[3], texts[3:])
+        check(fn, "d EN: 3. rindkopā nav «three times»", "three times" not in texts[2], texts[2])
+    # tabula + 3 punkti beigās (S 10782–10809): pēc 40. soļa, tabula BEZ galvenes un bez virsraksta
+    last = [u for u in subs if u["id"] == "concluding-duties"][0]["content"]
+    tail = last[-2:]
+    check(fn, "d tabula + punktu saraksts ir nodaļas pašās beigās (pēc 40. soļa)", [b["type"] for b in tail] == ["table", "bullet-list"] and last[-3]["type"] == "instruction", [b["type"] for b in last[-4:]])
+    if len(tail) == 2 and tail[0]["type"] == "table":
+        t = tail[0]
+        check(fn, "d tabulai NAV galvenes (nedz tumšas, nedz parastas): header = []", t.get("header") == [], t.get("header"))
+        check(fn, "d tabulā 5 rindas", len(t["rows"]) == 5, len(t["rows"]))
+        if lang != "en":
+            check(fn, "d tabula = v39 burtiski", [[strip(c) for c in r["cells"]] for r in t["rows"]] == [[ru_fix(c, lang) for c in r] for r in FX["table_end"]["rows"]], t["rows"])
+            bl = [strip(x) for x in tail[1]["content"].split("\n")]
+            check(fn, "d 3 panča-patru punkti = v39 burtiski", bl == [ru_fix(x, lang) for x in FX["bullets_end"]], bl)
+        else:
+            check(fn, "d EN: 3 punkti", len(tail[1]["content"].split("\n")) == 3, tail[1]["content"])
+    # 5↔6 (7.1): 5. = rokas/zvaniņš, 6. = aizvērt priekškaru, zvanot zvaniņam (v39 msg 10788/10794)
+    st5 = steps[4][1]
+    st6 = steps[5][1]
     if lang != "en":
-        check(fn, "d S 10460: ievadā pirms «Первая панча-патра» rindkopa par ačamanu/gāyatrī un āsanu", note[0] == "text" and "асан" in note[1] and "гаятри" in note[1] and "ачаман" in note[1], note)
-        check(fn, "d S 10472: rindkopas formulējums burtiski (S paša teksts)", note == ("text", "Все действия, связанные с поклонением, включая ачаман, чтение гаятри и непосредственное служение Божествам, следует совершать на асане — коврике, предназначенном для служения."), note)
+        check(fn, "d 7.1: 5. punkts = «Очистите водой… руки, затем колокольчик», 6. = «Закройте занавес алтаря, звоня в колокольчик»",
+              st5.startswith("Очистите") and st6 == "Закройте занавес алтаря, звоня в колокольчик.", (st5, st6))
+        check(fn, "d p.29: «слив её» без «трижды»", "трижды" not in steps[28][1], steps[28][1])
+        check(fn, "d p.32: v39 teksts bez «один раз»/«трижды зачерпните»", "один раз" not in steps[31][1] and "трижды зачерпните" not in steps[31][1], steps[31][1])
     else:
-        check(fn, "d S 10460: EN ievadā pirms «first pañca-pātra» rindkopa par ācamana/gāyatrī un āsana", note[0] == "text" and "ācamana" in note[1] and "gāyatrī" in note[1] and "āsana" in note[1], note)
-        check(fn, "d S 10472: EN rindkopas formulējums", note == ("text", "All activities connected with worship, including ācamana, chanting gāyatrī and direct service to the Deities, should be performed on an āsana, a mat intended for service."), note)
+        check(fn, "d EN 7.1: 5. = purify hands/bell; 6. = close curtain ringing the bell", st5.startswith("Purify") and "bell" in st6 and st6.startswith("Close"), (st5, st6))
+        check(fn, "d EN p.29, p.32 bez «three times»", "three times" not in steps[28][1] and "three times" not in steps[31][1], (steps[28][1], steps[31][1]))
+    # zīmējumi (S 10767, 10773–10782, 10788, 10803): image-row bloki; pēc noteiktām mantrām; 3. zīmējums netiek lietots
+    rows = [(uid, i, b) for uid in [u["id"] for u in subs] for i, b in enumerate([u for u in subs if u["id"] == uid][0]["content"]) if b["type"] == "image-row"]
+    check(fn, "d 3 attēlu rindas (7.1, 7.4, 7.5)", [r[0] for r in rows] == ["preparation", "guru-ceremony", "bhoga-procedure"], [r[0] for r in rows])
+    for (uid, i, b), spec in zip(rows, FX["images"]):
+        cont = [u for u in subs if u["id"] == uid][0]["content"]
+        prev = cont[i - 1]
+        word = spec["after"].split(":")[1]
+        want_prev = prev["type"] == "verse" and prev["sanskrit"].split("\n")[-1].startswith(word) if word != "āvāhayāmi" else prev["type"] == "verse" and prev["sanskrit"].startswith(word)
+        check(fn, f"d attēlu rinda {uid} atrodas tūlīt aiz mantras «{word}»", want_prev or (lang == "ru" and prev["type"] == "verse"), prev)
+        imgs = b["images"]
+        check(fn, f"d {uid}: attēli secībā kā v39 ({len(spec['row'])} gab.), alt nav tukšs", [x["src"] for x in imgs] == [r[0] for r in spec["row"]] and all(x.get("alt") for x in imgs), [x["src"] for x in imgs])
+        caps = [strip(x.get("caption", "")) for x in imgs]
+        wantc = []
+        for r in spec["row"]:
+            c = r[1] + (" — " + r[2] if r[2] else "")
+            wantc.append(c)
+        if lang == "ru-iast":
+            check(fn, f"d {uid}: paraksti = v39", caps == wantc, caps)
+        elif lang == "ru":
+            check(fn, f"d {uid}: paraksti = v39 (kirilicas translit.)", caps == [ru_fix(c, lang) for c in wantc], caps)
+        else:
+            check(fn, f"d {uid}: EN paraksti — Sanskrit rinda tā pati", [c.split(" — ")[0] for c in caps] == [r[1] for r in spec["row"]], caps)
+    allsrc = {x["src"] for _, _, b in rows for x in b["images"]}
+    check(fn, "d 3. zīmējums netiek lietots; tikai 1, 2, 4, 5, 6", allsrc == {"bhoga/gesture-%s.jpg" % n for n in ("1-palms-up", "2-palms-down", "4-welcome", "5-water-palms", "6-sprinkle-head")}, allsrc)
+    for src in allsrc:
+        check(fn, f"d attēla fails {src} eksistē (public/media)", os.path.isfile(os.path.join(HERE, "..", "..", "public", "media", src)), src)
     _all = json.dumps(sec, ensure_ascii=False)
     check(fn, "d S 10466/10472: vecās frāzes (v30, v31) nav", "Личный ачаман пуджари совершает" not in _all and "Ачаман и чтение гаятри пуджари совершает" not in _all and "performs ācamana and chants" not in _all and "personal ācamana" not in _all, "")
     alltxt = json.dumps(sec, ensure_ascii=False)

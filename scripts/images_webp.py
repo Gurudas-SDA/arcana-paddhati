@@ -26,7 +26,10 @@ MASTERS = REPO / "masters" / "media"
 MAP = REPO / "lib" / "webp-images.json"
 Q = 58
 # the pictures the app shows (ca-logo: PDF / EPUB only — left as it is)
-PICTURES = ["common/gaudiya-emblem.png", "common/paraphernalia.png", "common/tilak.png"]
+PICTURES = ["common/gaudiya-emblem.png", "common/paraphernalia.png", "common/tilak.png",
+            # A95 v39: hand-gesture drawings of «Порядок подношения бхоги» (800x600 JPG = the PDF's picture)
+            "bhoga/gesture-1-palms-up.jpg", "bhoga/gesture-2-palms-down.jpg", "bhoga/gesture-4-welcome.jpg",
+            "bhoga/gesture-5-water-palms.jpg", "bhoga/gesture-6-sprinkle-head.jpg"]
 # The app's WebP is encoded from a different master where the app draws the numbers itself (Vraja Lila msg 5429/5432,
 # 20.10.2026: emblem numbers 1-12, 2.1-2.6 = HTML tags over the picture). The PNG with the burned-in numbers stays in
 # public/media/ (PDF / EPUB) and masters/media/ (history); the clean master = scripts/emblem_clean_numbers.py output.

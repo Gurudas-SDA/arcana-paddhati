@@ -170,11 +170,14 @@ function NumberedList({ content, numbers, hsImage }: { content: string; numbers?
  *  on phones: one card per row, each value with its column heading. Highlighted
  *  rows get a beige band (cards: also their badge). Nothing is interactive. */
 function DataTable({ header, rows }: { header: string[]; rows: TableRow[] }) {
+  // A95 v39: `header: []` = a table without a header row (term | explanation): no <thead>; on phones each card is
+  // the term (bold) with its explanation below it, no column heading.
+  const headless = header.length === 0;
   return (
     <div className="data-table my-5">
       <div className="data-table-wide hidden sm:block overflow-x-auto">
         <table className="w-full border-collapse text-[14px] leading-snug text-[#1a1a1a]">
-          <thead>
+          {!headless && <thead>
             <tr>
               {header.map((h, i) => (
                 <th
@@ -186,7 +189,7 @@ function DataTable({ header, rows }: { header: string[]; rows: TableRow[] }) {
                 </th>
               ))}
             </tr>
-          </thead>
+          </thead>}
           <tbody>
             {rows.map((r, ri) => (
               <tr key={ri} className={`border-b border-[color:var(--line-hairline)] ${r.highlight ? "bg-[#FBF0D9]" : ""}`}>
@@ -228,12 +231,12 @@ function DataTable({ header, rows }: { header: string[]; rows: TableRow[] }) {
                 // unbroken; everything longer goes below its label and wraps. A longer unbroken value made the
                 // value column wider than the card on 360–412 px phones / large «Аа» text («Гуру-пурнима» card:
                 // «полнолуние месяца Ашадха» ran off the right edge — Satkirti 06.10, Pixel 7 / S23 FE).
-                const long = c.length > 12;
+                const long = headless || c.length > 12;
                 return (
                   <React.Fragment key={ci}>
-                    <dt className={`min-w-0 text-[#5C3D2E] [overflow-wrap:anywhere] ${long ? "col-span-2" : ""}`}>
+                    {!headless && <dt className={`min-w-0 text-[#5C3D2E] [overflow-wrap:anywhere] ${long ? "col-span-2" : ""}`}>
                       <Inline text={header[ci + 1] ?? ""} />
-                    </dt>
+                    </dt>}
                     <dd
                       className={
                         long
@@ -568,6 +571,38 @@ function ContentBlock({
             );
           })}
         </p>
+      );
+    }
+
+    case "image-row": {
+      // A95 v39 (hand gestures, Satkirti msg 10773–10782): 1–3 small pictures in a row, each with a caption under it.
+      // The row shrinks with the screen (equal columns, never wider than the text column), so on a phone (≈390 px)
+      // three pictures sit side by side without overflowing; the caption wraps inside its own column.
+      const imgs = item.images ?? [];
+      return (
+        <div
+          key={index}
+          className="image-row"
+          style={{ "--n": Math.max(1, imgs.length) } as React.CSSProperties}
+        >
+          {imgs.map((im, i) => {
+            const webp = webpFor(im.src);
+            return (
+              <figure key={i}>
+                <picture>
+                  {webp && <source srcSet={`${BASE_PATH}/media/${webp}`} type="image/webp" />}
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={`${BASE_PATH}/media/${im.src}`} alt={im.alt || ""} decoding="async" />
+                </picture>
+                {im.caption && (
+                  <figcaption>
+                    <Inline text={im.caption} />
+                  </figcaption>
+                )}
+              </figure>
+            );
+          })}
+        </div>
       );
     }
 
