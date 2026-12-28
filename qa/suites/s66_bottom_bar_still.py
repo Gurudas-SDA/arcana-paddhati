@@ -43,8 +43,11 @@ SAMPLE = """() => { const b = document.querySelector('.reader-bar-bottom'); cons
   const op = (s) => { const e = b.querySelector(s); return e ? +(+getComputedStyle(e).opacity).toFixed(2) : null; };
   return [Math.round(performance.now()), +r.top.toFixed(1), +r.bottom.toFixed(1), +(+cb.opacity).toFixed(3), dimOn && bz <= dz,
           op('[data-reader-step=back]'), op('[data-reader-step=forward]'), !!m]; }"""
-REC = """(ms) => { window.__bb = []; const s = %s; const t0 = performance.now(); const f = () => { const x = s(); x[0] -= Math.round(t0);
-  window.__bb.push(x); if (performance.now() - t0 < ms) requestAnimationFrame(f); }; requestAnimationFrame(f); }""" % SAMPLE
+# 28.12.2026 (push-a250h): on a slow server only 1–2 frames fitted into 900 ms and the last one was still mid-close (bad = []).
+# On closing the recording therefore goes on until the menu is gone, at most CLOSE_CAP; still there at the cap = FAIL as before.
+CLOSE_CAP = 3000  # ms, tehniskais slieksnis Lipikāra, nav S noteikums
+REC = """([ms, cap]) => { window.__bb = []; window.__bbDone = false; const s = %s; const t0 = performance.now(); const f = () => { const x = s(); x[0] -= Math.round(t0);
+  window.__bb.push(x); const t = performance.now() - t0; if (t < ms || (x[7] && t < cap)) requestAnimationFrame(f); else window.__bbDone = true; }; requestAnimationFrame(f); }""" % SAMPLE
 
 
 def show_bars(pg):
@@ -55,10 +58,12 @@ def show_bars(pg):
         pg.wait_for_timeout(450)
 
 
-def record(pg, action, ms=900):
-    pg.evaluate(f"({REC})({ms})")
+def record(pg, action, ms=900, closing=False):
+    pg.evaluate(f"({REC})([{ms}, {max(ms, CLOSE_CAP) if closing else ms}])")
     pg.evaluate(action)
     pg.wait_for_timeout(ms + 150)
+    if closing:
+        pg.wait_for_function("window.__bbDone", timeout=15000)
     return pg.evaluate("window.__bb || []")
 
 
@@ -117,7 +122,7 @@ with sync_playwright() as p:
               fr and fr[-1][7] and not bad, {"ref": ref, "bad": bad[:4], "frames": len(fr)})
 
         # 2. closing by the dimming (✕ / backdrop): the bar stays, above the fading dimming
-        fr = record(pg, "document.querySelector('.mobile-menu[data-open] > .sidebar-backdrop').click()")
+        fr = record(pg, "document.querySelector('.mobile-menu[data-open] > .sidebar-backdrop').click()", closing=True)
         bad = still(fr, ref)
         check(dev, "closing «Содержание» (backdrop): bottom bar stays in place, never faded or under the fading dimming",
               fr and not fr[-1][7] and not bad, {"ref": ref, "bad": bad[:4], "frames": len(fr), "menuSeen": any(f[7] for f in fr)})
@@ -125,7 +130,7 @@ with sync_playwright() as p:
         # 3. a chapter picked: new page, the panel slides back — the bar stays in place and above the dimming
         ref, _ = open_contents(pg)
         fr = record(pg, """(() => { const a = [...document.querySelectorAll('.mobile-menu[data-open] aside nav a')].find(x => x.textContent.includes(%s)); a.click(); })()"""
-                    % json.dumps(PICK), 1800)
+                    % json.dumps(PICK), 1800, closing=True)
         menu_fr = [f for f in fr if f[7]]
         bad = still(menu_fr, ref, buttons=False)
         check(dev, "chapter picked: while the panel slides back, the bottom bar stays in place — never faded, never dimmed",
