@@ -247,6 +247,8 @@ SUITES = [
          devices=None, fast=True, server=False),
     dict(id="a223", file="suites/s_a223_brahma_samhita.py", title="A223 Satkirti msg 10196/10197 26.12: «Брахма-самхита» pēc «Ямунаштака», pirms «Мангалачарана Гурудева»; 56. pants — viens pants, 8 rindas; wbw/translation; bez kirilicas sanskrita",
          devices=None, fast=True, server=False),
+    dict(id="a234", file="suites/s_a234_plain_sanskrit_words.py", title="A234 Satkirti msg 10651 27.12 + 10849 28.12: «Жирные слова убирай везде в текстах» — ⟦…⟧ vārdi teikumos = parasts teksts (svars, krāsa, gaišā + nakts tēma); treknraksts paliek mantrām un saraksta rindas sākuma nosaukumam",
+         devices=["pixel7"], fast=True, fast_devices=["pixel7"]),
     dict(id="a231", file="suites/s_a231_ty_vy.py", title="A231 Satkirti msg 10645/10646 27.12: «когда сказано „всем“, конечно, просится „вы“… Не „в Врадже“, а „во Врадже“» — «Эпиграф» CA 137, «Главное поклонение…» CA 4139, «Заключение»: «ты» → «вы»; «в Враджа-мандале» → «во …»; RU + ru-iast + avoti",
          devices=None, fast=True, server=False),
     dict(id="a235", file="suites/s_a235_predlozhenie_bhogi.py", title="A235 Satkirti msg 10856/10859 28.12: «Порядок подношения бхоги» → «Порядок предложения бхоги»; «Пишем „предложение бхоги“» — RU + ru-iast + avoti",

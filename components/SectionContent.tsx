@@ -6,6 +6,7 @@ import { transcriptLinkProps } from "@/lib/transcripts";
 import { BASE_PATH } from "@/lib/basePath";
 import { webpFor } from "@/lib/webpImages";
 import {
+  isMantraRun,
   isShortMantra,
   parseInline,
   sanskritLang,
@@ -64,15 +65,19 @@ const RULE_CLASS = "border-t border-[color:var(--line-hairline)]";
  *  in-text subtitle (h3) group except the first element. */
 const LONG_CONTENT_BLOCKS = 8;
 
-/** Running text with ⟦…⟧ runs rendered as inline Sanskrit (see .sa-inline in globals.css). */
-function Inline({ text, link, mantra = false }: { text: string; link?: HsLink; mantra?: boolean }) {
+/** Running text with ⟦…⟧ runs rendered as inline Sanskrit (see .sa-inline in globals.css).
+ *  A234 (Satkirti msg 10651, 10849): inside a sentence a ⟦term⟧ looks like the text around it (.sa-plain). Bold stays for a mantra or
+ *  quotation (isMantraRun), and for the name a line begins with: `bold="lead"` = the ⟦…⟧ that opens the
+ *  line (list rows), `bold="all"` = every ⟦…⟧ (a paired-list label, the first column of a table). */
+function Inline({ text, link, mantra = false, bold }: { text: string; link?: HsLink; mantra?: boolean; bold?: "lead" | "all" }) {
   const data = link ? hotspotsFor(link) : undefined;
   return (
     <>
       {parseInline(text).map((run, i) => {
         if (!run.sanskrit) return <React.Fragment key={i}>{run.text}</React.Fragment>;
+        const strong = bold === "all" || (bold === "lead" && i === 0) || isMantraRun(run.text);
         const sa = (
-          <span key={i} lang={sanskritLang(run.text)} className={`sa-inline${mantra ? " mantra-text" : ""}`}>
+          <span key={i} lang={sanskritLang(run.text)} className={`sa-inline${strong ? "" : " sa-plain"}${mantra && strong ? " mantra-text" : ""}`}>
             {run.text}
           </span>
         );
@@ -102,7 +107,7 @@ function BulletList({ content, dot = false }: { content: string; dot?: boolean }
             {dot ? "\u2022" : "\u2013"}
           </span>
           <span className="min-w-0">
-            <Inline text={line} />
+            <Inline text={line} bold="lead" />
           </span>
         </li>
       ))}
@@ -145,7 +150,7 @@ function NumberedList({ content, numbers, hsImage }: { content: string; numbers?
             </span>
             <span className="min-w-0">
               <HotspotHit>
-                <Inline text={line} />
+                <Inline text={line} bold="lead" />
               </HotspotHit>
             </span>
           </>
@@ -197,7 +202,7 @@ function DataTable({ header, rows }: { header: string[]; rows: TableRow[] }) {
                 {r.cells.map((c, ci) =>
                   ci === 0 ? (
                     <th key={ci} scope="row" className="px-2 py-1.5 text-left font-semibold tabular-nums">
-                      <Inline text={c} />
+                      <Inline text={c} bold="all" />
                     </th>
                   ) : (
                     <td key={ci} className={`px-2 py-1.5 tabular-nums ${/\d/.test(c) && c.length <= (ci < r.cells.length - 1 ? 18 : 10) ? "whitespace-nowrap" : ""} ${r.highlight && ci === r.cells.length - 1 ? "font-semibold text-[var(--ap-gold)]" : ""}`}>
@@ -218,7 +223,7 @@ function DataTable({ header, rows }: { header: string[]; rows: TableRow[] }) {
           >
             <p className="flex flex-wrap items-baseline gap-x-2 gap-y-1 text-[16px] font-semibold text-[#1a1a1a]">
               <span className="tabular-nums">
-                <Inline text={r.cells[0]} />
+                <Inline text={r.cells[0]} bold="all" />
               </span>
               {r.highlight && r.badge && (
                 <span className="rounded-full border border-[var(--ap-gold)] px-2 py-0.5 text-[11px] font-semibold leading-4 text-[var(--ap-gold)]">
@@ -476,19 +481,19 @@ function ContentBlock({
                   ))}
                 {linked && !labelWbw ? (
                   <HotspotCell className="min-w-0 pr-4 sm:pr-8 py-0.5 text-[15px] [overflow-wrap:anywhere]">
-                    <Inline text={pair.label} mantra={labelMantra} />
+                    <Inline text={pair.label} mantra={labelMantra} bold="all" />
                   </HotspotCell>
                 ) : (
                   <span className="min-w-0 pr-4 sm:pr-8 py-0.5 text-[15px] [overflow-wrap:anywhere]">
                     {labelWbw ? (
                       <MantraWbw wbw={pair.wbw!} label={labels.wbw}>
                         <HotspotHit>
-                          <Inline text={pair.label} mantra={labelMantra} />
+                          <Inline text={pair.label} mantra={labelMantra} bold="all" />
                         </HotspotHit>
                       </MantraWbw>
                     ) : (
                       <HotspotHit>
-                        <Inline text={pair.label} mantra={labelMantra} />
+                        <Inline text={pair.label} mantra={labelMantra} bold="all" />
                       </HotspotHit>
                     )}
                   </span>

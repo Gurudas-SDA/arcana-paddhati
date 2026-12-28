@@ -211,10 +211,40 @@ def esc(text: str) -> str:
     return html.escape(text or "", quote=True)
 
 
-def inline(text: str) -> str:
-    """Running text -> HTML; ⟦…⟧ runs become bold Sanskrit spans."""
+_FOLD = re.compile("[\u0300-\u036f]")
+_MANTRA_OPEN = {"om", "idam", "etat", "ete", "etani", "esa", "aim", "klim", "srim", "hrim", "ом", "идам", "етат", "ете", "етани",
+                "еша", "аим", "клим", "шрим", "хрим"}
+_MARKS = re.compile("[\u0301\u0303\u0304\u0307\u0323]")  # transliteration marks only (not «й» breve, «ё» diaeresis)
+_NAME_LIKE = re.compile(r"^(sri|шри) (guru|gurudev\w*|гуру\w*)$")
+
+
+def is_mantra_run(text: str) -> bool:
+    """A234 (Satkirti msg 10651, 10849): the same rule as isMantraRun() in lib/book.ts — a mantra or quotation stays bold."""
+    t = (text or "").strip()
+    if not t:
+        return False
+    if _MANTRA_END.search(unicodedata.normalize("NFC", t)) or re.search(r"(…|\.\.\.)$", t):
+        return True
+    folded = _FOLD.sub("", unicodedata.normalize("NFD", t)).lower()
+    words = folded.split()
+    if words[0] in _MANTRA_OPEN or re.fullmatch(r"jaya|джайа|джая", words[-1]):
+        return True
+    if len(words) < 2 or _NAME_LIKE.match(folded):
+        return False
+    has_marks = bool(_MARKS.search(unicodedata.normalize("NFD", t))) or bool(re.search(r"['’]", t))
+    return has_marks and t[0] == t[0].lower() and t[0] != t[0].upper()
+
+
+def inline(text: str, bold: str = "") -> str:
+    """Running text -> HTML; ⟦…⟧ runs: a mantra / quotation, and (bold="lead") the name a line begins with or (bold="all") every
+    run stay bold Sanskrit spans; any other ⟦term⟧ in a sentence is ordinary text (A234)."""
     out = esc(text)
-    return re.sub(r"⟦([^⟦⟧]*)⟧", r'<b class="sa">\1</b>', out)
+
+    def sub(m):
+        strong = bold == "all" or (bold == "lead" and m.start() == 0) or is_mantra_run(html.unescape(m.group(1)))
+        return f'<b class="sa">{m.group(1)}</b>' if strong else m.group(1)
+
+    return re.sub(r"⟦([^⟦⟧]*)⟧", sub, out)
 
 
 def strip_inline(text: str) -> str:
@@ -510,11 +540,11 @@ class Edition:
             lis = []
             for i, line in enumerate(rows):
                 lab = (f"{nums[i]})" if nums[i] else "–") if nums and i < len(nums) else f"{i + 1})"
-                lis.append(f'<li><span class="n">{esc(lab)}</span> <span class="t">{inline(line)}</span></li>')
+                lis.append(f'<li><span class="n">{esc(lab)}</span> <span class="t">{inline(line, "lead")}</span></li>')
             return '<ol class="list">' + "".join(lis) + "</ol>"
         if t == "bullet-list":
             rows = [l for l in (it.get("content") or "").split("\n") if l.strip()]
-            return f'<ul class="bl{" dot" if it.get("marker") == "dot" else ""}">' + "".join(f"<li>{inline(r)}</li>" for r in rows) + "</ul>"
+            return f'<ul class="bl{" dot" if it.get("marker") == "dot" else ""}">' + "".join(f"<li>{inline(r, 'lead')}</li>" for r in rows) + "</ul>"
         if t == "paired-list":
             if it.get("layout") == "vertical":
                 out = []
@@ -530,14 +560,14 @@ class Edition:
                 if nums:
                     lab = f"{nums[i]})" if i < len(nums) and nums[i] else "–"
                     num = f'<td class="pn">{esc(lab)}</td>'
-                rows += f'<tr>{num}<td class="pl">{inline(p["label"])}</td><td>{inline(p["value"])}</td></tr>'
+                rows += f'<tr>{num}<td class="pl">{inline(p["label"], "all")}</td><td>{inline(p["value"])}</td></tr>'
             return f'<table class="pairs"><tbody>{rows}</tbody></table>'
         if t == "table":
             head = "".join(f"<th>{inline(h)}</th>" for h in it.get("header", []))
             body = ""
             for r in it.get("rows", []):
                 cells = r.get("cells", [])
-                tds = "".join((f"<th>{inline(c)}</th>" if i == 0 else f"<td>{inline(c)}</td>") for i, c in enumerate(cells))
+                tds = "".join((f"<th>{inline(c, 'all')}</th>" if i == 0 else f"<td>{inline(c)}</td>") for i, c in enumerate(cells))
                 cls = ' class="hl"' if r.get("highlight") else ""
                 body += f"<tr{cls}>{tds}</tr>"
             # A95 v39: a table without a header row (header = []) gets no <thead> — never a dark (or any) header band.

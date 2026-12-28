@@ -423,6 +423,30 @@ export function isShortMantra(text: string | undefined): boolean {
   return words.length >= 2 && words.length <= 6 && MANTRA_END.test(s);
 }
 
+/**
+ * A234 (Satkirti msg 10651 27.12, 10849 28.12: «Жирные слова убирай везде в текстах»): a ⟦…⟧ term inside a sentence is shown as
+ * ordinary text. What stays bold is a mantra or a quotation: ends with namaḥ / svāhā / phaṭ or with «…», begins with a bīja or
+ * «oṁ / idaṁ / etat / eṣa…», ends with «jaya», or is a lower-case phrase of ≥ 2 words in IAST (a verse line, «guruḥ gauḍīyaḥ»);
+ * «śrī guru(deva)» is a name, not a phrase. The same rule is in scripts/formats/build_formats.py (is_mantra_run).
+ */
+const FOLD_MARKS = /[\u0300-\u036f]/g;
+// transliteration marks only (acute, tilde, macron, dot above/below) — not the breve of «й» or the diaeresis of «ё»
+const HAS_MARK = /[\u0301\u0303\u0304\u0307\u0323]/;
+const MANTRA_OPEN = new Set(["om", "idam", "etat", "ete", "etani", "esa", "aim", "klim", "srim", "hrim", "ом", "идам", "етат", "ете", "етани", "еша", "аим", "клим", "шрим", "хрим"]);
+const NAME_LIKE = /^(sri|шри) (guru|gurudev\w*|гуру\w*)$/;
+export function isMantraRun(text: string | undefined): boolean {
+  const t = (text ?? "").trim();
+  if (!t) return false;
+  if (MANTRA_END.test(t.normalize("NFC")) || /(…|\.\.\.)$/.test(t)) return true;
+  const folded = t.normalize("NFD").replace(FOLD_MARKS, "").toLowerCase();
+  const words = folded.split(/\s+/);
+  if (MANTRA_OPEN.has(words[0]) || /^(jaya|джайа|джая)$/.test(words[words.length - 1])) return true;
+  if (words.length < 2 || NAME_LIKE.test(folded)) return false;
+  const first = t[0];
+  const hasMarks = HAS_MARK.test(t.normalize("NFD")) || /['’]/.test(t);
+  return hasMarks && first === first.toLowerCase() && first !== first.toUpperCase();
+}
+
 /** Where `nq` (a normalizeText()-ed query) occurs in `text`: [start, end) ranges of
  *  the ORIGINAL text, matched as normalizeText does (case and diacritics ignored). */
 export function matchRanges(text: string, nq: string): [number, number][] {

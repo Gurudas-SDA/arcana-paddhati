@@ -82,6 +82,16 @@ body {
   color: #5C3D2E;
 }
 
+/*@a234*/
+/* A234 (Satkirti msg 10651 27.12, 10849 28.12: «Жирные слова убирай везде в текстах»): a ⟦term⟧ inside a sentence is ordinary text —
+   the same weight and colour as the words around it (night theme and print too). Bold stays on mantras, quotations and the name a
+   list row begins with (SectionContent.tsx, lib/book.ts isMantraRun). */
+:root .sa-inline.sa-plain {
+  font-weight: inherit;
+  color: inherit;
+}
+/*@/a234*/
+
 /* Word-by-word panel: the Sanskrit word bold (as in the verse), its meaning regular */
 .verse-wbw .wbw-word {
   font-family: var(--font-book, 'Noto Serif', Georgia, serif);
