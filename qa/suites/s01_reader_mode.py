@@ -116,7 +116,19 @@ def run(p, dev, engine, opts, lang, mode):
             pg.screenshot(path=os.path.join(SHOTS, f"{dev}-{lang}-{name}.png"))
 
     mode.start(pg, url)
-    pg.wait_for_timeout(1100)
+    # A250e: wait for the STATE, not a fixed pause: the bars come out at the chapter's start up to ~1.3 s after the page opens (V17);
+    # on a slow server (WebKit) that took longer than 1100 ms -> opacity=[0, 0]. Explicit upper bound 10 s; if the bars never come out the check below fails.
+    # tehniskais slieksnis Lipikāra, nav S noteikums: upper bound 10 s for the bars to come out, 3 s more for the fade to settle
+    try:
+        pg.wait_for_selector(".reader-chrome[data-shown]", state="attached", timeout=10000)
+        pg.wait_for_function("""() => { const bs = [...document.querySelectorAll('.reader-bar')]; return bs.length > 0 && bs.every(b => { const r = b.getBoundingClientRect();
+          const on = r.height > 0 ? Math.max(0, Math.min(r.bottom, innerHeight) - Math.max(r.top, 0)) / r.height : 0; return +getComputedStyle(b).opacity * on > 0.95; }); }""", timeout=3000)
+    except Exception:
+        pass  # not reached: the "chapter start: bars out (V17)" check reports the measured opacity
+    try:  # the one-time hint comes 800 ms after the page is ready and stays 6 s; same state wait, the check below reports if it never appears
+        pg.wait_for_selector(".reader-hint", state="attached", timeout=5000)
+    except Exception:
+        pass
     # 0. one-time hint on the first chapter visit, never blocks taps
     check(tag, "hint shown once on first visit", pg.locator(".reader-hint").count() == 1)
     # 1. V17 (Vraja Lila msg 5645): at the chapter's start the bars are out; reading on takes them
