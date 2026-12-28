@@ -48,6 +48,10 @@ REC = """(ms) => { window.__fr = []; window.__ev = []; window.__dom = []; window
     if (!seen.has(el)) seen.set(el, new Set());
     for (const a of el.getAnimations()) { if (!a.animationName || seen.get(el).has(a.animationName)) continue; seen.get(el).add(a.animationName); const tm = a.effect.getTiming();
       window.__an.push(['anim', a.animationName, tm.duration, Math.round(performance.now() - t0), el.className.toString().slice(0, 160), tm.direction]); } } };
+  // A250f pulse: a tick every ~10 ms; a gap > 50 ms between two ticks = the main thread was frozen (a stalled server, or the page itself blocking it)
+  window.__pg = (window.__pg || 0) + 1; const gen = window.__pg; window.__stall = []; let last = performance.now();
+  const tick = () => { if (window.__pg !== gen) return; const n = performance.now(); if (n - last > 50) window.__stall.push([Math.round(last - t0), Math.round(n - t0)]); last = n; setTimeout(tick, 10); };
+  setTimeout(tick, 10);
   snap(); look(); window.__mo = new MutationObserver(() => { snap(); look(); }); window.__mo.observe(document.body, {subtree: true, childList: true, attributes: true, attributeFilter: ['data-open', 'class', 'data-closing', 'data-closing-run']});
   const f = () => {
   const a = document.querySelector('.mobile-menu > .sidebar-transition');
@@ -71,6 +75,11 @@ TIMING = """() => { const a = document.querySelector('.mobile-menu > .sidebar-tr
   return {bar: [pick(bar.transitionDuration, i), pick(bar.transitionTimingFunction, i)],
           panel: ca && [ca.animationName, ca.animationDuration, ca.animationTimingFunction],
           dim: cd && [cd.animationName, cd.animationDuration, cd.animationTimingFunction]}; }"""
+
+
+def stalls_in(pg, a, b):
+    """Freezes (> 50 ms between two pulse ticks) of the main thread that overlap the window [a, b] (ms on the REC clock)."""
+    return [x for x in pg.evaluate("window.__stall || []") if x[0] < b and x[1] > a]
 
 
 def frames(pg, ms):
@@ -162,8 +171,15 @@ with sync_playwright() as p:
             # 2. ✕ / backdrop: slides back, then removed; closed for the page at once
             # tehniskais slieksnis Lipikāra, nav S noteikums: up to 3 measurements, each from a clean state (menu open, settled);
             # a loaded CPU can stall the page for 300+ ms between the tap and the first frame (V72e)
+            # A250f (tehniskais slieksnis Lipikāra, nav S noteikums): a freeze only LENGTHENS the times, so an attempt inside the limits (≤ 100 ms, ≤ 600 ms,
+            # state right) PASSES whatever the pulse says. An attempt that FAILED while the main thread froze for > 50 ms between the tap and the removal
+            # (pulse, see REC) is INVALID (a stalled server, not the app) and is repeated, up to 12 attempts. The check FAILS after 3 valid failed attempts,
+            # or when none of 12 attempts passed (a page that blocks the thread itself never passes). The limits stay 100 / 600 ms.
             tries = []
-            for attempt in range(3):
+            valid = []
+            invalid = 0
+            ok_shut = ok_slide = False
+            for attempt in range(12):
                 if attempt:
                     pg.wait_for_timeout(800)
                     if pg.evaluate("document.querySelectorAll('.mobile-menu[data-open]').length") == 0:
@@ -181,15 +197,31 @@ with sync_playwright() as p:
                 gone = gone_t - tc if gone_t is not None else None
                 ok_shut = shut is not None and shut_t - tc <= 100 and all(d[2] == 0 for d in dom[shut:])
                 ok_slide = (slides(ev, "reverse") and removed_after_slide(ev, gone_t) and gone <= 600) if not reduce else (not ran(ev, "ap-menu-out", 0.0, 0, "sidebar-transition") and gone is not None and gone <= 100)
-                tries.append({"tapToShutMs": shut_t - tc if shut_t is not None else None, "removedMsAfterTap": gone, "shutOk": ok_shut, "slideOk": ok_slide})
-                if ok_shut and ok_slide:
+                end_w = gone_t if gone_t is not None else tc + 700
+                fz = stalls_in(pg, tc, end_w)
+                passed = ok_shut and ok_slide
+                tries.append({"tapToShutMs": shut_t - tc if shut_t is not None else None, "removedMsAfterTap": gone, "shutOk": ok_shut, "slideOk": ok_slide, "freezes": fz[:3], "valid": passed or not fz})
+                if not passed and fz:
+                    invalid += 1
+                    continue
+                valid.append((ok_shut, ok_slide, gone, ev))
+                if passed or len(valid) >= 3:
                     break
-            check(dev, f"{tag}closing: no open menu within 100 ms of the tap, and it stays closed", ok_shut, {"attempts": tries})
+            print(f"  [info] {dev} {tag}closing: {invalid} invalid measurement(s) (failed while the main thread froze > 50 ms between the tap and the removal), {len(valid)} valid, {len(tries)} attempts", flush=True)
+            best = next((v for v in valid if v[0] and v[1]), None)
+            if best is None:  # no passed attempt: FAIL (3 valid failed, or 12 attempts without a pass)
+                ok_shut, ok_slide = False, False
+                if valid:
+                    ok_shut, ok_slide, gone, ev = valid[-1]
+            else:
+                ok_shut, ok_slide, gone, ev = best
+            nv = {"invalid": invalid, "valid": len(valid)}
+            check(dev, f"{tag}closing: no open menu within 100 ms of the tap, and it stays closed", ok_shut, {"attempts": tries, **nv})
             if not reduce:
                 check(dev, "closing (backdrop): slides back (animation ap-menu-out started, 220 ms), then removed from the DOM",
-                      ok_slide, {"events": [e for e in ev if "sidebar" in e[4]][:4], "attempts": tries, "frames": len(fr)})
+                      ok_slide, {"events": [e for e in ev if "sidebar" in e[4]][:4], "attempts": tries, **nv})
             else:
-                check(dev, f"{tag}closing: removed at once, no sliding", ok_slide, {"removedAt": gone, "events": ev[:3]})
+                check(dev, f"{tag}closing: removed at once, no sliding", ok_slide, {"removedAt": gone, "events": ev[:3], **nv})
 
             # 3. a chapter picked: row lights up, page changes first, then the panel slides back
             open_contents(pg)
