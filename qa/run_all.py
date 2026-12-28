@@ -251,6 +251,8 @@ SUITES = [
          devices=None, fast=True, server=False),
     dict(id="a235", file="suites/s_a235_predlozhenie_bhogi.py", title="A235 Satkirti msg 10856/10859 28.12: «Порядок подношения бхоги» → «Порядок предложения бхоги»; «Пишем „предложение бхоги“» — RU + ru-iast + avoti",
          devices=None, fast=True, server=False),
+    dict(id="a236", file="suites/s_a236_apavitra_translation.py", title="A236 Satkirti msg 10866 28.12: «у тебя только пословный, а нету перевода. Почему?» — pants «oṁ apavitraḥ pavitro vā…» preparation: translation (en, ru, ru-iast)",
+         devices=None, fast=True, server=False),
     dict(id="a95", file="suites/s_a95_bhoga_offering.py", title="A95 Satkirti msg 10431 26.12: «Порядок подношения бхоги» pēc galīgās versijas — 40 soļi, mantras, sadaļas 7.2–7.9 (bez numuriem), vārdu tabula, «Настроение Гурудева» 13 citāti nemainīti pa sadaļām, EN tikpat soļu, citās valodās nemainīta",
          devices=None, fast=True, server=False),
     dict(id="s146", file="suites/s146_a143_tone_arrows.py", title="A143 Satkirti msg 7447–7450 04.11: bultas pie pantiem, kas dziedami citā tonī (Maṅgala-ārati 2,4,6,8 ↑; 5,7,9 →; Vibhāvarī-śeṣa 3,5,7 ↑) + «jaya jaya paurṇamāsī, ābhīra-nāgarī» visās valodās",

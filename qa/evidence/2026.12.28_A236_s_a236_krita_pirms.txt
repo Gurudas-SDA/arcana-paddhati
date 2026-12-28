@@ -1,0 +1,18 @@
+  [PASS] book.json a pants ir nodaļā preparation
+  [PASS] book.json a [taking-bath] translation neTukšs
+  [PASS] book.json a [tulasi-leaves-flowers] translation neTukšs
+  [FAIL] book.json a [preparation] translation neTukšs ['type', 'sanskrit', 'wbw']
+  [FAIL] book.json b preparation = tulasi-leaves-flowers burtiski
+  [FAIL] book.json c lauku secība type, sanskrit, wbw, translation ['type', 'sanskrit', 'wbw']
+  [PASS] book.ru.json a pants ir nodaļā preparation
+  [PASS] book.ru.json a [taking-bath] translation neTukšs
+  [FAIL] book.ru.json a [preparation] translation neTukšs ['type', 'sanskrit', 'wbw']
+  [FAIL] book.ru.json b preparation = ru-iast Tulasi teksts burtiski
+  [FAIL] book.ru.json c lauku secība type, sanskrit, wbw, translation
+  [PASS] book.ru-iast.json a pants ir nodaļā preparation
+  [PASS] book.ru-iast.json a [taking-bath] translation neTukšs
+  [PASS] book.ru-iast.json a [tulasi-leaves-flowers] translation neTukšs
+  [FAIL] book.ru-iast.json a [preparation] translation neTukšs ['type', 'sanskrit', 'wbw']
+  [FAIL] book.ru-iast.json b preparation = tulasi-leaves-flowers burtiski
+  [FAIL] book.ru-iast.json c lauku secība type, sanskrit, wbw, translation ['type', 'sanskrit', 'wbw']
+8/17 passed
