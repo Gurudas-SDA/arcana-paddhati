@@ -50,5 +50,29 @@ for fn in ("book.json", "book.ru.json", "book.ru-iast.json"):
         check(fn, "b preparation = ru-iast Tulasi teksts burtiski", dict(vs)["preparation"].get("translation") == t)
         check(fn, "c lauku secība type, sanskrit, wbw, translation", list(dict(vs)["preparation"].keys()) == ["type", "sanskrit", "wbw", "translation"])
 
+# A236 papildinājums (S msg 10869): mantra «oṁ puṣpe puṣpe mahā-puṣpe…» nodaļā offering-bhoga / flowers-purification — translation burtiski no main-worship-preliminary
+PK = ("oṁ puṣpe puṣpe mahā-puṣpe", "ом̇ пуш̣пе пуш̣пе маха̄-пуш̣пе")
+for fn in ("book.json", "book.ru.json", "book.ru-iast.json"):
+    b = json.load(open(os.path.join(DATA, fn), encoding="utf-8"))
+    d = {}
+
+    def walk(n, path):
+        if isinstance(n, dict):
+            if n.get("type") == "verse" and any(str(n.get("sanskrit", "")).startswith(k) for k in PK):
+                d[path[-1]] = n
+            for v in n.values():
+                walk(v, path + [n["id"]] if isinstance(n.get("id"), str) else path)
+        elif isinstance(n, list):
+            for v in n:
+                walk(v, path)
+    walk(b, [])
+    f, m = d.get("flowers-purification"), d.get("main-worship-preliminary")
+    check(fn, "puṣpe: flowers-purification un main-worship-preliminary atrasti", bool(f) and bool(m))
+    if f and m:
+        check(fn, "puṣpe: flowers-purification translation = main-worship-preliminary burtiski", bool(f.get("translation")) and f.get("translation") == m.get("translation"), f.get("translation"))
+        check(fn, "puṣpe: lauku secība type, sanskrit, wbw, translation", list(f.keys()) == ["type", "sanskrit", "wbw", "translation"], list(f.keys()))
+    if fn == "book.ru-iast.json" or fn == "book.ru.json":
+        check(fn, "puṣpe: «О цветы, о великие и благоприятные цветы, появившиеся из бутона лианы, очиститесь.»", bool(f) and f.get("translation") == "О цветы, о великие и благоприятные цветы, появившиеся из бутона лианы, очиститесь.", f and f.get("translation"))
+
 print(f"{sum(results)}/{len(results)} passed")
 sys.exit(0 if results and all(results) else 1)
