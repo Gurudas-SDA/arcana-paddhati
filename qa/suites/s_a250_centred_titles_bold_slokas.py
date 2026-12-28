@@ -98,9 +98,33 @@ _sp.loader.exec_module(_bf)
 LIST77 = "\n".join(f"idaṁ mahā-prasādaṁ {w} namaḥ" for w in ("aiṁ gurave", "oṁ sarva-sakhībhyo", "oṁ vṛndāyai", "oṁ paurṇamāsyai", "oṁ sarva-vaiṣṇavebhyo", "oṁ sarva-vaiṣṇavībhyo", "oṁ sarva-vrajavāsībhyo"))
 check("print", "f msg 11060: 7.7 saraksts (7 rindas) atpazīts, 2 rindas un panti ar stanzām — nē",
       _bf.is_mantra_list(LIST77) and not _bf.is_mantra_list("\n".join(LIST77.split("\n")[:2])) and not _bf.is_mantra_list(LIST77.replace("\n", "\n\n", 1)))
-for fn in ("book.json", "book.ru-iast.json"):
-    _hits = [1 for m_ in re.finditer(r'"sanskrit":\s*"(idaṁ mahā-prasādaṁ aiṁ gurave namaḥ(?:\\n[^"]*)?)"', read("data/" + fn)) if m_.group(1).count("\\n") == 6]
-    check(fn, "f msg 11060: 7.7 bloks (7 rindas) datos ir", len(_hits) >= 1, len(_hits))
+
+
+def _walk_sk(o, out):
+    if isinstance(o, dict):
+        for k, v in o.items():
+            if k == "sanskrit" and isinstance(v, str):
+                out.append(v)
+            else:
+                _walk_sk(v, out)
+    elif isinstance(o, list):
+        for v in o:
+            _walk_sk(v, out)
+
+
+# msg 11060 «visur»: noteikums bez ierobežojuma uz sākuma rindu; datos tas ķer TIKAI sešus īstos sarakstus (nekad parastus pantus)
+EXPECT_LISTS = {  # pirmā rinda (IAST) -> rindu skaits
+    "idaṁ ācamanīyaṁ aiṁ gurave namaḥ": 3, "eṣa danta-kāṣṭhaḥ aiṁ gurave namaḥ": 3, "idaṁ mahā-prasādaṁ nirmālyādikam aiṁ śrī gurave namaḥ": 7,
+    "idaṁ naivedyaṁ aiṁ gurave namaḥ": 3, "idaṁ tāmbūlaṁ aiṁ gurave namaḥ": 3, "idaṁ mahā-prasādaṁ aiṁ gurave namaḥ": 7}
+for fn in sorted(f for f in os.listdir(os.path.join(ROOT, "data")) if re.fullmatch(r"book(\.[a-z-]+)?\.json", f)):
+    _all = []
+    _walk_sk(json.loads(read("data/" + fn)), _all)
+    _got = [x for x in _all if _bf.is_mantra_list(x)]
+    if fn == "book.ru.json":  # kirilicas avots, lietotnē netiek lietots: tikai skaits
+        check(fn, "f msg 11060: mantru sarakstu bloku skaits datos = 6", len(_got) == 6, len(_got))
+        continue
+    _firsts = {x.split("\n")[0]: len(x.split("\n")) for x in _got}
+    check(fn, "f msg 11060: datos ķer tieši 6 sarakstus (3 un 7 rindu), nevienu parastu pantu", _firsts == EXPECT_LISTS and len(_got) == 6, (len(_got), sorted(set(_firsts) ^ set(EXPECT_LISTS))))
 # msg 11063: atstarpe zem apakšnodaļas nosaukuma dubultota
 check("css", "g msg 11063: lietotne h2.subchapter-title margin-bottom 2rem (bija 1rem)", re.search(r"h2\.subchapter-title\s*\{[^}]*margin-bottom:\s*2rem", blk, re.S) is not None)
 check("print", "g msg 11063: druka .subsec > h2 margin-bottom 5mm (bija 2,5 mm)", re.search(r"\.subsec\s*>\s*h2\s*\{[^}]*margin-bottom:\s*5mm", pc) is not None)
@@ -113,7 +137,7 @@ if len(sys.argv) > 1:
     import qa  # noqa: E402
 
     BASE = sys.argv[1].rstrip("/")
-    PAGES = [("ru-iast", s) for s in ("offering-bhoga", "daily-duties-brahma-muhurta", "mangalacarana", "yamunastaka", "kartika-bhajans", "introduction", "jhulana-yatra-bhajans", "mangala-arati-songs", "gaura-arati-songs", "maha-abhiseka")] + \
+    PAGES = [("ru-iast", s) for s in ("offering-bhoga", "daily-duties-brahma-muhurta", "mangalacarana", "yamunastaka", "kartika-bhajans", "introduction", "jhulana-yatra-bhajans", "mangala-arati-songs", "gaura-arati-songs", "maha-abhiseka", "daily-deity-schedule", "arcana-procedure", "arcana-sri-guru")] + \
             [("en", s) for s in ("offering-bhoga", "mangalacarana", "kartika-bhajans", "introduction")]
     MANTRA_JS = r"""() => {
       const out = [];
@@ -129,8 +153,8 @@ if len(sys.argv) > 1:
       const alone = [...document.querySelectorAll('.mantra-alone')].map(e => ({ta: getComputedStyle(e).textAlign, d: getComputedStyle(e).display, t: e.textContent.slice(0, 20)}));
       return {out, alone};
     }"""
-    LIST_JS = r"""() => {
-      const el = [...document.querySelectorAll('.sanskrit')].find(e => e.textContent.trim().startsWith('idaṁ mahā-prasādaṁ aiṁ gurave namaḥ') && e.textContent.includes('sarva-vrajavāsībhyo'));
+    LIST_JS = r"""([first, last]) => {
+      const el = [...document.querySelectorAll('.sanskrit')].find(e => e.textContent.trim().startsWith(first) && e.textContent.includes(last));
       if (!el) return {err: 'nav'};
       const cs = getComputedStyle(el), art = el.closest('.reader-article').getBoundingClientRect(), r = el.getBoundingClientRect();
       const lefts = [];
@@ -139,10 +163,13 @@ if len(sys.argv) > 1:
         const rg = document.createRange(); rg.setStart(n, 0); rg.setEnd(n, 1); lefts.push(rg.getClientRects()[0].left);
       }
       const h = [...document.querySelectorAll('h2.subchapter-title')].find(x => /Предложите махапрасад|Offer mah/.test(x.textContent));
-      const prev = h && h.previousElementSibling;
-      return {disp: cs.display, ta: cs.textAlign, nlines: lefts.length, spread: Math.max(...lefts) - Math.min(...lefts), off: (r.left + r.right) / 2 - (art.left + art.right) / 2, right: r.right, vw: innerWidth, w: r.width, aw: art.width,
+      return {ml: el.classList.contains('mantra-list'), disp: cs.display, ta: cs.textAlign, nlines: lefts.length, spread: Math.max(...lefts) - Math.min(...lefts), off: (r.left + r.right) / 2 - (art.left + art.right) / 2, right: r.right, vw: innerWidth, w: r.width, aw: art.width,
               gap: h ? h.nextElementSibling.getBoundingClientRect().top - h.getBoundingClientRect().bottom : null};
     }"""
+    # msg 11060: seši saraksti — (lapa, pirmā rinda, pēdējās rindas fragments, rindu skaits)
+    LISTS = [("daily-deity-schedule", "idaṁ ācamanīyaṁ aiṁ gurave namaḥ", "ācamanīyaṁ", 3), ("daily-deity-schedule", "eṣa danta-kāṣṭhaḥ aiṁ gurave namaḥ", "danta-kāṣṭhaḥ", 3),
+             ("arcana-procedure", "idaṁ mahā-prasādaṁ nirmālyādikam aiṁ śrī gurave namaḥ", "nirmālyādikam", 7), ("arcana-sri-guru", "idaṁ naivedyaṁ aiṁ gurave namaḥ", "naivedyaṁ", 3),
+             ("arcana-sri-guru", "idaṁ tāmbūlaṁ aiṁ gurave namaḥ", "tāmbūlaṁ", 3), ("offering-bhoga", "idaṁ mahā-prasādaṁ aiṁ gurave namaḥ", "sarva-vrajavāsībhyo", 7)]
     PROBE = r"""() => {
       const rgb = c => { const d = document.createElement('div'); d.style.color = c; document.body.appendChild(d); const v = getComputedStyle(d).color; d.remove(); return v; };
       const fg = rgb(getComputedStyle(document.documentElement).getPropertyValue('--rd-fg').trim() || '#1a1a1a');
@@ -192,12 +219,14 @@ if len(sys.argv) > 1:
                                 check(dev, f"{nm} mantra ar tulkojumu ir centrā, bez kreisās līnijas un atkāpes (msg 11037)", not r.get("err") and r["ta"] == "center" and r["bl"] == 0 and r["ml"] == 0, r)
                                 check(dev, f"{nm} treknraksts, pogas «пословно» un «перевод» paliek (2), tulkojums nav centrēts", not r.get("err") and r["w"] >= 700 and r["chips"] == 2 and r["trta"] != "center", r)
                                 check(dev, f"{nm} garā rinda neiziet ārpus ekrāna", not r.get("err") and r["right"] <= r["vw"], r)
+                        if theme == "light" and lang == "ru-iast":
+                            for ls, first, last, nl in [x for x in LISTS if x[0] == slug]:
+                                L = pg.evaluate(LIST_JS, [first, last])
+                                check(dev, f"{tag}: msg 11060 mantru saraksts «{first[:22]}…» — bloks (display:table), {nl} rindas, sākumi vienā līnijā (≤ 1 px), bloks lapas vidū (≤ 3 px)",
+                                      not L.get("err") and L["ml"] and L["disp"] == "table" and L["ta"] == "left" and L["nlines"] == nl and L["spread"] <= 1 and abs(L["off"]) <= 3, L)
+                                check(dev, f"{tag}: msg 11060 «{first[:22]}…» garā rinda neiziet ārpus ekrāna", not L.get("err") and L["right"] <= L["vw"], L)
                         if slug == "offering-bhoga" and theme == "light" and lang == "ru-iast":
-                            L = pg.evaluate(LIST_JS)
-                            check(dev, f"{tag}: msg 11060 7.7 mantru saraksts — bloks (display:table), 7 rindas, sākumi vienā līnijā (≤ 1 px), bloks lapas vidū (≤ 3 px)",
-                                  not L.get("err") and L["disp"] == "table" and L["ta"] == "left" and L["nlines"] == 7 and L["spread"] <= 1 and abs(L["off"]) <= 3, L)
-                            check(dev, f"{tag}: msg 11060 7.7 garā rinda neiziet ārpus ekrāna", not L.get("err") and L["right"] <= L["vw"], L)
-                            check(dev, f"{tag}: msg 11063 atstarpe zem apakšnodaļas nosaukuma ≥ 28 px (bija 16)", not L.get("err") and L["gap"] is not None and L["gap"] >= 28, L)
+                            check(dev, f"{tag}: msg 11063 atstarpe zem apakšnodaļas nosaukuma ≥ 28 px (bija 16)", (lambda L: not L.get("err") and L["gap"] is not None and L["gap"] >= 28)(pg.evaluate(LIST_JS, LISTS[-1][1:3])), "gap")
                         sk = d["sk"]
                         if slug != "introduction":
                             check(dev, f"{tag}: ir šlokas/mantras", len(sk) > 0, len(sk))

@@ -243,15 +243,12 @@ def is_alone_mantra(text: str) -> bool:
     return len(runs) == 1 and is_mantra_run(runs[0]) and re.fullmatch(r"[\s.,;:!…—–-]*", rest) is not None
 
 
-MANTRA_LIST_ON = re.compile(r"^idaṁ mahā-prasādaṁ aiṁ gurave namaḥ\n")
-
-
 def is_mantra_list(sanskrit: str) -> bool:
     """A250d (Satkirti msg 11060, 7.7 «idaṁ mahā-prasādaṁ aiṁ gurave namaḥ …»: «Посередине, по центру окей эта шлока, но начинается слово с каждого предложения
     на одной линии»): a LIST of mantras — one block, ≥ 3 lines (no blank line), every line begins with the same word — stands in the middle as one block,
-    its lines begin on one left line. Until Satkirti names other places only the 7.7 block is on (MANTRA_LIST_ON); mirror of lib/book.ts isMantraList."""
+    its lines begin on one left line. Everywhere (all data/book*.json checked: only the six real lists match); mirror of lib/book.ts isMantraList."""
     s = unicodedata.normalize("NFC", sanskrit or "")
-    if not MANTRA_LIST_ON.match(s) or "\n\n" in s:
+    if "\n\n" in s:
         return False
     lines = s.split("\n")
     return len(lines) >= 3 and all(l.strip() for l in lines) and len({l.split()[0] for l in lines}) == 1
