@@ -69,11 +69,18 @@ const LONG_CONTENT_BLOCKS = 8;
  *  A234 (Satkirti msg 10651, 10849): inside a sentence a ⟦term⟧ looks like the text around it (.sa-plain). Bold stays for a mantra or
  *  quotation (isMantraRun), and for the name a line begins with: `bold="lead"` = the ⟦…⟧ that opens the
  *  line (list rows), `bold="all"` = every ⟦…⟧ (a paired-list label, the first column of a table). */
-function Inline({ text, link, mantra = false, bold }: { text: string; link?: HsLink; mantra?: boolean; bold?: "lead" | "all" }) {
+function Inline({ text, link, mantra = false, bold, centre = false }: { text: string; link?: HsLink; mantra?: boolean; bold?: "lead" | "all"; centre?: boolean }) {
   const data = link ? hotspotsFor(link) : undefined;
-  return (
+  const runs = parseInline(text);
+  // A250 (Satkirti msg 11040 «Мантры тоже по центру»): a line that is only one mantra (a list point, a step, a table cell, a paragraph line) is centred;
+  // a mantra that is part of a sentence or of a one-line row (mantra + text) stays in the text.
+  const alone =
+    centre &&
+    runs.filter((r) => r.sanskrit).length === 1 &&
+    runs.every((r) => (r.sanskrit ? isMantraRun(r.text) : /^[\s.,;:!…—–-]*$/.test(r.text)));
+  const body = (
     <>
-      {parseInline(text).map((run, i) => {
+      {runs.map((run, i) => {
         if (!run.sanskrit) return <React.Fragment key={i}>{run.text}</React.Fragment>;
         const strong = bold === "all" || (bold === "lead" && i === 0) || isMantraRun(run.text);
         const sa = (
@@ -93,6 +100,7 @@ function Inline({ text, link, mantra = false, bold }: { text: string; link?: HsL
       })}
     </>
   );
+  return alone ? <span className="mantra-alone">{body}</span> : body;
 }
 
 /** A "bullet-list" block: one item per line, rendered as a compact bulleted list. */
@@ -105,7 +113,7 @@ function BulletList({ content, dot = false, plain = false }: { content: string; 
       <ul role="list" className="bl-none my-3 space-y-3 text-[15px] leading-7 text-[#1a1a1a]">
         {items.map((line, i) => (
           <li key={i}>
-            <Inline text={line} bold="lead" />
+            <Inline centre text={line} bold="lead" />
           </li>
         ))}
       </ul>
@@ -120,7 +128,7 @@ function BulletList({ content, dot = false, plain = false }: { content: string; 
             {dot ? "\u2022" : "\u2013"}
           </span>
           <span className="min-w-0">
-            <Inline text={line} bold="lead" />
+            <Inline centre text={line} bold="lead" />
           </span>
         </li>
       ))}
@@ -163,7 +171,7 @@ function NumberedList({ content, numbers, hsImage }: { content: string; numbers?
             </span>
             <span className="min-w-0">
               <HotspotHit>
-                <Inline text={line} bold="lead" />
+                <Inline centre text={line} bold="lead" />
               </HotspotHit>
             </span>
           </>
@@ -215,11 +223,11 @@ function DataTable({ header, rows }: { header: string[]; rows: TableRow[] }) {
                 {r.cells.map((c, ci) =>
                   ci === 0 ? (
                     <th key={ci} scope="row" className="px-2 py-1.5 text-left font-semibold tabular-nums">
-                      <Inline text={c} bold="all" />
+                      <Inline centre text={c} bold="all" />
                     </th>
                   ) : (
                     <td key={ci} className={`px-2 py-1.5 tabular-nums ${/\d/.test(c) && c.length <= (ci < r.cells.length - 1 ? 18 : 10) ? "whitespace-nowrap" : ""} ${r.highlight && ci === r.cells.length - 1 ? "font-semibold text-[var(--ap-gold)]" : ""}`}>
-                      <Inline text={c} bold="lead" />
+                      <Inline centre text={c} bold="lead" />
                     </td>
                   ),
                 )}
@@ -263,7 +271,7 @@ function DataTable({ header, rows }: { header: string[]; rows: TableRow[] }) {
                           : "m-0 whitespace-nowrap text-right tabular-nums"
                       }
                     >
-                      <Inline text={c} bold="lead" />
+                      <Inline centre text={c} bold="lead" />
                     </dd>
                   </React.Fragment>
                 );
@@ -305,8 +313,8 @@ function ContentBlock({
 }) {
   switch (item.type) {
     case "verse": {
-      // A250 (S msg 10995): `side: true` — a mantra with a translation (A236) stays at the side with its line, like the other mantras of the chapter.
-      const isInlineMantra = item.translation === undefined || item.side === true;
+      // A250 (S msg 11037): every śloka and mantra is centred (.verse-text and .mantra-block alike); a mantra without a translation is only a tighter block.
+      const isInlineMantra = item.translation === undefined;
       // A short mantra («oṁ keśavāya namaḥ») has no «пословно» (Satkirti 07.10.2026, Reader v7.8).
       const wbw = isShortMantra(item.sanskrit) ? undefined : item.wbw || undefined;
       const hsData = hsText ? hotspotsFor(hsText) : undefined;
@@ -339,7 +347,7 @@ function ContentBlock({
         return out;
       };
       const sanskritText = item.sanskrit && (
-        <div lang={sanskritLang(item.sanskrit)} className={`sanskrit text-base leading-relaxed text-[#1a1a1a] ${isInlineMantra ? 'mantra-block ml-8' : 'verse-text'} mb-2`}>
+        <div lang={sanskritLang(item.sanskrit)} className={`sanskrit text-base leading-relaxed text-[#1a1a1a] ${isInlineMantra ? 'mantra-block' : 'verse-text'} mb-2`}>
           {item.sanskrit.split('\n\n').map((stanza, si, sarr) => (
             <p key={si} className={si < sarr.length - 1 ? "mb-3" : ""}>
               {stanzaLines(stanza)}
@@ -423,7 +431,7 @@ function ContentBlock({
             &bull;
           </span>
           <span className="min-w-0">
-            <Inline text={item.content ?? ""} link={hsText} />
+            <Inline centre text={item.content ?? ""} link={hsText} />
           </span>
         </p>
       );
@@ -450,7 +458,7 @@ function ContentBlock({
                     stripInline(pair.label)
                   )}
                 </p>
-                <p className="translation text-[14px] leading-relaxed ml-8">
+                <p className="translation text-[15px] leading-relaxed mt-1 pl-4 border-l border-[#999] ml-1">
                   <Inline text={pair.value} />
                 </p>
               </div>
@@ -669,11 +677,11 @@ function ContentBlock({
           {item.content && item.content.includes('\n')
             ? item.content.split('\n').map((line, li, arr) => (
                 <React.Fragment key={li}>
-                  <Inline text={line} link={hsText} />
+                  <Inline centre text={line} link={hsText} />
                   {li < arr.length - 1 && <br />}
                 </React.Fragment>
               ))
-            : <Inline text={item.content ?? ""} link={hsText} />}
+            : <Inline centre text={item.content ?? ""} link={hsText} />}
         </p>
       );
   }

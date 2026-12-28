@@ -1217,10 +1217,9 @@ body,
   font-weight: 500;
   color: var(--rd-mantra-fg);
 }
+/* A250 (Satkirti msg 11037): a standalone mantra is centred like a śloka — no indent, no rule at the left edge. */
 .reader-article .mantra-block {
-  margin-inline-start: 1em;
-  padding-inline-start: 0.65em;
-  border-inline-start: 1px solid var(--rd-mantra-rule);
+  text-align: center;
 }
 /* Verses (śloka lines): larger, centred, like the printed book */
 .reader-article .verse-text[class] {
@@ -3040,7 +3039,7 @@ html[data-update-strip][data-reader-bars] .home-page {
    они сбоку»; «жирный чёрный, как в нашей книге»; «все шлоки должны быть жирным шрифтом»): (1) the title of a chapter / subchapter with its number
    (.heading-num) in the reading page is centred (the «Содержание» is not touched); (2) every śloka and mantra (.sanskrit, .mantra-block, .verse-text,
    the verses of the «Настроение Гурудева» block) is bold (700) in the page's main text colour (light #1a1a1a, sepia / night — that theme's text colour);
-   they stay on the left with their line. */
+   (the centring: see below, A250 msg 11037). */
 .reader-article h1.chapter-title,
 .reader-article h2.subchapter-title {
   text-align: center;
@@ -3050,6 +3049,23 @@ html[data-update-strip][data-reader-bars] .home-page {
 .reader-article .sa-inline.mantra-text,
 .reader-article .verse-text[class],
 .mood-verse-sa[class] {
+  font-weight: 700;
+  color: var(--rd-fg, #1a1a1a);
+}
+/* A250 (Satkirti msg 11037, 28.12 — cancels msg 10995 «шлоки мы не ставим по центру, они сбоку»: «Все шлоки должны быть по центру, всё должно быть по центру»):
+   every śloka and mantra set as its own block is centred — .verse-text (centred already), .mantra-block (no left indent or rule any more), the verse of
+   the «Настроение Гурудева» block. The translation under it, «пословно», plain text, lists and a ⟦mantra⟧ inside a sentence or a list row are not centred. */
+.reader-article .sanskrit,
+.mood-verse-sa[class] {
+  text-align: center;
+}
+/* A250 (Satkirti msg 11040 «Мантры тоже по центру»): a mantra that stands alone on its line in a list point, a step, a table cell or a paragraph
+   (SectionContent.tsx Inline `centre`) is centred; the ones inside a sentence or in a one-line row (mantra + text) stay in the text. */
+.reader-article .mantra-alone {
+  display: block;
+  text-align: center;
+}
+.reader-article .mantra-alone .sa-inline {
   font-weight: 700;
   color: var(--rd-fg, #1a1a1a);
 }

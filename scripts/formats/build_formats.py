@@ -235,7 +235,14 @@ def is_mantra_run(text: str) -> bool:
     return has_marks and t[0] == t[0].lower() and t[0] != t[0].upper()
 
 
-def inline(text: str, bold: str = "") -> str:
+def is_alone_mantra(text: str) -> bool:
+    """A250 (Satkirti msg 11040): the line is only one mantra (⟦…⟧ that is_mantra_run, no other words) — it is centred."""
+    runs = re.findall(r"⟦([^⟦⟧]*)⟧", text or "")
+    rest = re.sub(r"⟦[^⟦⟧]*⟧", "", text or "")
+    return len(runs) == 1 and is_mantra_run(runs[0]) and re.fullmatch(r"[\s.,;:!…—–-]*", rest) is not None
+
+
+def inline(text: str, bold: str = "", centre: bool = False) -> str:
     """Running text -> HTML; ⟦…⟧ runs: a mantra / quotation, and (bold="lead") the name a line begins with or (bold="all") every
     run stay bold Sanskrit spans; any other ⟦term⟧ in a sentence is ordinary text (A234)."""
     out = esc(text)
@@ -244,7 +251,8 @@ def inline(text: str, bold: str = "") -> str:
         strong = bold == "all" or (bold == "lead" and m.start() == 0) or is_mantra_run(html.unescape(m.group(1)))
         return f'<b class="sa">{m.group(1)}</b>' if strong else m.group(1)
 
-    return re.sub(r"⟦([^⟦⟧]*)⟧", sub, out)
+    res = re.sub(r"⟦([^⟦⟧]*)⟧", sub, out)
+    return f'<span class="mantra-alone">{res}</span>' if centre and is_alone_mantra(text) else res
 
 
 def strip_inline(text: str) -> str:
@@ -260,7 +268,16 @@ def sa_lang(text: str) -> str:
 
 
 def lines_br(text: str, fn=inline) -> str:
-    return "<br/>".join(fn(line) for line in (text or "").split("\n"))
+    lines = (text or "").split("\n")
+    if fn is not inline:
+        return "<br/>".join(fn(line) for line in lines)
+    # A250 (msg 11040): a line that is only one mantra is a centred block (no <br/> next to it)
+    out = ""
+    for i, line in enumerate(lines):
+        if i and not is_alone_mantra(line) and not is_alone_mantra(lines[i - 1]):
+            out += "<br/>"
+        out += inline(line, centre=True)
+    return out
 
 
 # Short mantra (mirror of lib/book.ts isShortMantra, Reader v7.8 / v7.8.2, Satkirti 07.10.2026): one line,
@@ -537,18 +554,18 @@ class Edition:
         if t == "subtitle":
             return f'<h3>{inline(it.get("content", ""))}</h3>'
         if t == "instruction":
-            return f'<p class="instr">{inline(it.get("content", ""))}</p>'
+            return f'<p class="instr">{inline(it.get("content", ""), centre=True)}</p>'
         if t == "list":
             rows = [l for l in (it.get("content") or "").split("\n") if l.strip()]
             nums = it.get("numbers")
             lis = []
             for i, line in enumerate(rows):
                 lab = (f"{nums[i]})" if nums[i] else "–") if nums and i < len(nums) else f"{i + 1})"
-                lis.append(f'<li><span class="n">{esc(lab)}</span> <span class="t">{inline(line, "lead")}</span></li>')
+                lis.append(f'<li><span class="n">{esc(lab)}</span> <span class="t">{inline(line, "lead", True)}</span></li>')
             return '<ol class="list">' + "".join(lis) + "</ol>"
         if t == "bullet-list":
             rows = [l for l in (it.get("content") or "").split("\n") if l.strip()]
-            return f'<ul class="bl{" dot" if it.get("marker") == "dot" else " none" if it.get("marker") == "none" else ""}">' + "".join(f"<li>{inline(r, 'lead')}</li>" for r in rows) + "</ul>"
+            return f'<ul class="bl{" dot" if it.get("marker") == "dot" else " none" if it.get("marker") == "none" else ""}">' + "".join(f"<li>{inline(r, 'lead', True)}</li>" for r in rows) + "</ul>"
         if t == "paired-list":
             if it.get("layout") == "vertical":
                 out = []
@@ -571,7 +588,7 @@ class Edition:
             body = ""
             for r in it.get("rows", []):
                 cells = r.get("cells", [])
-                tds = "".join((f"<th>{inline(c, 'all')}</th>" if i == 0 else f"<td>{inline(c, 'lead')}</td>") for i, c in enumerate(cells))
+                tds = "".join((f"<th>{inline(c, 'all')}</th>" if i == 0 else f"<td>{inline(c, 'lead', True)}</td>") for i, c in enumerate(cells))
                 cls = ' class="hl"' if r.get("highlight") else ""
                 body += f"<tr{cls}>{tds}</tr>"
             # A95 v39: a table without a header row (header = []) gets no <thead> — never a dark (or any) header band.
@@ -717,6 +734,8 @@ body { font-family: 'Noto Serif', serif; color: #1a1a1a; }
 h1, h2, h3 { font-weight: 700; color: #2C1810; }
 b.sa { font-weight: 700; font-style: normal; }
 .verse .sk, .pv-l { font-weight: 700; }
+.verse .sk, .pv-l, .mood .mv-sa { text-align: center; }
+.mantra-alone { display: block; text-align: center; }  /* A250 (S msg 11040): a mantra alone on its line (list point, step, table cell, paragraph) */  /* A250 (S msg 11037): every śloka and mantra block centred; the translation, «пословно» and the index stay as they were */
 .verse .sk p { margin: 0 0 0.4em 0; }
 .verse .vn { text-align: center; font-weight: 700; font-size: 1.15em; margin: 0 0 0.25em 0; }
 .verse .vn .vt { position: relative; display: inline-block; width: 0; white-space: nowrap; margin-left: 0.4em; }
@@ -729,7 +748,7 @@ b.sa { font-weight: 700; font-style: normal; }
 .mood .mn { font-weight: 400; text-transform: none; letter-spacing: 0; }
 .mood .mq { color: #2C1810; margin: 0 0 0.4em 0; }
 .mood .mt { font-style: italic; margin: 0 0 0.4em 0; }
-.mood .mv { margin: 0.5em 0 0.5em 0.3em; padding: 0.15em 0 0.15em 0.7em; border-left: 1.5pt solid #D9C28F; }
+.mood .mv { margin: 0.5em 0; padding: 0.15em 0; }  /* A250: no left rule at a centred śloka */
 .mood .mv-sa { font-style: italic; font-weight: 600; margin: 0 0 0.3em 0; }
 .mood .mv-tr { margin: 0 0 0.2em 0; }
 .mood .mv-ref { font-size: 0.78em; color: #5C3D2E; margin: 0; }
@@ -765,7 +784,7 @@ ul.bl.none li::before { content: none; }
 ul.bl.none b.sa { color: inherit; }
 .instr { padding-left: 1.1em; text-indent: -1.1em; }
 .instr::before { content: "•\\00a0\\00a0"; color: #5C3D2E; }
-.pv-v { margin: 0 0 0.6em 2em; font-style: italic; }
+.pv-v { margin: 0.2em 0 0.6em 0.2em; padding-left: 0.8em; border-left: 0.6pt solid #999; font-style: italic; }  /* A250: the translation under a centred mantra — as .tr */
 .pv-l { margin: 0; }
 .sub { font-style: italic; color: #555; }
 .ix-entry .ix-first { font-weight: 700; }
@@ -834,10 +853,9 @@ h3 { font-size: 10.5pt; margin: 4mm 0 1.5mm 0; text-align: left; break-after: av
 .subsec { border-top: 0.5pt solid #E8DCC8; margin-top: 5mm; }
 .verse { margin: 2.5mm 0 3mm 0; text-align: left; }
 .verse .sk { break-inside: avoid; break-after: avoid; }
-.verse .sk { font-size: 10pt; line-height: 1.5; padding-left: 5mm; }
+.verse .sk { font-size: 10pt; line-height: 1.5; }
 .verse .vn { font-size: 11.5pt; line-height: 1.3; break-after: avoid; }
 .verse.mantra { margin: 1.5mm 0; }
-.verse.mantra .sk { padding-left: 8mm; }
 .wbw { font-size: 8.8pt; line-height: 1.42; padding-left: 4mm; border-left: 0.6pt solid #D4B26A; margin: 1.5mm 0 1.5mm 1mm; text-align: left; }
 .tr { padding-left: 4mm; border-left: 0.6pt solid #999; margin: 1.5mm 0 0 1mm; text-align: left; }
 .mood { padding: 2.5mm 3.5mm; margin: 3mm 0; font-size: 9.3pt; break-inside: avoid; text-align: left; }
@@ -1095,9 +1113,8 @@ h1 { font-size: 1.5em; margin: 0.6em 0 0.4em 0; line-height: 1.2; }
 h2 { font-size: 1.2em; margin: 1.4em 0 0.5em 0; line-height: 1.25; page-break-after: avoid; }
 h3 { font-size: 1.05em; margin: 1em 0 0.4em 0; page-break-after: avoid; }
 .verse { margin: 0.8em 0 1em 0; }
-.verse .sk { padding-left: 1em; line-height: 1.55; }
+.verse .sk { line-height: 1.55; }
 .verse.mantra { margin: 0.4em 0; }
-.verse.mantra .sk { padding-left: 2em; }
 .chap > h1, .subsec > h2 { text-align: center; }  /* A250 (S msg 10992, 10995): as in print; the ślokas are bold already (BASE_CSS .verse .sk) */
 .wbw { font-size: 0.9em; padding-left: 0.8em; border-left: 1px solid #D4B26A; margin: 0.4em 0 0.4em 0.2em; }
 .tr { padding-left: 0.8em; border-left: 1px solid #999; margin: 0.4em 0 0 0.2em; }

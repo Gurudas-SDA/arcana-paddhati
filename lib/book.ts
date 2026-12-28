@@ -60,8 +60,6 @@ export interface ContentItem {
   /** "verse" block (A143, S msg 7447–7450): the verse is sung to another tune — "up" = ↑ a tone higher,
    *  "shift" = → a different tone. Layout flag (shown next to the verse number), never translated. */
   tone?: "up" | "shift";
-  /** "verse" block (A250, S msg 10995): shown at the side with its line (as a mantra) although it has a translation; the print / EPUB ignore it. */
-  side?: boolean;
   /** "verse" block (A229): the verse number printed above it in a "numbered" (sub)section instead of the running 1, 2, …
    *  (e.g. Brahma-saṁhitā 5.29 → 29). Absent = the running number. */
   num?: number;

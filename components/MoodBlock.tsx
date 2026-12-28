@@ -175,7 +175,7 @@ function QuoteBody({
       key={key}
       data-mood-verse=""
       data-verse-place={v.place === "before" ? "before" : "after"}
-      className={`mood-verse ${v.place === "before" ? "mb-4" : "mt-4"} ml-1 border-l-2 border-dotted border-[var(--ap-gold)] bg-[#FDF8F0] py-2 pl-4 pr-2`}
+      className={`mood-verse ${v.place === "before" ? "mb-4" : "mt-4"} bg-[#FDF8F0] px-3 py-2`}
     >
       <p lang="sa-Latn" className="mood-verse-sa text-[15px] font-semibold italic leading-7 text-[#2C1810]">
         {v.sanskrit.split("\n").map((line, i) => (
