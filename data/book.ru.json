@@ -4299,7 +4299,7 @@
         },
         {
           "id": "after-lords-meal",
-          "title": "После трапезы Господа",
+          "title": "После предложения Господу",
           "content": [
             {
               "type": "instruction",
@@ -4349,7 +4349,7 @@
         },
         {
           "id": "maha-prasad-distribution",
-          "title": "Предложите махапрасад Гурудеву и остальным",
+          "title": "Предложение махапрасада",
           "content": [
             {
               "type": "mood",

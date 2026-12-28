@@ -4762,7 +4762,7 @@
         },
         {
           "id": "after-lords-meal",
-          "title": "After the Lord's meal",
+          "title": "After the offering to the Lord",
           "content": [
             {
               "type": "instruction",
@@ -4812,7 +4812,7 @@
         },
         {
           "id": "maha-prasad-distribution",
-          "title": "Offer mahā-prasād to Gurudev and others",
+          "title": "Offering mahā-prasād",
           "content": [
             {
               "type": "mood",
