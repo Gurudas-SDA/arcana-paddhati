@@ -617,7 +617,7 @@ function ContentBlock({
                 </picture>
                 {im.caption && (
                   <figcaption>
-                    <Inline text={im.caption} />
+                    <Inline text={im.caption} bold="lead" />
                   </figcaption>
                 )}
               </figure>

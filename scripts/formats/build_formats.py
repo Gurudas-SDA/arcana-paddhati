@@ -587,7 +587,7 @@ class Edition:
         if t == "image-row":  # A95 v39: hand-gesture drawings side by side (1–3), each with its caption
             figs = "".join(
                 f'<figure class="imr-i"><img src="media/{esc(i.get("src", ""))}" alt="{esc(i.get("alt", ""))}"/>'
-                f'<figcaption>{inline(i.get("caption", ""))}</figcaption></figure>'
+                f'<figcaption>{inline(i.get("caption", ""), "lead")}</figcaption></figure>'
                 for i in it.get("images", []))
             return f'<div class="imr n{len(it.get("images", []))}">{figs}</div>'
         if t == "image":

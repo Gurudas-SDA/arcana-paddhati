@@ -42,7 +42,7 @@ PROBE = r"""() => {
     const txt = e.textContent.trim();
     const cs = getComputedStyle(e);
     const par = getComputedStyle(e.parentElement);
-    const li = e.closest('li, td, dd');
+    const li = e.closest('li, td, dd, figcaption');
     let lead = false;
     if (li) {
       const box = e.closest('.min-w-0') || li;
