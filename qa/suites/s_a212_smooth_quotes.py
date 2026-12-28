@@ -132,7 +132,7 @@ def nodes(book):
             yield sub
 
 
-# A95, S msg 10431 (26.12.2026): «Порядок подношения бхоги» pārbūvēta — mood citāti pārvietoti uz jaunajām apakšnodaļām (en, ru, ru-iast).
+# A95, S msg 10431 (26.12.2026): «Порядок предложения бхоги» pārbūvēta — mood citāti pārvietoti uz jaunajām apakšnodaļām (en, ru, ru-iast).
 # Citāti nemainīti, tāpēc tie šeit tiek atpazīti pa VECO atslēgu (apakšnodaļa#№), pēc kuras ir s_a212_orig.json un scripts/moods/moods.json.
 # A95q (S msg 10651, 27.12.2026): offering-bhoga bez CA 565 (vecā pozīcija 1) — pozīcijas 1–3 = vecās 2–4; 7.5 bhoga-procedure bez citātiem.
 A95_OLD = {("guru-ceremony", 0): ("bhoga-procedure", 0), ("offering-bhoga", 1): ("offering-bhoga", 2), ("offering-bhoga", 2): ("offering-bhoga", 3),

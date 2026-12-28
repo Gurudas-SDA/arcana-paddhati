@@ -127,7 +127,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
     def _release(self, name):
         """B = a release that changes the client code: a new version, every page / RSC payload gets a new hash
         (the build id in each changes); build assets, pictures, transcripts unchanged.
-        C (after B) = a text edit in ONE chapter (ru-iast «Порядок подношения бхоги»): only that chapter's files
+        C (after B) = a text edit in ONE chapter (ru-iast «Порядок предложения бхоги»): only that chapter's files
         change — IF the build id is stable (out/ built with scripts/stable-build-id.mjs); with Next.js's random
         id every page / RSC payload changes again, as every real rebuild did before."""
         body = open(self.translate_path(name), "rb").read().decode("utf-8")

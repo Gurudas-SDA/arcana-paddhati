@@ -22,7 +22,7 @@ from playwright.sync_api import sync_playwright  # noqa: E402
 
 BASE = sys.argv[1].rstrip("/")
 DEVICES = qa.devices(["pixel7", "iphone14", "ipad-portrait", "desktop", "mac-safari"])
-NAMES = [("daily-duties-brahma-muhurta", "Брахма-мухурта"), ("maha-abhiseka", "Маха-абхишека"), ("offering-bhoga", "Подношение бхоги"),
+NAMES = [("daily-duties-brahma-muhurta", "Брахма-мухурта"), ("maha-abhiseka", "Маха-абхишека"), ("offering-bhoga", "Предложение бхоги"),
          ("mangalacarana", "Мангалачарана"), ("parampara", "Парампара")]
 HOLD_MS = 600
 results = []

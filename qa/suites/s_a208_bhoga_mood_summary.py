@@ -1,4 +1,4 @@
-"""A208 — Satkirti msg 9857 (24.12.2026): apakšnodaļā «Порядок подношения бхоги» → «Настроение Гурудева»
+"""A208 — Satkirti msg 9857 (24.12.2026): apakšnodaļā «Порядок предложения бхоги» → «Настроение Гурудева»
 daršana 2025-11-25 (Д-1) pirmā rindkopa (00:00) un sekojošais «[…]» izņemti, to vietā viens kopsavilkums bez kvadrātiekavām (S msg 9860);
 otrā rindkopa (no 09:32) paliek baits baitā. Pārbaude strādā neatkarīgi no tā, vai citāts ir galvenais vai «more» sarakstā.
 Pārbaude: 12 grāmatas datnēs (data/book*.json), scripts/moods/moods.json (citāts + translations), qa/snapshots/main_quotes.json:

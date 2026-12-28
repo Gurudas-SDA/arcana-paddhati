@@ -16,7 +16,7 @@ ROOT = os.path.join(HERE, "..", "..")
 fx = json.load(open(os.path.join(HERE, "s_a204_citation_order.json"), encoding="utf-8"))
 res = []
 
-# A95, S msg 10431 (26.12.2026): nodaļa «Порядок подношения бхоги» pārbūvēta (en, ru, ru-iast) — «Настроение Гурудева» bloki pārvietoti uz
+# A95, S msg 10431 (26.12.2026): nodaļa «Порядок предложения бхоги» pārbūvēta (en, ru, ru-iast) — «Настроение Гурудева» bloki pārvietoti uz
 # jaunajām apakšnodaļām (citāti nemainīti; pārējās valodās — vecā struktūra). Gaidāmie bloki šīm trim valodām:
 #   guru-ceremony = vecā bhoga-procedure[0]; bhoga-procedure = vecā [1, 2, 3, 5]; maha-prasad-distribution = vecā bhoga-procedure[4] + vecā maha-prasad
 #   (secība tāda, kā to dod 24а: no vienkāršiem uz cildenajiem — vecā maha-prasad secība pēc plāna [1, 0]).
