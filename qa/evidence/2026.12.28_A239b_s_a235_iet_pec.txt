@@ -1,0 +1,98 @@
+  [PASS] book.ru.json a [offering-bhoga] название «Предложение бхоги»
+  [PASS] book.ru.json a [morning-bhoga-arati] название «Утреннее предложение бхоги и мангала-арати»
+  [PASS] book.ru.json a [raja-bhoga-offering] название «Предложение раджа-бхоги и арати»
+  [PASS] book.ru.json a «Предложение бхоги» — ровно один заголовок (нет дубликата)
+  [PASS] book.ru.json e [guru-ceremony] название «Поклонение Гурудеву»
+  [PASS] book.ru.json e нет «Церемония для Гурудева»
+  [PASS] book.ru.json f [bhoga-procedure] название «Предложение бхоги Божествам»
+  [PASS] book.ru.json f нет заголовка «Подношение Божествам»
+  [PASS] book.ru.json a даршан «… о предложении бхоги, Вриндаван»
+  [PASS] book.ru.json d «(см. порядок предложения)» 11:55 и 3:40; «Сделайте подношение» не тронуто
+  [PASS] book.ru.json b нет «подношени* бхог*»
+  [PASS] book.ru.json c «Подношение завтрака» и «подношение цветов» не тронуты
+  [PASS] book.ru-iast.json a [offering-bhoga] название «Предложение бхоги»
+  [PASS] book.ru-iast.json a [morning-bhoga-arati] название «Утреннее предложение бхоги и мангала-арати»
+  [PASS] book.ru-iast.json a [raja-bhoga-offering] название «Предложение раджа-бхоги и арати»
+  [PASS] book.ru-iast.json a «Предложение бхоги» — ровно один заголовок (нет дубликата)
+  [PASS] book.ru-iast.json e [guru-ceremony] название «Поклонение Гурудеву»
+  [PASS] book.ru-iast.json e нет «Церемония для Гурудева»
+  [PASS] book.ru-iast.json f [bhoga-procedure] название «Предложение бхоги Божествам»
+  [PASS] book.ru-iast.json f нет заголовка «Подношение Божествам»
+  [PASS] book.ru-iast.json a даршан «… о предложении бхоги, Вриндаван»
+  [PASS] book.ru-iast.json d «(см. порядок предложения)» 11:55 и 3:40; «Сделайте подношение» не тронуто
+  [PASS] book.ru-iast.json b нет «подношени* бхог*»
+  [PASS] book.ru-iast.json c «Подношение завтрака» и «подношение цветов» не тронуты
+  [PASS] scripts/moods/moods.json b нет «подношени* бхог*»
+  [PASS] scripts/moods/apply_moods.py b нет «подношени* бхог*»
+  [PASS] scripts/chapters/ch99_conclusion/chapter_ru.md b нет «подношени* бхог*»
+  [PASS] scripts/chapters/ch99_conclusion/en_cache.json b нет «подношени* бхог*»
+  [PASS] scripts/images_webp.py b нет «подношени* бхог*»
+  [PASS] lib/parampara-portraits.json b нет «подношени* бхог*»
+  [PASS] lib/splash-devices.json b нет «подношени* бхог*»
+  [PASS] lib/swUpdate.ts b нет «подношени* бхог*»
+  [PASS] lib/hotspots.ts b нет «подношени* бхог*»
+  [PASS] lib/readerPrefs.ts b нет «подношени* бхог*»
+  [PASS] lib/searchMark.ts b нет «подношени* бхог*»
+  [PASS] lib/transcripts.ts b нет «подношени* бхог*»
+  [PASS] lib/i18n.ts b нет «подношени* бхог*»
+  [PASS] lib/readerPrefsKeys.ts b нет «подношени* бхог*»
+  [PASS] lib/earlyTap.ts b нет «подношени* бхог*»
+  [PASS] lib/webp-images.json b нет «подношени* бхог*»
+  [PASS] lib/bookmarks.ts b нет «подношени* бхог*»
+  [PASS] lib/transcripts.json b нет «подношени* бхог*»
+  [PASS] lib/readingPosition.ts b нет «подношени* бхог*»
+  [PASS] lib/splashImages.ts b нет «подношени* бхог*»
+  [PASS] lib/bookRoute.ts b нет «подношени* бхог*»
+  [PASS] lib/navHistory.ts b нет «подношени* бхог*»
+  [PASS] lib/readingPlace.ts b нет «подношени* бхог*»
+  [PASS] lib/pathSteps.ts b нет «подношени* бхог*»
+  [PASS] lib/highlights.ts b нет «подношени* бхог*»
+  [PASS] lib/offlineProgress.ts b нет «подношени* бхог*»
+  [PASS] lib/homeCards.ts b нет «подношени* бхог*»
+  [PASS] lib/basePath.ts b нет «подношени* бхог*»
+  [PASS] lib/readingFlow.ts b нет «подношени* бхог*»
+  [PASS] lib/translationsPref.ts b нет «подношени* бхог*»
+  [PASS] lib/exitGhost.ts b нет «подношени* бхог*»
+  [PASS] lib/book.ts b нет «подношени* бхог*»
+  [PASS] lib/resizeAnchor.ts b нет «подношени* бхог*»
+  [PASS] lib/readingMode.ts b нет «подношени* бхог*»
+  [PASS] lib/ui-en-fallback.json b нет «подношени* бхог*»
+  [PASS] lib/webpImages.ts b нет «подношени* бхог*»
+  [PASS] lib/caSplash.ts b нет «подношени* бхог*»
+  [PASS] lib/content.ts b нет «подношени* бхог*»
+  [PASS] lib/resumeFade.ts b нет «подношени* бхог*»
+  [PASS] lib/languages.json b нет «подношени* бхог*»
+  [PASS] components/UpdateBanner.tsx b нет «подношени* бхог*»
+  [PASS] components/BookmarkNameDialog.tsx b нет «подношени* бхог*»
+  [PASS] components/LanguageSwitcher.tsx b нет «подношени* бхог*»
+  [PASS] components/MaskedPortrait.tsx b нет «подношени* бхог*»
+  [PASS] components/PortraitImg.tsx b нет «подношени* бхог*»
+  [PASS] components/SectionContent.tsx b нет «подношени* бхог*»
+  [PASS] components/ReaderChrome.tsx b нет «подношени* бхог*»
+  [PASS] components/ChapterEndSpace.tsx b нет «подношени* бхог*»
+  [PASS] components/CollapsibleVerse.tsx b нет «подношени* бхог*»
+  [PASS] components/MoodBlock.tsx b нет «подношени* бхог*»
+  [PASS] components/Hotspots.tsx b нет «подношени* бхог*»
+  [PASS] components/AppShell.tsx b нет «подношени* бхог*»
+  [PASS] components/InstallBanner.tsx b нет «подношени* бхог*»
+  [PASS] components/CaLogo.tsx b нет «подношени* бхог*»
+  [PASS] components/BookPage.tsx b нет «подношени* бхог*»
+  [PASS] components/ContinuousBook.tsx b нет «подношени* бхог*»
+  [PASS] components/WindowClose.tsx b нет «подношени* бхог*»
+  [PASS] components/Highlights.tsx b нет «подношени* бхог*»
+  [PASS] components/ResumeCardLink.tsx b нет «подношени* бхог*»
+  [PASS] components/OfflineSaveCard.tsx b нет «подношени* бхог*»
+  [PASS] components/Sidebar.tsx b нет «подношени* бхог*»
+  [PASS] components/ResumeCard.tsx b нет «подношени* бхог*»
+  [PASS] components/PartPage.tsx b нет «подношени* бхог*»
+  [PASS] components/HomePage.tsx b нет «подношени* бхог*»
+  [PASS] app/layout.tsx b нет «подношени* бхог*»
+  [PASS] app/globals.css b нет «подношени* бхог*»
+  [PASS] app/page.tsx b нет «подношени* бхог*»
+  [PASS] app/book/page.tsx b нет «подношени* бхог*»
+  [PASS] app/[slug]/page.tsx b нет «подношени* бхог*»
+  [PASS] app/[slug]/[section]/page.tsx b нет «подношени* бхог*»
+  [PASS] app/[slug]/book/page.tsx b нет «подношени* бхог*»
+  [PASS] scripts/formats/cover_print.py b нет «подношени* бхог*»
+  [PASS] scripts/formats/build_formats.py b нет «подношени* бхог*»
+97/97 passed
