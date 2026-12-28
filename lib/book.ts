@@ -433,7 +433,7 @@ const FOLD_MARKS = /[\u0300-\u036f]/g;
 // transliteration marks only (acute, tilde, macron, dot above/below) — not the breve of «й» or the diaeresis of «ё»
 const HAS_MARK = /[\u0301\u0303\u0304\u0307\u0323]/;
 const MANTRA_OPEN = new Set(["om", "idam", "etat", "ete", "etani", "esa", "aim", "klim", "srim", "hrim", "ом", "идам", "етат", "ете", "етани", "еша", "аим", "клим", "шрим", "хрим"]);
-const NAME_LIKE = /^(sri|шри) (guru|gurudev\w*|гуру\w*)$/;
+const NAME_LIKE = /^((sri|шри) (guru|gurudev\w*|гуру\w*)|urdhva-pundra tilaka)$/;
 export function isMantraRun(text: string | undefined): boolean {
   const t = (text ?? "").trim();
   if (!t) return false;

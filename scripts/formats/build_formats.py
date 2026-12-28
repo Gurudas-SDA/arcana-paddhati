@@ -215,7 +215,7 @@ _FOLD = re.compile("[\u0300-\u036f]")
 _MANTRA_OPEN = {"om", "idam", "etat", "ete", "etani", "esa", "aim", "klim", "srim", "hrim", "ом", "идам", "етат", "ете", "етани",
                 "еша", "аим", "клим", "шрим", "хрим"}
 _MARKS = re.compile("[\u0301\u0303\u0304\u0307\u0323]")  # transliteration marks only (not «й» breve, «ё» diaeresis)
-_NAME_LIKE = re.compile(r"^(sri|шри) (guru|gurudev\w*|гуру\w*)$")
+_NAME_LIKE = re.compile(r"^((sri|шри) (guru|gurudev\w*|гуру\w*)|urdhva-pundra tilaka)$")
 
 
 def is_mantra_run(text: str) -> bool:
