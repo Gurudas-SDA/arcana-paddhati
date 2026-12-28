@@ -567,7 +567,7 @@ class Edition:
             body = ""
             for r in it.get("rows", []):
                 cells = r.get("cells", [])
-                tds = "".join((f"<th>{inline(c, 'all')}</th>" if i == 0 else f"<td>{inline(c)}</td>") for i, c in enumerate(cells))
+                tds = "".join((f"<th>{inline(c, 'all')}</th>" if i == 0 else f"<td>{inline(c, 'lead')}</td>") for i, c in enumerate(cells))
                 cls = ' class="hl"' if r.get("highlight") else ""
                 body += f"<tr{cls}>{tds}</tr>"
             # A95 v39: a table without a header row (header = []) gets no <thead> — never a dark (or any) header band.

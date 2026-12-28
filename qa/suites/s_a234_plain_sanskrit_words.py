@@ -4,7 +4,7 @@ msg 10849 (28.12.2026): «Жирные слова убирай везде в т�
 Pieņemšana (ru-iast; komponents kopīgs visām valodām):
   1) teikumos un rindkopās ⟦…⟧ vārdi (.sa-inline) ir tāds pats svars un krāsa kā apkārtējam tekstam (getComputedStyle), gaišā un nakts tēmā;
   2) treknraksts paliek: mantrām (…namaḥ / svāhā / phaṭ, oṁ…, idaṁ…, citāts ar «…»), saraksta rindas SĀKUMA nosaukumam («**дипа**, лампа…»);
-     tajā pašā rindā tālākie ⟦…⟧ ir parasti («**пуджа-патра** для Шри Гурудева»).
+     tajā pašā rindā tālākie ⟦…⟧ ir parasti («**пуджа-патра** для Шри Гурудева»); tabulas šūnas sākuma termins («**niśānta-līlā** — конец ночи», conclusion) trekns.
 Nodaļas: offering-bhoga, daily-duties-brahma-muhurta, daily-deity-schedule, worship-sixteen-articles, main-worship-sixteen-items (tilaka — 1. nodaļas apakšnodaļa).
 # tehniskais slieksnis Lipikāra, nav S noteikums: «mantra» tests = regulārā izteiksme zemāk (neatkarīga no koda); rindas sākums = pirms izcēluma
 # tajā pašā rindas konteinerā nav teksta.
@@ -21,7 +21,7 @@ from playwright.sync_api import sync_playwright  # noqa: E402
 BASE = sys.argv[1].rstrip("/")
 DEVICES = qa.devices(["pixel7"])
 CHAPTERS = ["offering-bhoga", "daily-duties-brahma-muhurta", "daily-deity-schedule", "worship-sixteen-articles",
-            "main-worship-sixteen-items"]
+            "main-worship-sixteen-items", "conclusion"]
 results = []
 
 
@@ -35,20 +35,21 @@ PROBE = r"""() => {
   // Mantras / quotations that stay bold, written out literally (independent of the app code): A234 acceptance 4.
   const QUOTES = new Set(['śrī viṣṇu', 'prabho kṛpayā svāgataṁ kuru', 'jaya oṁ viṣṇupāda', 'kī jaya',
     'Śrī Śrī Guru-Gaurāṅga Gāndharvikā-Giridhārī Śrī Śrī Rādhā-Vinoda-bihārījī kī jaya',
-    'мантрой puṣpe puṣpe mahā-puṣpe...', 'панча-патре мантрой gaṅge ca yamune caiva...']);
+    'мантрой puṣpe puṣpe mahā-puṣpe...', 'панча-патре мантрой gaṅge ca yamune caiva...',
+    'cāmara ḍulāye', 'rādhikāra dāsī yadi hoy abhimāna, śīghra milāiba tomāye gokula-kān', 'uṭho, nidrā chāḍi’ uṭha jīva']);
   const out = [];
   for (const e of document.querySelectorAll('.app-main article .sa-inline')) {
     const txt = e.textContent.trim();
     const cs = getComputedStyle(e);
     const par = getComputedStyle(e.parentElement);
-    const li = e.closest('li');
+    const li = e.closest('li, td, dd');
     let lead = false;
     if (li) {
       const box = e.closest('.min-w-0') || li;
       const r = document.createRange(); r.setStart(box, 0); r.setEndBefore(e);
       lead = r.toString().trim() === '';
     }
-    const inGrid = !!e.closest('[style*="grid-template-columns"], .data-table, thead, th');
+    const inGrid = !!e.closest('[style*="grid-template-columns"], thead, th');
     out.push({txt, w: +cs.fontWeight, pw: +par.fontWeight, c: cs.color, pc: par.color, mantra: MANTRA.test(txt) || QUOTES.has(txt), lead, inGrid});
   }
   return out;

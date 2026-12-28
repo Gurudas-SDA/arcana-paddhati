@@ -206,7 +206,7 @@ function DataTable({ header, rows }: { header: string[]; rows: TableRow[] }) {
                     </th>
                   ) : (
                     <td key={ci} className={`px-2 py-1.5 tabular-nums ${/\d/.test(c) && c.length <= (ci < r.cells.length - 1 ? 18 : 10) ? "whitespace-nowrap" : ""} ${r.highlight && ci === r.cells.length - 1 ? "font-semibold text-[var(--ap-gold)]" : ""}`}>
-                      <Inline text={c} />
+                      <Inline text={c} bold="lead" />
                     </td>
                   ),
                 )}
@@ -250,7 +250,7 @@ function DataTable({ header, rows }: { header: string[]; rows: TableRow[] }) {
                           : "m-0 whitespace-nowrap text-right tabular-nums"
                       }
                     >
-                      <Inline text={c} />
+                      <Inline text={c} bold="lead" />
                     </dd>
                   </React.Fragment>
                 );
