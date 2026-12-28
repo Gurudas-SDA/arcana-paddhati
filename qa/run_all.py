@@ -482,6 +482,9 @@ def run_job(job, base, mode_fast, timeout):
         tag += "-" + s["toc_mode"]
     if s.get("shard"):
         tag += "-sh" + s["shard"].split("/")[0]
+    # QA_TIMEOUT_SCALE (default 1): the hang guard only, no check changes — 28.12.2026 the server ran ~1.4x slower than in the morning, s23 needed 347 s
+    # both on the LIVE build 5dbe8bf and on the new one (A/B, scripts/state/s23_ab.sh), the 280 s guard cut valid runs
+    timeout = round(timeout * float(os.environ.get("QA_TIMEOUT_SCALE") or 1))
     log = os.path.join(RESULTS, tag + ".log")
     t0 = time.time()
     p = subprocess.Popen(cmd, env=env, cwd=qa.REPO, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
