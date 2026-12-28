@@ -439,7 +439,7 @@ export default function MoodBlock({
           <div className="min-w-0 flex-1">
             <p className="mood-label text-[11px] font-semibold uppercase tracking-wider text-[var(--ap-gold)]">
               {labels.button}
-              {count > 1 && <span className="font-normal">{` · ${count}`}</span>}
+              <span className="font-normal">{` · ${count}`}</span>
             </p>
             <h2
               id={titleId}
@@ -477,7 +477,7 @@ export default function MoodBlock({
         className="mood-toggle"
       >
         {labels.button}
-        {count > 1 && <span className="font-normal">{` · ${count}`}</span>}
+        <span className="font-normal">{` · ${count}`}</span>
       </Pill>
       {/* Print only: the chosen quote inline (hidden on screen, see .mood-panel in globals.css). */}
       <div className="mood-panel mt-2 rounded-sm border-l-2 border-[var(--ap-gold)] bg-[#FDF8F0] px-4 py-3 sm:px-5">
