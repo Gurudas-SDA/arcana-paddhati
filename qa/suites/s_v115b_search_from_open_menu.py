@@ -83,7 +83,7 @@ with sync_playwright() as p:
             b, pg = fresh(p, eng, o)
             cover = st(pg)
             pick(pg, "I.Храмовый")
-            pick(pg, "7.Порядок подношения")
+            pick(pg, "7.Предложение")
             ch7 = st(pg)
             open_menu(pg)
             pg.fill("input.search-input", "абхишека")
