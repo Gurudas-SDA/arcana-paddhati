@@ -249,6 +249,8 @@ SUITES = [
          devices=None, fast=True, server=False),
     dict(id="a234", file="suites/s_a234_plain_sanskrit_words.py", title="A234 Satkirti msg 10651 27.12 + 10849 28.12: «Жирные слова убирай везде в текстах» — ⟦…⟧ vārdi teikumos = parasts teksts (svars, krāsa, gaišā + nakts tēma); treknraksts paliek mantrām un saraksta rindas sākuma nosaukumam",
          devices=["pixel7"], fast=True, fast_devices=["pixel7"]),
+    dict(id="a242", file="suites/s_a242_print_no_wbw.py", title="A242 Satkirti msg 10923 28.12: «в книге пословного перевода не надо» — drukas PDF bez vārdu tulkojumiem; literārie paliek; EPUB nemainīts",
+         devices=None, fast=True, server=False),
     dict(id="a240", file="suites/s_a240_explanations.py", title="A240 Satkirti msg 10897 28.12 (balss): offering-bhoga 7.8 «Завершение» beidzas ar «Вымойте тарелки»; jauna 7.9 «Пояснения» — 8 rindas burtiski, katra rindkopa vienā plūstošā rindā (bez •, bez nobīdes, vienāds x), nosaukums trekns teksta krāsā; 412 px + iPad 820×1180, gaišā + nakts",
          devices=["pixel7", "ipad-portrait"], fast=True, fast_devices=["pixel7"]),
     dict(id="a231", file="suites/s_a231_ty_vy.py", title="A231 Satkirti msg 10645/10646 27.12: «когда сказано „всем“, конечно, просится „вы“… Не „в Врадже“, а „во Врадже“» — «Эпиграф» CA 137, «Главное поклонение…» CA 4139, «Заключение»: «ты» → «вы»; «в Враджа-мандале» → «во …»; RU + ru-iast + avoti",

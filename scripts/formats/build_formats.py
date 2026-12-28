@@ -143,7 +143,7 @@ LANG_STRINGS = {
         "short_title": "Arcana Paddhati",
         "toc": "Contents",
         "index": "Index of verses",
-        "index_note": "First lines of the verses in alphabetical order (IAST), with the page, word-by-word meanings and translation.",
+        "index_note": "First lines of the verses in alphabetical order (IAST), with the page and translation.",
         "index_note_epub": "First lines of the verses in alphabetical order (IAST), with links to their places, word-by-word meanings and translation.",
         "version": "Version of",
         "app": "The book as an app (with search):",
@@ -159,7 +159,7 @@ LANG_STRINGS = {
         "short_title": "Арчана-паддхати",
         "toc": "Содержание",
         "index": "Указатель шлок",
-        "index_note": "Первые строки шлок в алфавитном порядке, с номером страницы, пословным и литературным переводом.",
+        "index_note": "Первые строки шлок в алфавитном порядке, с номером страницы и литературным переводом.",
         "index_note_epub": "Первые строки шлок в алфавитном порядке, со ссылками на место в книге, пословным и литературным переводом.",
         "version": "Версия от",
         "app": "Книга в виде приложения (с поиском):",
@@ -373,6 +373,10 @@ def toc_layout(section_ids, parts):
 # ---------------------------------------------------------------- data
 
 class Edition:
+    # A242 (Satkirti msg 10923 28.12.2026: «в книге пословного перевода не надо… много места займёт»): the printed book has no
+    # word-by-word meanings (they are in the app); the EPUB keeps them.
+    show_wbw = True
+
     def __init__(self, lang: str):
         self.lang = lang
         f = DATA / ("book.json" if lang == "en" else f"book.{lang}.json")
@@ -599,7 +603,7 @@ class Edition:
         vid, _ = self.verse_ids[id(it)]
         sk = it.get("sanskrit", "")
         stanzas = "".join(f"<p>{lines_br(st, lambda l: esc(strip_inline(l)))}</p>" for st in sk.split("\n\n"))
-        tr, wbw = it.get("translation"), verse_wbw(it)
+        tr, wbw = it.get("translation"), (verse_wbw(it) if self.show_wbw else "")
         cls = "verse" if (tr or wbw or "\n" in sk) else "verse mantra"
         vn = f'<p class="vn">{num}</p>' if num is not None else ""
         tone = it.get("tone")
@@ -873,6 +877,7 @@ h1 + .verse, h2 + .verse, h3 + .verse { break-before: avoid; }
 
 
 def print_html(ed: Edition, fonts_url: dict, toc_pages=None, verse_pages=None, mood_pages=None) -> str:
+    ed.show_wbw = False  # A242
     s, b = ed.s, ed.book
     pg = (lambda key: str(toc_pages.get(key, ""))) if toc_pages else (lambda key: "000")
     parts = [f'<div class="coverpage"><img src="cover.jpg" alt="{esc(s["cover"])}"/></div>',
@@ -920,8 +925,6 @@ def print_html(ed: Edition, fonts_url: dict, toc_pages=None, verse_pages=None, m
             nums = ", ".join(f'<a href="#{vid}">000</a>' for vid, _ in e["ids"])
         ix.append(f'<div class="ix-entry"><div class="ix-head"><span class="ix-first" lang="{sa_lang(e["first"])}">'
                   f'{esc(e["first"])}</span><span class="dots"></span><span class="pg">{nums}</span></div>')
-        if e["wbw"]:
-            ix.append(f'<p class="wbw">{wbw_html(e["wbw"])}</p>')
         if e["translation"]:
             ix.append(f'<p class="tr">{lines_br(e["translation"])}</p>')
         ix.append("</div>")
@@ -1147,6 +1150,7 @@ def subset_font(src: Path, dst: Path, text: str):
 
 
 def build_epub(ed: Edition, fonts: dict, out_epub: Path, work: Path):
+    ed.show_wbw = True  # A242: only the printed book leaves them out
     b, s, L = ed.book, ed.s, ed.html_lang
     files = {}  # name -> str/bytes
     sec_files = []
