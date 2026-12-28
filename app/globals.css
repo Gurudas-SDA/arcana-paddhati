@@ -1217,9 +1217,10 @@ body,
   font-weight: 500;
   color: var(--rd-mantra-fg);
 }
-/* A250 (Satkirti msg 11037): a standalone mantra is centred like a śloka — no indent, no rule at the left edge. */
 .reader-article .mantra-block {
-  text-align: center;
+  margin-inline-start: 1em;
+  padding-inline-start: 0.65em;
+  border-inline-start: 1px solid var(--rd-mantra-rule);
 }
 /* Verses (śloka lines): larger, centred, like the printed book */
 .reader-article .verse-text[class] {
@@ -3059,6 +3060,14 @@ html[data-update-strip][data-reader-bars] .home-page {
 .mood-verse-sa[class] {
   text-align: center;
 }
+/* A250 (Satkirti msg 11037): a standalone mantra is centred like a śloka — no indent, no rule at the left edge
+   (the base rule above keeps the old indent/rule; [class] raises specificity so it is overridden here). */
+.reader-article .mantra-block[class] {
+  text-align: center;
+  margin-inline-start: 0;
+  padding-inline-start: 0;
+  border-inline-start: 0;
+}
 /* A250 (Satkirti msg 11040 «Мантры тоже по центру»): a mantra that stands alone on its line in a list point, a step, a table cell or a paragraph
    (SectionContent.tsx Inline `centre`) is centred; the ones inside a sentence or in a one-line row (mantra + text) stay in the text. */
 .reader-article .mantra-alone {
@@ -3087,6 +3096,6 @@ html[data-update-strip][data-reader-bars] .home-page {
 /* A250d (Satkirti msg 11063: «подглава, например, 7.6 «После трапезы Господа», у неё потом идёт пробел, и начинается там «Очистите руки». Можешь сделать пробел
    чуть больше, на один пробел больше»): the space between a subchapter title and its first content is doubled (16 px → 32 px); above the title unchanged. */
 .reader-article h2.subchapter-title {
-  margin-bottom: 2rem;
+  margin-bottom: var(--space-32);
 }
 /*@/a250*/

@@ -53,8 +53,11 @@ for sel in (".sanskrit", ".mantra-block", ".verse-text", ".mood-verse-sa"):
     check("css", f"b {sel} treknraksts 700 + pamatteksta krāsa", re.search(re.escape(sel) + r"[^{]*\{[^}]*font-weight:\s*700[^}]*color:\s*var\(--rd-fg", blk, re.S) is not None
           or re.search(re.escape(sel) + r"[^{]*(?:,[^{]*)*\{[^}]*font-weight:\s*700[^}]*color:\s*var\(--rd-fg", blk, re.S) is not None)
 check("css", "b mantras centrētas (.mantra-block / .sanskrit text-align: center)", re.search(r"\.sanskrit[^{]*\{[^}]*text-align:\s*center", blk, re.S) is not None
-      and re.search(r"\.mantra-block\s*\{[^}]*text-align:\s*center", css, re.S) is not None)
-check("css", "b mantrai nav kreisās atkāpes un līnijas (.mantra-block bez border-inline-start / margin-inline-start)", not re.search(r"\.mantra-block\s*\{[^}]*(border-inline-start|margin-inline-start)", css, re.S))
+      and re.search(r"\.mantra-block(?:\[class\])?\s*\{[^}]*text-align:\s*center", blk, re.S) is not None)
+# A250g: the base `.mantra-block` rule (origin/main, s126 B) keeps its three old declarations outside the markers; the A250 block overrides them
+# (.mantra-block[class]: text-align centre, no margin / padding / rule at the inline start) — the computed result is checked per device below.
+check("css", "b mantrai nav kreisās atkāpes un līnijas (a250 blokā .mantra-block[class]: margin/padding/border-inline-start 0)",
+      re.search(r"\.mantra-block\[class\]\s*\{[^}]*margin-inline-start:\s*0[^}]*padding-inline-start:\s*0[^}]*border-inline-start:\s*0", blk, re.S) is not None)
 check("css", "b .mood-verse-sa centrēts", re.search(r"\.mood-verse-sa\[class\][^{]*\{[^}]*text-align:\s*center", blk, re.S) is not None)
 check("css", "b .mantra-alone centrēts (msg 11040)", re.search(r"\.mantra-alone\s*\{[^}]*text-align:\s*center", blk, re.S) is not None)
 tsx = read("components/SectionContent.tsx")
@@ -126,7 +129,7 @@ for fn in sorted(f for f in os.listdir(os.path.join(ROOT, "data")) if re.fullmat
     _firsts = {x.split("\n")[0]: len(x.split("\n")) for x in _got}
     check(fn, "f msg 11060: datos ķer tieši 6 sarakstus (3 un 7 rindu), nevienu parastu pantu", _firsts == EXPECT_LISTS and len(_got) == 6, (len(_got), sorted(set(_firsts) ^ set(EXPECT_LISTS))))
 # msg 11063: atstarpe zem apakšnodaļas nosaukuma dubultota
-check("css", "g msg 11063: lietotne h2.subchapter-title margin-bottom 2rem (bija 1rem)", re.search(r"h2\.subchapter-title\s*\{[^}]*margin-bottom:\s*2rem", blk, re.S) is not None)
+check("css", "g msg 11063: lietotne h2.subchapter-title margin-bottom 2rem (bija 1rem)", re.search(r"h2\.subchapter-title\s*\{[^}]*margin-bottom:\s*(?:2rem|var\(--space-32\))", blk, re.S) is not None)
 check("print", "g msg 11063: druka .subsec > h2 margin-bottom 5mm (bija 2,5 mm)", re.search(r"\.subsec\s*>\s*h2\s*\{[^}]*margin-bottom:\s*5mm", pc) is not None)
 check("epub", "g msg 11063: EPUB .subsec > h2 margin-bottom 1em (bija 0,5 em)", re.search(r"\.subsec\s*>\s*h2\s*\{[^}]*margin-bottom:\s*1em", ec) is not None)
 check("print", "g msg 11063: atstarpe virs nosaukuma nemainīta (h2 margin 6mm 0 …)", re.search(r"\nh2\s*\{[^}]*margin:\s*6mm 0 2\.5mm 0", pc) is not None)
@@ -162,7 +165,7 @@ if len(sys.argv) > 1:
         if (n.nodeType !== 3 || !n.textContent.trim()) continue;
         const rg = document.createRange(); rg.setStart(n, 0); rg.setEnd(n, 1); lefts.push(rg.getClientRects()[0].left);
       }
-      const h = [...document.querySelectorAll('h2.subchapter-title')].find(x => /Предложите махапрасад|Offer mah/.test(x.textContent));
+      const h = [...document.querySelectorAll('h2.subchapter-title')].find(x => /Предложение махапрасада|Предложите махапрасад|Offer mah/.test(x.textContent));
       return {ml: el.classList.contains('mantra-list'), disp: cs.display, ta: cs.textAlign, nlines: lefts.length, spread: Math.max(...lefts) - Math.min(...lefts), off: (r.left + r.right) / 2 - (art.left + art.right) / 2, right: r.right, vw: innerWidth, w: r.width, aw: art.width,
               gap: h ? h.nextElementSibling.getBoundingClientRect().top - h.getBoundingClientRect().bottom : null};
     }"""
