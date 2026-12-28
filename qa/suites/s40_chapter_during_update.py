@@ -281,7 +281,7 @@ def run(p, dev, eng, o):
             return row(inner).count() > 0
 
         def opened(slug, sub, limit_s):
-            """Contents → part I → chapter `slug` → its subsection `sub` (as Satkirti: «1.2. Совершите омовение»).
+            """Contents → part I → chapter `slug` → its subsection `sub` (as Satkirti: «1.2. Омовение»).
             Seconds from the tap that starts the load until the chapter is shown (URL, heading, contents
             closed); None = not within limit_s."""
             rid = f"sub:{slug}#{sub}"
@@ -307,7 +307,7 @@ def run(p, dev, eng, o):
         took = opened("daily-duties-brahma-muhurta", "taking-bath", 30)
         prog2 = pg.evaluate("window.__prog.slice(-1)[0] || null")
         saving = (prog or prog2) and not (prog2 or prog).get("complete")
-        chk(dev, f"1 chapter «Совершите омовение» opens ≤ {BUDGET:g} s after the tap while the book is being saved (release B, {KBPS:g} KB/s, {LAT * 1000:.0f} ms)",
+        chk(dev, f"1 chapter «Омовение» opens ≤ {BUDGET:g} s after the tap while the book is being saved (release B, {KBPS:g} KB/s, {LAT * 1000:.0f} ms)",
             took is not None and took <= BUDGET,
             f"took {took} s (None = not in 30 s); download in progress: {bool(saving)} {prog2}")
         # ---- 3) the network drops: a chapter still opens from the stored book ----
