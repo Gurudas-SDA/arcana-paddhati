@@ -73,6 +73,10 @@ for fn in ("book.ru.json", "book.ru-iast.json"):
                 alltitles(v)
     alltitles(b)
     check(fn, "a «Предложение бхоги» — ровно один заголовок (нет дубликата)", n_all.count("Предложение бхоги") == 1, n_all.count("Предложение бхоги"))
+    # A238 (S msg 10882, 10885: «Пишем „Поклонение Гурудеву“»): guru-ceremony nosaukums; id un EN nemainīti
+    n = find(b, "guru-ceremony")
+    check(fn, "e [guru-ceremony] название «Поклонение Гурудеву»", bool(n) and n["title"] == "Поклонение Гурудеву", n and n["title"])
+    check(fn, "e нет «Церемония для Гурудева»", "Церемония для Гурудева" not in open(os.path.join(DATA, fn), encoding="utf-8").read())
     ts = titles(b, set())
     check(fn, "a даршан «… о предложении бхоги, Вриндаван»", ts == {"Даршан Шри Прем Прайоджана Прабху о предложении бхоги, Вриндаван"}, ts)
     raw = open(os.path.join(DATA, fn), encoding="utf-8").read()
