@@ -3034,3 +3034,23 @@ html[data-update-strip][data-reader-bars] .home-page {
 /* V113 (Vraja Lila msg 8643): the update strip exists only on the cover (inline); a fixed one is never shown. */
 .update-banner:not(.update-banner-inline) { display: none; }
 /*@/v113*/
+
+/*@a250*/
+/* A250 (Satkirti msg 10992, 10995, 11013, 11018: «глава читается посередине, а не сбоку… и подглава тоже посередине»; «шлоки мы не ставим по центру,
+   они сбоку»; «жирный чёрный, как в нашей книге»; «все шлоки должны быть жирным шрифтом»): (1) the title of a chapter / subchapter with its number
+   (.heading-num) in the reading page is centred (the «Содержание» is not touched); (2) every śloka and mantra (.sanskrit, .mantra-block, .verse-text,
+   the verses of the «Настроение Гурудева» block) is bold (700) in the page's main text colour (light #1a1a1a, sepia / night — that theme's text colour);
+   they stay on the left with their line. */
+.reader-article h1.chapter-title,
+.reader-article h2.subchapter-title {
+  text-align: center;
+}
+.reader-article .sanskrit,
+.reader-article .mantra-block[class],
+.reader-article .sa-inline.mantra-text,
+.reader-article .verse-text[class],
+.mood-verse-sa[class] {
+  font-weight: 700;
+  color: var(--rd-fg, #1a1a1a);
+}
+/*@/a250*/

@@ -253,6 +253,8 @@ SUITES = [
          devices=None, fast=True, server=False),
     dict(id="a240", file="suites/s_a240_explanations.py", title="A240 Satkirti msg 10897 28.12 (balss): offering-bhoga 7.8 «Завершение» beidzas ar «Вымойте тарелки»; jauna 7.9 «Пояснения» — 8 rindas burtiski, katra rindkopa vienā plūstošā rindā (bez •, bez nobīdes, vienāds x), nosaukums trekns teksta krāsā; 412 px + iPad 820×1180, gaišā + nakts",
          devices=["pixel7", "ipad-portrait"], fast=True, fast_devices=["pixel7"]),
+    dict(id="a250", file="suites/s_a250_centred_titles_bold_slokas.py", title="A250 Satkirti msg 10992/10995/11013/11018 28.12: nodaļu/apakšnodaļu nosaukumi ar numuru lasīšanas lapā un drukas PDF/EPUB centrā; visas šlokas un mantras treknas (700) un pamatteksta krāsā (gaišajā #1a1a1a), kreisajā pusē",
+         devices=["pixel7"], fast=True, fast_devices=["pixel7"]),
     dict(id="a231", file="suites/s_a231_ty_vy.py", title="A231 Satkirti msg 10645/10646 27.12: «когда сказано „всем“, конечно, просится „вы“… Не „в Врадже“, а „во Врадже“» — «Эпиграф» CA 137, «Главное поклонение…» CA 4139, «Заключение»: «ты» → «вы»; «в Враджа-мандале» → «во …»; RU + ru-iast + avoti",
          devices=None, fast=True, server=False),
     dict(id="a235", file="suites/s_a235_predlozhenie_bhogi.py", title="A235 Satkirti msg 10856/10859 28.12: «Порядок подношения бхоги» → «Порядок предложения бхоги»; «Пишем „предложение бхоги“» — RU + ru-iast + avoti",

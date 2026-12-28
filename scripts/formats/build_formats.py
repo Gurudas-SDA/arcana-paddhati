@@ -825,10 +825,11 @@ p { margin: 0 0 0.45em 0; }
 .toc li a { color: inherit; text-decoration: none; }
 .toc li .pg { flex: 0 0 auto; min-width: 7mm; text-align: right; font-variant-numeric: tabular-nums; }
 .chap { break-before: page; }
-.chap > h1 { font-size: 17pt; line-height: 1.2; margin: 6mm 0 2mm 0; text-align: left; }
+.chap > h1 { font-size: 17pt; line-height: 1.2; margin: 6mm 0 2mm 0; text-align: center; }
 .chap > .sub { margin-bottom: 4mm; }
 .chap > h1 + * { margin-top: 5mm; }
 h2 { font-size: 12.5pt; line-height: 1.25; margin: 6mm 0 2.5mm 0; text-align: left; break-after: avoid; }
+.chap > h1, .subsec > h2 { text-align: center; }  /* A250 (S msg 10992, 10995): chapter and subchapter titles with the number — centred */
 h3 { font-size: 10.5pt; margin: 4mm 0 1.5mm 0; text-align: left; break-after: avoid; }
 .subsec { border-top: 0.5pt solid #E8DCC8; margin-top: 5mm; }
 .verse { margin: 2.5mm 0 3mm 0; text-align: left; }
@@ -1097,6 +1098,7 @@ h3 { font-size: 1.05em; margin: 1em 0 0.4em 0; page-break-after: avoid; }
 .verse .sk { padding-left: 1em; line-height: 1.55; }
 .verse.mantra { margin: 0.4em 0; }
 .verse.mantra .sk { padding-left: 2em; }
+.chap > h1, .subsec > h2 { text-align: center; }  /* A250 (S msg 10992, 10995): as in print; the ślokas are bold already (BASE_CSS .verse .sk) */
 .wbw { font-size: 0.9em; padding-left: 0.8em; border-left: 1px solid #D4B26A; margin: 0.4em 0 0.4em 0.2em; }
 .tr { padding-left: 0.8em; border-left: 1px solid #999; margin: 0.4em 0 0 0.2em; }
 .mood { padding: 0.6em 0.9em; margin: 0.9em 0; font-size: 0.93em; }

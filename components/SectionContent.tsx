@@ -762,7 +762,7 @@ function SubsectionBlock({
       data-subsection=""
       className={`scroll-mt-6 ${separated ? `${RULE_CLASS} mt-10 pt-8` : "mt-2"}`}
     >
-      <h2 className={`${H2_CLASS} mb-4`} style={HEADING_FONT}>
+      <h2 className={`${H2_CLASS} subchapter-title mb-4`} style={HEADING_FONT}>
         {num && <span className="heading-num">{`${num}.`}</span>}
         {subsection.title}
       </h2>
@@ -854,7 +854,7 @@ export default function SectionContent({ section, ui, num = null, note, after }:
     <article className="reader-article">
       {/* Section title */}
       <header className="mb-8">
-        <h1 className={H1_CLASS} style={HEADING_FONT}>
+        <h1 className={`${H1_CLASS} chapter-title`} style={HEADING_FONT}>
           {num && <span className="heading-num">{`${num}.`}</span>}
           {section.title}
         </h1>
