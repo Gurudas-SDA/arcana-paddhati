@@ -6,6 +6,11 @@ msg 11013: «жирный чёрный, как в нашей книге. У на
 msg 11018: «все шлоки должны быть жирным шрифтом».
 msg 11037 (28.12, ATCEĻ msg 10995 «шлоки мы не ставим по центру, они сбоку»): «Все шлоки должны быть по центру, всё должно быть по центру.»
 msg 11040: «Мантры тоже по центру».
+msg 11060 (28.12, par 7.7 «idaṁ mahā-prasādaṁ aiṁ gurave namaḥ … idaṁ mahā-prasādaṁ oṁ sarva-vrajavāsībhyo namaḥ»): «оно отцентрализовано, и оно так плохо смотрится. Лучше бы каждое
+  начало предложения… на одной линии. Посередине, по центру окей эта шлока, но начинается слово с каждого предложения на одной линии» — mantru SARAKSTS (≥ 3 rindas, viens bloks,
+  visas sākas ar to pašu vārdu): bloks lapas vidū, rindu sākumi vienā kreisajā līnijā (lietotne, drukas PDF, EPUB); parastie panti un 1–2 rindu mantras paliek centrētas pa rindām.
+msg 11063: «подглава, например, 7.6 «После трапезы Господа», у неё потом идёт пробел, и начинается там «Очистите руки». Можешь сделать пробел чуть больше, на один пробел больше,
+  чтобы она всё-таки визуально хорошо смотрелась» — atstarpe starp apakšnodaļas nosaukumu un pirmo saturu dubultota (drukā 2,5 → 5 mm, EPUB 0,5 → 1 em, lietotnē 16 → 32 px); virs nosaukuma nemainīta.
 Pieņemšana:
   a) lietotne (RU-IAST un EN, visas pārbaudāmās nodaļas): nodaļas un apakšnodaļas nosaukums kopā ar numuru (h1/h2 ar .heading-num lasīšanas lapā;
      arī nodaļas bez numura — vienādi) ir centrā; satura rādītāja (Sidebar) nosaukumi nemainās (kreisajā pusē);
@@ -78,6 +83,30 @@ check("tsx", "e Inline centre → .mantra-alone (msg 11040)", "mantra-alone" in 
 fm = read("scripts/formats/build_formats.py")
 check("print", "e drukas/EPUB būve: mantra pati savā rindā → .mantra-alone", "is_alone_mantra" in fm and 'class="mantra-alone"' in fm)
 
+# ---- A250d (msg 11060): mantru saraksts — bloks centrā, rindu sākumi vienā līnijā ----
+check("css", "f msg 11060: .sanskrit.mantra-list = display:table, margin-inline:auto, text-align:left",
+      re.search(r"\.sanskrit\.mantra-list\s*\{[^}]*display:\s*table[^}]*margin-inline:\s*auto[^}]*text-align:\s*left", blk, re.S) is not None)
+check("css", "f msg 11060: .mantra-list p text-align:left (rindas sākas pie vienas līnijas)", re.search(r"\.sanskrit\.mantra-list p\s*\{[^}]*text-align:\s*left", blk, re.S) is not None)
+check("tsx", "f msg 11060: SectionContent izmanto isMantraList → klase mantra-list", "isMantraList(item.sanskrit)" in tsx and "mantra-list" in tsx and "export function isMantraList" in read("lib/book.ts"))
+check("print", "f msg 11060: drukas/EPUB .verse .sk.mantra-list (display:table, text-align:left)", re.search(r"\.verse \.sk\.mantra-list\s*\{[^}]*display:\s*table[^}]*text-align:\s*left", bc) is not None
+      and re.search(r"\.verse \.sk\.mantra-list p\s*\{[^}]*margin:\s*0;[^}]*text-align:\s*left", bc) is not None)
+check("print", "f msg 11060: build_formats is_mantra_list → .sk klase mantra-list", "def is_mantra_list" in bf and "mantra-list" in bf and "is_mantra_list(sk)" in bf)
+import importlib.util  # noqa: E402
+_sp = importlib.util.spec_from_file_location("build_formats_a250d", os.path.join(ROOT, "scripts", "formats", "build_formats.py"))
+_bf = importlib.util.module_from_spec(_sp)
+_sp.loader.exec_module(_bf)
+LIST77 = "\n".join(f"idaṁ mahā-prasādaṁ {w} namaḥ" for w in ("aiṁ gurave", "oṁ sarva-sakhībhyo", "oṁ vṛndāyai", "oṁ paurṇamāsyai", "oṁ sarva-vaiṣṇavebhyo", "oṁ sarva-vaiṣṇavībhyo", "oṁ sarva-vrajavāsībhyo"))
+check("print", "f msg 11060: 7.7 saraksts (7 rindas) atpazīts, 2 rindas un panti ar stanzām — nē",
+      _bf.is_mantra_list(LIST77) and not _bf.is_mantra_list("\n".join(LIST77.split("\n")[:2])) and not _bf.is_mantra_list(LIST77.replace("\n", "\n\n", 1)))
+for fn in ("book.json", "book.ru-iast.json"):
+    _hits = [1 for m_ in re.finditer(r'"sanskrit":\s*"(idaṁ mahā-prasādaṁ aiṁ gurave namaḥ(?:\\n[^"]*)?)"', read("data/" + fn)) if m_.group(1).count("\\n") == 6]
+    check(fn, "f msg 11060: 7.7 bloks (7 rindas) datos ir", len(_hits) >= 1, len(_hits))
+# msg 11063: atstarpe zem apakšnodaļas nosaukuma dubultota
+check("css", "g msg 11063: lietotne h2.subchapter-title margin-bottom 2rem (bija 1rem)", re.search(r"h2\.subchapter-title\s*\{[^}]*margin-bottom:\s*2rem", blk, re.S) is not None)
+check("print", "g msg 11063: druka .subsec > h2 margin-bottom 5mm (bija 2,5 mm)", re.search(r"\.subsec\s*>\s*h2\s*\{[^}]*margin-bottom:\s*5mm", pc) is not None)
+check("epub", "g msg 11063: EPUB .subsec > h2 margin-bottom 1em (bija 0,5 em)", re.search(r"\.subsec\s*>\s*h2\s*\{[^}]*margin-bottom:\s*1em", ec) is not None)
+check("print", "g msg 11063: atstarpe virs nosaukuma nemainīta (h2 margin 6mm 0 …)", re.search(r"\nh2\s*\{[^}]*margin:\s*6mm 0 2\.5mm 0", pc) is not None)
+
 # ---- lietotne ----
 if len(sys.argv) > 1:
     from playwright.sync_api import sync_playwright  # noqa: E402
@@ -100,6 +129,20 @@ if len(sys.argv) > 1:
       const alone = [...document.querySelectorAll('.mantra-alone')].map(e => ({ta: getComputedStyle(e).textAlign, d: getComputedStyle(e).display, t: e.textContent.slice(0, 20)}));
       return {out, alone};
     }"""
+    LIST_JS = r"""() => {
+      const el = [...document.querySelectorAll('.sanskrit')].find(e => e.textContent.trim().startsWith('idaṁ mahā-prasādaṁ aiṁ gurave namaḥ') && e.textContent.includes('sarva-vrajavāsībhyo'));
+      if (!el) return {err: 'nav'};
+      const cs = getComputedStyle(el), art = el.closest('.reader-article').getBoundingClientRect(), r = el.getBoundingClientRect();
+      const lefts = [];
+      for (const p of el.querySelectorAll('p')) for (const n of p.childNodes) {
+        if (n.nodeType !== 3 || !n.textContent.trim()) continue;
+        const rg = document.createRange(); rg.setStart(n, 0); rg.setEnd(n, 1); lefts.push(rg.getClientRects()[0].left);
+      }
+      const h = [...document.querySelectorAll('h2.subchapter-title')].find(x => /Предложите махапрасад|Offer mah/.test(x.textContent));
+      const prev = h && h.previousElementSibling;
+      return {disp: cs.display, ta: cs.textAlign, nlines: lefts.length, spread: Math.max(...lefts) - Math.min(...lefts), off: (r.left + r.right) / 2 - (art.left + art.right) / 2, right: r.right, vw: innerWidth, w: r.width, aw: art.width,
+              gap: h ? h.nextElementSibling.getBoundingClientRect().top - h.getBoundingClientRect().bottom : null};
+    }"""
     PROBE = r"""() => {
       const rgb = c => { const d = document.createElement('div'); d.style.color = c; document.body.appendChild(d); const v = getComputedStyle(d).color; d.remove(); return v; };
       const fg = rgb(getComputedStyle(document.documentElement).getPropertyValue('--rd-fg').trim() || '#1a1a1a');
@@ -112,7 +155,7 @@ if len(sys.argv) > 1:
       });
       const sk = [...document.querySelectorAll('.reader-article .sanskrit, .reader-article .mantra-block, .reader-article .verse-text, .mood-verse-sa, .reader-article .sa-inline.mantra-text')].map(e => {
         const cs = getComputedStyle(e);
-        return {c: e.className.toString().slice(0, 40), w: +cs.fontWeight, col: cs.color, ta: cs.textAlign, t: e.textContent.slice(0, 20)};
+        return {ml: e.classList.contains("mantra-list"), c: e.className.toString().slice(0, 40), w: +cs.fontWeight, col: cs.color, ta: cs.textAlign, t: e.textContent.slice(0, 20)};
       });
       const tr = [...document.querySelectorAll('.reader-article .translation')].map(e => +getComputedStyle(e).fontWeight);
       const toc = [...document.querySelectorAll('aside a, nav a')].slice(0, 0);
@@ -149,6 +192,12 @@ if len(sys.argv) > 1:
                                 check(dev, f"{nm} mantra ar tulkojumu ir centrā, bez kreisās līnijas un atkāpes (msg 11037)", not r.get("err") and r["ta"] == "center" and r["bl"] == 0 and r["ml"] == 0, r)
                                 check(dev, f"{nm} treknraksts, pogas «пословно» un «перевод» paliek (2), tulkojums nav centrēts", not r.get("err") and r["w"] >= 700 and r["chips"] == 2 and r["trta"] != "center", r)
                                 check(dev, f"{nm} garā rinda neiziet ārpus ekrāna", not r.get("err") and r["right"] <= r["vw"], r)
+                        if slug == "offering-bhoga" and theme == "light" and lang == "ru-iast":
+                            L = pg.evaluate(LIST_JS)
+                            check(dev, f"{tag}: msg 11060 7.7 mantru saraksts — bloks (display:table), 7 rindas, sākumi vienā līnijā (≤ 1 px), bloks lapas vidū (≤ 3 px)",
+                                  not L.get("err") and L["disp"] == "table" and L["ta"] == "left" and L["nlines"] == 7 and L["spread"] <= 1 and abs(L["off"]) <= 3, L)
+                            check(dev, f"{tag}: msg 11060 7.7 garā rinda neiziet ārpus ekrāna", not L.get("err") and L["right"] <= L["vw"], L)
+                            check(dev, f"{tag}: msg 11063 atstarpe zem apakšnodaļas nosaukuma ≥ 28 px (bija 16)", not L.get("err") and L["gap"] is not None and L["gap"] >= 28, L)
                         sk = d["sk"]
                         if slug != "introduction":
                             check(dev, f"{tag}: ir šlokas/mantras", len(sk) > 0, len(sk))
@@ -158,7 +207,7 @@ if len(sys.argv) > 1:
                         else:
                             check(dev, f"{tag}: šlokas tēmas pamatteksta krāsā ({d['fg']})", all(s["col"] == d["fg"] for s in sk), [(s["c"], s["col"]) for s in sk if s["col"] != d["fg"]][:3])
                         mb = [s for s in sk if "mantra-block" in s["c"]]
-                        blk_sk = [x for x in sk if "sanskrit" in x["c"] or "mood-verse-sa" in x["c"]]
+                        blk_sk = [x for x in sk if ("sanskrit" in x["c"] or "mood-verse-sa" in x["c"]) and not x["ml"]]  # mantra-list = msg 11060: block centred, rows on one left line
                         check(dev, f"{tag}: visas šlokas un mantras (.sanskrit) text-align center (msg 11037)", all(s["ta"] == "center" for s in blk_sk), [(s["c"], s["ta"]) for s in blk_sk if s["ta"] != "center"][:3])
                         if slug == "daily-duties-brahma-muhurta" or slug == "mangala-arati-songs":
                             al = pg.evaluate(MANTRA_JS)["alone"]

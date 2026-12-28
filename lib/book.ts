@@ -425,6 +425,21 @@ export function isShortMantra(text: string | undefined): boolean {
 }
 
 /**
+ * A250d (Satkirti msg 11060, 28.12, 7.7 «idaṁ mahā-prasādaṁ aiṁ gurave namaḥ …»: «оно отцентрализовано, и оно так плохо смотрится. Лучше бы каждое начало
+ * предложения… на одной линии. Посередине, по центру окей эта шлока, но начинается слово с каждого предложения на одной линии»):
+ * a LIST of mantras — one block, ≥ 3 lines (no blank line), every line begins with the same word — stands in the middle of the page as one block,
+ * the lines begin on one left line. Other ślokas and mantras (1–2 lines, stanzas) stay centred line by line.
+ * Until Satkirti names other places only the 7.7 block is on (MANTRA_LIST_ON); the same in scripts/formats/build_formats.py (is_mantra_list).
+ */
+const MANTRA_LIST_ON = /^idaṁ mahā-prasādaṁ aiṁ gurave namaḥ\n/;
+export function isMantraList(sanskrit: string | undefined): boolean {
+  const s = (sanskrit ?? "").normalize("NFC");
+  if (!MANTRA_LIST_ON.test(s) || s.includes("\n\n")) return false;
+  const lines = s.split("\n");
+  return lines.length >= 3 && lines.every((l) => l.trim() !== "") && new Set(lines.map((l) => l.trim().split(/\s+/)[0])).size === 1;
+}
+
+/**
  * A234 (Satkirti msg 10651 27.12, 10849 28.12: «Жирные слова убирай везде в текстах»): a ⟦…⟧ term inside a sentence is shown as
  * ordinary text. What stays bold is a mantra or a quotation: ends with namaḥ / svāhā / phaṭ or with «…», begins with a bīja or
  * «oṁ / idaṁ / etat / eṣa…», ends with «jaya», or is a lower-case phrase of ≥ 2 words in IAST (a verse line, «guruḥ gauḍīyaḥ»);

@@ -8,6 +8,7 @@ import { webpFor } from "@/lib/webpImages";
 import {
   isMantraRun,
   isShortMantra,
+  isMantraList,
   parseInline,
   sanskritLang,
   stripInline,
@@ -347,12 +348,15 @@ function ContentBlock({
         return out;
       };
       const sanskritText = item.sanskrit && (
-        <div lang={sanskritLang(item.sanskrit)} className={`sanskrit text-base leading-relaxed text-[#1a1a1a] ${isInlineMantra ? 'mantra-block' : 'verse-text'} mb-2`}>
-          {item.sanskrit.split('\n\n').map((stanza, si, sarr) => (
-            <p key={si} className={si < sarr.length - 1 ? "mb-3" : ""}>
-              {stanzaLines(stanza)}
-            </p>
-          ))}
+        <div lang={sanskritLang(item.sanskrit)} className={`sanskrit text-base leading-relaxed text-[#1a1a1a] ${isInlineMantra ? 'mantra-block' : 'verse-text'}${isMantraList(item.sanskrit) ? ' mantra-list' : ''} mb-2`}>
+          {isMantraList(item.sanskrit)
+            ? /* A250d (S msg 11060): every mantra of the list is its own line-block (hanging indent only for a wrapped line) */
+              item.sanskrit.split('\n').map((line, li) => <p key={li}>{line}</p>)
+            : item.sanskrit.split('\n\n').map((stanza, si, sarr) => (
+                <p key={si} className={si < sarr.length - 1 ? "mb-3" : ""}>
+                  {stanzaLines(stanza)}
+                </p>
+              ))}
         </div>
       );
       // A120 (Satkirti msg 6787/6793/6803): «По середине строки над стихом жирную» — the verse number

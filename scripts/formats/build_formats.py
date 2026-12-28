@@ -57,6 +57,7 @@ import re
 import shutil
 import subprocess
 import sys
+import unicodedata
 import tempfile
 import unicodedata
 import uuid
@@ -240,6 +241,20 @@ def is_alone_mantra(text: str) -> bool:
     runs = re.findall(r"⟦([^⟦⟧]*)⟧", text or "")
     rest = re.sub(r"⟦[^⟦⟧]*⟧", "", text or "")
     return len(runs) == 1 and is_mantra_run(runs[0]) and re.fullmatch(r"[\s.,;:!…—–-]*", rest) is not None
+
+
+MANTRA_LIST_ON = re.compile(r"^idaṁ mahā-prasādaṁ aiṁ gurave namaḥ\n")
+
+
+def is_mantra_list(sanskrit: str) -> bool:
+    """A250d (Satkirti msg 11060, 7.7 «idaṁ mahā-prasādaṁ aiṁ gurave namaḥ …»: «Посередине, по центру окей эта шлока, но начинается слово с каждого предложения
+    на одной линии»): a LIST of mantras — one block, ≥ 3 lines (no blank line), every line begins with the same word — stands in the middle as one block,
+    its lines begin on one left line. Until Satkirti names other places only the 7.7 block is on (MANTRA_LIST_ON); mirror of lib/book.ts isMantraList."""
+    s = unicodedata.normalize("NFC", sanskrit or "")
+    if not MANTRA_LIST_ON.match(s) or "\n\n" in s:
+        return False
+    lines = s.split("\n")
+    return len(lines) >= 3 and all(l.strip() for l in lines) and len({l.split()[0] for l in lines}) == 1
 
 
 def inline(text: str, bold: str = "", centre: bool = False) -> str:
@@ -619,14 +634,17 @@ class Edition:
     def verse_html(self, it, num=None, tone_note=False) -> str:
         vid, _ = self.verse_ids[id(it)]
         sk = it.get("sanskrit", "")
-        stanzas = "".join(f"<p>{lines_br(st, lambda l: esc(strip_inline(l)))}</p>" for st in sk.split("\n\n"))
+        if is_mantra_list(sk):  # A250d (S msg 11060): every mantra of the list is its own block (hanging indent only for a wrapped line)
+            stanzas = "".join(f"<p>{esc(strip_inline(l))}</p>" for l in sk.split("\n"))
+        else:
+            stanzas = "".join(f"<p>{lines_br(st, lambda l: esc(strip_inline(l)))}</p>" for st in sk.split("\n\n"))
         tr, wbw = it.get("translation"), (verse_wbw(it) if self.show_wbw else "")
         cls = "verse" if (tr or wbw or "\n" in sk) else "verse mantra"
         vn = f'<p class="vn">{num}</p>' if num is not None else ""
         tone = it.get("tone")
         if num is not None and tone:   # A143 (S msg 7447–7450): ↑ a tone higher / → a different tone, beside the number
             vn = (f'<p class="vn">{num}<span class="vt">{"↑" if tone == "up" else "→"}</span></p>')
-        out = [f'<div class="{cls}" id="{vid}">{vn}<div class="sk" lang="{sa_lang(sk)}">{stanzas}</div>']
+        out = [f'<div class="{cls}" id="{vid}">{vn}<div class="sk{" mantra-list" if is_mantra_list(sk) else ""}" lang="{sa_lang(sk)}">{stanzas}</div>']
         if wbw:
             out.append(f'<p class="wbw">{wbw_html(wbw)}</p>')
         if tr:
@@ -737,6 +755,9 @@ b.sa { font-weight: 700; font-style: normal; }
 .verse .sk, .pv-l, .mood .mv-sa { text-align: center; }
 .mantra-alone { display: block; text-align: center; }  /* A250 (S msg 11040): a mantra alone on its line (list point, step, table cell, paragraph) */  /* A250 (S msg 11037): every śloka and mantra block centred; the translation, «пословно» and the index stay as they were */
 .verse .sk p { margin: 0 0 0.4em 0; }
+/* A250d (S msg 11060): a list of mantras (is_mantra_list) — the block in the middle (width = the longest line), the lines begin on one left line */
+.verse .sk.mantra-list { display: table; margin: 0 auto; max-width: 100%; text-align: left; }
+.verse .sk.mantra-list p { margin: 0; text-align: left; padding-left: 1.2em; text-indent: -1.2em; }  /* margin 0: the row spacing as before (rows were one <p> with <br/>) */
 .verse .vn { text-align: center; font-weight: 700; font-size: 1.15em; margin: 0 0 0.25em 0; }
 .verse .vn .vt { position: relative; display: inline-block; width: 0; white-space: nowrap; margin-left: 0.4em; }
 .verse .vn .vt i { font-weight: 400; font-size: 0.7em; opacity: 0.8; }
@@ -851,6 +872,9 @@ h2 { font-size: 12.5pt; line-height: 1.25; margin: 6mm 0 2.5mm 0; text-align: le
 .chap > h1, .subsec > h2 { text-align: center; }  /* A250 (S msg 10992, 10995): chapter and subchapter titles with the number — centred */
 h3 { font-size: 10.5pt; margin: 4mm 0 1.5mm 0; text-align: left; break-after: avoid; }
 .subsec { border-top: 0.5pt solid #E8DCC8; margin-top: 5mm; }
+/* A250d (S msg 11063): the space between a subchapter title and its first content is doubled (2.5 mm -> 5 mm; before a «Слова Гурудева» block 3 mm -> 6 mm); above the title unchanged */
+.subsec > h2 { margin-bottom: 5mm; }
+.subsec > h2 + .mood { margin-top: 6mm; }
 .verse { margin: 2.5mm 0 3mm 0; text-align: left; }
 .verse .sk { break-inside: avoid; break-after: avoid; }
 .verse .sk { font-size: 10pt; line-height: 1.5; }
@@ -1115,6 +1139,8 @@ h3 { font-size: 1.05em; margin: 1em 0 0.4em 0; page-break-after: avoid; }
 .verse { margin: 0.8em 0 1em 0; }
 .verse .sk { line-height: 1.55; }
 .verse.mantra { margin: 0.4em 0; }
+.subsec > h2 { margin-bottom: 1em; }  /* A250d (S msg 11063): the space under a subchapter title doubled (0.5em -> 1em) */
+.subsec > h2 + .mood { margin-top: 1.2em; }
 .chap > h1, .subsec > h2 { text-align: center; }  /* A250 (S msg 10992, 10995): as in print; the ślokas are bold already (BASE_CSS .verse .sk) */
 .wbw { font-size: 0.9em; padding-left: 0.8em; border-left: 1px solid #D4B26A; margin: 0.4em 0 0.4em 0.2em; }
 .tr { padding-left: 0.8em; border-left: 1px solid #999; margin: 0.4em 0 0 0.2em; }

@@ -3069,4 +3069,24 @@ html[data-update-strip][data-reader-bars] .home-page {
   font-weight: 700;
   color: var(--rd-fg, #1a1a1a);
 }
+/* A250d (Satkirti msg 11060, 7.7 «idaṁ mahā-prasādaṁ aiṁ gurave namaḥ …»: «оно отцентрализовано, и оно так плохо смотрится… каждое начало предложения… на одной
+   линии. Посередине, по центру окей эта шлока, но начинается слово с каждого предложения на одной линии»): a LIST of mantras (isMantraList) — the block
+   stands in the middle (width = the longest line), its lines begin at one left line; a long line may wrap on a phone, the continuation is indented a little. */
+.reader-article .sanskrit.mantra-list {
+  display: table;
+  width: auto;
+  max-width: 100%;
+  margin-inline: auto;
+  text-align: left;
+}
+.reader-article .sanskrit.mantra-list p {
+  text-align: left;
+  padding-inline-start: 1.5em;
+  text-indent: -1.5em;
+}
+/* A250d (Satkirti msg 11063: «подглава, например, 7.6 «После трапезы Господа», у неё потом идёт пробел, и начинается там «Очистите руки». Можешь сделать пробел
+   чуть больше, на один пробел больше»): the space between a subchapter title and its first content is doubled (16 px → 32 px); above the title unchanged. */
+.reader-article h2.subchapter-title {
+  margin-bottom: 2rem;
+}
 /*@/a250*/
