@@ -64,6 +64,15 @@ if ! $PY qa/lint_content.py; then
   echo "QA BLOĶĒTS: satura linteris atrada Satkirti likuma pārkāpumu (augstāk FAIL rindas)."
   exit 1
 fi
+# Nakts audits 29.12: 28.12 divi izlaidumi bez scripts/pirms_izlaiduma.sh; s130/s126 krita tikai pēc ~2 h.
+echo "-- ātrie stila testi (s130, s126) pirms garās regresijas"
+for S in s130_token_guard_v61 s126_spacing_tokens_v61; do
+  if ! $PY "qa/suites/$S.py" >"qa/.results/atrais-$S.log" 2>&1; then
+    grep -E "FAIL|Traceback" "qa/.results/atrais-$S.log" | head -5
+    echo "QA BLOĶĒTS: ātrais tests $S krita (qa/.results/atrais-$S.log). Garo regresiju nesāku."
+    exit 1
+  fi
+done
 DLOG=${QA_DURATIONS_LOG:-/home/satkirti/03_Satkirti/scripts/state/qa_durations.log}
 dlog() {  # start,end,mode,result,commit — the same row as scripts/qa_run.py (scripts/qa_eta.py reads it)
   [ -f "$DLOG" ] || return 0
