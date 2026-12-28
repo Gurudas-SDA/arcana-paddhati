@@ -544,7 +544,7 @@ class Edition:
             return '<ol class="list">' + "".join(lis) + "</ol>"
         if t == "bullet-list":
             rows = [l for l in (it.get("content") or "").split("\n") if l.strip()]
-            return f'<ul class="bl{" dot" if it.get("marker") == "dot" else ""}">' + "".join(f"<li>{inline(r, 'lead')}</li>" for r in rows) + "</ul>"
+            return f'<ul class="bl{" dot" if it.get("marker") == "dot" else " none" if it.get("marker") == "none" else ""}">' + "".join(f"<li>{inline(r, 'lead')}</li>" for r in rows) + "</ul>"
         if t == "paired-list":
             if it.get("layout") == "vertical":
                 out = []
@@ -756,6 +756,9 @@ ol.list .n { display: inline-block; width: 2.2em; text-align: right; text-indent
 ul.bl li { padding-left: 1.2em; text-indent: -1.2em; }
 ul.bl li::before { content: "– "; color: #B8860B; }
 ul.bl.dot li::before { content: "•\\00a0\\00a0"; color: #5C3D2E; }
+ul.bl.none li { padding-left: 0; text-indent: 0; margin: 0 0 0.6em; }
+ul.bl.none li::before { content: none; }
+ul.bl.none b.sa { color: inherit; }
 .instr { padding-left: 1.1em; text-indent: -1.1em; }
 .instr::before { content: "•\\00a0\\00a0"; color: #5C3D2E; }
 .pv-v { margin: 0 0 0.6em 2em; font-style: italic; }

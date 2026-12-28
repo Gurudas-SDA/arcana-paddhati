@@ -78,9 +78,10 @@ for fn, lang in (("book.ru-iast.json", "ru-iast"), ("book.ru.json", "ru"), ("boo
     sec = sec_of(fn)
     subs = sec["subsections"]
     # a) apakšnodaļas
-    check(fn, "a apakšnodaļu id secība (7.2–7.9)", [u["id"] for u in subs] == FX["sub_ids"], [u["id"] for u in subs])
+    # A240 (S msg 10897): aiz 7.8 «Завершение» — papildu 7.9 «explanations» («Пояснения»; saturu pārbauda s_a240); šeit — 7.1–7.8 kā v39
+    check(fn, "a apakšnodaļu id secība (7.2–7.9; A240: 7.9 «explanations» pēdējā)", [u["id"] for u in subs] == FX["sub_ids"] + ["explanations"], [u["id"] for u in subs])
     titles = FX["sub_titles_en"] if lang == "en" else FX["sub_titles_ru"]
-    check(fn, "a apakšnodaļu nosaukumi", {u["id"]: u["title"] for u in subs} == titles, {u["id"]: u["title"] for u in subs})
+    check(fn, "a apakšnodaļu nosaukumi (7.9 — A240)", {u["id"]: u["title"] for u in subs if u["id"] != "explanations"} == titles, {u["id"]: u["title"] for u in subs})
     # b) soļi
     steps = [(uid, strip(b["content"])) for uid, b in all_blocks(sec) if b["type"] == "instruction"]
     check(fn, "b 40 soļi (instruction)", len(steps) == 40, len(steps))
@@ -121,21 +122,10 @@ for fn, lang in (("book.ru-iast.json", "ru-iast"), ("book.ru.json", "ru"), ("boo
         check(fn, "d EN: ievada rindkopa par ācamana/gāyatrī/āsana (v39: «direct service on the altar»)",
               "ācamana" in texts[3] and "gāyatrī" in texts[3] and "āsana" in texts[3] and "on the altar" in texts[3], texts[3:])
         check(fn, "d EN: 3. rindkopā nav «three times»", "three times" not in texts[2], texts[2])
-    # tabula + 3 punkti beigās (S 10782–10809): pēc 40. soļa, tabula BEZ galvenes un bez virsraksta
+    # A240 (S msg 10897): v39 tabula + 3 panča-patru punkti no nodaļas beigām pārcelti uz 7.9 «Пояснения» (8 rindas, marker none — s_a240);
+    # 7.8 «Завершение» beidzas ar 40. soli «Вымойте тарелки…»
     last = [u for u in subs if u["id"] == "concluding-duties"][0]["content"]
-    tail = last[-2:]
-    check(fn, "d tabula + punktu saraksts ir nodaļas pašās beigās (pēc 40. soļa)", [b["type"] for b in tail] == ["table", "bullet-list"] and last[-3]["type"] == "instruction", [b["type"] for b in last[-4:]])
-    check(fn, "d 3 panča-patru punkti ar «•» (marker dot), nevis svītrām «–» (v39 PDF; coordinator msg)", len(tail) == 2 and tail[1].get("marker") == "dot", tail[-1:] and {k: v for k, v in tail[-1].items() if k != "content"})
-    if len(tail) == 2 and tail[0]["type"] == "table":
-        t = tail[0]
-        check(fn, "d tabulai NAV galvenes (nedz tumšas, nedz parastas): header = []", t.get("header") == [], t.get("header"))
-        check(fn, "d tabulā 5 rindas", len(t["rows"]) == 5, len(t["rows"]))
-        if lang != "en":
-            check(fn, "d tabula = v39 burtiski", [[strip(c) for c in r["cells"]] for r in t["rows"]] == [[ru_fix(c, lang) for c in r] for r in FX["table_end"]["rows"]], t["rows"])
-            bl = [strip(x) for x in tail[1]["content"].split("\n")]
-            check(fn, "d 3 panča-patru punkti = v39 burtiski", bl == [ru_fix(x, lang) for x in FX["bullets_end"]], bl)
-        else:
-            check(fn, "d EN: 3 punkti", len(tail[1]["content"].split("\n")) == 3, tail[1]["content"])
+    check(fn, "d A240: 7.8 beidzas ar 40. soli (instruction), bez tabulas un saraksta", [b["type"] for b in last] == ["instruction"] * 5, [b["type"] for b in last])
     # 5↔6 (7.1): 5. = rokas/zvaniņš, 6. = aizvērt priekškaru, zvanot zvaniņam (v39 msg 10788/10794)
     st5 = steps[4][1]
     st6 = steps[5][1]

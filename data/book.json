@@ -4915,47 +4915,17 @@
             {
               "type": "instruction",
               "content": "Wash Kṛṣṇa’s plates and distribute the ⟦mahā-prasāda⟧ to the Vaiṣṇavas."
-            },
-            {
-              "type": "table",
-              "header": [],
-              "rows": [
-                {
-                  "cells": [
-                    "Upacāra",
-                    "An article offered to the Lord: an āsana, water, flowers, incense, a lamp and other items"
-                  ]
-                },
-                {
-                  "cells": [
-                    "Pādya",
-                    "Water from the pañca-pātra for washing the feet"
-                  ]
-                },
-                {
-                  "cells": [
-                    "Ācamana",
-                    "The pūjārī’s preliminary ritual purification before service, performed with water from the pañca-pātra"
-                  ]
-                },
-                {
-                  "cells": [
-                    "Pañca-pātra",
-                    "A vessel of water into which the sacred rivers are invoked (Gaṅgā, Yamunā, Godāvarī, Sarasvatī and others). There are three — see below"
-                  ]
-                },
-                {
-                  "cells": [
-                    "Visarjanīya-pātra",
-                    "A vessel into which the offered water is poured"
-                  ]
-                }
-              ]
-            },
+            }
+          ]
+        },
+        {
+          "id": "explanations",
+          "title": "Explanations",
+          "content": [
             {
               "type": "bullet-list",
-              "content": "The first pañca-pātra is meant for the pūjārī’s ācamana and for cleansing the hands. It is kept outside the altar area.\nThe second pañca-pātra is used to cleanse the bell and the hands, and to sprinkle the place of worship and the articles of service. It is kept on the altar.\nThe third pañca-pātra is for offering the Lord and ⟦Gurudeva⟧ water for washing the feet (⟦pādya⟧), rinsing the mouth (⟦ācamanīya⟧), and performing other upacāras that involve water. It is kept on the altar.",
-              "marker": "dot"
+              "content": "⟦Upacāra⟧ — an article offered to the Lord: an āsana, water, flowers, incense, a lamp and other items.\n⟦Pādya⟧ — water from the pañca-pātra for washing the feet.\n⟦Ācamana⟧ — the pūjārī’s preliminary ritual purification before service, performed with water from the pañca-pātra.\n⟦Pañca-pātra⟧ — a vessel of water into which the sacred rivers are invoked (Gaṅgā, Yamunā, Godāvarī, Sarasvatī and others). There are three — see below.\n⟦Visarjanīya-pātra⟧ — a vessel into which the offered water is poured.\n⟦The first pañca-pātra⟧ — meant for the pūjārī’s ācamana and for cleansing the hands. It is kept outside the altar area.\n⟦The second pañca-pātra⟧ — used to cleanse the bell and the hands, and to sprinkle the place of worship and the articles of service. It is kept on the altar.\n⟦The third pañca-pātra⟧ — for offering the Lord and ⟦Gurudeva⟧ water for washing the feet (⟦pādya⟧), rinsing the mouth (⟦ācamanīya⟧), and performing other upacāras that involve water. It is kept on the altar.",
+              "marker": "none"
             }
           ]
         }

@@ -91,6 +91,14 @@ body {
   color: inherit;
 }
 /*@/a234*/
+/*@a240*/
+/* A240 (Satkirti msg 10897 28.12: «Упачара» — «чёрным шрифтом», «жирным», «в строчку»): the name a «Пояснения» row begins with is bold in the
+   text colour, not the book's brown (all themes; the night text colour follows the page). */
+/* (the extra :not() lifts the specificity above the night-theme .sa-inline rule) */
+html:not([data-x]) .bl-none .sa-inline {
+  color: inherit;
+}
+/*@/a240*/
 
 /* Word-by-word panel: the Sanskrit word bold (as in the verse), its meaning regular */
 .verse-wbw .wbw-word {

@@ -96,8 +96,21 @@ function Inline({ text, link, mantra = false, bold }: { text: string; link?: HsL
 }
 
 /** A "bullet-list" block: one item per line, rendered as a compact bulleted list. */
-function BulletList({ content, dot = false }: { content: string; dot?: boolean }) {
+function BulletList({ content, dot = false, plain = false }: { content: string; dot?: boolean; plain?: boolean }) {
   const items = content.split("\n").filter((line) => line.trim() !== "");
+  if (plain) {
+    // marker "none" (A240, Satkirti msg 10897: «в строчку», «не надо там точки», «выделенным толстым шрифтом»): one paragraph per row,
+    // no mark, no indent; the name a row begins with is bold in the text colour (css .bl-none). Same on a phone, an iPad and a computer.
+    return (
+      <ul role="list" className="bl-none my-3 space-y-3 text-[15px] leading-7 text-[#1a1a1a]">
+        {items.map((line, i) => (
+          <li key={i}>
+            <Inline text={line} bold="lead" />
+          </li>
+        ))}
+      </ul>
+    );
+  }
   return (
     <ul role="list" className={dot ? "my-3 space-y-3 text-[15px] leading-7 text-[#1a1a1a]" : "my-3 ml-5 space-y-0.5 text-[15px] leading-7 text-[#1a1a1a]"}>
       {items.map((line, i) => (
@@ -418,7 +431,7 @@ function ContentBlock({
       return <NumberedList key={index} content={item.content ?? ""} numbers={item.numbers} hsImage={hsImage} />;
 
     case "bullet-list":
-      return <BulletList key={index} content={item.content ?? ""} dot={item.marker === "dot"} />;
+      return <BulletList key={index} content={item.content ?? ""} dot={item.marker === "dot"} plain={item.marker === "none"} />;
 
     case "paired-list":
       if (item.layout === "vertical") {
