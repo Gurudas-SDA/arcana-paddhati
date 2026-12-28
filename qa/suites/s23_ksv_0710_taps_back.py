@@ -123,13 +123,27 @@ def run(p, dev, eng, o, mode):
                 bad.append((k + 1, name, "point is on", pt["on"]))
                 continue
             npts += 1
-            s0 = shown()
-            tap_xy(pt["x"], pt["y"]); pg.wait_for_timeout(400)
-            s1 = shown()
-            tap_xy(pt["x"], pt["y"]); pg.wait_for_timeout(400)
-            s2 = shown()
-            if not (s1 != s0 and s2 == s0):
-                bad.append((k + 1, name, s0, s1, s2))
+            # A1/A250h (28.12.2026): the requirement is unchanged — EVERY tap toggles the bars. What changed is
+            # how it is read. (1) «Before» is the state AT the pointerdown, read inside the page: the bars'
+            # 4 s auto-hide can fire between a test-side read and the tap (proved, diag 28.12: the state
+            # went shown -> hidden 34–62 ms before the tap, so the tap «did not change» the stale s0). (2) The
+            # result is waited for (up to 2 s; on a loaded server the toggle was measured up to 2.7 s late,
+            # a fixed 400 ms read missed it) and must then HOLD for 300 ms. A tap that never toggles still fails.
+            def toggle_tap():
+                pg.evaluate("() => { if (!window.__preHook) { window.__preHook = 1; document.addEventListener('pointerdown', () => "
+                            "{ window.__pre = !!document.querySelector('.reader-chrome[data-shown]'); }, true); } window.__pre = null; }")
+                tap_xy(pt["x"], pt["y"])
+                pre = pg.evaluate("window.__pre")
+                try:
+                    pg.wait_for_function("(p) => !!document.querySelector('.reader-chrome[data-shown]') !== p", arg=pre, timeout=2000)
+                except Exception:
+                    return pre, pre   # never toggled within 2 s
+                pg.wait_for_timeout(300)
+                return pre, shown()   # still toggled after 300 ms = it holds
+            pre1, s1 = toggle_tap()
+            pre2, s2 = toggle_tap()
+            if not (s1 != pre1 and s2 != pre2):
+                bad.append((k + 1, name, pre1, s1, pre2, s2))
     chk(dev, f"1 tap on the portrait toggles the bars (all {n} portraits; centre, 4 edges, caption, ornament on "
              f"{len(every)} — {npts} points)", n >= 8 and not bad and npts == n + 6 * len(every), f"n={n} bad={bad[:4]}")
     shot("1-portrait")
