@@ -1,0 +1,54 @@
+=== job a235-pre start 2026-12-28T04:22:06+02:00
+  [FAIL] pixel7 en/offering-bhoga: есть кнопки «Настроение Гурудева» 0
+  [FAIL] pixel7 en/offering-bhoga: в главе есть блоки и с 1, и с несколькими цитатами 1: 0, >1: 0
+  [FAIL] pixel7 en/vigraha-tattva: есть кнопки «Настроение Гурудева» 0
+  [FAIL] pixel7 en/major-festivals: есть кнопки «Настроение Гурудева» 0
+  [PASS] pixel7 ru-iast/offering-bhoga: есть кнопки «Настроение Гурудева» 
+  [PASS] pixel7 ru-iast/offering-bhoga #1: число на кнопке = числу цитат в окне (4) 
+  [PASS] pixel7 ru-iast/offering-bhoga #1: число в шапке окна = числу цитат (4) 
+  [FAIL] pixel7 ru-iast/offering-bhoga #2: число на кнопке = числу цитат в окне (1) кнопка «Настроение Гурудева»
+  [FAIL] pixel7 ru-iast/offering-bhoga #2: число в шапке окна = числу цитат (1) шапка «НАСТРОЕНИЕ ГУРУДЕВА»
+  [PASS] pixel7 ru-iast/offering-bhoga #3: число на кнопке = числу цитат в окне (3) 
+  [PASS] pixel7 ru-iast/offering-bhoga #3: число в шапке окна = числу цитат (3) 
+  [PASS] pixel7 ru-iast/offering-bhoga: в главе есть блоки и с 1, и с несколькими цитатами 
+  [PASS] pixel7 ru-iast/vigraha-tattva: есть кнопки «Настроение Гурудева» 
+  [FAIL] pixel7 ru-iast/vigraha-tattva #1: число на кнопке = числу цитат в окне (1) кнопка «Настроение Гурудева»
+  [FAIL] pixel7 ru-iast/vigraha-tattva #1: число в шапке окна = числу цитат (1) шапка «НАСТРОЕНИЕ ГУРУДЕВА»
+  [PASS] pixel7 ru-iast/vigraha-tattva #2: число на кнопке = числу цитат в окне (2) 
+  [PASS] pixel7 ru-iast/vigraha-tattva #2: число в шапке окна = числу цитат (2) 
+  [PASS] pixel7 ru-iast/vigraha-tattva #3: число на кнопке = числу цитат в окне (2) 
+  [PASS] pixel7 ru-iast/vigraha-tattva #3: число в шапке окна = числу цитат (2) 
+  [PASS] pixel7 ru-iast/vigraha-tattva #4: число на кнопке = числу цитат в окне (2) 
+  [PASS] pixel7 ru-iast/vigraha-tattva #4: число в шапке окна = числу цитат (2) 
+  [FAIL] pixel7 ru-iast/vigraha-tattva #5: число на кнопке = числу цитат в окне (1) кнопка «Настроение Гурудева»
+  [FAIL] pixel7 ru-iast/vigraha-tattva #5: число в шапке окна = числу цитат (1) шапка «НАСТРОЕНИЕ ГУРУДЕВА»
+  [FAIL] pixel7 ru-iast/vigraha-tattva #6: число на кнопке = числу цитат в окне (1) кнопка «Настроение Гурудева»
+  [FAIL] pixel7 ru-iast/vigraha-tattva #6: число в шапке окна = числу цитат (1) шапка «НАСТРОЕНИЕ ГУРУДЕВА»
+  [PASS] pixel7 ru-iast/vigraha-tattva #7: число на кнопке = числу цитат в окне (2) 
+  [PASS] pixel7 ru-iast/vigraha-tattva #7: число в шапке окна = числу цитат (2) 
+  [FAIL] pixel7 ru-iast/vigraha-tattva #8: число на кнопке = числу цитат в окне (1) кнопка «Настроение Гурудева»
+  [FAIL] pixel7 ru-iast/vigraha-tattva #8: число в шапке окна = числу цитат (1) шапка «НАСТРОЕНИЕ ГУРУДЕВА»
+  [FAIL] pixel7 ru-iast/vigraha-tattva #9: число на кнопке = числу цитат в окне (1) кнопка «Настроение Гурудева»
+  [FAIL] pixel7 ru-iast/vigraha-tattva #9: число в шапке окна = числу цитат (1) шапка «НАСТРОЕНИЕ ГУРУДЕВА»
+  [PASS] pixel7 ru-iast/vigraha-tattva #10: число на кнопке = числу цитат в окне (2) 
+  [PASS] pixel7 ru-iast/vigraha-tattva #10: число в шапке окна = числу цитат (2) 
+  [FAIL] pixel7 ru-iast/vigraha-tattva #11: число на кнопке = числу цитат в окне (1) кнопка «Настроение Гурудева»
+  [FAIL] pixel7 ru-iast/vigraha-tattva #11: число в шапке окна = числу цитат (1) шапка «НАСТРОЕНИЕ ГУРУДЕВА»
+  [PASS] pixel7 ru-iast/major-festivals: есть кнопки «Настроение Гурудева» 
+  [PASS] pixel7 ru-iast/major-festivals #1: число на кнопке = числу цитат в окне (2) 
+  [PASS] pixel7 ru-iast/major-festivals #1: число в шапке окна = числу цитат (2) 
+  [PASS] pixel7 ru-iast/major-festivals #2: число на кнопке = числу цитат в окне (4) 
+  [PASS] pixel7 ru-iast/major-festivals #2: число в шапке окна = числу цитат (4) 
+  [FAIL] pixel7 ru-iast/major-festivals #3: число на кнопке = числу цитат в окне (1) кнопка «Настроение Гурудева»
+  [FAIL] pixel7 ru-iast/major-festivals #3: число в шапке окна = числу цитат (1) шапка «НАСТРОЕНИЕ ГУРУДЕВА»
+  [PASS] pixel7 ru-iast/major-festivals #4: число на кнопке = числу цитат в окне (3) 
+  [PASS] pixel7 ru-iast/major-festivals #4: число в шапке окна = числу цитат (3) 
+  [PASS] pixel7 ru-iast/major-festivals #5: число на кнопке = числу цитат в окне (2) 
+  [PASS] pixel7 ru-iast/major-festivals #5: число в шапке окна = числу цитат (2) 
+  [PASS] pixel7 ru-iast/major-festivals #6: число на кнопке = числу цитат в окне (2) 
+  [PASS] pixel7 ru-iast/major-festivals #6: число в шапке окна = числу цитат (2) 
+  [FAIL] pixel7 ru-iast/major-festivals #7: число на кнопке = числу цитат в окне (1) кнопка «Настроение Гурудева»
+  [FAIL] pixel7 ru-iast/major-festivals #7: число в шапке окна = числу цитат (1) шапка «НАСТРОЕНИЕ ГУРУДЕВА»
+
+28/50 passed
+=== job a235-pre end 2026-12-28T04:22:53+02:00 rc=1

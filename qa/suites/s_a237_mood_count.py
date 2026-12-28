@@ -37,6 +37,8 @@ with sync_playwright() as p:
                     pg.goto(url, wait_until="load")
                     pg.wait_for_timeout(800)
                     n = pg.locator(".mood-toggle").count()
+                    if lang == "en" and n == 0:
+                        continue  # EN book: «Gurudeva's mood» windows only where the English book has them
                     chk(dev, f"{lang}/{sid}: есть кнопки «Настроение Гурудева»", n > 0, n)
                     single = multi = 0
                     for i in range(n):

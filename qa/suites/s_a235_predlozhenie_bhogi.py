@@ -77,6 +77,10 @@ for fn in ("book.ru.json", "book.ru-iast.json"):
     n = find(b, "guru-ceremony")
     check(fn, "e [guru-ceremony] название «Поклонение Гурудеву»", bool(n) and n["title"] == "Поклонение Гурудеву", n and n["title"])
     check(fn, "e нет «Церемония для Гурудева»", "Церемония для Гурудева" not in open(os.path.join(DATA, fn), encoding="utf-8").read())
+    # A239 (S msg 10888: «7.5 „Подношение Божествам“ меняем на „Предложение Божествам“»): bhoga-procedure nosaukums; id un EN nemainīti
+    n = find(b, "bhoga-procedure")
+    check(fn, "f [bhoga-procedure] название «Предложение Божествам»", bool(n) and n["title"] == "Предложение Божествам", n and n["title"])
+    check(fn, "f нет заголовка «Подношение Божествам»", '"title": "Подношение Божествам"' not in open(os.path.join(DATA, fn), encoding="utf-8").read())
     ts = titles(b, set())
     check(fn, "a даршан «… о предложении бхоги, Вриндаван»", ts == {"Даршан Шри Прем Прайоджана Прабху о предложении бхоги, Вриндаван"}, ts)
     raw = open(os.path.join(DATA, fn), encoding="utf-8").read()
