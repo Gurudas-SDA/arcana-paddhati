@@ -3,7 +3,7 @@ Pants «oṁ apavitraḥ pavitro vā sarvāvasthāṁ gato 'pi vā…» apakšno
 Pieņemšana (aktīvās valodas en, ru, ru-iast; citās valodās šī panta bhogas nodaļā nav — netiek mainītas):
   a) VISĀS vietās, kur grāmatā ir šis pants (taking-bath, tulasi-leaves-flowers, preparation) ir netukšs `translation`;
   b) preparation tulkojums = burtiski tas pats, kas tulasi-leaves-flowers (ru: ru-iast Tulasi teksts — ru grāmatā šī panta Tulasi nodaļā nav);
-  c) lauku secība kā Tulasi nodaļā: type, sanskrit, wbw, translation.
+  c) lauku secība kā Tulasi nodaļā: type, sanskrit, wbw, translation (A250: izkārtojuma karogs «side» netiek skaitīts — S msg 10995).
 usage: python s_a236_apavitra_translation.py   (DATA_DIR env = cita data mape)
 """
 import json
@@ -43,12 +43,12 @@ for fn in ("book.json", "book.ru.json", "book.ru-iast.json"):
     if fn != "book.ru.json":
         d = dict(vs)
         check(fn, "b preparation = tulasi-leaves-flowers burtiski", d["preparation"].get("translation") == d["tulasi-leaves-flowers"].get("translation"))
-        check(fn, "c lauku secība type, sanskrit, wbw, translation", list(d["preparation"].keys()) == ["type", "sanskrit", "wbw", "translation"], list(d["preparation"].keys()))
+        check(fn, "c lauku secība type, sanskrit, wbw, translation", [k for k in d["preparation"].keys() if k != "side"] == ["type", "sanskrit", "wbw", "translation"], list(d["preparation"].keys()))
     else:
         ru_i = json.load(open(os.path.join(DATA, "book.ru-iast.json"), encoding="utf-8"))
         t = dict(verses(ru_i, [], []))["tulasi-leaves-flowers"]["translation"]
         check(fn, "b preparation = ru-iast Tulasi teksts burtiski", dict(vs)["preparation"].get("translation") == t)
-        check(fn, "c lauku secība type, sanskrit, wbw, translation", list(dict(vs)["preparation"].keys()) == ["type", "sanskrit", "wbw", "translation"])
+        check(fn, "c lauku secība type, sanskrit, wbw, translation", [k for k in dict(vs)["preparation"].keys() if k != "side"] == ["type", "sanskrit", "wbw", "translation"])
 
 # A236 papildinājums (S msg 10869): mantra «oṁ puṣpe puṣpe mahā-puṣpe…» nodaļā offering-bhoga / flowers-purification — translation burtiski no main-worship-preliminary
 PK = ("oṁ puṣpe puṣpe mahā-puṣpe", "ом̇ пуш̣пе пуш̣пе маха̄-пуш̣пе")
@@ -70,7 +70,7 @@ for fn in ("book.json", "book.ru.json", "book.ru-iast.json"):
     check(fn, "puṣpe: flowers-purification un main-worship-preliminary atrasti", bool(f) and bool(m))
     if f and m:
         check(fn, "puṣpe: flowers-purification translation = main-worship-preliminary burtiski", bool(f.get("translation")) and f.get("translation") == m.get("translation"), f.get("translation"))
-        check(fn, "puṣpe: lauku secība type, sanskrit, wbw, translation", list(f.keys()) == ["type", "sanskrit", "wbw", "translation"], list(f.keys()))
+        check(fn, "puṣpe: lauku secība type, sanskrit, wbw, translation", [k for k in f.keys() if k != "side"] == ["type", "sanskrit", "wbw", "translation"], list(f.keys()))
     if fn == "book.ru-iast.json" or fn == "book.ru.json":
         check(fn, "puṣpe: «О цветы, о великие и благоприятные цветы, появившиеся из бутона лианы, очиститесь.»", bool(f) and f.get("translation") == "О цветы, о великие и благоприятные цветы, появившиеся из бутона лианы, очиститесь.", f and f.get("translation"))
 

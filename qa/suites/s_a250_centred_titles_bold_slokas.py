@@ -60,6 +60,36 @@ check("print", "c h3 un .verse nemainīti (kreisajā pusē)", re.search(r"h3\s*\
 check("print", "c šlokas treknas (.verse .sk 700)", re.search(r"\.verse \.sk[^{]*\{[^}]*font-weight:\s*700", bc) is not None)
 check("epub", "c EPUB: nosaukumi centrā", re.search(CEN, ec) is not None)
 
+# ---- A250 turpinājums: divas 7. nodaļas mantras ar tulkojumu — sānos ar līniju (datu karogs "side") ----
+# S msg 10995: «шлоки мы не ставим по центру, они сбоку» — «oṁ apavitraḥ…» (7.1) un «oṁ puṣpe puṣpe…» (7.3) ir mantras kā pārējās 7. nodaļā.
+import json  # noqa: E402
+SIDE_STARTS = ("oṁ apavitraḥ", "oṁ puṣpe puṣpe")
+
+
+def verses(n, sec=None, out=None):
+    out = [] if out is None else out
+    if isinstance(n, dict):
+        if "subsections" in n and "id" in n:
+            sec = n["id"]
+        if n.get("type") == "verse":
+            out.append((sec, n))
+        for v in n.values():
+            verses(v, sec, out)
+    elif isinstance(n, list):
+        for v in n:
+            verses(v, sec, out)
+    return out
+
+
+for fn in sorted(f for f in os.listdir(os.path.join(ROOT, "data")) if re.fullmatch(r"book(\.[a-z-]+)?\.json", f)):
+    vs = verses(json.load(open(os.path.join(ROOT, "data", fn), encoding="utf-8")))
+    flagged = [v for s, v in vs if v.get("side")]
+    want = [v for s, v in vs if s == "offering-bhoga" and v.get("translation") and v.get("sanskrit", "").startswith(SIDE_STARTS)]
+    check(fn, "d karogs side:true tieši uz offering-bhoga mantrām ar tulkojumu (apavitraḥ, puṣpe puṣpe), nekur citur", len(flagged) == len(want) and all(v is w or v.get("side") for v, w in zip(flagged, want)) and all(v.get("side") is True for v in want), (len(flagged), len(want)))
+fm = read("scripts/formats/build_formats.py")
+check("print", "e drukas/EPUB būve karogu «side» neizmanto", '"side"' not in fm and "'side'" not in fm)
+check("tsx", "d SectionContent: side → mantra-block", "item.side === true" in tsx)
+
 # ---- lietotne ----
 if len(sys.argv) > 1:
     from playwright.sync_api import sync_playwright  # noqa: E402
@@ -68,6 +98,19 @@ if len(sys.argv) > 1:
     BASE = sys.argv[1].rstrip("/")
     PAGES = [("ru-iast", s) for s in ("offering-bhoga", "mangalacarana", "yamunastaka", "kartika-bhajans", "introduction", "jhulana-yatra-bhajans", "mangala-arati-songs", "gaura-arati-songs", "maha-abhiseka")] + \
             [("en", s) for s in ("offering-bhoga", "mangalacarana", "kartika-bhajans", "introduction")]
+    SIDE_JS = r"""() => {
+      const out = [];
+      for (const [sub, start] of [['preparation', 'oṁ apavitraḥ'], ['flowers-purification', 'oṁ puṣpe puṣpe']]) {
+        const h = document.getElementById(sub); const sec = h && (h.closest('section') || h.parentElement);
+        const el = [...(sec || document).querySelectorAll('.sanskrit')].find(e => e.textContent.trim().startsWith(start));
+        if (!el) { out.push({sub, err: 'nav'}); continue; }
+        const ref = [...document.querySelectorAll('#preparation .mantra-block')].find(e => /keśavāya/.test(e.textContent));
+        const cs = getComputedStyle(el), wrap = el.parentElement;
+        out.push({sub, cls: el.className.toString(), ta: cs.textAlign, bl: parseFloat(cs.borderInlineStartWidth), fs: cs.fontSize, rfs: ref ? getComputedStyle(ref).fontSize : null,
+                  w: +cs.fontWeight, chips: [...wrap.querySelectorAll('.verse-chips button')].length});
+      }
+      return out;
+    }"""
     PROBE = r"""() => {
       const rgb = c => { const d = document.createElement('div'); d.style.color = c; document.body.appendChild(d); const v = getComputedStyle(d).color; d.remove(); return v; };
       const fg = rgb(getComputedStyle(document.documentElement).getPropertyValue('--rd-fg').trim() || '#1a1a1a');
@@ -111,6 +154,13 @@ if len(sys.argv) > 1:
                         check(dev, f"{tag}: īsie nosaukumi ar numuru vizuāli centrā (≤ 3 px)", all(abs(h["off"]) <= 3 for h in short), [(h["t"], round(h["off"], 1)) for h in short if abs(h["off"]) > 3][:3])
                         if theme == "light" and any(h["num"] for h in hs):
                             check(dev, f"{tag}: nosaukums ar numuru (.heading-num) iekšā ir centrā", all(h["ta"] == "center" for h in hs if h["num"]))
+                        if (slug == "offering-bhoga" and theme == "light" and lang == "ru-iast"):
+                            for r in pg.evaluate(SIDE_JS):
+                                nm = f"{tag}: {r['sub']}"
+                                check(dev, f"{nm} mantra ar tulkojumu ir .mantra-block (nav .verse-text)", not r.get("err") and "mantra-block" in r["cls"] and "verse-text" not in r["cls"], r)
+                                check(dev, f"{nm} kreisajā pusē (nav center) ar līniju", not r.get("err") and r["ta"] != "center" and r["bl"] >= 1, r)
+                                check(dev, f"{nm} izmērs kā pārējām 7. nodaļas mantrām, treknraksts", not r.get("err") and r["fs"] == r["rfs"] and r["w"] >= 700, r)
+                                check(dev, f"{nm} pogas «пословно» un «перевод» paliek (2)", not r.get("err") and r["chips"] == 2, r)
                         sk = d["sk"]
                         if slug != "introduction":
                             check(dev, f"{tag}: ir šlokas/mantras", len(sk) > 0, len(sk))

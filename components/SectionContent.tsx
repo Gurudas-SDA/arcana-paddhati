@@ -305,7 +305,8 @@ function ContentBlock({
 }) {
   switch (item.type) {
     case "verse": {
-      const isInlineMantra = item.translation === undefined;
+      // A250 (S msg 10995): `side: true` — a mantra with a translation (A236) stays at the side with its line, like the other mantras of the chapter.
+      const isInlineMantra = item.translation === undefined || item.side === true;
       // A short mantra («oṁ keśavāya namaḥ») has no «пословно» (Satkirti 07.10.2026, Reader v7.8).
       const wbw = isShortMantra(item.sanskrit) ? undefined : item.wbw || undefined;
       const hsData = hsText ? hotspotsFor(hsText) : undefined;
