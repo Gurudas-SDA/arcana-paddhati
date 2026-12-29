@@ -22,12 +22,13 @@ sys.path.insert(0, os.path.join(HERE, "..", "lib"))
 DATA = os.environ.get("DATA_DIR") or os.path.join(HERE, "..", "..", "data")
 results = []
 
+# S msg 11271, 29.12.2026 (A257): «7.9 „Пояснения“: поменять местами панча-патру и висарджана-патру; „Их три“ (без „смотрите ниже“); дальше первая, вторая, третья панча-патра.»
 RU = [
     "⟦Упачара⟧ (⟦upacāra⟧) — предмет, который предлагают Господу: асана, вода, цветы, благовония, лампада и другие.",
     "⟦Падья⟧ (⟦pādya⟧) — вода из панча-патры для омовения стоп.",
     "⟦Ачаман⟧ (⟦ācamana⟧) — предварительное ритуальное очищение самого пуджари перед служением, совершаемое с помощью воды из панча-патры.",
-    "⟦Панча-патра⟧ (⟦pañca-pātra⟧) — сосуд с водой, в которую призваны священные реки (Ганга, Ямуна, Годавари, Сарасвати и другие). Их три — смотрите ниже.",
     "⟦Висарджана-патра⟧ (⟦visarjana-pātra⟧) — сосуд, куда сливают предложенную воду.",
+    "⟦Панча-патра⟧ (⟦pañca-pātra⟧) — сосуд с водой, в которую призваны священные реки (Ганга, Ямуна, Годавари, Сарасвати и другие). Их три.",
     "⟦Первая панча-патра⟧ — предназначена для ачамана пуджари и очищения рук. Находится вне пространства алтаря.",
     "⟦Вторая панча-патра⟧ — используется для очищения колокольчика и рук, а также для окропления места поклонения и предметов служения. Находится на алтаре.",
     "⟦Третья панча-патра⟧ — предназначена для предложения Господу и ⟦Гурудеву⟧ воды для омовения стоп (⟦pādya⟧), омовения рта (⟦ācamanīya⟧), а также для совершения других упачар, предусматривающих использование воды. Находится на алтаре.",
@@ -36,8 +37,8 @@ EN = [
     "⟦Upacāra⟧ — an article offered to the Lord: an āsana, water, flowers, incense, a lamp and other items.",
     "⟦Pādya⟧ — water from the pañca-pātra for washing the feet.",
     "⟦Ācamana⟧ — the pūjārī’s preliminary ritual purification before service, performed with water from the pañca-pātra.",
-    "⟦Pañca-pātra⟧ — a vessel of water into which the sacred rivers are invoked (Gaṅgā, Yamunā, Godāvarī, Sarasvatī and others). There are three — see below.",
     "⟦Visarjanīya-pātra⟧ — a vessel into which the offered water is poured.",
+    "⟦Pañca-pātra⟧ — a vessel of water into which the sacred rivers are invoked (Gaṅgā, Yamunā, Godāvarī, Sarasvatī and others). There are three.",
     "⟦The first pañca-pātra⟧ — meant for the pūjārī’s ācamana and for cleansing the hands. It is kept outside the altar area.",
     "⟦The second pañca-pātra⟧ — used to cleanse the bell and the hands, and to sprinkle the place of worship and the articles of service. It is kept on the altar.",
     "⟦The third pañca-pātra⟧ — for offering the Lord and ⟦Gurudeva⟧ water for washing the feet (⟦pādya⟧), rinsing the mouth (⟦ācamanīya⟧), and performing other upacāras that involve water. It is kept on the altar.",

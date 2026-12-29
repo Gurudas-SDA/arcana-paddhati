@@ -1,0 +1,31 @@
+  [PASS] book.ru.json 1 asana (коврике) / (mat), bez «предназначенном для служения»
+  [PASS] book.ru.json 2 bloks tieši aiz asana teikuma: Все действия поклонения совершайте, звоня в колокольчик.
+  [PASS] book.ru.json 3 7.1 ūdens no pañca-pātra labajā delnā
+  [PASS] book.ru.json 4 7.1 «звоня в колокольчик, закройте занавес»
+  [PASS] book.ru.json 5 7.3 «звоня в колокольчик, очистите цветы…»
+  [PASS] book.ru.json 6 7.4 bez «Все действия … колокольчик» un bez «Цветы, воду…»
+  [PASS] book.ru.json 7 7.5 «Окропляя, очень тихо произнесите:» bez apļveida kustībām
+  [PASS] book.ru.json 8 7.8 «Звоня в колокольчик, откройте занавес…»
+  [PASS] book.ru.json 9 7.9 secība ačamana, visarjana, pañca-pātra, 1., 2., 3.
+  [PASS] book.ru.json 9 7.9 «Их три.» bez «смотрите ниже»
+  [PASS] book.ru-iast.json 1 asana (коврике) / (mat), bez «предназначенном для служения»
+  [PASS] book.ru-iast.json 2 bloks tieši aiz asana teikuma: Все действия поклонения совершайте, звоня в колокольчик.
+  [PASS] book.ru-iast.json 3 7.1 ūdens no pañca-pātra labajā delnā
+  [PASS] book.ru-iast.json 4 7.1 «звоня в колокольчик, закройте занавес»
+  [PASS] book.ru-iast.json 5 7.3 «звоня в колокольчик, очистите цветы…»
+  [PASS] book.ru-iast.json 6 7.4 bez «Все действия … колокольчик» un bez «Цветы, воду…»
+  [PASS] book.ru-iast.json 7 7.5 «Окропляя, очень тихо произнесите:» bez apļveida kustībām
+  [PASS] book.ru-iast.json 8 7.8 «Звоня в колокольчик, откройте занавес…»
+  [PASS] book.ru-iast.json 9 7.9 secība ačamana, visarjana, pañca-pātra, 1., 2., 3.
+  [PASS] book.ru-iast.json 9 7.9 «Их три.» bez «смотрите ниже»
+  [PASS] book.json 1 asana (коврике) / (mat), bez «предназначенном для служения»
+  [PASS] book.json 2 bloks tieši aiz asana teikuma: Perform all acts of worship while ringing the bell.
+  [PASS] book.json 3 7.1 ūdens no pañca-pātra labajā delnā
+  [PASS] book.json 4 7.1 «звоня в колокольчик, закройте занавес»
+  [PASS] book.json 5 7.3 «звоня в колокольчик, очистите цветы…»
+  [PASS] book.json 6 7.4 bez «Все действия … колокольчик» un bez «Цветы, воду…»
+  [PASS] book.json 7 7.5 «Окропляя, очень тихо произнесите:» bez apļveida kustībām
+  [PASS] book.json 8 7.8 «Звоня в колокольчик, откройте занавес…»
+  [PASS] book.json 9 7.9 secība ačamana, visarjana, pañca-pātra, 1., 2., 3.
+  [PASS] book.json 9 7.9 «Их три.» bez «смотрите ниже»
+30/30 passed

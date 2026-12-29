@@ -4459,7 +4459,11 @@
         },
         {
           "type": "text",
-          "content": "All activities connected with worship, including ācamana, chanting gāyatrī and direct service on the altar, should be performed on an ⟦āsana⟧, a mat intended for service."
+          "content": "All activities connected with worship, including ācamana, chanting gāyatrī and direct service on the altar, should be performed on an ⟦āsana⟧ (mat)."
+        },
+        {
+          "type": "text",
+          "content": "Perform all acts of worship while ringing the bell."
         }
       ],
       "subsections": [
@@ -4488,7 +4492,7 @@
             },
             {
               "type": "instruction",
-              "content": "Then take a little water in your palm and, holding your hands at heart level, say the ⟦mantra⟧ for purification:"
+              "content": "Pour a little water from the ⟦pañca-pātra⟧ into your right palm and, holding it at heart level, say the ⟦mantra⟧ of purification:"
             },
             {
               "type": "verse",
@@ -4534,7 +4538,7 @@
             },
             {
               "type": "instruction",
-              "content": "Close the altar curtain while ringing the bell."
+              "content": "While ringing the bell, close the altar curtain."
             },
             {
               "type": "instruction",
@@ -4562,7 +4566,7 @@
           "content": [
             {
               "type": "instruction",
-              "content": "Purify the flowers by reciting the ⟦mantra⟧:"
+              "content": "While ringing the bell, purify the flowers by reciting the ⟦mantra⟧:"
             },
             {
               "type": "verse",
@@ -4588,10 +4592,6 @@
                 "transcript_url": "",
                 "note": "recording of Satkirti dāsa; transcript in the project archive"
               }
-            },
-            {
-              "type": "text",
-              "content": "Perform all actions while ringing the bell. Flowers, water and other articles may be offered externally or mentally."
             },
             {
               "type": "instruction",
@@ -4735,7 +4735,7 @@
             },
             {
               "type": "instruction",
-              "content": "Sprinkle the offering with a few drops of water from a small conch (⟦śaṅkha⟧) or from the ⟦pañca-pātra⟧ to purify it: the drops remove any flaws that arose during preparation. If circumstances do not permit sprinkling the offering, make circular motions over it with the conch. While sprinkling it, or making circular motions, say very softly:"
+              "content": "Sprinkle the offering with a few drops of water from a small conch (⟦śaṅkha⟧) or from the ⟦pañca-pātra⟧ to purify it: the drops remove any flaws that arose during preparation. While sprinkling it, say very softly:"
             },
             {
               "type": "verse",
@@ -4906,7 +4906,7 @@
             },
             {
               "type": "instruction",
-              "content": "Open the curtain and perform ārati."
+              "content": "While ringing the bell, open the curtain and perform ārati."
             },
             {
               "type": "instruction",
@@ -4924,7 +4924,7 @@
           "content": [
             {
               "type": "bullet-list",
-              "content": "⟦Upacāra⟧ — an article offered to the Lord: an āsana, water, flowers, incense, a lamp and other items.\n⟦Pādya⟧ — water from the pañca-pātra for washing the feet.\n⟦Ācamana⟧ — the pūjārī’s preliminary ritual purification before service, performed with water from the pañca-pātra.\n⟦Pañca-pātra⟧ — a vessel of water into which the sacred rivers are invoked (Gaṅgā, Yamunā, Godāvarī, Sarasvatī and others). There are three — see below.\n⟦Visarjanīya-pātra⟧ — a vessel into which the offered water is poured.\n⟦The first pañca-pātra⟧ — meant for the pūjārī’s ācamana and for cleansing the hands. It is kept outside the altar area.\n⟦The second pañca-pātra⟧ — used to cleanse the bell and the hands, and to sprinkle the place of worship and the articles of service. It is kept on the altar.\n⟦The third pañca-pātra⟧ — for offering the Lord and ⟦Gurudeva⟧ water for washing the feet (⟦pādya⟧), rinsing the mouth (⟦ācamanīya⟧), and performing other upacāras that involve water. It is kept on the altar.",
+              "content": "⟦Upacāra⟧ — an article offered to the Lord: an āsana, water, flowers, incense, a lamp and other items.\n⟦Pādya⟧ — water from the pañca-pātra for washing the feet.\n⟦Ācamana⟧ — the pūjārī’s preliminary ritual purification before service, performed with water from the pañca-pātra.\n⟦Visarjanīya-pātra⟧ — a vessel into which the offered water is poured.\n⟦Pañca-pātra⟧ — a vessel of water into which the sacred rivers are invoked (Gaṅgā, Yamunā, Godāvarī, Sarasvatī and others). There are three.\n⟦The first pañca-pātra⟧ — meant for the pūjārī’s ācamana and for cleansing the hands. It is kept outside the altar area.\n⟦The second pañca-pātra⟧ — used to cleanse the bell and the hands, and to sprinkle the place of worship and the articles of service. It is kept on the altar.\n⟦The third pañca-pātra⟧ — for offering the Lord and ⟦Gurudeva⟧ water for washing the feet (⟦pādya⟧), rinsing the mouth (⟦ācamanīya⟧), and performing other upacāras that involve water. It is kept on the altar.",
               "marker": "none"
             }
           ]

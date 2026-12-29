@@ -106,13 +106,14 @@ for fn, lang in (("book.ru-iast.json", "ru-iast"), ("book.ru.json", "ru"), ("boo
     # d) ievads (A95 v39: 4 teksti, bez apakšvirsrakstiem un tabulas; tabula + 3 punkti — nodaļas BEIGĀS pēc 40. soļa)
     intro = [b for b in sec["content"] if b["type"] != "mood"]
     texts = [strip(b["content"]) for b in intro if b["type"] == "text"]
-    check(fn, "d ievads: tikai 4 teksti (v39 «Вступление»), bez apakšvirsrakstiem/tabulas/punktiem",
-          [b["type"] for b in intro] == ["text"] * 4, [b["type"] for b in intro])
+    # S msg 11250–11271, 29.12.2026 (A257): ievadā 5. teksts «Все действия поклонения совершайте, звоня в колокольчик.»
+    check(fn, "d ievads: tikai 5 teksti (v39 «Вступление» + A257), bez apakšvirsrakstiem/tabulas/punktiem",
+          [b["type"] for b in intro] == ["text"] * 5, [b["type"] for b in intro])
     if lang != "en":
-        check(fn, "d ievada 4 teksti = v39", texts == [ru_fix(t, lang) for t in FX["intro_texts"]], texts)
+        check(fn, "d ievada 5 teksti = v39 + A257", texts == [ru_fix(t, lang) for t in FX["intro_texts"]], texts)
         guru_txt = [strip(b["content"]) for u in subs if u["id"] == "guru-ceremony" for b in u["content"] if b["type"] == "text"]
         q22 = [strip(b["content"]) for u in subs if u["id"] == "bhoga-procedure" for b in u["content"] if b["type"] == "text"]
-        check(fn, "d 7.4 ievada teksts «звоня в колокольчик» = v39", guru_txt == [FX["guru_text"]], guru_txt)
+        check(fn, "d 7.4 bez text bloka (S msg 11265–11267, 29.12.2026: «Нет, убери оттуда (из 7.4)»)", guru_txt == [], guru_txt)
         check(fn, "d citāts pie 22. soļa nemainīts", q22 == ["«Я предлагаю эту пищу вместе с листьями туласи и водой»."], q22)
         prep = [u for u in subs if u["id"] == "preparation"][0]["content"]
         vt = [strip(b["content"]) for b in prep if b["type"] == "text"]
@@ -130,12 +131,12 @@ for fn, lang in (("book.ru-iast.json", "ru-iast"), ("book.ru.json", "ru"), ("boo
     st5 = steps[4][1]
     st6 = steps[5][1]
     if lang != "en":
-        check(fn, "d 7.1: 5. punkts = «Очистите водой… руки, затем колокольчик», 6. = «Закройте занавес алтаря, звоня в колокольчик»",
-              st5.startswith("Очистите") and st6 == "Закройте занавес алтаря, звоня в колокольчик.", (st5, st6))
+        check(fn, "d 7.1: 5. punkts = «Очистите водой… руки, затем колокольчик», 6. = «Звоня в колокольчик, закройте занавес алтаря»",
+              st5.startswith("Очистите") and st6 == "Звоня в колокольчик, закройте занавес алтаря.", (st5, st6))  # S msg 11254, 29.12.2026
         check(fn, "d p.29: «слив её» без «трижды»", "трижды" not in steps[28][1], steps[28][1])
         check(fn, "d p.32: v39 teksts bez «один раз»/«трижды зачерпните»", "один раз" not in steps[31][1] and "трижды зачерпните" not in steps[31][1], steps[31][1])
     else:
-        check(fn, "d EN 7.1: 5. = purify hands/bell; 6. = close curtain ringing the bell", st5.startswith("Purify") and "bell" in st6 and st6.startswith("Close"), (st5, st6))
+        check(fn, "d EN 7.1: 5. = purify hands/bell; 6. = close curtain ringing the bell", st5.startswith("Purify") and "bell" in st6 and st6.startswith("While ringing the bell, close"), (st5, st6))  # S msg 11254, 29.12.2026
         check(fn, "d EN p.29, p.32 bez «three times»", "three times" not in steps[28][1] and "three times" not in steps[31][1], (steps[28][1], steps[31][1]))
     # zīmējumi (S 10767, 10773–10782, 10788, 10803): image-row bloki; pēc noteiktām mantrām; 3. zīmējums netiek lietots
     rows = [(uid, i, b) for uid in [u["id"] for u in subs] for i, b in enumerate([u for u in subs if u["id"] == uid][0]["content"]) if b["type"] == "image-row"]
