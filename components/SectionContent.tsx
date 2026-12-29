@@ -6,6 +6,7 @@ import { transcriptLinkProps } from "@/lib/transcripts";
 import { BASE_PATH } from "@/lib/basePath";
 import { webpFor } from "@/lib/webpImages";
 import {
+  checklistRows,
   isMantraRun,
   isShortMantra,
   isMantraList,
@@ -438,6 +439,31 @@ function ContentBlock({
             <Inline centre text={item.content ?? ""} link={hsText} />
           </span>
         </p>
+      );
+
+    case "checklist":
+      // A259 (Satkirti msg 11364/11367 «Памятка пуджари»): a quick-reference sheet part — its name thin and italic at the left, then one
+      // bullet per mantra (bold) or action (plain, with « — 3×»); a blank row in the data = a gap between groups. Reusable in any chapter.
+      return (
+        <section key={index} className="checklist">
+          {item.title && (
+            <h3 className="checklist-title text-[#2C1810]" style={HEADING_FONT}>
+              <Inline text={item.title} />
+            </h3>
+          )}
+          <div role="list" className="checklist-rows">
+            {checklistRows(item.content ?? "").map((row, ri) => (
+              <p role="listitem" key={ri} className={`checklist-row flex gap-2.5 text-[15px] leading-6 text-[#1a1a1a]${row.gap ? " checklist-gap" : ""}`}>
+                <span aria-hidden="true" className="shrink-0 select-none text-[#5C3D2E]">
+                  &bull;
+                </span>
+                <span className="min-w-0">
+                  <Inline text={row.text} bold="all" />
+                </span>
+              </p>
+            ))}
+          </div>
+        </section>
       );
 
     case "list":

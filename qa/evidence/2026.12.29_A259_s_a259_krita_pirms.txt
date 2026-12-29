@@ -1,0 +1,11 @@
+  [FAIL] book.ru.json 7.10 ir pēdējā apakšnodaļa, tūlīt pēc 7.9 «Пояснения» (id pujari-sheet) ['maha-prasad-distribution', 'concluding-duties', 'explanations']
+  [FAIL] book.ru.json 7.10 nosaukums Пояснения
+  [FAIL] book.ru-iast.json 7.10 ir pēdējā apakšnodaļa, tūlīt pēc 7.9 «Пояснения» (id pujari-sheet) ['maha-prasad-distribution', 'concluding-duties', 'explanations']
+  [FAIL] book.ru-iast.json 7.10 nosaukums Пояснения
+  [FAIL] book.json 7.10 ir pēdējā apakšnodaļa, tūlīt pēc 7.9 «Пояснения» (id pujari-sheet) ['maha-prasad-distribution', 'concluding-duties', 'explanations']
+  [FAIL] book.json 7.10 nosaukums Explanations
+  [FAIL] SectionContent.tsx bloks «checklist» ir (daļas virsraksts + rindas, ⟦⟧ treknrakstā)
+  [FAIL] globals.css daļas nosaukums: tievs kursīvs, pa kreisi None
+  [FAIL] globals.css atstarpe starp grupām — ar dizaina mainīgo var(--space-…) None
+  [FAIL] build_formats.py drukas/EPUB: bloks «checklist» ar «nosaukums nepaliek viens lapas apakšā»
+0/10 passed

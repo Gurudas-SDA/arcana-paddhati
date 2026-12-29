@@ -267,6 +267,18 @@ def inline(text: str, bold: str = "", centre: bool = False) -> str:
     return f'<span class="mantra-alone">{res}</span>' if centre and is_alone_mantra(text) else res
 
 
+def checklist_rows(content: str) -> list:
+    """A259: the rows of a "checklist" block (mirror of checklistRows() in lib/book.ts) — a «\\n» inside ⟦…⟧ belongs to the mantra; a blank row = a gap before the next row."""
+    rows, gap = [], False
+    for line in re.split(r"\n(?![^⟦⟧]*⟧)", content):
+        if not line.strip():
+            gap = bool(rows)
+            continue
+        rows.append({"text": line, "gap": gap})
+        gap = False
+    return rows
+
+
 def strip_inline(text: str) -> str:
     return re.sub(r"[⟦⟧]", "", text or "")
 
@@ -575,6 +587,9 @@ class Edition:
                 lab = (f"{nums[i]})" if nums[i] else "–") if nums and i < len(nums) else f"{i + 1})"
                 lis.append(f'<li><span class="n">{esc(lab)}</span> <span class="t">{inline(line, "lead", True)}</span></li>')
             return '<ol class="list">' + "".join(lis) + "</ol>"
+        if t == "checklist":  # A259 (S msg 11364/11367 «Памятка пуджари»): the sheet part — thin italic name, one bullet per mantra / action
+            rows = "".join(f'<p class="cl-r{" gap" if r["gap"] else ""}">{inline(r["text"], "all")}</p>' for r in checklist_rows(it.get("content") or ""))
+            return f'<div class="cl"><h3>{inline(it.get("title", ""))}</h3>{rows}</div>'
         if t == "bullet-list":
             rows = [l for l in (it.get("content") or "").split("\n") if l.strip()]
             return f'<ul class="bl{" dot" if it.get("marker") == "dot" else " none" if it.get("marker") == "none" else ""}">' + "".join(f"<li>{inline(r, 'lead', True)}</li>" for r in rows) + "</ul>"
@@ -802,6 +817,13 @@ ul.bl.none li::before { content: none; }
 ul.bl.none b.sa { color: inherit; }
 .instr { padding-left: 1.1em; text-indent: -1.1em; }
 .instr::before { content: "•\\00a0\\00a0"; color: #5C3D2E; }
+/* A259 «Памятка пуджари»: the name of a sheet part thin italic at the left (never alone at the bottom of a page); one bullet per mantra (bold) / action (plain); .gap = a wider gap between groups */
+.cl h3 { font-style: italic; font-weight: 400; text-align: left; margin: 5mm 0 2.5mm 0; break-after: avoid; page-break-after: avoid; }
+.cl-r { text-align: left; margin: 0.7mm 0 0 0; padding-left: 1.1em; text-indent: -1.1em; break-inside: avoid; page-break-inside: avoid; }
+.cl-r::before { content: "•\\00a0\\00a0"; color: #5C3D2E; }
+.cl-r.gap { margin-top: 2.5mm; }
+.cl + p { margin-top: 2.5mm; }
+.cl-r b.sa { white-space: pre-line; text-indent: 0; }
 .pv-v { margin: 0.2em 0 0.6em 0.2em; padding-left: 0.8em; border-left: 0.6pt solid #999; font-style: italic; }  /* A250: the translation under a centred mantra — as .tr */
 .pv-l { margin: 0; }
 .sub { font-style: italic; color: #555; }

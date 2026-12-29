@@ -16,6 +16,8 @@ function blockText(block) {
   switch (block.type) {
     case "verse":
       return [block.sanskrit, block.wbw, block.translation].filter(Boolean).join(" ");
+    case "checklist":
+      return [block.title, block.content].filter(Boolean).join(" ");
     case "paired-list":
       return (block.items ?? [])
         .map((p) => `${p.label} ${p.value}`)

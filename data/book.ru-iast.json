@@ -4944,6 +4944,46 @@
               "marker": "none"
             }
           ]
+        },
+        {
+          "id": "pujari-sheet",
+          "title": "Памятка пуджари",
+          "content": [
+            {
+              "type": "checklist",
+              "title": "Подготовка",
+              "content": "⟦oṁ keśavāya namaḥ · oṁ nārāyaṇāya namaḥ · oṁ mādhavāya namaḥ⟧\n⟦oṁ apavitraḥ pavitro vā sarvāvasthāṁ gato 'pi vā\nyaḥ smaret puṇḍarīkākṣaṁ sa bāhyābhyantara-śuciḥ\nśrī viṣṇu śrī viṣṇu śrī viṣṇu⟧\n\nЗакрыть занавес\n\n⟦oṁ puṣpe puṣpe mahā-puṣpe supuṣpe puṣpa-sambhave\npuṣpa-cayāvakīrṇe ca huṁ phaṭ svāhā⟧"
+            },
+            {
+              "type": "checklist",
+              "title": "Гурудев",
+              "content": "⟦eṣa puṣpāñjaliḥ aiṁ gurave namaḥ⟧\n⟦idaṁ āsanaṁ aiṁ gurave namaḥ⟧\n⟦āvāhayāmi sthāpayāmi prabho kṛpayā svāgataṁ kuru⟧\n⟦etat pādyaṁ aiṁ gurave namaḥ⟧ — 3×\n⟦idaṁ ācamanīyaṁ aiṁ gurave namaḥ⟧ — 3×"
+            },
+            {
+              "type": "checklist",
+              "title": "Божества",
+              "content": "Снять флейту\n\n⟦eṣa puṣpāñjaliḥ klīṁ gaurāya svāhā śrīṁ klīṁ rādhā-kṛṣṇābhyāṁ namaḥ⟧\n⟦idaṁ āsanaṁ klīṁ gaurāya svāhā śrīṁ klīṁ rādhā-kṛṣṇābhyāṁ namaḥ⟧\n⟦āvāhayāmi sthāpayāmi prabho kṛpayā svāgataṁ kuru⟧\n⟦etat pādyaṁ klīṁ gaurāya svāhā śrīṁ klīṁ rādhā-kṛṣṇābhyāṁ namaḥ⟧ — 3×\n⟦idaṁ ācamanīyaṁ klīṁ gaurāya svāhā śrīṁ klīṁ rādhā-kṛṣṇābhyāṁ namaḥ⟧ — 3×"
+            },
+            {
+              "type": "checklist",
+              "title": "Предложение",
+              "content": "⟦idaṁ naivedyaṁ sa-tulasī-pānīya-jalaṁ\nklīṁ gaurāya svāhā śrīṁ klīṁ rādhā-kṛṣṇābhyāṁ namaḥ⟧\nГопала-мантра — 8×\n\nКама-гаятри — 10×\nГаура-гаятри — 10×"
+            },
+            {
+              "type": "checklist",
+              "title": "После предложения",
+              "content": "⟦idaṁ ācamanīyaṁ klīṁ gaurāya svāhā śrīṁ klīṁ rādhā-kṛṣṇābhyāṁ namaḥ⟧ — 3×\n⟦idaṁ tāmbūlaṁ klīṁ gaurāya svāhā śrīṁ klīṁ rādhā-kṛṣṇābhyāṁ namaḥ⟧ — 1×\n⟦idaṁ āsanaṁ klīṁ gaurāya svāhā śrīṁ klīṁ rādhā-kṛṣṇābhyāṁ namaḥ⟧\n\nВернуть флейту\n\n⟦eṣa veṇuḥ klīṁ kṛṣṇāya namaḥ⟧"
+            },
+            {
+              "type": "checklist",
+              "title": "Махапрасад",
+              "content": "⟦idaṁ mahā-prasādaṁ aiṁ gurave namaḥ⟧ — 1×\n⟦idaṁ mahā-prasādaṁ oṁ sarva-sakhībhyo namaḥ⟧ — 1×\n⟦idaṁ mahā-prasādaṁ oṁ vṛndāyai namaḥ⟧ — 1×\n⟦idaṁ mahā-prasādaṁ oṁ paurṇamāsyai namaḥ⟧ — 1×\n⟦idaṁ mahā-prasādaṁ oṁ sarva-vaiṣṇavebhyo namaḥ⟧ — 1×\n⟦idaṁ mahā-prasādaṁ oṁ sarva-vaiṣṇavībhyo namaḥ⟧ — 1×\n⟦idaṁ mahā-prasādaṁ oṁ sarva-vrajavāsībhyo namaḥ⟧ — 1×\n⟦idaṁ ācamanīyaṁ aiṁ gurave namaḥ⟧ — 3×\n⟦idaṁ āsanaṁ aiṁ gurave namaḥ⟧\n\nОткрыть занавес"
+            },
+            {
+              "type": "text",
+              "content": "× — количество предложений воды"
+            }
+          ]
         }
       ]
     },

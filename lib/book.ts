@@ -92,6 +92,28 @@ export interface ContentItem {
   images?: { src: string; alt?: string; caption?: string }[];
   /** "portrait" block (parampara page): the name under the portrait (`src` = the framed oval picture). */
   caption?: string;
+  /** "checklist" block (A259, a quick-reference sheet such as «Памятка пуджари»): the part's name, shown thin and italic at the left. */
+  title?: string;
+}
+
+/**
+ * "checklist" block (A259, Satkirti msg 11364/11367): `content` = the rows of one part of a quick-reference sheet, one bullet each —
+ * a mantra (⟦…⟧, bold; its own line breaks stay) or an action (plain text), optionally followed by « — 3×». A blank row between two rows
+ * = a gap between groups (`gap: true` on the first row after it). The line break «\n» inside ⟦…⟧ belongs to the mantra, not to the row split.
+ * The same split is in scripts/formats/build_formats.py (checklist_rows).
+ */
+export function checklistRows(content: string): { text: string; gap: boolean }[] {
+  const rows: { text: string; gap: boolean }[] = [];
+  let gap = false;
+  for (const line of content.split(/\n(?![^⟦⟧]*⟧)/)) {
+    if (line.trim() === "") {
+      gap = rows.length > 0;
+      continue;
+    }
+    rows.push({ text: line, gap });
+    gap = false;
+  }
+  return rows;
 }
 
 /** Transcript / audio links of one lecture in a "sources" block. */

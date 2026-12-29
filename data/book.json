@@ -4928,6 +4928,46 @@
               "marker": "none"
             }
           ]
+        },
+        {
+          "id": "pujari-sheet",
+          "title": "Pūjārī’s Quick Reference",
+          "content": [
+            {
+              "type": "checklist",
+              "title": "Preparation",
+              "content": "⟦oṁ keśavāya namaḥ · oṁ nārāyaṇāya namaḥ · oṁ mādhavāya namaḥ⟧\n⟦oṁ apavitraḥ pavitro vā sarvāvasthāṁ gato 'pi vā\nyaḥ smaret puṇḍarīkākṣaṁ sa bāhyābhyantara-śuciḥ\nśrī viṣṇu śrī viṣṇu śrī viṣṇu⟧\n\nClose the curtain\n\n⟦oṁ puṣpe puṣpe mahā-puṣpe supuṣpe puṣpa-sambhave\npuṣpa-cayāvakīrṇe ca huṁ phaṭ svāhā⟧"
+            },
+            {
+              "type": "checklist",
+              "title": "Gurudeva",
+              "content": "⟦eṣa puṣpāñjaliḥ aiṁ gurave namaḥ⟧\n⟦idaṁ āsanaṁ aiṁ gurave namaḥ⟧\n⟦āvāhayāmi sthāpayāmi prabho kṛpayā svāgataṁ kuru⟧\n⟦etat pādyaṁ aiṁ gurave namaḥ⟧ — 3×\n⟦idaṁ ācamanīyaṁ aiṁ gurave namaḥ⟧ — 3×"
+            },
+            {
+              "type": "checklist",
+              "title": "Deities",
+              "content": "Take the flute\n\n⟦eṣa puṣpāñjaliḥ klīṁ gaurāya svāhā śrīṁ klīṁ rādhā-kṛṣṇābhyāṁ namaḥ⟧\n⟦idaṁ āsanaṁ klīṁ gaurāya svāhā śrīṁ klīṁ rādhā-kṛṣṇābhyāṁ namaḥ⟧\n⟦āvāhayāmi sthāpayāmi prabho kṛpayā svāgataṁ kuru⟧\n⟦etat pādyaṁ klīṁ gaurāya svāhā śrīṁ klīṁ rādhā-kṛṣṇābhyāṁ namaḥ⟧ — 3×\n⟦idaṁ ācamanīyaṁ klīṁ gaurāya svāhā śrīṁ klīṁ rādhā-kṛṣṇābhyāṁ namaḥ⟧ — 3×"
+            },
+            {
+              "type": "checklist",
+              "title": "Offering",
+              "content": "⟦idaṁ naivedyaṁ sa-tulasī-pānīya-jalaṁ\nklīṁ gaurāya svāhā śrīṁ klīṁ rādhā-kṛṣṇābhyāṁ namaḥ⟧\nGopāla-mantra — 8×\n\nKāma-gāyatrī — 10×\nGaura-gāyatrī — 10×"
+            },
+            {
+              "type": "checklist",
+              "title": "After the offering",
+              "content": "⟦idaṁ ācamanīyaṁ klīṁ gaurāya svāhā śrīṁ klīṁ rādhā-kṛṣṇābhyāṁ namaḥ⟧ — 3×\n⟦idaṁ tāmbūlaṁ klīṁ gaurāya svāhā śrīṁ klīṁ rādhā-kṛṣṇābhyāṁ namaḥ⟧ — 1×\n⟦idaṁ āsanaṁ klīṁ gaurāya svāhā śrīṁ klīṁ rādhā-kṛṣṇābhyāṁ namaḥ⟧\n\nReturn the flute\n\n⟦eṣa veṇuḥ klīṁ kṛṣṇāya namaḥ⟧"
+            },
+            {
+              "type": "checklist",
+              "title": "Mahā-prasād",
+              "content": "⟦idaṁ mahā-prasādaṁ aiṁ gurave namaḥ⟧ — 1×\n⟦idaṁ mahā-prasādaṁ oṁ sarva-sakhībhyo namaḥ⟧ — 1×\n⟦idaṁ mahā-prasādaṁ oṁ vṛndāyai namaḥ⟧ — 1×\n⟦idaṁ mahā-prasādaṁ oṁ paurṇamāsyai namaḥ⟧ — 1×\n⟦idaṁ mahā-prasādaṁ oṁ sarva-vaiṣṇavebhyo namaḥ⟧ — 1×\n⟦idaṁ mahā-prasādaṁ oṁ sarva-vaiṣṇavībhyo namaḥ⟧ — 1×\n⟦idaṁ mahā-prasādaṁ oṁ sarva-vrajavāsībhyo namaḥ⟧ — 1×\n⟦idaṁ ācamanīyaṁ aiṁ gurave namaḥ⟧ — 3×\n⟦idaṁ āsanaṁ aiṁ gurave namaḥ⟧\n\nOpen the curtain"
+            },
+            {
+              "type": "text",
+              "content": "× — number of offerings of water"
+            }
+          ]
         }
       ]
     },

@@ -99,6 +99,30 @@ html:not([data-x]) .bl-none .sa-inline {
   color: inherit;
 }
 /*@/a240*/
+/*@a259*/
+/* A259 (Satkirti msg 11364/11367 «Памятка пуджари»; sheet v13): the "checklist" block — a quick-reference sheet part. The part's name stands at the left,
+   thin and italic, with room above and below; every mantra / action is one bullet (the mantra bold in the text colour, the action and « — 3×» thin);
+   a blank row in the data = a wider gap between groups (the Gopāla-mantra stays under «idaṁ naivedyaṁ…», the gap comes before the Kāma-gāyatrī).
+   A mantra's own line breaks stay (pre-line). Spacing only with the design scale (var(--space-…)). */
+.reader-article h3.checklist-title[class] {
+  font-style: italic;
+  font-weight: 400;
+  text-align: left;
+  margin: var(--space-24) 0 var(--space-12);
+}
+.checklist-rows .checklist-row + .checklist-row {
+  margin-top: var(--space-4);
+}
+.checklist-rows .checklist-row.checklist-gap {
+  margin-top: var(--space-12);
+}
+.checklist .sa-inline {
+  white-space: pre-line;
+}
+html:not([data-x]) .checklist .sa-inline {
+  color: inherit;
+}
+/*@/a259*/
 
 /* Word-by-word panel: the Sanskrit word bold (as in the verse), its meaning regular */
 .verse-wbw .wbw-word {
