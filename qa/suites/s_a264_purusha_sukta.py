@@ -89,7 +89,7 @@ TR_EN = [
 ]
 
 BAD_CYR = re.compile("[а-яА-ЯёЁ][̣̄̃̇́]")
-for fn, title, intro, trs in (("book.ru-iast.json", "Пуруша-сукта", "Риг-веда 10.90", TR_RU), ("book.json", "Puruṣa-sūkta", "Ṛg-veda 10.90", TR_EN)):
+for fn, title, intro, trs in (("book.ru-iast.json", "Пуруша-сукта", "Ригведа 10.90", TR_RU), ("book.json", "Puruṣa-sūkta", "Ṛgveda 10.90", TR_EN)):
     b = json.load(open(os.path.join(DATA, fn), encoding="utf-8"))
     secs = {s["id"]: s for s in b["sections"]}
     ids = [s["id"] for s in b["sections"]]
