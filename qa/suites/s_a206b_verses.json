@@ -569,29 +569,6 @@
   },
   {
    "qstart": null,
-   "idx": 63,
-   "target": "arcana-procedure",
-   "nr": "1940",
-   "timecode": "00:59:15",
-   "verses": [
-    {
-     "sanskrit": "nānopacāra-kṛta-pūjanam ārta-bandhoḥ\npremṇaiva bhakta-hṛdayaṁ sukha-vidrutaṁ syāt\nyāvat kṣud asti jaṭhare jaraṭhā pipāsā\ntāvat sukhāya bhavato nanu bhakṣya-peye",
-     "translation": {
-      "en": "Rāmānanda Rāya continued, “As long as there is hunger and thirst within the stomach, varieties of food and drink make one feel very happy. Similarly, when the Lord is worshiped with pure love, the various activities performed in the course of that worship awaken transcendental bliss in the heart of the devotee.”",
-      "ru": "Рамананда Рай продолжал: «Когда человек испытывает голод и жажду, то любые яства и напитки доставляют ему большое удовольствие. Аналогичным образом, когда Господу поклоняются с чистой любовью, любая деятельность, являющаяся частью этого поклонения, пробуждает в сердце преданного трансцендентное блаженство».",
-      "ru-iast": "Рамананда Рай продолжал: «Когда человек испытывает голод и жажду, то любые яства и напитки доставляют ему большое удовольствие. Аналогичным образом, когда Господу поклоняются с чистой любовью, любая деятельность, являющаяся частью этого поклонения, пробуждает в сердце преданного трансцендентное блаженство»."
-     },
-     "ref": {
-      "en": "Śrī Caitanya-caritāmṛta Madhya-līlā 8.69",
-      "ru": "Шри Чайтанья-чаритамрита, Мадхья-лила, 8.69",
-      "ru-iast": "Шри Чайтанья-чаритамрита, Мадхья-лила, 8.69"
-     },
-     "place": "before"
-    }
-   ]
-  },
-  {
-   "qstart": null,
    "idx": 66,
    "target": "offering-maha-prasada",
    "nr": "49",
@@ -880,7 +857,7 @@
   "en|arati-ceremony|2|8970|04:49:00": "48cf2c04a8b65d54",
   "en|arati-ceremony|3|6944|00:22:39": "bbebd8af004ea709",
   "en|arati-ceremony|4|6944|00:22:39": "7d27eec89d31d994",
-  "en|arcana-procedure|0|1940|00:59:15": "96c142e56fb61d0c",
+  "en|arcana-procedure|0|1940|00:59:15": "9a342113d2efc909",
   "en|arcana-procedure|1|7972|00:17:58": "910406877628c36b",
   "en|arcana-sri-guru|0|6872|00:07:43": "ad0d8deee3be816f",
   "en|arcana-sri-guru|1|9756|00:45:13": "f2b2ac7e3e5cb273",
@@ -1011,7 +988,7 @@
   "ru-iast|arati-ceremony|2|8970|04:49:00": "84cadc18d165b470",
   "ru-iast|arati-ceremony|3|6944|00:22:39": "a356cfe32dee463c",
   "ru-iast|arati-ceremony|4|6944|00:22:39": "5197225a955bf21f",
-  "ru-iast|arcana-procedure|0|1940|00:59:15": "a0f65671f7be924c",
+  "ru-iast|arcana-procedure|0|1940|00:59:15": "7f18870c669dbd17",
   "ru-iast|arcana-procedure|1|7972|00:17:58": "98b96cd542252864",
   "ru-iast|arcana-sri-guru|0|6872|00:07:43": "08e9aeec7a4116e0",
   "ru-iast|arcana-sri-guru|1|9756|00:45:13": "b1de88140d0b8630",
@@ -1152,5 +1129,6 @@
   "ru-iast|prayers-forgiveness|8|734|00:54:42": "1b7cb92badfee9fd",
   "ru-iast|prayers-forgiveness|9|6505|01:50:50": "64d85d8dec8eccc8",
   "ru-iast|prayers-forgiveness|10|10770|00:27:01": "fd6ecadeeb876025"
- }
+ },
+ "_S11467": "S 11467 (29.12.2026): arcana-procedure CA 1940 — pants (CC Madhya 8.69) izņemts un citāta teksts bez atkārtotā «Vaidhi-bhakti.»; records ieraksts izņemts, sha pārrēķināts"
 }

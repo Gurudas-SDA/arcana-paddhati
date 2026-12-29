@@ -1,0 +1,32 @@
+  [PASS] book.json arcana-procedure: viens pirmais mood bloks
+  [FAIL] book.json quote = S galīgais teksts (bez «Vaidhi-bhakti.») So, all these phrases like upacāra and pūjā indicate vaidhi-bhakti. Vaidhi-bhakti. There's no pūjā in rāgānuga-bhakti. If someone serves the Deity in rāgānuga-bhakti, it's not called pūjā; it's called sevā. It's different.
+  [FAIL] book.json quote nesatur atkārtoto «Vaidhi-bhakti.» So, all these phrases like upacāra and pūjā indicate vaidhi-bhakti. Vaidhi-bhakti. There's no pūjā in rāgānuga-bhakti. If someone serves the Deity in rāgānuga-bhakti, it's not called pūjā; it's called sevā. It's different.
+  [FAIL] book.json nav lauka verse (CC Madhya 8.69, Rāmānanda Rāya) {'sanskrit': 'nānopacāra-kṛta-pūjanam ārta-bandhoḥ\npremṇaiva bhakta-hṛdayaṁ sukha-vidrutaṁ syāt\nyāvat kṣud asti jaṭhare jaraṭhā pipāsā\ntāvat sukhāya bhavato nanu bhakṣya-peye', 'translation': 'Rāmānanda Rāya continued, “As long as there is hunger and thirst within the stomach, varieties of food a
+  [FAIL] book.json nav «nānopacāra» / «Madhya-līlā 8.69» / «Рамананда Рай продолжал»
+  [PASS] book.json avots CA 1940 00:59:15 paliek
+  [PASS] book.json otrais citāts (more, CA 7972) paliek
+  [PASS] book.ru.json arcana-procedure: viens pirmais mood bloks
+  [FAIL] book.ru.json quote = S galīgais teksts (bez «Vaidhi-bhakti.») So, all these phrases like upacāra and pūjā indicate vaidhi-bhakti. Vaidhi-bhakti. There's no pūjā in rāgānuga-bhakti. If someone serves the Deity in rāgānuga-bhakti, it's not called pūjā; it's called sevā. It's different.
+  [FAIL] book.ru.json quote nesatur atkārtoto «Vaidhi-bhakti.» So, all these phrases like upacāra and pūjā indicate vaidhi-bhakti. Vaidhi-bhakti. There's no pūjā in rāgānuga-bhakti. If someone serves the Deity in rāgānuga-bhakti, it's not called pūjā; it's called sevā. It's different.
+  [FAIL] book.ru.json translation = S galīgais teksts (bez «Вайдхи-бхакти.») Поэтому все такие выражения, как упачара и пуджа, указывают на вайдхи-бхакти. Вайдхи-бхакти. В рагануга-бхакти нет пуджи. Если кто-либо служит Божеству в рагануга-бхакти, это называется не пуджей, а севой. Это нечто иное.
+  [FAIL] book.ru.json translation nesatur «Вайдхи-бхакти.» Поэтому все такие выражения, как упачара и пуджа, указывают на вайдхи-бхакти. Вайдхи-бхакти. В рагануга-бхакти нет пуджи. Если кто-либо служит Божеству в рагануга-бхакти, это называется не пуджей, а севой. Это нечто иное.
+  [PASS] book.ru.json nav lauka verse (CC Madhya 8.69, Rāmānanda Rāya)
+  [PASS] book.ru.json nav «nānopacāra» / «Madhya-līlā 8.69» / «Рамананда Рай продолжал»
+  [PASS] book.ru.json avots CA 1940 00:59:15 paliek
+  [PASS] book.ru.json otrais citāts (more, CA 7972) paliek
+  [PASS] book.ru-iast.json arcana-procedure: viens pirmais mood bloks
+  [FAIL] book.ru-iast.json quote = S galīgais teksts (bez «Vaidhi-bhakti.») So, all these phrases like upacāra and pūjā indicate vaidhi-bhakti. Vaidhi-bhakti. There's no pūjā in rāgānuga-bhakti. If someone serves the Deity in rāgānuga-bhakti, it's not called pūjā; it's called sevā. It's different.
+  [FAIL] book.ru-iast.json quote nesatur atkārtoto «Vaidhi-bhakti.» So, all these phrases like upacāra and pūjā indicate vaidhi-bhakti. Vaidhi-bhakti. There's no pūjā in rāgānuga-bhakti. If someone serves the Deity in rāgānuga-bhakti, it's not called pūjā; it's called sevā. It's different.
+  [FAIL] book.ru-iast.json translation = S galīgais teksts (bez «Вайдхи-бхакти.») Поэтому все такие выражения, как упачара и пуджа, указывают на вайдхи-бхакти. Вайдхи-бхакти. В рагануга-бхакти нет пуджи. Если кто-либо служит Божеству в рагануга-бхакти, это называется не пуджей, а севой. Это нечто иное.
+  [FAIL] book.ru-iast.json translation nesatur «Вайдхи-бхакти.» Поэтому все такие выражения, как упачара и пуджа, указывают на вайдхи-бхакти. Вайдхи-бхакти. В рагануга-бхакти нет пуджи. Если кто-либо служит Божеству в рагануга-бхакти, это называется не пуджей, а севой. Это нечто иное.
+  [FAIL] book.ru-iast.json nav lauka verse (CC Madhya 8.69, Rāmānanda Rāya) {'sanskrit': 'nānopacāra-kṛta-pūjanam ārta-bandhoḥ\npremṇaiva bhakta-hṛdayaṁ sukha-vidrutaṁ syāt\nyāvat kṣud asti jaṭhare jaraṭhā pipāsā\ntāvat sukhāya bhavato nanu bhakṣya-peye', 'translation': 'Рамананда Рай продолжал: «Когда человек испытывает голод и жажду, то любые яства и напитки доставляют ем
+  [FAIL] book.ru-iast.json nav «nānopacāra» / «Madhya-līlā 8.69» / «Рамананда Рай продолжал»
+  [PASS] book.ru-iast.json avots CA 1940 00:59:15 paliek
+  [PASS] book.ru-iast.json otrais citāts (more, CA 7972) paliek
+  [PASS] moods.json viens ieraksts arcana-procedure
+  [FAIL] moods.json quote = S galīgais teksts So, all these phrases like upacāra and pūjā indicate vaidhi-bhakti. Vaidhi-bhakti. There's no pūjā in rāgānuga-bhakti. If someone serves the Deity in rāgānuga-bhakti, it's not called pūjā; it's called sevā. It's different.
+  [FAIL] moods.json translations ru un ru-iast = S galīgais teksts
+  [FAIL] moods.json nevienā valodā nav atkārtotā atsevišķā teikuma «Vaidhi-bhakti.» (tulkojumi atbilst EN quote)
+  [FAIL] moods.json nav lauka verse (pārbūve neatgriež veco)
+  [PASS] moods.json more[0] = CA 7972
+13/31 passed

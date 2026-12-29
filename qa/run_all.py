@@ -271,6 +271,8 @@ SUITES = [
          devices=None, fast=True, server=False),
     dict(id="a258", file="suites/s_a258_sprinkle_thread.py", title="A258 Satkirti msg 11276/11281 29.12: 7.5 apslacināšana — vīrieši ar brāhmaṇa vītni to uztin labās rokas īkšķim; maza čaula (śaṅkha) vai karotīte no pañca-pātra; ru, ru-iast, en",
          devices=None, fast=True, server=False),
+    dict(id="a265", file="suites/s_a265_mood_vaidhi_clean.py", title="A265 (KSV) Satkirti msg 11467 29.12: «Порядок арчаны», «Настроение Гурудева», 1. citāts (CA 1940) — bez panta CC Madhya 8.69 (nānopacāra…, Rāmānanda Rāya) un bez atkārtotā «Vaidhi-bhakti.» / «Вайдхи-бхакти.»; otrais citāts (CA 7972) un avoti paliek; ru, ru-iast, en + moods.json",
+         devices=None, fast=True, server=False),
     dict(id="a259", file="suites/s_a259_pujari_sheet.py", title="A259 Satkirti msg 11364/11367 29.12: 7.10 «Памятка пуджари» (checklist bloki) — 7. nodaļas pēdējā apakšnodaļa pēc lapas v13: 6 daļas, mantras (burts burtā kā 7.1–7.8), darbības, 3×/1×/8×/10×, beigu «× — …»; ru, ru-iast, en («Pūjārī’s Quick Reference»); lietotne un PDF/EPUB",
          devices=None, fast=True, server=False),
     dict(id="a254", file="suites/s_a254_round_brackets.py", title="A254 Satkirti msg 11201/11204: «нужно унифицировать всё в скобки или квадрат» — paskaidrojumi, norādījumi un avotu norādes apaļajās iekavās; kvadrātiekavas tikai tulkotāja iespraudumiem pantu/lūgšanu tulkojumos un citātos (ru, ru-iast, en)",

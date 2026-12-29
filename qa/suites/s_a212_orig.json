@@ -3156,27 +3156,17 @@
    "timecode": "00:59:15",
    "date": "2016-xx-xx",
    "title": "03. Ray Ramananda Samvad (Part 3)",
-   "en": "So, all these phrases like upacāra and pūjā indicate vaidhi-bhakti. Vaidhi-bhakti. There's no pūjā in rāgānuga-bhakti. If someone serves the Deity in rāgānuga-bhakti, it's not called pūjā; it's called sevā. It's different.",
-   "ru": "Поэтому все такие выражения, как упачара и пуджа, указывают на вайдхи-бхакти. Вайдхи-бхакти. В рагануга-бхакти нет пуджи. Если кто-либо служит Божеству в рагануга-бхакти, это называется не пуджей, а севой. Это нечто иное.",
-   "ru_iast": "Поэтому все такие выражения, как упачара и пуджа, указывают на вайдхи-бхакти. Вайдхи-бхакти. В рагануга-бхакти нет пуджи. Если кто-либо служит Божеству в рагануга-бхакти, это называется не пуджей, а севой. Это нечто иное.",
+   "en": "So, all these phrases like upacāra and pūjā indicate vaidhi-bhakti. There's no pūjā in rāgānuga-bhakti. If someone serves the Deity in rāgānuga-bhakti, it's not called pūjā; it's called sevā. It's different.",
+   "ru": "Поэтому все такие выражения, как упачара и пуджа, указывают на вайдхи-бхакти. В рагануга-бхакти нет пуджи. Если кто-либо служит Божеству в рагануга-бхакти, это называется не пуджей, а севой. Это нечто иное.",
+   "ru_iast": "Поэтому все такие выражения, как упачара и пуджа, указывают на вайдхи-бхакти. В рагануга-бхакти нет пуджи. Если кто-либо служит Божеству в рагануга-бхакти, это называется не пуджей, а севой. Это нечто иное.",
    "a211": false,
    "in_book_en": true,
    "in_book_ru": true,
    "in_book_ru-iast": true,
    "verse_book": {
-    "en": {
-     "sanskrit": "nānopacāra-kṛta-pūjanam ārta-bandhoḥ\npremṇaiva bhakta-hṛdayaṁ sukha-vidrutaṁ syāt\nyāvat kṣud asti jaṭhare jaraṭhā pipāsā\ntāvat sukhāya bhavato nanu bhakṣya-peye",
-     "translation": "Rāmānanda Rāya continued, “As long as there is hunger and thirst within the stomach, varieties of food and drink make one feel very happy. Similarly, when the Lord is worshiped with pure love, the various activities performed in the course of that worship awaken transcendental bliss in the heart of the devotee.”",
-     "ref": "Śrī Caitanya-caritāmṛta Madhya-līlā 8.69",
-     "place": "before"
-    },
+    "en": null,
     "ru": null,
-    "ru-iast": {
-     "sanskrit": "nānopacāra-kṛta-pūjanam ārta-bandhoḥ\npremṇaiva bhakta-hṛdayaṁ sukha-vidrutaṁ syāt\nyāvat kṣud asti jaṭhare jaraṭhā pipāsā\ntāvat sukhāya bhavato nanu bhakṣya-peye",
-     "translation": "Рамананда Рай продолжал: «Когда человек испытывает голод и жажду, то любые яства и напитки доставляют ему большое удовольствие. Аналогичным образом, когда Господу поклоняются с чистой любовью, любая деятельность, являющаяся частью этого поклонения, пробуждает в сердце преданного трансцендентное блаженство».",
-     "ref": "Шри Чайтанья-чаритамрита, Мадхья-лила, 8.69",
-     "place": "before"
-    }
+    "ru-iast": null
    },
    "source_book": {
     "en": {
@@ -3203,7 +3193,8 @@
      "transcript_url": "https://drive.google.com/file/d/1rCnjZMUr1Y2JZ6Hy4rF34D8Uo6DKUZ3y/view",
      "audio_url": "https://drive.google.com/file/d/13crXZA8tJASEyzRzVBDmLGAW4A3kWohg/view"
     }
-   }
+   },
+   "_S11467": "S 11467: pants CC Madhya 8.69 un atkārtotais «Vaidhi-bhakti.» izņemti"
   },
   {
    "key": "arcana-procedure#1",
