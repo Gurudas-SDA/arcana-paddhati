@@ -1925,17 +1925,20 @@
     "en": [
      "618426e696d5",
      "c8413bc1fc7d",
-     "a7bfc04677f1"
+     "a7bfc04677f1",
+     "ce82732a2a38"
     ],
     "ru": [
      "052aa3f9e847",
      "07be36ac9a85",
-     "122615a1ca4d"
+     "122615a1ca4d",
+     "4b60fa67e98f"
     ],
     "ru-iast": [
      "052aa3f9e847",
      "07be36ac9a85",
-     "8d6392c03c2d"
+     "8d6392c03c2d",
+     "4b60fa67e98f"
     ],
     "lv": [
      "cf70c042c809",
@@ -1981,6 +1984,26 @@
      "d1e3b32fa47a",
      "3a3bf2eda3f6",
      "6344128d2106"
+    ]
+   },
+   "new_order_by_lang": {
+    "en": [
+     0,
+     2,
+     1,
+     3
+    ],
+    "ru": [
+     0,
+     2,
+     1,
+     3
+    ],
+    "ru-iast": [
+     0,
+     2,
+     1,
+     3
     ]
    }
   },
@@ -3007,5 +3030,6 @@
    }
   }
  ],
- "_S11470": "S 11470 (A266): offering-maha-prasada en/ru/ru-iast — vairs tikai 1 citāts (CA 6028) — šo valodu ieraksti izņemti; pārējās valodās nemainīts. S 11467 КСВ + S 11475 (A265/A267): atsevišķu citātu teksti mainīti — hash atjaunoti"
+ "_S11470": "S 11470 (A266): offering-maha-prasada en/ru/ru-iast — vairs tikai 1 citāts (CA 6028) — šo valodu ieraksti izņemti; pārējās valodās nemainīts. S 11467 КСВ + S 11475 (A265/A267): atsevišķu citātu teksti mainīti — hash atjaunoti",
+ "_S11485": "S 11485 (A268, 29.12.2026): maha-abhiseka en/ru/ru-iast — ceturtais citāts CA 10200 beigās (new_order_by_lang); citās valodās 3 citāti"
 }

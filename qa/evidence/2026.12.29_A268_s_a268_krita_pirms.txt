@@ -1,0 +1,34 @@
+  [PASS] book.json maha-abhiseka: viens mood bloks nodaļas sākumā
+  [FAIL] book.json 4 citāti (skaitītājs «· 4» = 1 + len(more)) 3
+  [FAIL] book.json secība CA 339, 10079, 3490, 10200 (jaunais — pēdējais) ['339', '10079', '3490']
+  [FAIL] book.json ceturtā citāta EN quote = galīgais teksts Abhiṣeka means bathing ceremony, and this is done at different times. A person may be bathed in Vedic culture when they graduate from the gurukula, when they're studying in the school of their spiritual master; when they graduate, there's a bathing ceremony to indicate that they are snāta. Snāta mea
+  [PASS] book.json nav atkārtojuma «And Krishna has this lālanecchā» / «Krishna has this lālanecchā»
+  [PASS] book.json EN: translation tukšs
+  [FAIL] book.json avots = DB dati (title, date, nr, timecode, transcript_url, audio_url) {'title': 'Radha-Tattva, part 2, Sri Prem Prayojan Prabhu', 'date': '2018-09-17', 'nr': '3490', 'timecode': '01:02:11', 'transcript_url': 'https://drive.google.com/file/d/1hzXXT85jM_-j0g78-fPPGOo4EFMogkVV/view', 'audio_url': 'https://drive.google.com/file/d/1eknlgSFKeWr8yCMveDvBfx1H1zjEbqvV/view'}
+  [PASS] book.json pirmie trīs citāti nav mainīti (CA 339 00:45:02, 10079 01:56:25, 3490 01:02:11)
+  [PASS] book.ru.json maha-abhiseka: viens mood bloks nodaļas sākumā
+  [FAIL] book.ru.json 4 citāti (skaitītājs «· 4» = 1 + len(more)) 3
+  [FAIL] book.ru.json secība CA 339, 10079, 3490, 10200 (jaunais — pēdējais) ['339', '10079', '3490']
+  [FAIL] book.ru.json ceturtā citāta EN quote = galīgais teksts Abhiṣeka means bathing ceremony, and this is done at different times. A person may be bathed in Vedic culture when they graduate from the gurukula, when they're studying in the school of their spiritual master; when they graduate, there's a bathing ceremony to indicate that they are snāta. Snāta mea
+  [PASS] book.ru.json nav atkārtojuma «And Krishna has this lālanecchā» / «Krishna has this lālanecchā»
+  [FAIL] book.ru.json RU translation = galīgais teksts Абхишека означает церемонию омовения, и она проводится в разные моменты. В ведической культуре человека могут омывать по окончании обучения в гурукуле, когда он учится в школе своего духовного учителя; после завершения обучения проводится церемония омовения, указывающая на то, что он стал сната. Сна
+  [PASS] book.ru.json nav atkārtojuma «И Кришна имеет эту лаланеччху»
+  [PASS] book.ru.json «Его» ar lielo burtu par Kṛṣṇa («чтобы Его баловали»), nav «чтобы его»
+  [FAIL] book.ru.json avots = DB dati (title, date, nr, timecode, transcript_url, audio_url) {'title': 'Radha-Tattva, part 2, Sri Prem Prayojan Prabhu', 'date': '2018-09-17', 'nr': '3490', 'timecode': '01:02:11', 'transcript_url': 'https://drive.google.com/file/d/1hzXXT85jM_-j0g78-fPPGOo4EFMogkVV/view', 'audio_url': 'https://drive.google.com/file/d/1eknlgSFKeWr8yCMveDvBfx1H1zjEbqvV/view'}
+  [PASS] book.ru.json pirmie trīs citāti nav mainīti (CA 339 00:45:02, 10079 01:56:25, 3490 01:02:11)
+  [PASS] book.ru-iast.json maha-abhiseka: viens mood bloks nodaļas sākumā
+  [FAIL] book.ru-iast.json 4 citāti (skaitītājs «· 4» = 1 + len(more)) 3
+  [FAIL] book.ru-iast.json secība CA 339, 10079, 3490, 10200 (jaunais — pēdējais) ['339', '10079', '3490']
+  [FAIL] book.ru-iast.json ceturtā citāta EN quote = galīgais teksts Abhiṣeka means bathing ceremony, and this is done at different times. A person may be bathed in Vedic culture when they graduate from the gurukula, when they're studying in the school of their spiritual master; when they graduate, there's a bathing ceremony to indicate that they are snāta. Snāta mea
+  [PASS] book.ru-iast.json nav atkārtojuma «And Krishna has this lālanecchā» / «Krishna has this lālanecchā»
+  [FAIL] book.ru-iast.json RU translation = galīgais teksts Абхишека означает церемонию омовения, и она проводится в разные моменты. В ведической культуре человека могут омывать по окончании обучения в гурукуле, когда он учится в школе своего духовного учителя; после завершения обучения проводится церемония омовения, указывающая на то, что он стал сната. Сна
+  [PASS] book.ru-iast.json nav atkārtojuma «И Кришна имеет эту лаланеччху»
+  [PASS] book.ru-iast.json «Его» ar lielo burtu par Kṛṣṇa («чтобы Его баловали»), nav «чтобы его»
+  [FAIL] book.ru-iast.json avots = DB dati (title, date, nr, timecode, transcript_url, audio_url) {'title': 'Radha-Tattva, part 2, Sri Prem Prayojan Prabhu', 'date': '2018-09-17', 'nr': '3490', 'timecode': '01:02:11', 'transcript_url': 'https://drive.google.com/file/d/1hzXXT85jM_-j0g78-fPPGOo4EFMogkVV/view', 'audio_url': 'https://drive.google.com/file/d/1eknlgSFKeWr8yCMveDvBfx1H1zjEbqvV/view'}
+  [PASS] book.ru-iast.json pirmie trīs citāti nav mainīti (CA 339 00:45:02, 10079 01:56:25, 3490 01:02:11)
+  [FAIL] moods.json viens ieraksts maha-abhiseka ar 4 citātiem (galvenais + 3 more) 1
+  [FAIL] moods.json pēdējais more = CA 10200, quote un translations ru / ru-iast = galīgais teksts
+  [FAIL] moods.json avots = DB dati {'title': 'Radha-Tattva, part 2, Sri Prem Prayojan Prabhu', 'date': '2018-09-17', 'nr': '3490', 'timecode': '01:02:11', 'transcript_url': 'https://drive.google.com/file/d/1hzXXT85jM_-j0g78-fPPGOo4EFMogkVV/view', 'audio_url': 'https://drive.google.com/file/d/1eknlgSFKeWr8yCMveDvBfx1H1zjEbqvV/view'}
+  [PASS] moods.json pirmie trīs nemainīti (339, 10079, 3490)
+  [FAIL] transcripts CA 10200: kartējums uz 10200-en un lappuse ir None
+15/33 passed
