@@ -103,7 +103,7 @@ for fn, T, lang in (("book.ru.json", RU, "ru"), ("book.ru-iast.json", RU, "ru-ia
     # 7
     bp = [b["content"] for b in sub["bhoga-procedure"]["content"] if isinstance(b.get("content"), str)]
     # A258 (S msg 11276, 11281, 29.12.2026): 7.5 bloks pārrakstīts pilnībā (vītne, śaṅkha/karotīte) — pilno tekstu pārbauda s_a258; šeit tikai A257 daļa
-    s7 = [t for t in bp if "устраняют недостатки" in t or "remove any flaws" in t]
+    s7 = [t for t in bp if "недостатки, допущенные при приготовлении" in t or "faults made during preparation" in t]
     check(fn, "7 7.5 «Окропляя, очень тихо произнесите:» bez apļveida kustībām", len(s7) == 1 and s7[0].endswith(T["r7_end"]) and T["old_r7"] not in s7[0], s7)
     # 8
     cd = [b["content"] for b in sub["concluding-duties"]["content"] if isinstance(b.get("content"), str)]
