@@ -35,9 +35,9 @@ for fn, title, intro, lab in (("book.ru-iast.json", "Брахма-самхита
     ids = [s["id"] for s in b["sections"]]
     part = next(p for p in b["parts"] if p["id"] == "arati")["sections"]
     check(fn, "a parts→arati: yamunastaka, brahma-samhita, gurudeva-mangalacarana tieši pēc kārtas",
-          CID in part and part[part.index(CID) - 1] == "yamunastaka" and part[part.index(CID) + 1] == "gurudeva-mangalacarana", part)
+          CID in part and part[part.index(CID) - 1] == "yamunastaka" and part[part.index(CID) + 1] in ("purusha-sukta", "gurudeva-mangalacarana"), part)   # A264: «Пуруша-сукта» between them
     check(fn, "a sections: tieši pēc yamunastaka un tieši pirms gurudeva-mangalacarana",
-          CID in ids and ids[ids.index(CID) - 1] == "yamunastaka" and ids[ids.index(CID) + 1] == "gurudeva-mangalacarana")
+          CID in ids and ids[ids.index(CID) - 1] == "yamunastaka" and ids[ids.index(CID) + 1] in ("purusha-sukta", "gurudeva-mangalacarana"))   # A264: «Пуруша-сукта» between them
     c = secs.get(CID)
     if not c:
         continue

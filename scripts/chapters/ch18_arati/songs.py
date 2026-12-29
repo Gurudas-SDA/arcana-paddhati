@@ -218,10 +218,17 @@ BS = _json.load(open(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)),
 SONGS["song-brahma-samhita"] = {"title": tuple(BS["title"]), "author": tuple(BS["intro"]), "verses": BS["verses"],
                                 "labels": {i: tuple(v["label"]) for i, v in enumerate(BS["verses"])}}
 CHAPTERS.append(("brahma-samhita", BS["title"][0], BS["title"][1], ["song-brahma-samhita"]))
+# A264 (Satkirti, voice 29.12.2026): «Пуруша-сукта» right after «Брахма-самхита» (before «Мангалачарана Гурудева»), the same form:
+# the numbered chapter (the number above the verse, 1–16 = Ṛg-veda 10.90 order), word-by-word + literary translation. 16 verses; Sanskrit
+# = A263 (checked against the sources); RU translation = «Арчана-дипика» (3-е изд., Москва 2024, с. 207–213); EN = «Arcana-dīpikā»
+# (3rd ed., GVP 2017, p. 107–112); wbw — own, BBT pattern (Ṛg-veda 10.90: no BBT word-for-word for these verses). Data: purusha_sukta.json.
+PS = _json.load(open(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "purusha_sukta.json"), encoding="utf-8"))
+SONGS["song-purusha-sukta"] = {"title": tuple(PS["title"]), "author": tuple(PS["intro"]), "verses": PS["verses"]}
+CHAPTERS.append(("purusha-sukta", PS["title"][0], PS["title"][1], ["song-purusha-sukta"]))
 GM = _json.load(open(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "gurudeva_mangalacarana.json"), encoding="utf-8"))
 SONGS["song-gurudeva-mangalacarana"] = {"title": tuple(GM["title"]), "author": tuple(GM["intro"]), "verses": GM["verses"],
                                         "note_before": {6: tuple(GM["note7"])}}
 CHAPTERS.append(("gurudeva-mangalacarana", GM["title"][0], GM["title"][1], ["song-gurudeva-mangalacarana"]))
 # A127 (msg 6961): chapters that ARE one bhajan — no subsection, the song content and numbering sit in the chapter.
-FLAT = {"yamunastaka", "brahma-samhita", "gurudeva-mangalacarana"}
+FLAT = {"yamunastaka", "brahma-samhita", "purusha-sukta", "gurudeva-mangalacarana"}
 FESTIVALS = ("festivals-vows", "Праздники и обеты", "Festivals and Vows")   # «песни арати» moved out

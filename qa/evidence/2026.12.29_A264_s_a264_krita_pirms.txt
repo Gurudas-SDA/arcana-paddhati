@@ -1,0 +1,5 @@
+  [FAIL] book.ru-iast.json a parts→arati: brahma-samhita, purusha-sukta, gurudeva-mangalacarana tieši pēc kārtas ['mangala-arati-songs', 'raja-bhoga-arati', 'gaura-arati-songs', 'kartika-bhajans', 'jhulana-yatra-bhajans', 'yamunastaka', 'brahma-samhita', 'gurudeva-mangalacarana']
+  [FAIL] book.ru-iast.json a sections: tieši pēc brahma-samhita un tieši pirms gurudeva-mangalacarana
+  [FAIL] book.json a parts→arati: brahma-samhita, purusha-sukta, gurudeva-mangalacarana tieši pēc kārtas ['mangala-arati-songs', 'raja-bhoga-arati', 'gaura-arati-songs', 'kartika-bhajans', 'jhulana-yatra-bhajans', 'yamunastaka', 'brahma-samhita', 'gurudeva-mangalacarana']
+  [FAIL] book.json a sections: tieši pēc brahma-samhita un tieši pirms gurudeva-mangalacarana
+A264: 0/4 PASS

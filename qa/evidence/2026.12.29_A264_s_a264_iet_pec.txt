@@ -1,0 +1,4 @@
+A264 s_a264_purusha_sukta - iet pec (29.12.2026)
+
+KRITA pirms: A264: 0/4 PASS (sadala nav)
+IET pec: A264: 206/206 PASS (dati); ar lietotni (iphone14+desktop, en+ru-iast): 226/226 PASS
