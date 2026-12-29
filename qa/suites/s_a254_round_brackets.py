@@ -43,9 +43,9 @@ ROUND_EN = ["Śrī-mad-Bhāgavatam 10.90.48", "Garuḍa Purāṇa", "Rig Veda Sa
             "Śrī Caitanya-caritāmṛta Ādi-līlā 1.16", "name of your spiritual master"]
 PLAIN_EN = [
     "This is where one forms the shape of a tulasī leaf.",
-    "Drop a spoonful of water from the ⟦pañca-pātra⟧, or ācamana cup into the centre",
+    "Drop a spoonful of water from the ⟦pañca-pātra⟧ or ācamana cup into the centre",
     "Sip a little of the water from the end of the palm and",
-    "Purify the right hand, by dropping a new spoonful of water in the palm of the right hand and then throwing that water to the ground.",
+    "Purify the right hand by dropping a new spoonful of water in the palm of the right hand and then throwing that water to the ground.",
     "Or one may simply place a fresh glass of water before the Deities.",
     "Just below the jewelled altar of ⟦Śrī Gaurasundara⟧, there is another altar, upon which ⟦śrī gurudeva⟧ is sitting.",
     "blade of kuśa grass or with the pañca-pātra at his lotus feet",
