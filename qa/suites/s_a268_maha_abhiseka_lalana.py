@@ -3,7 +3,7 @@ Pieņemšana: 9. nodaļa «Маха-абхишека» (id maha-abhiseka), noda�
 CA 10200 «Appearance Day of Sri Madhavendra Puri», 2026-05-01, «So this is the nature of Krishna… lālanecchā… It bestows the incomparable bliss.» — VESELS fragments (arī «especially the gopīs of Vṛndāvana…
 they completely spoil Him»); RU — no DB RU atšifrējuma (CA 10200 RU .docx, rindkopa [00:33:03]); izlīdzināts pēc «Стандарты» r.16: izņemts atkārtojums «And Krishna has this lālanecchā» / «И Кришна имеет эту лаланеччху»,
 EN rakstība kā grāmatā (Kṛṣṇa, Vṛndāvana, gopīs), «Его/Он» par Kṛṣṇa ar lielo burtu. Pārējie trīs citāti nemainīti. Skaitītājs «· 4» (1 + len(more)).
-Avots: title, date, nr, timecode (EN atšifrējuma bloka sākums 01:38:07 — tas, uz ko norāda saite; RU atšifrējumā tas pats gabals ir [00:33:03]), transcript_url (script_en_url), audio_url (dwnld_url) — no DB.
+Avots: title, date, nr, timecode (RU atšifrējuma bloka sākums [00:33:03] = īstais audio laiks; saitētā EN atšifrējumā tas pats gabals stāv milzu blokā [01:38:07]), transcript_url (script_en_url), audio_url (dwnld_url) — no DB.
 Transkripta lappuse public/transcripts/10200-en.html + lib/transcripts.json kartējums (kā A205/A211).
 Faili: data/book.json, data/book.ru.json, data/book.ru-iast.json, scripts/moods/moods.json.
 # tehniskais slieksnis Lipikāra, nav S noteikums: nav — visas pārbaudes ir S vārdi.
@@ -17,18 +17,10 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
 DATA = os.environ.get("DATA_DIR") or os.path.join(ROOT, "data")
 results = []
 
-EN = ("So this is the nature of Kṛṣṇa. Kṛṣṇa has one quality, it is called lālanecchā. Lālanecchā means the desire to be pampered. Lālana means pamper. "
-      "This is the nature of Kṛṣṇa in Vṛndāvana, this lālana, He just wants to be pampered by all of His devotees. "
-      "And that's really His mercy because the more the devotees bathe Him, decorate Him, massage Him, smear Him with sandalwood paste, spoil Him, give Him so many preparations and please Him in every way, "
-      "especially the gopīs of Vṛndāvana serve Kṛṣṇa in every way, they completely pamper Him, they completely spoil Him, "
-      "but the degree to which one fulfills the lālanecchā, the desire to be pampered that Kṛṣṇa has, then to that degree the devotee drowns in the ocean of nectar. It bestows the incomparable bliss.")
-RU = ("Такова природа Кришны. Кришна обладает одним качеством, оно называется лаланеччха. Лаланеччха означает желание, чтобы Его баловали. Лалана означает баловать. "
-      "Такова природа Кришны во Вриндаване, это лалана, Он просто хочет, чтобы Его баловали все Его преданные. "
-      "И это действительно Его милость, потому что чем больше преданные омывают Его, украшают Его, массируют Его, умащают Его сандаловой пастой, балуют Его, дают Ему так много блюд и радуют Его всеми способами, "
-      "особенно гопи Вриндавана служат Кришне всеми способами, они полностью балуют Его, они полностью портят Его, "
-      "но в той степени, в которой кто-то исполняет лаланеччху, желание быть избалованным, которое есть у Кришны, в той степени преданный тонет в океане нектара. Это дарует несравненное блаженство.")
+EN = 'This is the nature of Kṛṣṇa. Kṛṣṇa has one quality; it is called lālanecchā. Lālanecchā means the desire to be pampered. Lālana means "to pamper". This is the nature of Kṛṣṇa in Vṛndāvana: He just wants to be pampered by all of His devotees. And that\'s really His mercy. The devotees bathe Him, decorate Him, massage Him, smear Him with sandalwood paste, spoil Him, give Him so many preparations and please Him in every way; especially the gopīs of Vṛndāvana, they serve Kṛṣṇa in every way and completely pamper Him. And to the degree that one fulfills the lālanecchā, Kṛṣṇa\'s desire to be pampered, to that degree the devotee drowns in the ocean of nectar. It bestows incomparable bliss.'
+RU = 'Такова природа Кришны. Кришна обладает одним качеством, оно называется лаланеччха. Лаланеччха означает желание, чтобы Его баловали. Лалана означает «баловать». Такова природа Кришны во Вриндаване: Он просто хочет, чтобы Его баловали все Его преданные. И это действительно Его милость. Преданные омывают Его, украшают Его, массируют Его, умащают Его сандаловой пастой, балуют Его, дают Ему так много блюд и радуют Его всеми способами; особенно гопи Вриндавана — они служат Кришне всеми способами и полностью балуют Его. И в той степени, в которой преданный исполняет лаланеччху, желание Кришны, чтобы Его баловали, — в той же степени он тонет в океане нектара. Это дарует несравненное блаженство.'
 G = "https://drive.google.com/file/d/%s/view"
-SRC = {"title": "Appearance Day of Sri Madhavendra Puri - 2026-05-01 - Sri Prem Prayojan", "date": "2026-05-01", "nr": "10200", "timecode": "01:38:07",
+SRC = {"title": "Appearance Day of Sri Madhavendra Puri - 2026-05-01 - Sri Prem Prayojan", "date": "2026-05-01", "nr": "10200", "timecode": "00:33:03",
        "transcript_url": G % "1p3I-W1NIFHMkWQfHHexzxmuYVJFcMjkl", "audio_url": G % "1BjQRLBbrHUfCVWcad6mFMInJmIuiIHtA"}
 ORDER = ["339", "10079", "3490", "10200"]
 
