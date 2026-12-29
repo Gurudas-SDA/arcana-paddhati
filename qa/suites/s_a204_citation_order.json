@@ -325,51 +325,51 @@
    "old": {
     "en": [
      "93046871fdda",
-     "5a90a57495e0"
+     "b02aeb53c853"
     ],
     "ru": [
      "f499dd8780b1",
-     "d2968226ff5c"
+     "fc3202a4bee3"
     ],
     "ru-iast": [
      "f499dd8780b1",
-     "d2968226ff5c"
+     "fc3202a4bee3"
     ],
     "lv": [
      "523b01037fc1",
-     "8d3cb9fc78b3"
+     "63793e89432a"
     ],
     "de": [
      "900d7681befc",
-     "9ef4ddab6052"
+     "c24b6a94b201"
     ],
     "fr": [
      "c5fb6d9d1bd8",
-     "58e625f36143"
+     "d55e2092e6d6"
     ],
     "es": [
      "c610bda630c7",
-     "5d3ea03cba70"
+     "380bf88833b7"
     ],
     "it": [
      "39f3cf5d3697",
-     "c045b5b6999f"
+     "e796c4befe6e"
     ],
     "uk": [
      "2a550b06e94b",
-     "bce7e9596e7d"
+     "d98946bd9ecb"
     ],
     "hu": [
      "544f6de216cb",
-     "8f834e168915"
+     "09238d88a8e4"
     ],
     "pt": [
      "78c64fe0da5e",
-     "0071d72ca396"
+     "7ae07dac64c6"
     ],
     "lt": [
      "752b8159dfc2",
-     "a25ee3cb9351"
+     "c785a2cdf310"
     ]
    }
   },
@@ -394,100 +394,100 @@
    ],
    "old": {
     "en": [
-     "58f0cc3a0dab",
+     "7c8d26aaef7c",
      "b9c628a679c6",
      "a3dbbaa35db1",
      "ffae2c326aaa",
      "075053b8116e",
-     "010acb7fd009"
+     "e2e98f7fa99b"
     ],
     "ru": [
-     "19088647fa30",
+     "135a6d2b99cb",
      "40c65b205459",
      "fb24076a8e2e",
      "2292429822e6",
      "d38e89a9d1b3",
-     "f3937d4df04f"
+     "be51e676a5ae"
     ],
     "ru-iast": [
-     "19088647fa30",
+     "135a6d2b99cb",
      "40c65b205459",
      "fb24076a8e2e",
      "2292429822e6",
      "d38e89a9d1b3",
-     "f3937d4df04f"
+     "be51e676a5ae"
     ],
     "lv": [
-     "90ac256d9654",
+     "737fe00c0e18",
      "aef765abba8b",
      "11418a7ebcff",
      "da99365a6856",
      "3829e7e09cee",
-     "61b4179bb103"
+     "8dd626ac0f38"
     ],
     "de": [
-     "6cc5ad8b5417",
+     "1372ee728de1",
      "5f15d8b4b2ab",
      "364142bdb799",
      "7cc500f39249",
      "70fe8399cf41",
-     "cd009d63bbf4"
+     "bbd29bbcd56d"
     ],
     "fr": [
-     "0f2dc726a250",
+     "5c88f4544ad4",
      "b6812841b26b",
      "aaa858cd2508",
      "2b3033827ed1",
      "41b3caf522b9",
-     "523691619c8d"
+     "af0daf0e153a"
     ],
     "es": [
-     "18ec10ee1848",
+     "af01763f3e0a",
      "bd4251f0aaf3",
      "16a21de5e9d9",
      "f7202a61cbe5",
      "ddaaeed9f5eb",
-     "75c5f552d619"
+     "6835ff66c06f"
     ],
     "it": [
-     "dbabf2ee94f6",
+     "bc5acf3eb7e0",
      "990a02ded085",
      "9d2c5be7e4bc",
      "a376fddb4119",
      "4c279ff81645",
-     "264a29560c86"
+     "bb812ea2de81"
     ],
     "uk": [
-     "8bf014cda524",
+     "0efb87271fd3",
      "9adc41a7425e",
      "ebd3ac0ca1a0",
      "9762f5b726b9",
      "243c9204bd55",
-     "b240ccd2e34d"
+     "ce0215629b89"
     ],
     "hu": [
-     "05dd49bcb72d",
+     "b3dc0facd9dd",
      "ff5e13b705c6",
      "da54ff8a640c",
      "5238b7be60f2",
      "e627d5f2dd6b",
-     "4ae7588a73fc"
+     "3deae600a260"
     ],
     "pt": [
-     "af42a4313afd",
+     "fd02735b38e3",
      "2766a4712427",
      "64fac13062b5",
      "9741227f3082",
      "1207d343e0d9",
-     "d885c3ebb6a8"
+     "846b7a40475e"
     ],
     "lt": [
-     "a17798f780a3",
+     "2f1b38f40744",
      "ca533b0bac73",
      "b2f0d01f5cf1",
      "5de33dfcf4df",
      "d0e0b554483c",
-     "db6b8d1b9400"
+     "0e01ea451662"
     ]
    }
   },
@@ -1153,12 +1153,12 @@
     ],
     "ru": [
      "9c036214bd94",
-     "f38381c340ae",
+     "410748e4888f",
      "11c5fb9b5ea6"
     ],
     "ru-iast": [
      "9c036214bd94",
-     "001844e4c1f0",
+     "6e8888460ceb",
      "2b82de9bac37"
     ],
     "lv": [
@@ -1284,15 +1284,15 @@
    "old": {
     "en": [
      "5708d261ea60",
-     "22c3e01c4b27"
+     "937e753c8e1d"
     ],
     "ru": [
      "affadd28edec",
-     "51d44581a026"
+     "6f590c10a768"
     ],
     "ru-iast": [
      "affadd28edec",
-     "41a110e82212"
+     "6f590c10a768"
     ],
     "lv": [
      "9590e6e5cf80",
@@ -1344,18 +1344,6 @@
     "49 00:37:56"
    ],
    "old": {
-    "en": [
-     "c847fec149d2",
-     "b9686926b2be"
-    ],
-    "ru": [
-     "569f9ce868b7",
-     "83494ce1666d"
-    ],
-    "ru-iast": [
-     "569f9ce868b7",
-     "bb76e9254b48"
-    ],
     "lv": [
      "54024c1918c1",
      "dc1b8f1a563c"
@@ -1504,12 +1492,12 @@
      "5aa4f5e94628"
     ],
     "ru": [
-     "0d9d9cbba287",
+     "084c36a70883",
      "d505c3b49e3e",
      "19e43e3f5655"
     ],
     "ru-iast": [
-     "0d9d9cbba287",
+     "084c36a70883",
      "ec1b14297739",
      "19e43e3f5655"
     ],
@@ -1583,15 +1571,15 @@
      "923978e620ad"
     ],
     "ru": [
-     "5b3b8318ea4c",
-     "94b9227b0625",
-     "77b76276d292",
+     "d9e413cc4d29",
+     "60ced6198bf5",
+     "5a0ae5eba114",
      "e76986fb9959"
     ],
     "ru-iast": [
-     "5b3b8318ea4c",
-     "03caa3036367",
-     "77b76276d292",
+     "d9e413cc4d29",
+     "f343897d6ba8",
+     "5a0ae5eba114",
      "e76986fb9959"
     ],
     "lv": [
@@ -2025,14 +2013,14 @@
      "351fb524bbb4",
      "3fed0fbfd60a",
      "ded3d998996d",
-     "a28ca06562a8",
+     "b87b7bdc931c",
      "28b0cd3a7214"
     ],
     "ru-iast": [
      "3b80c52edbb4",
      "3fed0fbfd60a",
      "ded3d998996d",
-     "a28ca06562a8",
+     "b87b7bdc931c",
      "d8185a025523"
     ],
     "lv": [
@@ -3018,5 +3006,6 @@
     ]
    }
   }
- ]
+ ],
+ "_S11470": "S 11470 (A266): offering-maha-prasada en/ru/ru-iast — vairs tikai 1 citāts (CA 6028) — šo valodu ieraksti izņemti; pārējās valodās nemainīts. S 11467 КСВ + S 11475 (A265/A267): atsevišķu citātu teksti mainīti — hash atjaunoti"
 }
