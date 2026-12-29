@@ -842,6 +842,29 @@
      "place": "before"
     }
    ]
+  },
+  {
+   "qstart": null,
+   "idx": 136,
+   "target": "8-snana",
+   "nr": "3047",
+   "timecode": "00:55:52",
+   "verses": [
+    {
+     "sanskrit": "advaita-śrīvāsa-ādi yateka pradhāna\npaḍiyā puruṣa-sūkta karāyena snāna",
+     "translation": {
+      "en": "All the exalted devotees, headed by Advaita and Śrīvāsa, bathed the Lord while reciting the Puruṣa-sūkta.",
+      "ru": "Все старшие преданные во главе с Адвайтой и Шривасой омывали Господа, читая «Пуруша-сукту».",
+      "ru-iast": "Все старшие преданные во главе с Адвайтой и Шривасой омывали Господа, читая «Пуруша-сукту»."
+     },
+     "ref": {
+      "en": "Śrī Caitanya-bhāgavata Madhya-khaṇḍa 9.30",
+      "ru": "Шри Чайтанья-бхагавата, Мадхья-кханда, 9.30",
+      "ru-iast": "Шри Чайтанья-бхагавата, Мадхья-кханда, 9.30"
+     },
+     "place": "before"
+    }
+   ]
   }
  ],
  "sha": {
@@ -1138,5 +1161,6 @@
  "_S11470": "S 11470 (29.12.2026): offering-maha-prasada — CA 49 + pants 8.248 izņemti; CA 6028 kļuva par #0; sha pārrēķināts",
  "_S11475": "S 11475 (29.12.2026): «подношение» → «предложение» (3 citātu ru-iast tulkojumi offering-bhoga; atslēgas — vecās pozīcijas), sha pārrēķināts",
  "_S11467_KSV": "S 11467 КСВ (29.12.2026): 4 runas atkārtojumi izņemti (CA 10183 01:31:45, 10183 01:48:58, 7164 01:38:23, 6336 00:38:34); 8 sha pārrēķināti (en, ru-iast)",
- "_S11490": "S 11490 (A269, 29.12.2026): abhiseka-bathing CA 9910 + Manaḥ-śikṣā 11 — record un sha pievienoti"
+ "_S11490": "S 11490 (A269, 29.12.2026): abhiseka-bathing CA 9910 + Manaḥ-śikṣā 11 — record un sha pievienoti",
+ "_S11499": "S 11499 (A270): 8-snana CA 3047 — pants Caitanya-bhāgavata 2.9.30 (record pievienots)"
 }

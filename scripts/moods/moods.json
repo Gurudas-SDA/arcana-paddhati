@@ -1669,6 +1669,20 @@
       "timecode": "00:55:52",
       "transcript_url": "https://drive.google.com/file/d/1yF5GrMCPHM58hrX_IgGy2TV1NOo2GDSp/view",
       "audio_url": "https://drive.google.com/file/d/1SLmpFlkt-A3J_ulkHYIhN_hXOOsXWW5X/view"
+    },
+    "verse": {
+      "sanskrit": "advaita-śrīvāsa-ādi yateka pradhāna\npaḍiyā puruṣa-sūkta karāyena snāna",
+      "ref": {
+        "en": "Śrī Caitanya-bhāgavata Madhya-khaṇḍa 9.30",
+        "ru": "Шри Чайтанья-бхагавата, Мадхья-кханда, 9.30",
+        "ru-iast": "Шри Чайтанья-бхагавата, Мадхья-кханда, 9.30"
+      },
+      "translation": {
+        "en": "All the exalted devotees, headed by Advaita and Śrīvāsa, bathed the Lord while reciting the Puruṣa-sūkta.",
+        "ru": "Все старшие преданные во главе с Адвайтой и Шривасой омывали Господа, читая «Пуруша-сукту».",
+        "ru-iast": "Все старшие преданные во главе с Адвайтой и Шривасой омывали Господа, читая «Пуруша-сукту»."
+      },
+      "place": "before"
     }
   },
   {

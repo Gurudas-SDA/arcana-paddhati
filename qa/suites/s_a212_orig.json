@@ -3259,9 +3259,19 @@
    "in_book_ru": true,
    "in_book_ru-iast": true,
    "verse_book": {
-    "en": null,
+    "en": {
+     "sanskrit": "advaita-śrīvāsa-ādi yateka pradhāna\npaḍiyā puruṣa-sūkta karāyena snāna",
+     "translation": "All the exalted devotees, headed by Advaita and Śrīvāsa, bathed the Lord while reciting the Puruṣa-sūkta.",
+     "ref": "Śrī Caitanya-bhāgavata Madhya-khaṇḍa 9.30",
+     "place": "before"
+    },
     "ru": null,
-    "ru-iast": null
+    "ru-iast": {
+     "sanskrit": "advaita-śrīvāsa-ādi yateka pradhāna\npaḍiyā puruṣa-sūkta karāyena snāna",
+     "translation": "Все старшие преданные во главе с Адвайтой и Шривасой омывали Господа, читая «Пуруша-сукту».",
+     "ref": "Шри Чайтанья-бхагавата, Мадхья-кханда, 9.30",
+     "place": "before"
+    }
    },
    "source_book": {
     "en": {
@@ -3289,7 +3299,8 @@
      "audio_url": "https://drive.google.com/file/d/1SLmpFlkt-A3J_ulkHYIhN_hXOOsXWW5X/view"
     }
    },
-   "_S11492": "A270 (S 11492): jauns citāts CA 3047 — «было» ieraksts pievienots pēc paša citāta"
+   "_S11492": "A270 (S 11492): jauns citāts CA 3047 — «было» ieraksts pievienots pēc paša citāta",
+   "_S11499": "S 11499: pievienots pants Caitanya-bhāgavata 9.30"
   },
   {
    "key": "10-abharana#0",

@@ -3,7 +3,8 @@
 просто напиши, что воспевали „Пуруша-сукту“».
 Pieņemšana: nodaļa 5 «Порядок арчаны», apakšnodaļa 5.8 «Снана (омовение)» (id 8-snana) — SĀKUMĀ jauns «Настроение Гурудева» bloks ar citātu CA 3047 («Sri Prem Prayojan - 2018-04-26 - Goura-Achar and Goura-Vichar»,
 bloka sākums 00:55:52): VESELS fragments no «Śrīvāsa Ṭhākura … told his brother, Śrīrāma Paṇḍita, "Bring water for abhiṣeka"» līdz «…while other devotees were chanting Puruṣa-sūkta.» (stāstījums starp tiem —
-Mukunda, Gadādhara Paṇḍita, sievietes pie Gaṅgā, abhiṣeka — ir par abhišeku, iekļauts pilnībā); PANTS (sahasra-śīrṣā…) NAV — verse lauka nav. Izlīdzināts pēc «Стандарты» r.16: izņemti «(..)», «Oh,»/«О…», «was saying … he told»
+Mukunda, Gadādhara Paṇḍita, sievietes pie Gaṅgā, abhiṣeka — ir par abhišeku, iekļauts pilnībā); Himna «sahasra-śīrṣā…» NAV (S 11492). S 11499: pievienots Caitanya-bhāgavata pants — verse lauks, place «before»: Madhya-khaṇḍa 9.30 («advaita-śrīvāsa-ādi yateka pradhāna / paḍiyā puruṣa-sūkta karāyena snāna»);
+teksts un numurs pārbaudīti: wisdomlib (Bhumipati Dāsa) 2.9.30 un Versebase nr. 19387 (Śrī Caitanya-bhāgavata Madhya-khaṇḍa 2.9.30) — sakrīt; book.ru.json mood pantus neglabā. Izlīdzināts pēc «Стандарты» r.16: izņemti «(..)», «Oh,»/«О…», «was saying … he told»
 dubultojums un divkāršie «they» (EN), RU «Гададхара Пандит» (uzruna). Saites uz atšifrējumu (script_en_url) un audio (dwnld_url) no DB. Transkripta lappuse public/transcripts/3047-en.html + kartējums.
 Faili: data/book.json, data/book.ru.json, data/book.ru-iast.json, scripts/moods/moods.json.
 # tehniskais slieksnis Lipikāra, nav S noteikums: nav — visas pārbaudes ir S vārdi un avoti.
@@ -24,6 +25,11 @@ EN = ('Śrīvāsa Ṭhākura told his brother, Śrīrāma Paṇḍita, "Bring wa
 RU = ('Шриваса Тхакур сказал своему брату, Шрираме Пандиту: «Принеси воду для абхишеки». Он сказал Мукунде: «О, Мукунда, принеси всё необходимое для пуджи». '
       '«Гададхара Пандит, принеси гирлянды и свежие одежды». А женщины из дома побежали к Ганге, принесли горшки и всё необходимое и приготовились провести абхишеку Махапрабху. '
       'Затем преданные стали лить воду на Махапрабху, и Его чаранамрита текла повсюду, пока другие преданные воспевали Пуруша-сукту.')
+SANSKRIT = "advaita-śrīvāsa-ādi yateka pradhāna\npaḍiyā puruṣa-sūkta karāyena snāna"
+VERSE_EN = "All the exalted devotees, headed by Advaita and Śrīvāsa, bathed the Lord while reciting the Puruṣa-sūkta."
+VERSE_RU = "Все старшие преданные во главе с Адвайтой и Шривасой омывали Господа, читая «Пуруша-сукту»."
+REF_EN = "Śrī Caitanya-bhāgavata Madhya-khaṇḍa 9.30"
+REF_RU = "Шри Чайтанья-бхагавата, Мадхья-кханда, 9.30"
 G = "https://drive.google.com/file/d/%s/view"
 SRC = {"title": "Sri Prem Prayojan - 2018-04-26 - Goura-Achar and Goura-Vichar", "date": "2018-04-26", "nr": "3047", "timecode": "00:55:52",
        "transcript_url": G % "1yF5GrMCPHM58hrX_IgGy2TV1NOo2GDSp", "audio_url": G % "1SLmpFlkt-A3J_ulkHYIhN_hXOOsXWW5X"}
@@ -53,8 +59,13 @@ for fn, lang in (("book.json", None), ("book.ru.json", "ru"), ("book.ru-iast.jso
     else:
         check(fn, "EN: translation tukšs", m["translation"] == "", m["translation"][:40])
     check(fn, "avots = DB dati", m["source"] == SRC, m["source"])
-    check(fn, "nav panta (verse) un nav «more» (S: «Весь стих не ставь»)", "verse" not in m and "more" not in m, list(m))
-    check(fn, "nav panta teksta «sahasra-śīrṣā» / «сахасра-ш́ӣрша̄»", "sahasra" not in json.dumps(m, ensure_ascii=False).lower() and "сахасра" not in json.dumps(m, ensure_ascii=False).lower(), "")
+    check(fn, "nav «more»", "more" not in m, list(m))
+    if lang == "ru":
+        check(fn, "book.ru.json: mood pantus neglabā", "verse" not in m, m.get("verse"))
+    else:
+        want = {"sanskrit": SANSKRIT, "translation": VERSE_EN if lang is None else VERSE_RU, "ref": REF_EN if lang is None else REF_RU, "place": "before"}
+        check(fn, "S 11499: verse = Caitanya-bhāgavata Madhya-khaṇḍa 9.30 (sanskrits, tulkojums, avots), place «before»", m.get("verse") == want, m.get("verse"))
+    check(fn, "Himnas «sahasra-śīrṣā…» NAV (S 11492: «Весь стих не ставь»)", "sahasra" not in json.dumps(m, ensure_ascii=False).lower() and "сахасра" not in json.dumps(m, ensure_ascii=False).lower(), "")
     check(fn, "nav «(..)», «О…», «was saying»", "(..)" not in json.dumps(m, ensure_ascii=False) and "О…" not in json.dumps(m, ensure_ascii=False) and "was saying" not in m["quote"], "")
     check(fn, "«Пуруша-сукта»/«Puruṣa-sūkta» minēts, un «абхишека/abhiṣeka» minēts", ("Puruṣa-sūkta" in m["quote"]) and (lang is None or "Пуруша-сукту" in m["translation"]), "")
     check(fn, "pārējais 5.8 saturs nemainīts: aiz mood — subtitle", n["content"][1]["type"] == "subtitle", [c["type"] for c in n["content"]][:3])
@@ -66,7 +77,9 @@ e = [x for x in mj if x["target"] == "8-snana"]
 check("moods.json", "viens ieraksts 8-snana", len(e) == 1, len(e))
 e = e[0]
 check("moods.json", "quote, translations ru / ru-iast = galīgais teksts; machine tukšs", e["quote"] == EN and e["translations"] == {"ru": RU, "ru-iast": RU} and e.get("machine") == [], "")
-check("moods.json", "source = DB dati; nav verse, nav more", e["source"] == SRC and "verse" not in e and not e.get("more"), e["source"])
+check("moods.json", "source = DB dati; nav more", e["source"] == SRC and not e.get("more"), e["source"])
+check("moods.json", "verse: Caitanya-bhāgavata 9.30 (en/ru/ru-iast), place before; bez himnas", e.get("verse") == {"sanskrit": SANSKRIT, "ref": {"en": REF_EN, "ru": REF_RU, "ru-iast": REF_RU},
+      "translation": {"en": VERSE_EN, "ru": VERSE_RU, "ru-iast": VERSE_RU}, "place": "before"}, e.get("verse"))
 
 tr = json.load(open(os.path.join(ROOT, "lib", "transcripts.json"), encoding="utf-8"))
 pg = os.path.join(ROOT, "public", "transcripts", "3047-en.html")
