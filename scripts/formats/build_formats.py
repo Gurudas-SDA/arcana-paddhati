@@ -274,7 +274,7 @@ def checklist_rows(content: str) -> list:
         if not line.strip():
             gap = bool(rows)
             continue
-        rows.append({"text": line, "gap": gap})
+        rows.append({"text": re.sub(r" —\u00a0(\d+×)$", "\u00a0—\u00a0\\1", line), "gap": gap})  # « — 3×» never alone on a new line
         gap = False
     return rows
 
@@ -744,7 +744,8 @@ class Edition:
             out.append(f'<p class="sub machine-note">{esc(self.ui["book.machineNote"])}</p>')
         out.append(self.blocks_html(sec.get("content", []), epub))
         for sj, sub in enumerate(sec.get("subsections", [])):
-            out.append(f'<section class="subsec" id="s{si}-{sj}"><h2>{self.label_html(si, sj)}</h2>')
+            sheet = " sheet" if (sub.get("content") or [{}])[0].get("type") == "checklist" else ""  # A259: a quick-reference sheet starts on a new page
+            out.append(f'<section class="subsec{sheet}" id="s{si}-{sj}"><h2>{self.label_html(si, sj)}</h2>')
             out.append(self.blocks_html(sub.get("content", []), epub, bool(sub.get("numbered"))))
             out.append("</section>")
         out.append("</section>")
@@ -820,9 +821,10 @@ ul.bl.none b.sa { color: inherit; }
 /* A259 «Памятка пуджари»: the name of a sheet part thin italic at the left (never alone at the bottom of a page); one bullet per mantra (bold) / action (plain); .gap = a wider gap between groups */
 .cl h3 { font-style: italic; font-weight: 400; text-align: left; margin: 5mm 0 2.5mm 0; break-after: avoid; page-break-after: avoid; }
 .cl-r { text-align: left; margin: 0.7mm 0 0 0; padding-left: 1.1em; text-indent: -1.1em; break-inside: avoid; page-break-inside: avoid; }
-.cl-r::before { content: "•\\00a0\\00a0"; color: #5C3D2E; }
+.cl-r::before { content: "•"; display: inline-block; width: 1.1em; text-indent: 0; color: #5C3D2E; }  /* fixed width = the text of every line (also after a mantra's own line break) begins at one x */
 .cl-r.gap { margin-top: 2.5mm; }
-.cl + p { margin-top: 2.5mm; }
+.cl + p { margin-top: 2.5mm; text-align: left; }
+.cl { break-inside: avoid; page-break-inside: avoid; }
 .cl-r b.sa { white-space: pre-line; text-indent: 0; }
 .pv-v { margin: 0.2em 0 0.6em 0.2em; padding-left: 0.8em; border-left: 0.6pt solid #999; font-style: italic; }  /* A250: the translation under a centred mantra — as .tr */
 .pv-l { margin: 0; }
@@ -890,6 +892,8 @@ p { margin: 0 0 0.45em 0; }
 h2 { font-size: 12.5pt; line-height: 1.25; margin: 6mm 0 2.5mm 0; text-align: left; break-after: avoid; }
 .chap > h1, .subsec > h2 { text-align: center; }  /* A250 (S msg 10992, 10995): chapter and subchapter titles with the number — centred */
 h3 { font-size: 10.5pt; margin: 4mm 0 1.5mm 0; text-align: left; break-after: avoid; }
+.subsec.sheet { break-before: page; border-top: 0; margin-top: 0; }  /* A259: 7.10 starts on a new page (2 pages, not 3) */
+.cl { font-size: 95%; }  /* A259: the longest row «idaṁ ācamanīyaṁ klīṁ gaurāya … namaḥ — 3×» fits one line */
 .subsec { border-top: 0.5pt solid #E8DCC8; margin-top: 5mm; }
 /* A250d (S msg 11063): the space between a subchapter title and its first content is doubled (2.5 mm -> 5 mm; before a «Слова Гурудева» block 3 mm -> 6 mm); above the title unchanged */
 .subsec > h2 { margin-bottom: 5mm; }
@@ -1158,6 +1162,7 @@ h3 { font-size: 1.05em; margin: 1em 0 0.4em 0; page-break-after: avoid; }
 .verse { margin: 0.8em 0 1em 0; }
 .verse .sk { line-height: 1.55; }
 .verse.mantra { margin: 0.4em 0; }
+.subsec.sheet { page-break-before: always; break-before: page; }  /* A259 */
 .subsec > h2 { margin-bottom: 1em; }  /* A250d (S msg 11063): the space under a subchapter title doubled (0.5em -> 1em) */
 .subsec > h2 + .mood { margin-top: 1.2em; }
 .chap > h1, .subsec > h2 { text-align: center; }  /* A250 (S msg 10992, 10995): as in print; the ślokas are bold already (BASE_CSS .verse .sk) */

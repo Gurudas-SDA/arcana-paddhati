@@ -1,0 +1,55 @@
+  [PASS] book.ru.json 7.10 ir pēdējā apakšnodaļa, tūlīt pēc 7.9 «Пояснения» (id pujari-sheet)
+  [PASS] book.ru.json 7.10 nosaukums «Памятка пуджари»
+  [PASS] book.ru.json 6 daļas = 6 «checklist» bloki, tad viens beigu teksts «× — …»
+  [PASS] book.ru.json daļu nosaukumi pēc lapas secībā
+  [PASS] book.ru.json «Подготовка»: mantras, darbības, skaitļi un atstarpes kā lapā v13
+  [PASS] book.ru.json «Гурудев»: mantras, darbības, skaitļi un atstarpes kā lapā v13
+  [PASS] book.ru.json «Божества»: mantras, darbības, skaitļi un atstarpes kā lapā v13
+  [PASS] book.ru.json «Предложение»: mantras, darbības, skaitļi un atstarpes kā lapā v13
+  [PASS] book.ru.json «После предложения»: mantras, darbības, skaitļi un atstarpes kā lapā v13
+  [PASS] book.ru.json «Махапрасад»: mantras, darbības, skaitļi un atstarpes kā lapā v13
+  [PASS] book.ru.json beigu rinda «× — …»
+  [PASS] book.ru.json katra lapas mantras rinda burts burtā ir 7.1–7.8 mantrās
+  [PASS] book.ru.json nav ⟦…⟧ ārpus mantrām (darbības un « — N×» ir parasts teksts)
+  [PASS] book.ru-iast.json 7.10 ir pēdējā apakšnodaļa, tūlīt pēc 7.9 «Пояснения» (id pujari-sheet)
+  [PASS] book.ru-iast.json 7.10 nosaukums «Памятка пуджари»
+  [PASS] book.ru-iast.json 6 daļas = 6 «checklist» bloki, tad viens beigu teksts «× — …»
+  [PASS] book.ru-iast.json daļu nosaukumi pēc lapas secībā
+  [PASS] book.ru-iast.json «Подготовка»: mantras, darbības, skaitļi un atstarpes kā lapā v13
+  [PASS] book.ru-iast.json «Гурудев»: mantras, darbības, skaitļi un atstarpes kā lapā v13
+  [PASS] book.ru-iast.json «Божества»: mantras, darbības, skaitļi un atstarpes kā lapā v13
+  [PASS] book.ru-iast.json «Предложение»: mantras, darbības, skaitļi un atstarpes kā lapā v13
+  [PASS] book.ru-iast.json «После предложения»: mantras, darbības, skaitļi un atstarpes kā lapā v13
+  [PASS] book.ru-iast.json «Махапрасад»: mantras, darbības, skaitļi un atstarpes kā lapā v13
+  [PASS] book.ru-iast.json beigu rinda «× — …»
+  [PASS] book.ru-iast.json katra lapas mantras rinda burts burtā ir 7.1–7.8 mantrās
+  [PASS] book.ru-iast.json nav ⟦…⟧ ārpus mantrām (darbības un « — N×» ir parasts teksts)
+  [PASS] book.json 7.10 ir pēdējā apakšnodaļa, tūlīt pēc 7.9 «Пояснения» (id pujari-sheet)
+  [PASS] book.json 7.10 nosaukums «Pūjārī’s Quick Reference»
+  [PASS] book.json 6 daļas = 6 «checklist» bloki, tad viens beigu teksts «× — …»
+  [PASS] book.json daļu nosaukumi pēc lapas secībā
+  [PASS] book.json «Preparation»: mantras, darbības, skaitļi un atstarpes kā lapā v13
+  [PASS] book.json «Gurudeva»: mantras, darbības, skaitļi un atstarpes kā lapā v13
+  [PASS] book.json «Deities»: mantras, darbības, skaitļi un atstarpes kā lapā v13
+  [PASS] book.json «Offering»: mantras, darbības, skaitļi un atstarpes kā lapā v13
+  [PASS] book.json «After the offering»: mantras, darbības, skaitļi un atstarpes kā lapā v13
+  [PASS] book.json «Mahā-prasād»: mantras, darbības, skaitļi un atstarpes kā lapā v13
+  [PASS] book.json beigu rinda «× — …»
+  [PASS] book.json katra lapas mantras rinda burts burtā ir 7.1–7.8 mantrās
+  [PASS] book.json nav ⟦…⟧ ārpus mantrām (darbības un « — N×» ir parasts teksts)
+  [PASS] SectionContent.tsx bloks «checklist» ir (daļas virsraksts + rindas, ⟦⟧ treknrakstā)
+  [PASS] globals.css daļas nosaukums: tievs kursīvs, pa kreisi
+  [PASS] globals.css atstarpe starp grupām — ar dizaina mainīgo var(--space-…)
+  [PASS] build_formats.py drukas/EPUB: bloks «checklist» ar «nosaukums nepaliek viens lapas apakšā»
+  [FAIL] book.ts «— N×» ar nedalāmu atstarpi pirms domuzīmes (lietotne)
+warning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+  [FAIL] book.ru.json druka/EPUB: visas «— N×» rindas beidzas ar nedalāmu « — N×» ['намах̣⟧ —\xa03×', 'намах̣⟧ —\xa03×', 'намах̣⟧ —\xa03×', 'намах̣⟧ —\xa03×', '-мантра —\xa08×', 'гаятри —\xa010×', 'гаятри —\xa010×', 'намах̣⟧ —\xa03×', 'намах̣⟧ —\xa01×', 'намах̣⟧ —\xa01×', 'намах̣⟧ —\xa01×', 'намах̣⟧ —\xa01×', 'намах̣⟧ —\xa01×', 'намах̣⟧ —\xa01×', 'намах̣⟧ —\xa01×', 'намах̣⟧ —\xa0
+  [FAIL] book.ru-iast.json druka/EPUB: visas «— N×» rindas beidzas ar nedalāmu « — N×» [' namaḥ⟧ —\xa03×', ' namaḥ⟧ —\xa03×', ' namaḥ⟧ —\xa03×', ' namaḥ⟧ —\xa03×', '-мантра —\xa08×', 'гаятри —\xa010×', 'гаятри —\xa010×', ' namaḥ⟧ —\xa03×', ' namaḥ⟧ —\xa01×', ' namaḥ⟧ —\xa01×', ' namaḥ⟧ —\xa01×', ' namaḥ⟧ —\xa01×', ' namaḥ⟧ —\xa01×', ' namaḥ⟧ —\xa01×', ' namaḥ⟧ —\xa01×', ' namaḥ⟧ —\xa0
+  [FAIL] book.json druka/EPUB: visas «— N×» rindas beidzas ar nedalāmu « — N×» [' namaḥ⟧ —\xa03×', ' namaḥ⟧ —\xa03×', ' namaḥ⟧ —\xa03×', ' namaḥ⟧ —\xa03×', '-mantra —\xa08×', 'āyatrī —\xa010×', 'āyatrī —\xa010×', ' namaḥ⟧ —\xa03×', ' namaḥ⟧ —\xa01×', ' namaḥ⟧ —\xa01×', ' namaḥ⟧ —\xa01×', ' namaḥ⟧ —\xa01×', ' namaḥ⟧ —\xa01×', ' namaḥ⟧ —\xa01×', ' namaḥ⟧ —\xa01×', ' namaḥ⟧ —\xa0
+  [FAIL] build_formats.py drukā 7.10 (apakšnodaļa ar checklist) sākas jaunā lapā None
+  [FAIL] build_formats.py EPUB: arī jauna lapa
+  [FAIL] build_formats.py daļa netiek pārrauta (.cl break-inside: avoid)
+  [FAIL] build_formats.py punkts ar fiksētu platumu — visas mantras rindas sākas vienā x  content: "•\\00a0\\00a0"; color: #5C3D2E;
+  [FAIL] build_formats.py drukā bloka burts samazināts ne vairāk kā par 5 % (95–100 %) None
+  [PASS] build_formats.py drukā maza atstarpe pirms «× — …» (margin-top)
+44/53 passed

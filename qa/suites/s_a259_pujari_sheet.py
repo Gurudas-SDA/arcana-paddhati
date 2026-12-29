@@ -176,5 +176,28 @@ check("globals.css", "atstarpe starp grupām — ar dizaina mainīgo var(--space
 bf = read("scripts/formats/build_formats.py")
 check("build_formats.py", "drukas/EPUB: bloks «checklist» ar «nosaukums nepaliek viens lapas apakšā»", 't == "checklist"' in bf and re.search(r"\.cl h3[^{]*\{[^}]*break-after:\s*avoid", bf) is not None)
 
+# A259 izskata labojumi (koordinatora 29.12): «— 3×» nekad viens jaunā rindā; drukā 7.10 jaunā lapā, daļa netiek pārrauta, mantru rindas sākas vienā x, atstarpe pirms «× — …»
+check("book.ts", "«— N×» ar nedalāmu atstarpi pirms domuzīmes (lietotne)", '"\\u00a0—\\u00a0$1"' in read("lib/book.ts"), "")
+sys.path.insert(0, os.path.join(ROOT, "scripts", "formats"))
+try:
+    import build_formats as bfm  # noqa: E402
+    for fn in ("book.ru.json", "book.ru-iast.json", "book.json"):
+        sub = [x for x in chapter(json.load(open(os.path.join(DATA, fn), encoding="utf-8")))["subsections"] if x["id"] == "pujari-sheet"]
+        rows = [r["text"] for b in (sub[0]["content"] if sub else []) if b.get("type") == "checklist" for r in bfm.checklist_rows(b["content"])]
+        counted = [t for t in rows if t.endswith("×")]
+        check(fn, "druka/EPUB: visas «— N×» rindas beidzas ar nedalāmu «\u00a0—\u00a0N×»", len(counted) >= 10 and all(re.search(r"\S\u00a0—\u00a0\d+×$", t) for t in counted), [t[-12:] for t in counted])
+except Exception as e:  # noqa: BLE001
+    check("build_formats.py", "importējams", False, repr(e))
+m = re.search(r"\.subsec\.sheet\s*\{([^}]*)\}", bf)
+check("build_formats.py", "drukā 7.10 (apakšnodaļa ar checklist) sākas jaunā lapā", 'sheet = " sheet"' in bf and bool(m) and "break-before: page" in m.group(1), m and m.group(1))
+check("build_formats.py", "EPUB: arī jauna lapa", len(re.findall(r"\.subsec\.sheet\s*\{[^}]*break-before: page", bf)) == 2)
+check("build_formats.py", "daļa netiek pārrauta (.cl break-inside: avoid)", re.search(r"\.cl\s*\{[^}]*break-inside:\s*avoid", bf) is not None)
+m = re.search(r"\.cl-r::before\s*\{([^}]*)\}", bf)
+check("build_formats.py", "punkts ar fiksētu platumu — visas mantras rindas sākas vienā x", bool(m) and "inline-block" in m.group(1) and re.search(r"width:\s*1\.1em", m.group(1)) and "text-indent: 0" in m.group(1), m and m.group(1))
+m = re.search(r"\n\.cl\s*\{[^}]*font-size:\s*(\d+)%", bf)
+check("build_formats.py", "drukā bloka burts samazināts ne vairāk kā par 5 % (95–100 %)", bool(m) and 95 <= int(m.group(1)) <= 100, m and m.group(1))
+m = re.search(r"\.cl \+ p\s*\{([^}]*)\}", bf)
+check("build_formats.py", "drukā maza atstarpe pirms «× — …» (margin-top)", bool(m) and "margin-top" in m.group(1), m and m.group(1))
+
 print(f"{sum(results)}/{len(results)} passed")
 sys.exit(0 if results and all(results) else 1)
