@@ -742,7 +742,7 @@ class Edition:
         # (ui.<lang>.json «book.machineNote», only those languages have it; the cover stays only the cover — rule 25).
         if sec.get("id") == "introduction" and self.ui.get("book.machineNote") and self.lang != "en":
             out.append(f'<p class="sub machine-note">{esc(self.ui["book.machineNote"])}</p>')
-        out.append(self.blocks_html(sec.get("content", []), epub))
+        out.append(self.blocks_html(sec.get("content", []), epub, bool(sec.get("numbered"))))
         for sj, sub in enumerate(sec.get("subsections", [])):
             sheet = " sheet" if (sub.get("content") or [{}])[0].get("type") == "checklist" else ""  # A259: a quick-reference sheet starts on a new page
             out.append(f'<section class="subsec{sheet}" id="s{si}-{sj}"><h2>{self.label_html(si, sj)}</h2>')

@@ -245,6 +245,8 @@ SUITES = [
          devices=None, fast=True, server=False),
     dict(id="a229", file="suites/s_a229_brahma_numbers.py", title="A229 Satkirti 27.12 (balss): «Брахма-самхита» — numerācija kā «Ямунаштака»: nav «Текст N»/«Text N» rindu, virs panta skaitlis 1, 29–56 (verse num, nodaļa numbered), PDF/EPUB lieto to pašu",
          devices=None, fast=True, server=False),
+    dict(id="a264b", file="suites/s_a264b_print_verse_numbers.py", title="A264b Satkirti msg 11507 29.12: «Я не вижу нумерации стихов… как Брахма-самхита, как все наши стихи» — drukā/EPUB numuri virs pantiem visās section.numbered nodaļās (Ямунаштака, Брахма-самхита 1, 29–56, Пуруша-сукта, Мангалачарана Гурудева) kā lietotnē",
+         devices=None, fast=True, server=False),
     dict(id="a264", file="suites/s_a264_purusha_sukta.py", title="A264 Satkirti (balss) 29.12: «Пуруша-сукта» pēc «Брахма-самхита» (Арати), tādā pašā veidā — 16 panti Ṛg-vēdas secībā ar «пословно» un literāro tulkojumu no «Арчана-дипика» (RU, EN); numurēta nodaļa 1–16, wbw pēc BBT parauga",
          devices=None, fast=True, server=False),
     dict(id="a223", file="suites/s_a223_brahma_samhita.py", title="A223 Satkirti msg 10196/10197 26.12: «Брахма-самхита» pēc «Ямунаштака», pirms «Мангалачарана Гурудева»; 56. pants — viens pants, 8 rindas; wbw/translation; bez kirilicas sanskrita",

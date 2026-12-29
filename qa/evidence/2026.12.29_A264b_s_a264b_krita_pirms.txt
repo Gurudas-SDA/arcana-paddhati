@@ -1,0 +1,20 @@
+warning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+  [PASS] ru-iast section.numbered = Ямунаштака, Брахма-самхита, Пуруша-сукта, Мангалачарана Гурудева
+  [FAIL] ru-iast yamunastaka (print): numbers above the verses = 1…9 (as in the app) []
+  [FAIL] ru-iast yamunastaka (EPUB): numbers above the verses = 1…9 (as in the app) []
+  [FAIL] ru-iast brahma-samhita (print): numbers above the verses = 1…56 (as in the app) []
+  [FAIL] ru-iast brahma-samhita (EPUB): numbers above the verses = 1…56 (as in the app) []
+  [FAIL] ru-iast purusha-sukta (print): numbers above the verses = 1…16 (as in the app) []
+  [FAIL] ru-iast purusha-sukta (EPUB): numbers above the verses = 1…16 (as in the app) []
+  [FAIL] ru-iast gurudeva-mangalacarana (print): numbers above the verses = 1…8 (as in the app) []
+  [FAIL] ru-iast gurudeva-mangalacarana (EPUB): numbers above the verses = 1…8 (as in the app) []
+  [PASS] en section.numbered = Ямунаштака, Брахма-самхита, Пуруша-сукта, Мангалачарана Гурудева
+  [FAIL] en yamunastaka (print): numbers above the verses = 1…9 (as in the app) []
+  [FAIL] en yamunastaka (EPUB): numbers above the verses = 1…9 (as in the app) []
+  [FAIL] en brahma-samhita (print): numbers above the verses = 1…56 (as in the app) []
+  [FAIL] en brahma-samhita (EPUB): numbers above the verses = 1…56 (as in the app) []
+  [FAIL] en purusha-sukta (print): numbers above the verses = 1…16 (as in the app) []
+  [FAIL] en purusha-sukta (EPUB): numbers above the verses = 1…16 (as in the app) []
+  [FAIL] en gurudeva-mangalacarana (print): numbers above the verses = 1…8 (as in the app) []
+  [FAIL] en gurudeva-mangalacarana (EPUB): numbers above the verses = 1…8 (as in the app) []
+A264b: 2/18 PASS

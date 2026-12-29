@@ -1,0 +1,19 @@
+  [PASS] ru-iast section.numbered = Ямунаштака, Брахма-самхита, Пуруша-сукта, Мангалачарана Гурудева
+  [PASS] ru-iast yamunastaka (print): numbers above the verses = 1…9 (as in the app)
+  [PASS] ru-iast yamunastaka (EPUB): numbers above the verses = 1…9 (as in the app)
+  [PASS] ru-iast brahma-samhita (print): numbers above the verses = 1…56 (as in the app)
+  [PASS] ru-iast brahma-samhita (EPUB): numbers above the verses = 1…56 (as in the app)
+  [PASS] ru-iast purusha-sukta (print): numbers above the verses = 1…16 (as in the app)
+  [PASS] ru-iast purusha-sukta (EPUB): numbers above the verses = 1…16 (as in the app)
+  [PASS] ru-iast gurudeva-mangalacarana (print): numbers above the verses = 1…8 (as in the app)
+  [PASS] ru-iast gurudeva-mangalacarana (EPUB): numbers above the verses = 1…8 (as in the app)
+  [PASS] en section.numbered = Ямунаштака, Брахма-самхита, Пуруша-сукта, Мангалачарана Гурудева
+  [PASS] en yamunastaka (print): numbers above the verses = 1…9 (as in the app)
+  [PASS] en yamunastaka (EPUB): numbers above the verses = 1…9 (as in the app)
+  [PASS] en brahma-samhita (print): numbers above the verses = 1…56 (as in the app)
+  [PASS] en brahma-samhita (EPUB): numbers above the verses = 1…56 (as in the app)
+  [PASS] en purusha-sukta (print): numbers above the verses = 1…16 (as in the app)
+  [PASS] en purusha-sukta (EPUB): numbers above the verses = 1…16 (as in the app)
+  [PASS] en gurudeva-mangalacarana (print): numbers above the verses = 1…8 (as in the app)
+  [PASS] en gurudeva-mangalacarana (EPUB): numbers above the verses = 1…8 (as in the app)
+A264b: 18/18 PASS
