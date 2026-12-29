@@ -1,0 +1,68 @@
+  [PASS] book.json arcana-procedure: viens pirmais mood bloks
+  [PASS] book.json quote = S galīgais teksts (bez «Vaidhi-bhakti.»)
+  [PASS] book.json quote nesatur atkārtoto «Vaidhi-bhakti.»
+  [PASS] book.json nav lauka verse (CC Madhya 8.69, Rāmānanda Rāya)
+  [PASS] book.json nav «nānopacāra» / «Madhya-līlā 8.69» / «Рамананда Рай продолжал»
+  [PASS] book.json avots CA 1940 00:59:15 paliek
+  [PASS] book.json otrais citāts (more, CA 7972) paliek
+  [PASS] book.ru.json arcana-procedure: viens pirmais mood bloks
+  [PASS] book.ru.json quote = S galīgais teksts (bez «Vaidhi-bhakti.»)
+  [PASS] book.ru.json quote nesatur atkārtoto «Vaidhi-bhakti.»
+  [PASS] book.ru.json translation = S galīgais teksts (bez «Вайдхи-бхакти.»)
+  [PASS] book.ru.json translation nesatur «Вайдхи-бхакти.»
+  [PASS] book.ru.json nav lauka verse (CC Madhya 8.69, Rāmānanda Rāya)
+  [PASS] book.ru.json nav «nānopacāra» / «Madhya-līlā 8.69» / «Рамананда Рай продолжал»
+  [PASS] book.ru.json avots CA 1940 00:59:15 paliek
+  [PASS] book.ru.json otrais citāts (more, CA 7972) paliek
+  [PASS] book.ru-iast.json arcana-procedure: viens pirmais mood bloks
+  [PASS] book.ru-iast.json quote = S galīgais teksts (bez «Vaidhi-bhakti.»)
+  [PASS] book.ru-iast.json quote nesatur atkārtoto «Vaidhi-bhakti.»
+  [PASS] book.ru-iast.json translation = S galīgais teksts (bez «Вайдхи-бхакти.»)
+  [PASS] book.ru-iast.json translation nesatur «Вайдхи-бхакти.»
+  [PASS] book.ru-iast.json nav lauka verse (CC Madhya 8.69, Rāmānanda Rāya)
+  [PASS] book.ru-iast.json nav «nānopacāra» / «Madhya-līlā 8.69» / «Рамананда Рай продолжал»
+  [PASS] book.ru-iast.json avots CA 1940 00:59:15 paliek
+  [PASS] book.ru-iast.json otrais citāts (more, CA 7972) paliek
+  [PASS] moods.json viens ieraksts arcana-procedure
+  [PASS] moods.json quote = S galīgais teksts
+  [PASS] moods.json translations ru un ru-iast = S galīgais teksts
+  [PASS] moods.json nevienā valodā nav atkārtotā atsevišķā teikuma «Vaidhi-bhakti.» (tulkojumi atbilst EN quote)
+  [PASS] moods.json nav lauka verse (pārbūve neatgriež veco)
+  [PASS] moods.json more[0] = CA 7972
+  [PASS] book.json KSV CA 10183 01:31:45: citāts atrasts
+  [FAIL] book.json KSV CA 10183 01:31:45: EN quote bez atkārtojuma «mādhurya-darśana. Aspire for mādhurya-da» So this is very important because sometimes devotees may come into the temple room and look and see the deity is here. T
+  [PASS] book.json KSV CA 10183 01:48:58: citāts atrasts
+  [FAIL] book.json KSV CA 10183 01:48:58: EN quote bez atkārtojuma «like the Ganges, like Gaṅgā. And» So one day, Krishna, Caitanya Mahāprabhu, he came to Yameśvara-ṭoṭā and he was sitting on the earth in the sand. It's ve
+  [PASS] book.json KSV CA 7164 01:38:23: citāts atrasts
+  [FAIL] book.json KSV CA 7164 01:38:23: EN quote bez atkārtojuma «This is the desire. This is the desire o» This is the desire. This is the desire of all the Rūpānuga Vaiṣṇavas, only that Rādhā and Kṛṣṇa will meet together. This
+  [PASS] book.json KSV CA 6336 00:38:34: citāts atrasts
+  [FAIL] book.json KSV CA 6336 00:38:34: EN quote bez atkārtojuma «there's maryādā. There's maryādā, so it'» Now, what is gopī-candana? Gopī-candana is once Kṛṣṇa was in Dvārakā, and He had a headache. And Nārada came to Him, sai
+  [PASS] book.ru.json KSV CA 10183 01:31:45: citāts atrasts
+  [FAIL] book.ru.json KSV CA 10183 01:31:45: EN quote bez atkārtojuma «mādhurya-darśana. Aspire for mādhurya-da» So this is very important because sometimes devotees may come into the temple room and look and see the deity is here. T
+  [FAIL] book.ru.json KSV CA 10183 01:31:45: RU bez atkārtojuma «мадхурья-даршану. Стремиться к мадхурья-» Это очень важно, потому что иногда преданные могут зайти в храмовую комнату, посмотреть и увидеть, что Божество здесь. Б
+  [PASS] book.ru.json KSV CA 10183 01:48:58: citāts atrasts
+  [FAIL] book.ru.json KSV CA 10183 01:48:58: EN quote bez atkārtojuma «like the Ganges, like Gaṅgā. And» So one day, Krishna, Caitanya Mahāprabhu, he came to Yameśvara-ṭoṭā and he was sitting on the earth in the sand. It's ve
+  [FAIL] book.ru.json KSV CA 10183 01:48:58: RU bez atkārtojuma «словно Ганга, словно Ганга. И» Итак, однажды Кришна, Чайтанья Махапрабху, пришел в Ямешвара-тоту и сидел на земле, на песке. Там, в песчаных дюнах у ок
+  [PASS] book.ru.json KSV CA 7164 01:38:23: citāts atrasts
+  [FAIL] book.ru.json KSV CA 7164 01:38:23: EN quote bez atkārtojuma «This is the desire. This is the desire o» This is the desire. This is the desire of all the Rūpānuga Vaiṣṇavas, only that Rādhā and Kṛṣṇa will meet together. This
+  [FAIL] book.ru.json KSV CA 7164 01:38:23: RU bez atkārtojuma «Таково желание. Таково желание всех» Таково желание. Таково желание всех рупануга-вайшнавов: лишь бы Радха и Кришна встретились. Вот почему мы каждый день на
+  [PASS] book.ru.json KSV CA 6336 00:38:34: citāts atrasts
+  [FAIL] book.ru.json KSV CA 6336 00:38:34: EN quote bez atkārtojuma «there's maryādā. There's maryādā, so it'» Now, what is gopī-candana? Gopī-candana is once Kṛṣṇa was in Dvārakā, and He had a headache. And Nārada came to Him, sai
+  [FAIL] book.ru.json KSV CA 6336 00:38:34: RU bez atkārtojuma «есть мариада. Есть мариада, поэтому» Что же такое гопичандана? Гопичандана появилась, когда Кришна находился в Двараке и у Него заболела голова. К Нему пришё
+  [PASS] book.ru-iast.json KSV CA 10183 01:31:45: citāts atrasts
+  [FAIL] book.ru-iast.json KSV CA 10183 01:31:45: EN quote bez atkārtojuma «mādhurya-darśana. Aspire for mādhurya-da» So this is very important because sometimes devotees may come into the temple room and look and see the deity is here. T
+  [FAIL] book.ru-iast.json KSV CA 10183 01:31:45: RU bez atkārtojuma «мадхурья-даршану. Стремиться к мадхурья-» Это очень важно, потому что иногда преданные могут зайти в храмовую комнату, посмотреть и увидеть, что Божество здесь. Б
+  [PASS] book.ru-iast.json KSV CA 10183 01:48:58: citāts atrasts
+  [FAIL] book.ru-iast.json KSV CA 10183 01:48:58: EN quote bez atkārtojuma «like the Ganges, like Gaṅgā. And» So one day, Krishna, Caitanya Mahāprabhu, he came to Yameśvara-ṭoṭā and he was sitting on the earth in the sand. It's ve
+  [FAIL] book.ru-iast.json KSV CA 10183 01:48:58: RU bez atkārtojuma «словно Ганга, словно Ганга. И» Итак, однажды Кришна, Чайтанья Махапрабху, пришел в Ямешвара-тоту и сидел на земле, на песке. Там, в песчаных дюнах у ок
+  [PASS] book.ru-iast.json KSV CA 7164 01:38:23: citāts atrasts
+  [FAIL] book.ru-iast.json KSV CA 7164 01:38:23: EN quote bez atkārtojuma «This is the desire. This is the desire o» This is the desire. This is the desire of all the Rūpānuga Vaiṣṇavas, only that Rādhā and Kṛṣṇa will meet together. This
+  [FAIL] book.ru-iast.json KSV CA 7164 01:38:23: RU bez atkārtojuma «Таково желание. Таково желание всех» Таково желание. Таково желание всех рупануга-вайшнавов: лишь бы Радха и Кришна встретились. Вот почему мы каждый день на
+  [PASS] book.ru-iast.json KSV CA 6336 00:38:34: citāts atrasts
+  [FAIL] book.ru-iast.json KSV CA 6336 00:38:34: EN quote bez atkārtojuma «there's maryādā. There's maryādā, so it'» Now, what is gopī-candana? Gopī-candana is once Kṛṣṇa was in Dvārakā, and He had a headache. And Nārada came to Him, sai
+  [FAIL] book.ru-iast.json KSV CA 6336 00:38:34: RU bez atkārtojuma «есть мариада. Есть мариада, поэтому» Что же такое гопичандана? Гопичандана появилась, когда Кришна находился в Двараке и у Него заболела голова. К Нему пришё
+  [FAIL] moods.json KSV CA 10183 01:31:45: nav atkārtojuma EN/RU, ir labotais
+  [FAIL] moods.json KSV CA 10183 01:48:58: nav atkārtojuma EN/RU, ir labotais
+  [FAIL] moods.json KSV CA 7164 01:38:23: nav atkārtojuma EN/RU, ir labotais
+  [FAIL] moods.json KSV CA 6336 00:38:34: nav atkārtojuma EN/RU, ir labotais
+43/67 passed

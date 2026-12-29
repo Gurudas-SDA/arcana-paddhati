@@ -65,5 +65,44 @@ check("moods.json", "nevienā valodā nav atkārtotā atsevišķā teikuma «Vai
       not any(x in t for t in e["translations"].values() for x in ("Vaidhi-bhakti. ", "Вайдхи-бхакти. ", "Вайдгі-бгакті. ")), "")
 check("moods.json", "nav lauka verse (pārbūve neatgriež veco)", "verse" not in e, "")
 check("moods.json", "more[0] = CA 7972", str(e["more"][0]["source"]["nr"]) == "7972", "")
+
+# --- KSV visā grāmatā (S 11467 КСВ): «то, что нашёл Саткирти, исправляем сразу везде» — četri droši runas atkārtojumi citātos (EN quote + RU translation) ---
+# (nr, timecode, EN vecais, EN jaunais, RU vecais, RU jaunais)
+KSV = [
+    ("10183", "01:31:45", "mādhurya-darśana. Aspire for mādhurya-darśana. That", "mādhurya-darśana. That",
+     "мадхурья-даршану. Стремиться к мадхурья-даршану. Это", "мадхурья-даршану. Это"),
+    ("10183", "01:48:58", "like the Ganges, like Gaṅgā. And", "like the Ganges. And",
+     "словно Ганга, словно Ганга. И", "словно Ганга. И"),
+    ("7164", "01:38:23", "This is the desire. This is the desire of all", "This is the desire of all",
+     "Таково желание. Таково желание всех", "Таково желание всех"),
+    ("6336", "00:38:34", "there's maryādā. There's maryādā, so it's", "there's maryādā, so it's",
+     "есть мариада. Есть мариада, поэтому", "есть мариада, поэтому"),
+]
+
+
+def all_moods(d):
+    for n in nodes(d):
+        for b in n["content"]:
+            if b.get("type") == "mood":
+                for q in [b] + (b.get("more") or []):
+                    yield q
+
+
+for fn, lang in (("book.json", None), ("book.ru.json", "ru"), ("book.ru-iast.json", "ru-iast")):
+    d = json.load(open(os.path.join(DATA, fn), encoding="utf-8"))
+    qs = list(all_moods(d))
+    for nr, tc, eo, en_, ro, rn in KSV:
+        q = [x for x in qs if str(x["source"]["nr"]) == nr and x["source"].get("timecode") == tc]
+        check(fn, f"KSV CA {nr} {tc}: citāts atrasts", len(q) == 1, len(q))
+        if len(q) != 1:
+            continue
+        q = q[0]
+        check(fn, f"KSV CA {nr} {tc}: EN quote bez atkārtojuma «{eo[:40]}»", eo not in q["quote"] and en_ in q["quote"], q["quote"][:120])
+        if lang:
+            check(fn, f"KSV CA {nr} {tc}: RU bez atkārtojuma «{ro[:40]}»", ro not in q["translation"] and rn in q["translation"], q["translation"][:120])
+
+mjs = json.dumps(json.load(open(os.path.join(ROOT, "scripts", "moods", "moods.json"), encoding="utf-8")), ensure_ascii=False)
+for nr, tc, eo, en_, ro, rn in KSV:
+    check("moods.json", f"KSV CA {nr} {tc}: nav atkārtojuma EN/RU, ir labotais", eo not in mjs and ro not in mjs and en_ in mjs and rn in mjs, "")
 print(f"{sum(results)}/{len(results)} passed")
 sys.exit(0 if results and all(results) else 1)

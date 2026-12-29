@@ -1,0 +1,68 @@
+  [PASS] book.json arcana-procedure: viens pirmais mood bloks
+  [PASS] book.json quote = S galīgais teksts (bez «Vaidhi-bhakti.»)
+  [PASS] book.json quote nesatur atkārtoto «Vaidhi-bhakti.»
+  [PASS] book.json nav lauka verse (CC Madhya 8.69, Rāmānanda Rāya)
+  [PASS] book.json nav «nānopacāra» / «Madhya-līlā 8.69» / «Рамананда Рай продолжал»
+  [PASS] book.json avots CA 1940 00:59:15 paliek
+  [PASS] book.json otrais citāts (more, CA 7972) paliek
+  [PASS] book.ru.json arcana-procedure: viens pirmais mood bloks
+  [PASS] book.ru.json quote = S galīgais teksts (bez «Vaidhi-bhakti.»)
+  [PASS] book.ru.json quote nesatur atkārtoto «Vaidhi-bhakti.»
+  [PASS] book.ru.json translation = S galīgais teksts (bez «Вайдхи-бхакти.»)
+  [PASS] book.ru.json translation nesatur «Вайдхи-бхакти.»
+  [PASS] book.ru.json nav lauka verse (CC Madhya 8.69, Rāmānanda Rāya)
+  [PASS] book.ru.json nav «nānopacāra» / «Madhya-līlā 8.69» / «Рамананда Рай продолжал»
+  [PASS] book.ru.json avots CA 1940 00:59:15 paliek
+  [PASS] book.ru.json otrais citāts (more, CA 7972) paliek
+  [PASS] book.ru-iast.json arcana-procedure: viens pirmais mood bloks
+  [PASS] book.ru-iast.json quote = S galīgais teksts (bez «Vaidhi-bhakti.»)
+  [PASS] book.ru-iast.json quote nesatur atkārtoto «Vaidhi-bhakti.»
+  [PASS] book.ru-iast.json translation = S galīgais teksts (bez «Вайдхи-бхакти.»)
+  [PASS] book.ru-iast.json translation nesatur «Вайдхи-бхакти.»
+  [PASS] book.ru-iast.json nav lauka verse (CC Madhya 8.69, Rāmānanda Rāya)
+  [PASS] book.ru-iast.json nav «nānopacāra» / «Madhya-līlā 8.69» / «Рамананда Рай продолжал»
+  [PASS] book.ru-iast.json avots CA 1940 00:59:15 paliek
+  [PASS] book.ru-iast.json otrais citāts (more, CA 7972) paliek
+  [PASS] moods.json viens ieraksts arcana-procedure
+  [PASS] moods.json quote = S galīgais teksts
+  [PASS] moods.json translations ru un ru-iast = S galīgais teksts
+  [PASS] moods.json nevienā valodā nav atkārtotā atsevišķā teikuma «Vaidhi-bhakti.» (tulkojumi atbilst EN quote)
+  [PASS] moods.json nav lauka verse (pārbūve neatgriež veco)
+  [PASS] moods.json more[0] = CA 7972
+  [PASS] book.json KSV CA 10183 01:31:45: citāts atrasts
+  [PASS] book.json KSV CA 10183 01:31:45: EN quote bez atkārtojuma «mādhurya-darśana. Aspire for mādhurya-da»
+  [PASS] book.json KSV CA 10183 01:48:58: citāts atrasts
+  [PASS] book.json KSV CA 10183 01:48:58: EN quote bez atkārtojuma «like the Ganges, like Gaṅgā. And»
+  [PASS] book.json KSV CA 7164 01:38:23: citāts atrasts
+  [PASS] book.json KSV CA 7164 01:38:23: EN quote bez atkārtojuma «This is the desire. This is the desire o»
+  [PASS] book.json KSV CA 6336 00:38:34: citāts atrasts
+  [PASS] book.json KSV CA 6336 00:38:34: EN quote bez atkārtojuma «there's maryādā. There's maryādā, so it'»
+  [PASS] book.ru.json KSV CA 10183 01:31:45: citāts atrasts
+  [PASS] book.ru.json KSV CA 10183 01:31:45: EN quote bez atkārtojuma «mādhurya-darśana. Aspire for mādhurya-da»
+  [PASS] book.ru.json KSV CA 10183 01:31:45: RU bez atkārtojuma «мадхурья-даршану. Стремиться к мадхурья-»
+  [PASS] book.ru.json KSV CA 10183 01:48:58: citāts atrasts
+  [PASS] book.ru.json KSV CA 10183 01:48:58: EN quote bez atkārtojuma «like the Ganges, like Gaṅgā. And»
+  [PASS] book.ru.json KSV CA 10183 01:48:58: RU bez atkārtojuma «словно Ганга, словно Ганга. И»
+  [PASS] book.ru.json KSV CA 7164 01:38:23: citāts atrasts
+  [PASS] book.ru.json KSV CA 7164 01:38:23: EN quote bez atkārtojuma «This is the desire. This is the desire o»
+  [PASS] book.ru.json KSV CA 7164 01:38:23: RU bez atkārtojuma «Таково желание. Таково желание всех»
+  [PASS] book.ru.json KSV CA 6336 00:38:34: citāts atrasts
+  [PASS] book.ru.json KSV CA 6336 00:38:34: EN quote bez atkārtojuma «there's maryādā. There's maryādā, so it'»
+  [PASS] book.ru.json KSV CA 6336 00:38:34: RU bez atkārtojuma «есть мариада. Есть мариада, поэтому»
+  [PASS] book.ru-iast.json KSV CA 10183 01:31:45: citāts atrasts
+  [PASS] book.ru-iast.json KSV CA 10183 01:31:45: EN quote bez atkārtojuma «mādhurya-darśana. Aspire for mādhurya-da»
+  [PASS] book.ru-iast.json KSV CA 10183 01:31:45: RU bez atkārtojuma «мадхурья-даршану. Стремиться к мадхурья-»
+  [PASS] book.ru-iast.json KSV CA 10183 01:48:58: citāts atrasts
+  [PASS] book.ru-iast.json KSV CA 10183 01:48:58: EN quote bez atkārtojuma «like the Ganges, like Gaṅgā. And»
+  [PASS] book.ru-iast.json KSV CA 10183 01:48:58: RU bez atkārtojuma «словно Ганга, словно Ганга. И»
+  [PASS] book.ru-iast.json KSV CA 7164 01:38:23: citāts atrasts
+  [PASS] book.ru-iast.json KSV CA 7164 01:38:23: EN quote bez atkārtojuma «This is the desire. This is the desire o»
+  [PASS] book.ru-iast.json KSV CA 7164 01:38:23: RU bez atkārtojuma «Таково желание. Таково желание всех»
+  [PASS] book.ru-iast.json KSV CA 6336 00:38:34: citāts atrasts
+  [PASS] book.ru-iast.json KSV CA 6336 00:38:34: EN quote bez atkārtojuma «there's maryādā. There's maryādā, so it'»
+  [PASS] book.ru-iast.json KSV CA 6336 00:38:34: RU bez atkārtojuma «есть мариада. Есть мариада, поэтому»
+  [PASS] moods.json KSV CA 10183 01:31:45: nav atkārtojuma EN/RU, ir labotais
+  [PASS] moods.json KSV CA 10183 01:48:58: nav atkārtojuma EN/RU, ir labotais
+  [PASS] moods.json KSV CA 7164 01:38:23: nav atkārtojuma EN/RU, ir labotais
+  [PASS] moods.json KSV CA 6336 00:38:34: nav atkārtojuma EN/RU, ir labotais
+67/67 passed
