@@ -1,0 +1,32 @@
+  [PASS] book.json offering-maha-prasada: viens mood bloks, pirmais
+  [FAIL] book.json galvenais citāts = CA 6028 «Ucchiṣṭa means remnant…» (quote burtiski) He said, "Out of all the types of suffering, actually there's no suffering, only
+  [FAIL] book.json avots CA 6028 01:40:00 augšējā līmenī {'title': 'Gauranga Bolite Habe [eng]', 'date': 'unknown', 'nr': '49', 'timecode': '00:37:56', 'transcript_url': 'https://drive.google.com/file/d/1nzg6Vs03sOJO9ITAT5FFMOpbgFo8go96/view', 'audio_url': 'https://drive.google.com/file/d/1maVM757ZtT2WTbImZ5x0Wu4Aq4189MLi/view'}
+  [FAIL] book.json nav «more» (bloks ar vienu citātu) [{'quote': 'Ucchiṣṭa means remnant. If Gurudeva is eating, then what is left on his plate, this is ucchiṣṭa, and the disciple wants to take the ucchiṣṭa, the remnant of Gurudeva. But the actual desire of taking the ucchiṣṭa is: "Oh, Gurudeva, when will you give me your ucchiṣṭa-sevā, the remnant of
+  [FAIL] book.json nav lauka verse (CC Madhya 8.248) {'sanskrit': '‘duḥkha-madhye kona duḥkha haya gurutara?’\n‘kṛṣṇa-bhakta-viraha vinā duḥkha nāhi dekhi para’', 'translation': 'Śrī Caitanya Mahāprabhu asked, “Of all kinds of distress, what is the most painful?” Śrī Rāmānanda Rāya replied, “Apart from separation from the devotee of Kṛṣṇa, I know of n
+  [FAIL] book.json nav pirmā citāta (CA 49, 00:37:56) ne tekstā, ne avotā, ne pantā
+  [PASS] book.json EN: translation tukšs
+  [PASS] book.json sadaļas pārējie bloki nemainīti (instruction, verse)
+  [PASS] book.ru.json offering-maha-prasada: viens mood bloks, pirmais
+  [FAIL] book.ru.json galvenais citāts = CA 6028 «Ucchiṣṭa means remnant…» (quote burtiski) He said, "Out of all the types of suffering, actually there's no suffering, only
+  [FAIL] book.ru.json avots CA 6028 01:40:00 augšējā līmenī {'title': 'Gauranga Bolite Habe [eng]', 'date': 'unknown', 'nr': '49', 'timecode': '00:37:56', 'transcript_url': 'https://drive.google.com/file/d/1nzg6Vs03sOJO9ITAT5FFMOpbgFo8go96/view', 'audio_url': 'https://drive.google.com/file/d/1maVM757ZtT2WTbImZ5x0Wu4Aq4189MLi/view'}
+  [FAIL] book.ru.json nav «more» (bloks ar vienu citātu) [{'quote': 'Ucchiṣṭa means remnant. If Gurudeva is eating, then what is left on his plate, this is ucchiṣṭa, and the disciple wants to take the ucchiṣṭa, the remnant of Gurudeva. But the actual desire of taking the ucchiṣṭa is: "Oh, Gurudeva, when will you give me your ucchiṣṭa-sevā, the remnant of
+  [PASS] book.ru.json nav lauka verse (CC Madhya 8.248)
+  [FAIL] book.ru.json nav pirmā citāta (CA 49, 00:37:56) ne tekstā, ne avotā, ne pantā
+  [FAIL] book.ru.json translation = galīgais teksts (pārējais burtiski nemainīts) Он сказал: «Среди всех видов страдания в действительности есть лишь одно настоящее страдание. Что же это? Разлука с вайшнавом». Когда у нас нет возможности находиться рядом с вайшнавом, нет возможности увидеть вайшнава, нет возможности предложить маха-прасад какому-либо вайшнаву, послужить какому-ли
+  [FAIL] book.ru.json translation: sanskrits kā šajā failā pieņemts (kirilicā, nemainīts)
+  [PASS] book.ru.json sadaļas pārējie bloki nemainīti (instruction, verse)
+  [PASS] book.ru-iast.json offering-maha-prasada: viens mood bloks, pirmais
+  [FAIL] book.ru-iast.json galvenais citāts = CA 6028 «Ucchiṣṭa means remnant…» (quote burtiski) He said, "Out of all the types of suffering, actually there's no suffering, only
+  [FAIL] book.ru-iast.json avots CA 6028 01:40:00 augšējā līmenī {'title': 'Gauranga Bolite Habe [eng]', 'date': 'unknown', 'nr': '49', 'timecode': '00:37:56', 'transcript_url': 'https://drive.google.com/file/d/1nzg6Vs03sOJO9ITAT5FFMOpbgFo8go96/view', 'audio_url': 'https://drive.google.com/file/d/1maVM757ZtT2WTbImZ5x0Wu4Aq4189MLi/view'}
+  [FAIL] book.ru-iast.json nav «more» (bloks ar vienu citātu) [{'quote': 'Ucchiṣṭa means remnant. If Gurudeva is eating, then what is left on his plate, this is ucchiṣṭa, and the disciple wants to take the ucchiṣṭa, the remnant of Gurudeva. But the actual desire of taking the ucchiṣṭa is: "Oh, Gurudeva, when will you give me your ucchiṣṭa-sevā, the remnant of
+  [FAIL] book.ru-iast.json nav lauka verse (CC Madhya 8.248) {'sanskrit': '‘duḥkha-madhye kona duḥkha haya gurutara?’\n‘kṛṣṇa-bhakta-viraha vinā duḥkha nāhi dekhi para’', 'translation': 'Шри Чайтанья Махапрабху спросил: «Из всех страданий какое самое мучительное?». Шри Рамананда Рай ответил: «Я не знаю большей муки, чем разлука с преданным Кришны».', 'ref': '
+  [FAIL] book.ru-iast.json nav pirmā citāta (CA 49, 00:37:56) ne tekstā, ne avotā, ne pantā
+  [FAIL] book.ru-iast.json translation = galīgais teksts (pārējais burtiski nemainīts) Он сказал: «Среди всех видов страдания в действительности есть лишь одно настоящее страдание. Что же это? Разлука с вайшнавом». Когда у нас нет возможности находиться рядом с вайшнавом, нет возможности увидеть вайшнава, нет возможности предложить маха-прасад какому-либо вайшнаву, послужить какому-ли
+  [FAIL] book.ru-iast.json translation: IAST «śrī-rūpa-mañjarī-karārcita-pāda-padma», nav kirilicas «шри-рупа-манджари…»
+  [PASS] book.ru-iast.json sadaļas pārējie bloki nemainīti (instruction, verse)
+  [PASS] moods.json viens ieraksts offering-maha-prasada
+  [FAIL] moods.json quote = CA 6028 He said, "Out of all the types of suffering, actually there'
+  [FAIL] moods.json translations ru / ru-iast = galīgais teksts
+  [FAIL] moods.json nav verse un nav more (pārbūve neatgriež veco)
+  [FAIL] moods.json nav CA 49 / 8.248 / duḥkha-madhye nekur ieraksta
+9/31 passed

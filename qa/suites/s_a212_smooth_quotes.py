@@ -77,7 +77,7 @@ REPEAT_EXC = {
     ("arcana-sri-guru#0", "by permission, by permission"): "retorisks akcents «by permission, by permission only»",
     ("brahmacari-sannyasi-vows#0", "no, no"): "citētas iebildes «Oh no, no, no, our ācāryas…» (tiešā runa)",
     ("brahmacari-sannyasi-vows#0", "нет, нет"): "tas pats RU «О нет, нет, нет»",
-    ("offering-maha-prasada#1", "то то"): "gramatiski pareizi: «то, что остаётся… — это уччхишта»",
+    ("offering-maha-prasada#0", "то то"): "gramatiski pareizi: «то, что остаётся… — это уччхишта»",  # S 11470: bijušais #1 pēc pirmā citāta izņemšanas ir #0
     ("offering-bhoga#1", "лист — лист"): "apzīmējums: «лист — лист туласи» (nav atkārtojums)",
     ("major-festivals#1", "дни, дни"): "apzīmējums: «святые дни, дни явления и ухода вайшнавов»",
     ("guru-purnima-festival#0", "день — день"): "apzīmējums: «в этот день — день Его явления»",
