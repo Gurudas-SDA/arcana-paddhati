@@ -1,0 +1,10 @@
+  [PASS] book.ru.json 7.5 apslacināšanas bloks ir viens
+  [PASS] book.ru.json 7.5 apslacināšanas bloks = S/Lipikāras galīgais teksts (vītne, śaṅkha/karotīte, lāses)
+  [PASS] book.ru.json 7.5 nav vecā «или из панча-патры» / «or from the pañca-pātra»
+  [PASS] book.ru-iast.json 7.5 apslacināšanas bloks ir viens
+  [PASS] book.ru-iast.json 7.5 apslacināšanas bloks = S/Lipikāras galīgais teksts (vītne, śaṅkha/karotīte, lāses)
+  [PASS] book.ru-iast.json 7.5 nav vecā «или из панча-патры» / «or from the pañca-pātra»
+  [PASS] book.json 7.5 apslacināšanas bloks ir viens
+  [PASS] book.json 7.5 apslacināšanas bloks = S/Lipikāras galīgais teksts (vītne, śaṅkha/karotīte, lāses)
+  [PASS] book.json 7.5 nav vecā «или из панча-патры» / «or from the pañca-pātra»
+9/9 passed

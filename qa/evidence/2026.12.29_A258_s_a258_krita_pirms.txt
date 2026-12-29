@@ -1,0 +1,10 @@
+  [PASS] book.ru.json 7.5 apslacināšanas bloks ir viens
+  [FAIL] book.ru.json 7.5 apslacināšanas bloks = S/Lipikāras galīgais teksts (vītne, śaṅkha/karotīte, lāses) ['Окропите подношение несколькими каплями воды из маленькой раковины (⟦шанкхи⟧) или из ⟦панча-патры⟧ для очищения: капли устраняют недостатки, допущенные при приготовлении. Окропляя, очень тихо произнесите:']
+  [FAIL] book.ru.json 7.5 nav vecā «или из панча-патры» / «or from the pañca-pātra» ['Окропите подношение несколькими каплями воды из маленькой раковины (⟦шанкхи⟧) или из ⟦панча-патры⟧ для очищения: капли устраняют недостатки, допущенные при приготовлении. Окропляя, очень тихо произнесите:']
+  [PASS] book.ru-iast.json 7.5 apslacināšanas bloks ir viens
+  [FAIL] book.ru-iast.json 7.5 apslacināšanas bloks = S/Lipikāras galīgais teksts (vītne, śaṅkha/karotīte, lāses) ['Окропите подношение несколькими каплями воды из маленькой раковины (⟦шанкхи⟧) или из ⟦панча-патры⟧ для очищения: капли устраняют недостатки, допущенные при приготовлении. Окропляя, очень тихо произнесите:']
+  [FAIL] book.ru-iast.json 7.5 nav vecā «или из панча-патры» / «or from the pañca-pātra» ['Окропите подношение несколькими каплями воды из маленькой раковины (⟦шанкхи⟧) или из ⟦панча-патры⟧ для очищения: капли устраняют недостатки, допущенные при приготовлении. Окропляя, очень тихо произнесите:']
+  [PASS] book.json 7.5 apslacināšanas bloks ir viens
+  [FAIL] book.json 7.5 apslacināšanas bloks = S/Lipikāras galīgais teksts (vītne, śaṅkha/karotīte, lāses) ['Sprinkle the offering with a few drops of water from a small conch (⟦śaṅkha⟧) or from the ⟦pañca-pātra⟧ to purify it: the drops remove any flaws that arose during preparation. While sprinkling it, say very softly:']
+  [FAIL] book.json 7.5 nav vecā «или из панча-патры» / «or from the pañca-pātra» ['Sprinkle the offering with a few drops of water from a small conch (⟦śaṅkha⟧) or from the ⟦pañca-pātra⟧ to purify it: the drops remove any flaws that arose during preparation. While sprinkling it, say very softly:']
+3/9 passed

@@ -45,7 +45,7 @@ EN = dict(
     r3="Pour a little water from the ⟦pañca-pātra⟧ into your right palm and, holding it at heart level, say the ⟦mantra⟧ of purification:",
     r4="While ringing the bell, close the altar curtain.",
     r5="While ringing the bell, purify the flowers by reciting the ⟦mantra⟧:",
-    r7_end=" While sprinkling it, say very softly:",
+    r7_end=" While sprinkling, very softly chant:",
     r8="While ringing the bell, open the curtain and perform ārati.",
     r9_has="There are three.",
     r9_hasnot="see below",
@@ -102,7 +102,8 @@ for fn, T, lang in (("book.ru.json", RU, "ru"), ("book.ru-iast.json", RU, "ru-ia
     check(fn, "6 7.4 bez «Все действия … колокольчик» un bez «Цветы, воду…»", not any(("колокольчик" in t and t.startswith("Все действия")) or t.startswith("Perform all actions") or T["old_r6"] in t for t in gc), gc[:3])
     # 7
     bp = [b["content"] for b in sub["bhoga-procedure"]["content"] if isinstance(b.get("content"), str)]
-    s7 = [t for t in bp if "капли устраняют" in t or "the drops remove" in t]
+    # A258 (S msg 11276, 11281, 29.12.2026): 7.5 bloks pārrakstīts pilnībā (vītne, śaṅkha/karotīte) — pilno tekstu pārbauda s_a258; šeit tikai A257 daļa
+    s7 = [t for t in bp if "устраняют недостатки" in t or "remove any flaws" in t]
     check(fn, "7 7.5 «Окропляя, очень тихо произнесите:» bez apļveida kustībām", len(s7) == 1 and s7[0].endswith(T["r7_end"]) and T["old_r7"] not in s7[0], s7)
     # 8
     cd = [b["content"] for b in sub["concluding-duties"]["content"] if isinstance(b.get("content"), str)]

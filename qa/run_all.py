@@ -269,6 +269,8 @@ SUITES = [
          devices=None, fast=True, server=False),
     dict(id="a257", file="suites/s_a257_bhoga_bell.py", title="A257 Satkirti msg 11251–11271 29.12: 7. nodaļa «Предложение бхоги» — 9 izmaiņas (asana (коврике), bloks «звоня в колокольчик», 7.1 ūdens no panča-patras, 7.1/7.3/7.8 «Звоня в колокольчик, …», 7.4 bloks izņemts, 7.5 bez apļveida kustībām, 7.9 secība un «Их три.») ru, ru-iast, en",
          devices=None, fast=True, server=False),
+    dict(id="a258", file="suites/s_a258_sprinkle_thread.py", title="A258 Satkirti msg 11276/11281 29.12: 7.5 apslacināšana — vīrieši ar brāhmaṇa vītni to uztin labās rokas īkšķim; maza čaula (śaṅkha) vai karotīte no pañca-pātra; ru, ru-iast, en",
+         devices=None, fast=True, server=False),
     dict(id="a254", file="suites/s_a254_round_brackets.py", title="A254 Satkirti msg 11201/11204: «нужно унифицировать всё в скобки или квадрат» — paskaidrojumi, norādījumi un avotu norādes apaļajās iekavās; kvadrātiekavas tikai tulkotāja iespraudumiem pantu/lūgšanu tulkojumos un citātos (ru, ru-iast, en)",
          devices=None, fast=True, server=False),
     dict(id="a250f", file="suites/s_a250f_neutral_titles.py", title="A250f Satkirti msg 11081-11084 28.12: apakšnodaļu nosaukumi neitrāli (7.6 «После предложения Господу», 7.7 «Предложение махапрасада», EN; «Омовение»), id nemainīti",
