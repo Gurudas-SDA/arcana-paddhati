@@ -1,0 +1,32 @@
+  [PASS] book.json offering-maha-prasada: viens mood bloks, pirmais
+  [PASS] book.json galvenais citāts = CA 6028 «Ucchiṣṭa means remnant…» (quote burtiski)
+  [PASS] book.json avots CA 6028 01:40:00 augšējā līmenī
+  [PASS] book.json nav «more» (bloks ar vienu citātu)
+  [PASS] book.json nav lauka verse (CC Madhya 8.248)
+  [PASS] book.json nav pirmā citāta (CA 49, 00:37:56) ne tekstā, ne avotā, ne pantā
+  [PASS] book.json EN: translation tukšs
+  [PASS] book.json sadaļas pārējie bloki nemainīti (instruction, verse)
+  [PASS] book.ru.json offering-maha-prasada: viens mood bloks, pirmais
+  [PASS] book.ru.json galvenais citāts = CA 6028 «Ucchiṣṭa means remnant…» (quote burtiski)
+  [PASS] book.ru.json avots CA 6028 01:40:00 augšējā līmenī
+  [PASS] book.ru.json nav «more» (bloks ar vienu citātu)
+  [PASS] book.ru.json nav lauka verse (CC Madhya 8.248)
+  [PASS] book.ru.json nav pirmā citāta (CA 49, 00:37:56) ne tekstā, ne avotā, ne pantā
+  [PASS] book.ru.json translation = galīgais teksts (pārējais burtiski nemainīts)
+  [PASS] book.ru.json translation: sanskrits kā šajā failā pieņemts (kirilicā, nemainīts)
+  [PASS] book.ru.json sadaļas pārējie bloki nemainīti (instruction, verse)
+  [PASS] book.ru-iast.json offering-maha-prasada: viens mood bloks, pirmais
+  [PASS] book.ru-iast.json galvenais citāts = CA 6028 «Ucchiṣṭa means remnant…» (quote burtiski)
+  [PASS] book.ru-iast.json avots CA 6028 01:40:00 augšējā līmenī
+  [PASS] book.ru-iast.json nav «more» (bloks ar vienu citātu)
+  [PASS] book.ru-iast.json nav lauka verse (CC Madhya 8.248)
+  [PASS] book.ru-iast.json nav pirmā citāta (CA 49, 00:37:56) ne tekstā, ne avotā, ne pantā
+  [PASS] book.ru-iast.json translation = galīgais teksts (pārējais burtiski nemainīts)
+  [PASS] book.ru-iast.json translation: IAST «śrī-rūpa-mañjarī-karārcita-pāda-padma», nav kirilicas «шри-рупа-манджари…»
+  [PASS] book.ru-iast.json sadaļas pārējie bloki nemainīti (instruction, verse)
+  [PASS] moods.json viens ieraksts offering-maha-prasada
+  [PASS] moods.json quote = CA 6028
+  [PASS] moods.json translations ru / ru-iast = galīgais teksts
+  [PASS] moods.json nav verse un nav more (pārbūve neatgriež veco)
+  [PASS] moods.json nav CA 49 / 8.248 / duḥkha-madhye nekur ieraksta
+31/31 passed

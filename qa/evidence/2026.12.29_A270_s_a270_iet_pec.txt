@@ -1,0 +1,36 @@
+  [PASS] book.json 5.8 «Снана» (8-snana): viens mood bloks apakšnodaļas sākumā
+  [PASS] book.json citāts CA 3047: quote (EN) = galīgais teksts
+  [PASS] book.json EN: translation tukšs
+  [PASS] book.json avots = DB dati
+  [PASS] book.json nav panta (verse) un nav «more» (S: «Весь стих не ставь»)
+  [PASS] book.json nav panta teksta «sahasra-śīrṣā» / «сахасра-ш́ӣрша̄»
+  [PASS] book.json nav «(..)», «О…», «was saying»
+  [PASS] book.json «Пуруша-сукта»/«Puruṣa-sūkta» minēts, un «абхишека/abhiṣeka» minēts
+  [PASS] book.json pārējais 5.8 saturs nemainīts: aiz mood — subtitle
+  [PASS] book.json CA 3047 citāts nav citā apakšnodaļā
+  [PASS] book.ru.json 5.8 «Снана» (8-snana): viens mood bloks apakšnodaļas sākumā
+  [PASS] book.ru.json citāts CA 3047: quote (EN) = galīgais teksts
+  [PASS] book.ru.json RU translation = galīgais teksts
+  [PASS] book.ru.json avots = DB dati
+  [PASS] book.ru.json nav panta (verse) un nav «more» (S: «Весь стих не ставь»)
+  [PASS] book.ru.json nav panta teksta «sahasra-śīrṣā» / «сахасра-ш́ӣрша̄»
+  [PASS] book.ru.json nav «(..)», «О…», «was saying»
+  [PASS] book.ru.json «Пуруша-сукта»/«Puruṣa-sūkta» minēts, un «абхишека/abhiṣeka» minēts
+  [PASS] book.ru.json pārējais 5.8 saturs nemainīts: aiz mood — subtitle
+  [PASS] book.ru.json CA 3047 citāts nav citā apakšnodaļā
+  [PASS] book.ru-iast.json 5.8 «Снана» (8-snana): viens mood bloks apakšnodaļas sākumā
+  [PASS] book.ru-iast.json citāts CA 3047: quote (EN) = galīgais teksts
+  [PASS] book.ru-iast.json RU translation = galīgais teksts
+  [PASS] book.ru-iast.json avots = DB dati
+  [PASS] book.ru-iast.json nav panta (verse) un nav «more» (S: «Весь стих не ставь»)
+  [PASS] book.ru-iast.json nav panta teksta «sahasra-śīrṣā» / «сахасра-ш́ӣрша̄»
+  [PASS] book.ru-iast.json nav «(..)», «О…», «was saying»
+  [PASS] book.ru-iast.json «Пуруша-сукта»/«Puruṣa-sūkta» minēts, un «абхишека/abhiṣeka» minēts
+  [PASS] book.ru-iast.json pārējais 5.8 saturs nemainīts: aiz mood — subtitle
+  [PASS] book.ru-iast.json CA 3047 citāts nav citā apakšnodaļā
+  [PASS] moods.json viens ieraksts 8-snana
+  [PASS] moods.json quote, translations ru / ru-iast = galīgais teksts; machine tukšs
+  [PASS] moods.json source = DB dati; nav verse, nav more
+  [PASS] transcripts CA 3047: kartējums uz 3047-en un lappuse ir
+  [PASS] transcripts lappusē ir «Bring water for … abhiṣeka»
+35/35 passed

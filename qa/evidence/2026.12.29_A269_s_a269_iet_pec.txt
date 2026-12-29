@@ -1,0 +1,35 @@
+  [PASS] book.json abhiseka-bathing (9.3): viens mood bloks apakšnodaļas sākumā
+  [PASS] book.json citāts CA 9910: quote (EN) = galīgais teksts
+  [PASS] book.json nav «more» (viens citāts)
+  [PASS] book.json EN: translation tukšs
+  [PASS] book.json avots = DB dati (title, date, nr, timecode, transcript_url, audio_url)
+  [PASS] book.json verse = Manaḥ-śikṣā 11 (GVP izdevums), tulkojums, avots, place «before»
+  [PASS] book.json nav «wbw» mood pantam (A206b prakse)
+  [PASS] book.json pārējais 9.3 saturs nemainīts: pirmais bloks pēc mood = instruction «Откройте занавес…»/«Open…»
+  [PASS] book.json CA 9910 citāts nav nevienā citā apakšnodaļā
+  [PASS] book.ru.json abhiseka-bathing (9.3): viens mood bloks apakšnodaļas sākumā
+  [PASS] book.ru.json citāts CA 9910: quote (EN) = galīgais teksts
+  [PASS] book.ru.json nav «more» (viens citāts)
+  [PASS] book.ru.json RU translation = galīgais teksts (ar «Божеству», «Его»)
+  [PASS] book.ru.json avots = DB dati (title, date, nr, timecode, transcript_url, audio_url)
+  [PASS] book.ru.json book.ru.json: mood pantus neglabā (kā visiem citātiem)
+  [PASS] book.ru.json nav «wbw» mood pantam (A206b prakse)
+  [PASS] book.ru.json pārējais 9.3 saturs nemainīts: pirmais bloks pēc mood = instruction «Откройте занавес…»/«Open…»
+  [PASS] book.ru.json CA 9910 citāts nav nevienā citā apakšnodaļā
+  [PASS] book.ru-iast.json abhiseka-bathing (9.3): viens mood bloks apakšnodaļas sākumā
+  [PASS] book.ru-iast.json citāts CA 9910: quote (EN) = galīgais teksts
+  [PASS] book.ru-iast.json nav «more» (viens citāts)
+  [PASS] book.ru-iast.json RU translation = galīgais teksts (ar «Божеству», «Его»)
+  [PASS] book.ru-iast.json avots = DB dati (title, date, nr, timecode, transcript_url, audio_url)
+  [PASS] book.ru-iast.json verse = Manaḥ-śikṣā 11 (GVP izdevums), tulkojums, avots, place «before»
+  [PASS] book.ru-iast.json nav «wbw» mood pantam (A206b prakse)
+  [PASS] book.ru-iast.json pārējais 9.3 saturs nemainīts: pirmais bloks pēc mood = instruction «Откройте занавес…»/«Open…»
+  [PASS] book.ru-iast.json CA 9910 citāts nav nevienā citā apakšnodaļā
+  [PASS] moods.json viens ieraksts abhiseka-bathing
+  [PASS] moods.json quote, translations ru / ru-iast = galīgais teksts; machine tukšs
+  [PASS] moods.json source = DB dati
+  [PASS] moods.json verse: sanskrits, ref un tulkojums en/ru/ru-iast, place before
+  [PASS] moods.json nav more
+  [PASS] transcripts CA 9910: kartējums uz 9910-en un lappuse ir
+  [PASS] transcripts lappusē ir «a very beautiful metaphor»
+34/34 passed

@@ -1,0 +1,40 @@
+  [PASS] book.json 5.8 «Снана» (8-snana): viens mood bloks apakšnodaļas sākumā
+  [PASS] book.json citāts CA 3047: quote (EN) = galīgais teksts
+  [PASS] book.json EN: translation tukšs
+  [PASS] book.json avots = DB dati
+  [PASS] book.json nav «more»
+  [FAIL] book.json S 11499: verse = Caitanya-bhāgavata Madhya-khaṇḍa 9.30 (sanskrits, tulkojums, avots), place «before» None
+  [PASS] book.json Himnas «sahasra-śīrṣā…» NAV (S 11492: «Весь стих не ставь»)
+  [PASS] book.json nav «(..)», «О…», «was saying»
+  [PASS] book.json «Пуруша-сукта»/«Puruṣa-sūkta» minēts, un «абхишека/abhiṣeka» minēts
+  [PASS] book.json pārējais 5.8 saturs nemainīts: aiz mood — subtitle
+  [PASS] book.json CA 3047 citāts nav citā apakšnodaļā
+  [PASS] book.ru.json 5.8 «Снана» (8-snana): viens mood bloks apakšnodaļas sākumā
+  [PASS] book.ru.json citāts CA 3047: quote (EN) = galīgais teksts
+  [PASS] book.ru.json RU translation = galīgais teksts
+  [PASS] book.ru.json avots = DB dati
+  [PASS] book.ru.json nav «more»
+  [PASS] book.ru.json book.ru.json: mood pantus neglabā
+  [PASS] book.ru.json Himnas «sahasra-śīrṣā…» NAV (S 11492: «Весь стих не ставь»)
+  [PASS] book.ru.json nav «(..)», «О…», «was saying»
+  [PASS] book.ru.json «Пуруша-сукта»/«Puruṣa-sūkta» minēts, un «абхишека/abhiṣeka» minēts
+  [PASS] book.ru.json pārējais 5.8 saturs nemainīts: aiz mood — subtitle
+  [PASS] book.ru.json CA 3047 citāts nav citā apakšnodaļā
+  [PASS] book.ru-iast.json 5.8 «Снана» (8-snana): viens mood bloks apakšnodaļas sākumā
+  [PASS] book.ru-iast.json citāts CA 3047: quote (EN) = galīgais teksts
+  [PASS] book.ru-iast.json RU translation = galīgais teksts
+  [PASS] book.ru-iast.json avots = DB dati
+  [PASS] book.ru-iast.json nav «more»
+  [FAIL] book.ru-iast.json S 11499: verse = Caitanya-bhāgavata Madhya-khaṇḍa 9.30 (sanskrits, tulkojums, avots), place «before» None
+  [PASS] book.ru-iast.json Himnas «sahasra-śīrṣā…» NAV (S 11492: «Весь стих не ставь»)
+  [PASS] book.ru-iast.json nav «(..)», «О…», «was saying»
+  [PASS] book.ru-iast.json «Пуруша-сукта»/«Puruṣa-sūkta» minēts, un «абхишека/abhiṣeka» minēts
+  [PASS] book.ru-iast.json pārējais 5.8 saturs nemainīts: aiz mood — subtitle
+  [PASS] book.ru-iast.json CA 3047 citāts nav citā apakšnodaļā
+  [PASS] moods.json viens ieraksts 8-snana
+  [PASS] moods.json quote, translations ru / ru-iast = galīgais teksts; machine tukšs
+  [PASS] moods.json source = DB dati; nav more
+  [FAIL] moods.json verse: Caitanya-bhāgavata 9.30 (en/ru/ru-iast), place before; bez himnas None
+  [PASS] transcripts CA 3047: kartējums uz 3047-en un lappuse ir
+  [PASS] transcripts lappusē ir «Bring water for … abhiṣeka»
+36/39 passed

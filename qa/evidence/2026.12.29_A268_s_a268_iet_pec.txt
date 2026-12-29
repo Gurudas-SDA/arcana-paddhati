@@ -1,0 +1,35 @@
+  [PASS] book.json maha-abhiseka: viens mood bloks nodaļas sākumā
+  [PASS] book.json 4 citāti (skaitītājs «· 4» = 1 + len(more))
+  [PASS] book.json secība CA 339, 10079, 3490, 10200 (jaunais — pēdējais)
+  [PASS] book.json ceturtā citāta EN quote = galīgais teksts
+  [PASS] book.json nav atkārtojuma «And Krishna has this lālanecchā» / «Krishna has this lālanecchā»
+  [PASS] book.json EN: translation tukšs
+  [PASS] book.json avots = DB dati (title, date, nr, timecode, transcript_url, audio_url)
+  [PASS] book.json pirmie trīs citāti nav mainīti (CA 339 00:45:02, 10079 01:56:25, 3490 01:02:11)
+  [PASS] book.ru.json maha-abhiseka: viens mood bloks nodaļas sākumā
+  [PASS] book.ru.json 4 citāti (skaitītājs «· 4» = 1 + len(more))
+  [PASS] book.ru.json secība CA 339, 10079, 3490, 10200 (jaunais — pēdējais)
+  [PASS] book.ru.json ceturtā citāta EN quote = galīgais teksts
+  [PASS] book.ru.json nav atkārtojuma «And Krishna has this lālanecchā» / «Krishna has this lālanecchā»
+  [PASS] book.ru.json RU translation = galīgais teksts
+  [PASS] book.ru.json nav atkārtojuma «И Кришна имеет эту лаланеччху»
+  [PASS] book.ru.json «Его» ar lielo burtu par Kṛṣṇa («чтобы Его баловали»), nav «чтобы его»
+  [PASS] book.ru.json avots = DB dati (title, date, nr, timecode, transcript_url, audio_url)
+  [PASS] book.ru.json pirmie trīs citāti nav mainīti (CA 339 00:45:02, 10079 01:56:25, 3490 01:02:11)
+  [PASS] book.ru-iast.json maha-abhiseka: viens mood bloks nodaļas sākumā
+  [PASS] book.ru-iast.json 4 citāti (skaitītājs «· 4» = 1 + len(more))
+  [PASS] book.ru-iast.json secība CA 339, 10079, 3490, 10200 (jaunais — pēdējais)
+  [PASS] book.ru-iast.json ceturtā citāta EN quote = galīgais teksts
+  [PASS] book.ru-iast.json nav atkārtojuma «And Krishna has this lālanecchā» / «Krishna has this lālanecchā»
+  [PASS] book.ru-iast.json RU translation = galīgais teksts
+  [PASS] book.ru-iast.json nav atkārtojuma «И Кришна имеет эту лаланеччху»
+  [PASS] book.ru-iast.json «Его» ar lielo burtu par Kṛṣṇa («чтобы Его баловали»), nav «чтобы его»
+  [PASS] book.ru-iast.json avots = DB dati (title, date, nr, timecode, transcript_url, audio_url)
+  [PASS] book.ru-iast.json pirmie trīs citāti nav mainīti (CA 339 00:45:02, 10079 01:56:25, 3490 01:02:11)
+  [PASS] moods.json viens ieraksts maha-abhiseka ar 4 citātiem (galvenais + 3 more)
+  [PASS] moods.json pēdējais more = CA 10200, quote un translations ru / ru-iast = galīgais teksts
+  [PASS] moods.json avots = DB dati
+  [PASS] moods.json pirmie trīs nemainīti (339, 10079, 3490)
+  [PASS] transcripts CA 10200: kartējums uz 10200-en un lappuse ir
+  [PASS] transcripts lappusē ir fragments «lālanecchā means the desire to be pampered»
+34/34 passed

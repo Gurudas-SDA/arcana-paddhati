@@ -70,8 +70,10 @@ for b in fx["blocks"]:
         m = mm[0]
         cur = [h({k: v for k, v in m.items() if k not in ("more", "type")})] + [h(e) for e in (m.get("more") or [])]
         check(where, "multikopa pirms = pēc", sorted(cur) == sorted(old), "citāti mainīti/pazuduši")
-        exp = [old[i] for i in b["new_order"]]
-        check(where, "secība pēc plāna (24а: no vienkāršiem uz cildenajiem)", cur == exp, f"plāns {b['new_order']}")
+        # A268 (S msg 11485, 29.12.2026): maha-abhiseka en/ru/ru-iast — ceturtais citāts CA 10200 beigās (new_order_by_lang); pārējās valodās 3 citāti
+        no = (b.get("new_order_by_lang") or {}).get(lang, b["new_order"])
+        exp = [old[i] for i in no]
+        check(where, "secība pēc plāna (24а: no vienkāršiem uz cildenajiem)", cur == exp, f"plāns {no}")
     n_changed += bool(b["changed"])
 for _l in A95_LANGS:
     _n = {n["id"]: n for n in nodes(json.load(open(os.path.join(ROOT, "data", "book.json" if _l == "en" else f"book.{_l}.json"), encoding="utf-8")))}["bhoga-procedure"]

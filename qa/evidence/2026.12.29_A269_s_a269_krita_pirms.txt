@@ -1,0 +1,1 @@
+  [FAIL] book.json abhiseka-bathing (9.3): viens mood bloks apakšnodaļas sākumā 0
