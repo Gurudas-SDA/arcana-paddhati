@@ -265,6 +265,8 @@ SUITES = [
          devices=["pixel7"], fast=True),
     dict(id="a255", file="suites/s_a255_lampada.py", title="A255 Satkirti 27.12 msg 11211: «Упачара: не лампа, а лампада» — ru un ru-iast bez formas «лампа/лампу/лампы/лампой», visur «лампада» pareizā locījumā",
          devices=None, fast=True, server=False),
+    dict(id="a256", file="suites/s_a256_greeting_deities.py", title="A256 Satkirti msg 11223: «Надо писать «Приветствие божеств»» — 2.6 virsraksts ru un ru-iast «Шрингара-арати — приветствие Божеств»",
+         devices=None, fast=True, server=False),
     dict(id="a254", file="suites/s_a254_round_brackets.py", title="A254 Satkirti msg 11201/11204: «нужно унифицировать всё в скобки или квадрат» — paskaidrojumi, norādījumi un avotu norādes apaļajās iekavās; kvadrātiekavas tikai tulkotāja iespraudumiem pantu/lūgšanu tulkojumos un citātos (ru, ru-iast, en)",
          devices=None, fast=True, server=False),
     dict(id="a250f", file="suites/s_a250f_neutral_titles.py", title="A250f Satkirti msg 11081-11084 28.12: apakšnodaļu nosaukumi neitrāli (7.6 «После предложения Господу», 7.7 «Предложение махапрасада», EN; «Омовение»), id nemainīti",
