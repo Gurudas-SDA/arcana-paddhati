@@ -71,7 +71,8 @@ for fn, rows, title in FILES:
     sec = find(json.load(open(os.path.join(DATA, fn), encoding="utf-8")), "offering-bhoga")
     subs = sec["subsections"]
     ids = [u["id"] for u in subs]
-    check(fn, "a 7.8 «concluding-duties», tūlīt aiz tās 7.9 «explanations» (pēdējā)", ids[-2:] == ["concluding-duties", "explanations"], ids)
+    # A259 (S msg 11364/11367, 29.12.2026): aiz 7.9 «explanations» — jauna PĒDĒJĀ apakšnodaļa 7.10 «pujari-sheet» («Памятка пуджари»); «explanations» paliek tūlīt aiz 7.8
+    check(fn, "a 7.8 «concluding-duties», tūlīt aiz tās 7.9 «explanations» (A259: pēc tās vēl tikai 7.10 «pujari-sheet»)", ids[-3:] == ["concluding-duties", "explanations", "pujari-sheet"], ids)
     cd = [u for u in subs if u["id"] == "concluding-duties"][0]["content"]
     check(fn, "a «concluding-duties»: tikai 5 soļi (instruction), bez tabulas un saraksta", [b["type"] for b in cd] == ["instruction"] * 5, [b["type"] for b in cd])
     check(fn, "a «concluding-duties» beidzas ar «Вымойте тарелки…» / «Wash Kṛṣṇa’s plates…»",
