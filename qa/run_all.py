@@ -273,6 +273,8 @@ SUITES = [
          devices=None, fast=True, server=False),
     dict(id="a265", file="suites/s_a265_mood_vaidhi_clean.py", title="A265 (KSV) Satkirti msg 11467 29.12: «Порядок арчаны», «Настроение Гурудева», 1. citāts (CA 1940) — bez panta CC Madhya 8.69 (nānopacāra…, Rāmānanda Rāya) un bez atkārtotā «Vaidhi-bhakti.» / «Вайдхи-бхакти.»; otrais citāts (CA 7972) un avoti paliek; ru, ru-iast, en + moods.json",
          devices=None, fast=True, server=False),
+    dict(id="a270", file="suites/s_a270_snana_srivasa_purusa_sukta.py", title="A270 Satkirti msg 11492 29.12: 5.8 «Снана (омовение)» — «Настроение Гурудева»: CA 3047 (Śrīvāsa Ṭhākura: «Bring water for abhiṣeka»… Puruṣa-sūkta), pilns fragments bez panta; ru, ru-iast, en + moods.json + transkripta lappuse",
+         devices=None, fast=True, server=False),
     dict(id="a269", file="suites/s_a269_panchamrita_manah_siksa.py", title="A269 Satkirti msg 11487/11490 29.12: 9.3 «Порядок проведения омовения абхишека» — «Настроение Гурудева»: Manaḥ-śikṣā 11 (pañcāmṛta: arcana, saṅkīrtana, dhyāna, śravaṇa, nati) + CA 9910 (00:30:52) pilnā rindkopa; pants no GVP izdevuma; ru-iast, en + moods.json + transkripta lappuse",
          devices=None, fast=True, server=False),
     dict(id="a268", file="suites/s_a268_maha_abhiseka_lalana.py", title="A268 Satkirti msg 11482/11485 29.12: 9. nod. «Маха-абхишека», «Настроение Гурудева» — ceturtais citāts CA 10200 (lālanecchā — Kṛṣṇa patīk, ka Viņu lutina), pēdējais; skaitītājs «· 4»; ru, ru-iast, en + moods.json + transkripta lappuse",

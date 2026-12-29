@@ -1,0 +1,1 @@
+  [FAIL] book.json 5.8 «Снана» (8-snana): viens mood bloks apakšnodaļas sākumā 0
