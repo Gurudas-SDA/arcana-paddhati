@@ -84,11 +84,13 @@ for fn in ("book.ru.json", "book.ru-iast.json"):
     ts = titles(b, set())
     check(fn, "a даршан «… о предложении бхоги, Вриндаван»", ts == {"Даршан Шри Прем Прайоджана Прабху о предложении бхоги, Вриндаван"}, ts)
     raw = open(os.path.join(DATA, fn), encoding="utf-8").read()
-    check(fn, "d «(см. порядок предложения)» 11:55 и 3:40; «Сделайте подношение» не тронуто",
-          raw.count("(см. порядок предложения)") == 2 and "(см. порядок подношения)" not in raw and "Сделайте подношение (см." in raw)
+    # A267 (S msg 11475, 29.12.2026: «везде пишем „предложение“»): 3:40 «Сделайте подношение (см. порядок предложения)» → «Предложите ⟦бхогу⟧ (см. порядок предложения)»
+    check(fn, "d «(см. порядок предложения)» 11:55 и 3:40; S 11475: 3:40 «Предложите ⟦бхогу⟧ (см. порядок предложения)»",
+          raw.count("(см. порядок предложения)") == 2 and "(см. порядок подношения)" not in raw and "Предложите ⟦бхогу⟧ (см. порядок предложения)" in raw and "Сделайте подношение (см." not in raw)
     bad = RX.findall(open(os.path.join(DATA, fn), encoding="utf-8").read())
     check(fn, "b нет «подношени* бхог*»", not bad, bad[:5])
-    check(fn, "c «Подношение завтрака» и «подношение цветов» не тронуты", "Подношение завтрака" in open(os.path.join(DATA, fn), encoding="utf-8").read())
+    # A267 (S msg 11475): «Подношение завтрака» → «Предложение завтрака» (darbība); «подношение цветов» paliek
+    check(fn, "c S 11475: «Предложение завтрака» (nevis «Подношение завтрака»)", "Предложение завтрака" in open(os.path.join(DATA, fn), encoding="utf-8").read() and "Подношение завтрака" not in open(os.path.join(DATA, fn), encoding="utf-8").read())
 
 srcs = [os.path.join("scripts", "moods", "moods.json"), os.path.join("scripts", "moods", "apply_moods.py"),
         os.path.join("scripts", "chapters", "ch99_conclusion", "chapter_ru.md"), os.path.join("scripts", "chapters", "ch99_conclusion", "en_cache.json"),

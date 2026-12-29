@@ -94,6 +94,7 @@ C_EXC = {
     "waking-the-lord#0": "«[…]» → lekcijas pants uttiṣṭhottiṣṭha… (2 rindas)",
     "atma-dhyana#0": "«[…]» → pants nāhaṁ vipro… (4 rindas)",
     "waking-the-lord#1": "ru-iast: ievietotais pants IAST (nāhaṁ vipro…) pret kirilicas «было»",
+    "worship-sixteen-articles#0": "S 11475 (A267): «подношение» → «предложение» (В предложение / Поэтому предложение / медитацией…) — locījumu maiņa pēc S noteikuma",
 }
 # (d) ru ↔ ru-iast: ru pants kirilicā, ru-iast — IAST (tā tam jābūt)
 D_EXC = {"waking-the-lord#0": "pants uttiṣṭhottiṣṭha… kirilicā ru / IAST ru-iast"}

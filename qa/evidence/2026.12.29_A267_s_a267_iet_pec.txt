@@ -1,0 +1,111 @@
+  [PASS] book.ru.json nav vecā «предназначенные для подношения Господу»
+  [PASS] book.ru.json ir jaunais «предназначенные для предложения Господу»
+  [PASS] book.ru.json nav vecā «сопровождают подношение веточки»
+  [PASS] book.ru.json ir jaunais «сопровождают предложение веточки»
+  [PASS] book.ru.json nav vecā «Подношение завтрака»
+  [PASS] book.ru.json ir jaunais «Предложение завтрака»
+  [PASS] book.ru.json nav vecā «Сделайте подношение (см. порядок предложения)»
+  [PASS] book.ru.json ir jaunais «Предложите ⟦бхогу⟧ (см. порядок предложения)»
+  [PASS] book.ru.json nav vecā «Сандхья-арати и подношение»
+  [PASS] book.ru.json ir jaunais «Сандхья-арати и предложение бхоги»
+  [PASS] book.ru.json nav vecā «Ратри-калина-арати и подношение»
+  [PASS] book.ru.json ir jaunais «Ратри-калина-арати и предложение бхоги»
+  [PASS] book.ru.json nav vecā «прочее для подношения.»
+  [PASS] book.ru.json ir jaunais «прочее для предложения.»
+  [PASS] book.ru.json nav vecā «подготовьтесь к подношению.»
+  [PASS] book.ru.json ir jaunais «подготовьтесь к предложению.»
+  [PASS] book.ru.json nav vecā «В подношение необходимо вкладывать сердце. Поэтому подношени»
+  [PASS] book.ru.json ir jaunais «В предложение необходимо вкладывать сердце. Поэтому предложе»
+  [PASS] book.ru.json nav vecā «можно заменить медитацией и подношением воды»
+  [PASS] book.ru.json ir jaunais «можно заменить медитацией и предложением воды»
+  [PASS] book.ru.json nav vecā «можно заменить мысленным подношением и предложением воды»
+  [PASS] book.ru.json ir jaunais «можно заменить медитацией и предложением воды»
+  [PASS] book.ru.json nav vecā «Подношение махапрасада»
+  [PASS] book.ru.json ir jaunais «Предложение махапрасада»
+  [PASS] book.ru.json nav vecā «Одного подношения груды цветов»
+  [PASS] book.ru.json ir jaunais «Одного предложения груды цветов»
+  [PASS] book.ru.json nav vecā «значение подношения пушпанджали»
+  [PASS] book.ru.json ir jaunais «значение предложения пушпанджали»
+  [PASS] book.ru.json nav vecā «отдельное подношение Гауранге и отдельное подношение Радха-К»
+  [PASS] book.ru.json ir jaunais «отдельное предложение Гауранге и отдельное предложение Радха»
+  [PASS] book.ru.json nav vecā «не совершаем отдельного подношения»
+  [PASS] book.ru.json ir jaunais «не совершаем отдельного предложения»
+  [PASS] book.ru.json nav vecā «во время подношения вы должны»
+  [PASS] book.ru.json ir jaunais «во время предложения вы должны»
+  [PASS] book.ru.json nav vecā «правильного подношения махапрасада»
+  [PASS] book.ru.json ir jaunais «правильного предложения махапрасада»
+  [PASS] book.ru.json nav vecā «время подношения совпало»
+  [PASS] book.ru.json ir jaunais «время предложения совпало»
+  [PASS] book.ru.json nav vecā «таким образом подношение ⟦махапрасада⟧»
+  [PASS] book.ru.json ir jaunais «таким образом предложение ⟦махапрасада⟧»
+  [PASS] book.ru.json nav vecā «это подношение огня»
+  [PASS] book.ru.json ir jaunais «это предложение огня»
+  [PASS] book.ru.json nav vecā «сами предметы подношения не имеют»
+  [PASS] book.ru.json ir jaunais «сами предлагаемые предметы не имеют»
+  [PASS] book.ru.json nav vecā «подношением тамбулы»
+  [PASS] book.ru.json ir jaunais «предложением тамбулы»
+  [PASS] book.ru.json nav vecā «подношением воды»
+  [PASS] book.ru.json ir jaunais «предложением воды»
+  [PASS] book.ru.json palikušās «подношени*» vietas = tikai atļautais saraksts (priekšmets u.c.)
+  [PASS] book.ru.json apakšnodaļu id nemainīti (offering-maha-prasada, bhoga-procedure)
+  [PASS] book.ru-iast.json nav vecā «предназначенные для подношения Господу»
+  [PASS] book.ru-iast.json ir jaunais «предназначенные для предложения Господу»
+  [PASS] book.ru-iast.json nav vecā «сопровождают подношение веточки»
+  [PASS] book.ru-iast.json ir jaunais «сопровождают предложение веточки»
+  [PASS] book.ru-iast.json nav vecā «Подношение завтрака»
+  [PASS] book.ru-iast.json ir jaunais «Предложение завтрака»
+  [PASS] book.ru-iast.json nav vecā «Сделайте подношение (см. порядок предложения)»
+  [PASS] book.ru-iast.json ir jaunais «Предложите ⟦бхогу⟧ (см. порядок предложения)»
+  [PASS] book.ru-iast.json nav vecā «Сандхья-арати и подношение»
+  [PASS] book.ru-iast.json ir jaunais «Сандхья-арати и предложение бхоги»
+  [PASS] book.ru-iast.json nav vecā «Ратри-калина-арати и подношение»
+  [PASS] book.ru-iast.json ir jaunais «Ратри-калина-арати и предложение бхоги»
+  [PASS] book.ru-iast.json nav vecā «прочее для подношения.»
+  [PASS] book.ru-iast.json ir jaunais «прочее для предложения.»
+  [PASS] book.ru-iast.json nav vecā «подготовьтесь к подношению.»
+  [PASS] book.ru-iast.json ir jaunais «подготовьтесь к предложению.»
+  [PASS] book.ru-iast.json nav vecā «В подношение необходимо вкладывать сердце. Поэтому подношени»
+  [PASS] book.ru-iast.json ir jaunais «В предложение необходимо вкладывать сердце. Поэтому предложе»
+  [PASS] book.ru-iast.json nav vecā «можно заменить медитацией и подношением воды»
+  [PASS] book.ru-iast.json ir jaunais «можно заменить медитацией и предложением воды»
+  [PASS] book.ru-iast.json nav vecā «можно заменить мысленным подношением и предложением воды»
+  [PASS] book.ru-iast.json ir jaunais «можно заменить медитацией и предложением воды»
+  [PASS] book.ru-iast.json nav vecā «Подношение махапрасада»
+  [PASS] book.ru-iast.json ir jaunais «Предложение махапрасада»
+  [PASS] book.ru-iast.json nav vecā «Одного подношения груды цветов»
+  [PASS] book.ru-iast.json ir jaunais «Одного предложения груды цветов»
+  [PASS] book.ru-iast.json nav vecā «значение подношения пушпанджали»
+  [PASS] book.ru-iast.json ir jaunais «значение предложения пушпанджали»
+  [PASS] book.ru-iast.json nav vecā «отдельное подношение Гауранге и отдельное подношение Радха-К»
+  [PASS] book.ru-iast.json ir jaunais «отдельное предложение Гауранге и отдельное предложение Радха»
+  [PASS] book.ru-iast.json nav vecā «не совершаем отдельного подношения»
+  [PASS] book.ru-iast.json ir jaunais «не совершаем отдельного предложения»
+  [PASS] book.ru-iast.json nav vecā «во время подношения вы должны»
+  [PASS] book.ru-iast.json ir jaunais «во время предложения вы должны»
+  [PASS] book.ru-iast.json nav vecā «правильного подношения махапрасада»
+  [PASS] book.ru-iast.json ir jaunais «правильного предложения махапрасада»
+  [PASS] book.ru-iast.json nav vecā «время подношения совпало»
+  [PASS] book.ru-iast.json ir jaunais «время предложения совпало»
+  [PASS] book.ru-iast.json nav vecā «таким образом подношение ⟦махапрасада⟧»
+  [PASS] book.ru-iast.json ir jaunais «таким образом предложение ⟦махапрасада⟧»
+  [PASS] book.ru-iast.json nav vecā «это подношение огня»
+  [PASS] book.ru-iast.json ir jaunais «это предложение огня»
+  [PASS] book.ru-iast.json nav vecā «сами предметы подношения не имеют»
+  [PASS] book.ru-iast.json ir jaunais «сами предлагаемые предметы не имеют»
+  [PASS] book.ru-iast.json nav vecā «tāmbūla-arpaṇa — подношением тамбулы»
+  [PASS] book.ru-iast.json ir jaunais «tāmbūla-arpaṇa — предложением тамбулы»
+  [PASS] book.ru-iast.json nav vecā «payaḥ-dāna — подношением воды»
+  [PASS] book.ru-iast.json ir jaunais «payaḥ-dāna — предложением воды»
+  [PASS] book.ru-iast.json palikušās «подношени*» vietas = tikai atļautais saraksts (priekšmets u.c.)
+  [PASS] book.ru-iast.json apakšnodaļu id nemainīti (offering-maha-prasada, bhoga-procedure)
+  [PASS] book.json EN nemainās (nav «Preparation of offering» u.c. izmaiņu: «meditation and the offering of water» paliek)
+  [PASS] moods.json Gurudeva citātu tulkojumos (ru, ru-iast) palikušās «подношени*» = tikai atļautais saraksts
+  [PASS] moods.json citātu tulkojumos nav «В подношение необходимо вкладывать сердце. Поэтому», ir jaunais
+  [PASS] moods.json citātu tulkojumos nav «отдельное подношение Гауранге и отдельное подношен», ir jaunais
+  [PASS] moods.json citātu tulkojumos nav «не совершаем отдельного подношения», ir jaunais
+  [PASS] moods.json citātu tulkojumos nav «во время подношения вы должны», ir jaunais
+  [PASS] moods.json citātu tulkojumos nav «правильного подношения махапрасада», ir jaunais
+  [PASS] moods.json citātu tulkojumos nav «это подношение огня», ir jaunais
+  [PASS] moods.json citātu tulkojumos nav «сами предметы подношения не имеют», ir jaunais
+  [PASS] ch99 chapter_ru.md ģeneratora avots: tāmbūla-arpaṇa / payaḥ-dāna — «предложением»
+110/110 passed

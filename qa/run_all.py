@@ -273,6 +273,8 @@ SUITES = [
          devices=None, fast=True, server=False),
     dict(id="a265", file="suites/s_a265_mood_vaidhi_clean.py", title="A265 (KSV) Satkirti msg 11467 29.12: «Порядок арчаны», «Настроение Гурудева», 1. citāts (CA 1940) — bez panta CC Madhya 8.69 (nānopacāra…, Rāmānanda Rāya) un bez atkārtotā «Vaidhi-bhakti.» / «Вайдхи-бхакти.»; otrais citāts (CA 7972) un avoti paliek; ru, ru-iast, en + moods.json",
          devices=None, fast=True, server=False),
+    dict(id="a267", file="suites/s_a267_predlozhenie_actions.py", title="A267 Satkirti msg 11475 29.12: «везде пишем «предложение»» — «подношение» kā darbība → «предложение» (27 vietas: nosaukumi 5.17/завтрака/сандхья/ратри, soļi, Gurudeva citātu tulkojumi, wbw); priekšmets/vēstules/svāhā paliek; ru, ru-iast + moods.json + ch99 avots; EN nemainās",
+         devices=None, fast=True, server=False),
     dict(id="a266", file="suites/s_a266_maha_prasada_mood.py", title="A266 Satkirti msg 11470 29.12: 5.17 «Подношение махапрасада», «Настроение Гурудева» — pirmais citāts (CA 49 + pants CC Madhya 8.248) izņemts pilnībā; paliek tikai CA 6028 «Уччхишта означает остатки» kā vienīgais galvenais citāts; ru-iast translation: «śrī-rūpa-mañjarī-karārcita-pāda-padma» IAST; ru, ru-iast, en + moods.json",
          devices=None, fast=True, server=False),
     dict(id="a259", file="suites/s_a259_pujari_sheet.py", title="A259 Satkirti msg 11364/11367 29.12: 7.10 «Памятка пуджари» (checklist bloki) — 7. nodaļas pēdējā apakšnodaļa pēc lapas v13: 6 daļas, mantras (burts burtā kā 7.1–7.8), darbības, 3×/1×/8×/10×, beigu «× — …»; ru, ru-iast, en («Pūjārī’s Quick Reference»); lietotne un PDF/EPUB",

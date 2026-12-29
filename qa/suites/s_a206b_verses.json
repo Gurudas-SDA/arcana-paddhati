@@ -959,7 +959,7 @@
   "ru-iast|applying-tilaka|4|8375|00:08:44": "8142edc5b69d9793",
   "ru-iast|applying-tilaka|5|6336|00:38:34": "dafabe10640786be",
   "ru-iast|arati-ceremony|0|440|00:04:44": "11e57108b78b9fa4",
-  "ru-iast|arati-ceremony|1|4139|00:00:16": "5ace7c08fde599dd",
+  "ru-iast|arati-ceremony|1|4139|00:00:16": "5660355c0fb32292",
   "ru-iast|arati-ceremony|2|8970|04:49:00": "84cadc18d165b470",
   "ru-iast|arati-ceremony|3|6944|00:22:39": "a356cfe32dee463c",
   "ru-iast|arati-ceremony|4|6944|00:22:39": "5197225a955bf21f",
@@ -982,7 +982,7 @@
   "ru-iast|caturmasya-vows|1|8943|00:01:24": "b872bc76273b340a",
   "ru-iast|guru-arcana-procedure|0|1043|01:02:27": "908e3fb1fd839514",
   "ru-iast|guru-arcana-procedure|1|9396|00:04:13": "0bfcb5b3e48be602",
-  "ru-iast|guru-arcana-procedure|2|378|00:29:32": "6fb90b16b961300c",
+  "ru-iast|guru-arcana-procedure|2|378|00:29:32": "eec192fdc83c2acc",
   "ru-iast|guru-purnima-festival|0|6556|00:04:34": "560bff27a10446ef",
   "ru-iast|janmastami-nandotsava|0|2276|00:04:38": "b1345f04534a02a8",
   "ru-iast|janmastami-nandotsava|1|1472|00:05:26": "a6167003aeae3a97",
@@ -1012,9 +1012,9 @@
   "ru-iast|nauka-vilasa|0|10322|00:50:04": "5e3f672bf5ea85cc",
   "ru-iast|nauka-vilasa|1|10322|00:50:42": "ece47c13f48cdb04",
   "ru-iast|offering-bhoga|0|7692|00:21:46": "53e92f6216e840c0",
-  "ru-iast|offering-bhoga|2||02:28": "84e5db4028515cfe",
-  "ru-iast|offering-bhoga|3||06:58": "9b6db493144bee88",
-  "ru-iast|offering-bhoga|4||09:32": "76bb890ad329d339",
+  "ru-iast|offering-bhoga|2||02:28": "b6b1dc8db7b8edd1",
+  "ru-iast|offering-bhoga|3||06:58": "ffbdc3f611ea6217",
+  "ru-iast|offering-bhoga|4||09:32": "d445b118c02580c9",
   "ru-iast|purusottama-masa|0|10176|00:18:40": "26ad53822b45b8a5",
   "ru-iast|purusottama-masa|1|3535|00:05:08": "b2c60edeeb13c73f",
   "ru-iast|putting-deities-to-rest-evening|0|1055|00:55:13": "bee5bc09b1d85a78",
@@ -1077,7 +1077,7 @@
   "ru-iast|waking-the-lord|2|896|00:27:39": "fedb014c67464e78",
   "ru-iast|waking-the-lord|3|8970|03:32:59": "ba6f7e12dfc81dee",
   "ru-iast|waking-the-lord|4|7700|00:58:58": "55b5e6760225c1b1",
-  "ru-iast|worship-sixteen-articles|0|4137|00:35:27": "9571977fb6d4f7fb",
+  "ru-iast|worship-sixteen-articles|0|4137|00:35:27": "055b6c892bd83c70",
   "ru-iast|worship-sixteen-articles|1|47|00:16:14": "9a54c0e4294bb277",
   "ru-iast|worship-sixteen-articles|2|8186|00:15:16": "e5b0e10f15bf9f33",
   "en|prayers-forgiveness|0|5911|00:51:13": "b7c2b5b831a47bb6",
@@ -1106,5 +1106,6 @@
   "ru-iast|offering-maha-prasada|0|6028|01:40:00": "27b3d3cf6c979261"
  },
  "_S11467": "S 11467 (29.12.2026): arcana-procedure CA 1940 — pants (CC Madhya 8.69) izņemts un citāta teksts bez atkārtotā «Vaidhi-bhakti.»; records ieraksts izņemts, sha pārrēķināts",
- "_S11470": "S 11470 (29.12.2026): offering-maha-prasada — CA 49 + pants 8.248 izņemti; CA 6028 kļuva par #0; sha pārrēķināts"
+ "_S11470": "S 11470 (29.12.2026): offering-maha-prasada — CA 49 + pants 8.248 izņemti; CA 6028 kļuva par #0; sha pārrēķināts",
+ "_S11475": "S 11475 (29.12.2026): «подношение» → «предложение» (3 citātu ru-iast tulkojumi offering-bhoga; atslēgas — vecās pozīcijas), sha pārrēķināts"
 }
