@@ -5,14 +5,17 @@
 «Дамодара-дхьяна» читается только во время Картики; и Гурудев, когда читает эту мангалачарану перед лекцией, добавляет
 тот стих. Поставить его после «śyāmasundara» и написать, как дополнительный стих на Картику.»
 Msg 7297: «Скриншот пришлёшь».
+A271 (29.12.2026), Satkirti msg 11519 (voice) verbatim: «в этой мангалачаране вот дополнительный стих на Картику, седьмой,
+ты его поменяй с восьмым, пусть он будет последним, будет восьмым уже.» → order now: … 6 śyāmasundara / 7 tavaivāsmi /
+8 aṅga-śyāmalima (last), the note «Дополнительный стих на Картику» stands right before the 8th.
 
 Data check (en = book.json, ru-iast; book.ru.json only: the dhyana is gone from «Картика»):
   a) chapter «gurudeva-mangalacarana» (RU «Мангалачарана Гурудева», EN «Gurudeva’s Maṅgalācaraṇa») is the LAST chapter of the
      part «arati», right after «yamunastaka», and in the book order too;
   b) 8 verses in the order: nāma-śreṣṭhaṁ / gurave gaura-candrāya / ānanda-līlāmaya / bhaktyā vihīnā / govinda dāmodara /
-     śyāmasundara śikhaṇḍa-śekhara / aṅga-śyāmalima / tavaivāsmi; every verse has «пословно» (wbw);
-     translation: all 8 in ru-iast except 5 (no source, left empty — never invented); en: 1–4, 6, 7 (5 and 8: no source);
-  c) the 7th is preceded by the note «Дополнительный стих на Картику» / «Additional verse for Kārtika»;
+     śyāmasundara śikhaṇḍa-śekhara / tavaivāsmi / aṅga-śyāmalima (A271); every verse has «пословно» (wbw);
+     translation: all 8 in ru-iast except 5 (no source, left empty — never invented); en: 1–4, 6, 8 (5 and 7 tavaivāsmi: no source);
+  c) the 8th (aṅga-śyāmalima) is preceded by the note «Дополнительный стих на Картику» / «Additional verse for Kārtika»;
   d) «Картика» (kartika-bhajans) has no «song-damodara-dhyana» subsection (3 songs), nowhere in the data (all books);
   e) no Cyrillic+diacritics sanskrit (ru-iast), IAST in verses.
 usage: python s137_gurudeva_mangalacarana_a137.py            (DATA_DIR env = another data folder, for the red run on origin/main)
@@ -25,8 +28,8 @@ import sys
 DATA = os.environ.get("DATA_DIR") or os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "data")
 CID = "gurudeva-mangalacarana"
 HEAD = ["nāma-śreṣṭhaṁ", "gurave gaura-candrāya", "ānanda-līlāmaya", "bhaktyā vihīnā", "govinda dāmodara",
-        "śyāmasundara śikhaṇḍa-śekhara", "aṅga-śyāmalima", "tavaivāsmi"]
-NO_TR = {"ru-iast": {4}, "en": {4, 7}}   # verse index without a translation source (5th; en also 8th)
+        "śyāmasundara śikhaṇḍa-śekhara", "tavaivāsmi", "aṅga-śyāmalima"]
+NO_TR = {"ru-iast": {4}, "en": {4, 6}}   # verse index without a translation source (5th; en also 7th = tavaivāsmi, A271)
 results = []
 
 
@@ -61,8 +64,8 @@ for fn, lang, title, note in (("book.ru-iast.json", "ru-iast", "Мангалач
             check(fn, f"b verse {i + 1} has a translation", bool((v.get("translation") or "").strip()))
         else:
             check(fn, f"b verse {i + 1}: no source -> translation empty (not invented)", not (v.get("translation") or "").strip())
-    k = cont.index(vs[6])
-    check(fn, f"c the 7th verse is preceded by the note «{note}»", k > 0 and cont[k - 1] == {"type": "text", "content": note}, cont[k - 1:k])
+    k = cont.index(vs[7])
+    check(fn, f"c the 8th verse is preceded by the note «{note}»", k > 0 and cont[k - 1] == {"type": "text", "content": note}, cont[k - 1:k])
     check(fn, "a one-sentence intro first", cont and cont[0]["type"] == "text")
     check(fn, "b chapter numbered", c.get("numbered") is True)
     if lang == "ru-iast":

@@ -227,7 +227,7 @@ SONGS["song-purusha-sukta"] = {"title": tuple(PS["title"]), "author": tuple(PS["
 CHAPTERS.append(("purusha-sukta", PS["title"][0], PS["title"][1], ["song-purusha-sukta"]))
 GM = _json.load(open(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "gurudeva_mangalacarana.json"), encoding="utf-8"))
 SONGS["song-gurudeva-mangalacarana"] = {"title": tuple(GM["title"]), "author": tuple(GM["intro"]), "verses": GM["verses"],
-                                        "note_before": {6: tuple(GM["note7"])}}
+                                        "note_before": {7: tuple(GM["note7"])}}   # A271 (msg 11519): the Kārtika verse (aṅga-śyāmalima) is now the 8th, last
 CHAPTERS.append(("gurudeva-mangalacarana", GM["title"][0], GM["title"][1], ["song-gurudeva-mangalacarana"]))
 # A127 (msg 6961): chapters that ARE one bhajan — no subsection, the song content and numbering sit in the chapter.
 FLAT = {"yamunastaka", "brahma-samhita", "purusha-sukta", "gurudeva-mangalacarana"}

@@ -1,0 +1,72 @@
+  [PASS] book.ru-iast.json a chapter is the last of the part «Арати», right after purusha-sukta (A264, S 29.12: Пуруша-сукта after Брахма-самхита; A223, S 10196: Брахма-самхита between Ямунаштака and it)
+  [PASS] book.ru-iast.json a chapter follows purusha-sukta (after brahma-samhita, after yamunastaka) in the book order (A264, A223)
+  [PASS] book.ru-iast.json a title «Мангалачарана Гурудева»
+  [PASS] book.ru-iast.json b 8 verses
+  [PASS] book.ru-iast.json b verse 1 starts «nāma-śreṣṭhaṁ»
+  [PASS] book.ru-iast.json b verse 1 has «пословно» (wbw) of «слово — значение»
+  [PASS] book.ru-iast.json b verse 1 has a translation
+  [PASS] book.ru-iast.json b verse 2 starts «gurave gaura-candrāya»
+  [PASS] book.ru-iast.json b verse 2 has «пословно» (wbw) of «слово — значение»
+  [PASS] book.ru-iast.json b verse 2 has a translation
+  [PASS] book.ru-iast.json b verse 3 starts «ānanda-līlāmaya»
+  [PASS] book.ru-iast.json b verse 3 has «пословно» (wbw) of «слово — значение»
+  [PASS] book.ru-iast.json b verse 3 has a translation
+  [PASS] book.ru-iast.json b verse 4 starts «bhaktyā vihīnā»
+  [PASS] book.ru-iast.json b verse 4 has «пословно» (wbw) of «слово — значение»
+  [PASS] book.ru-iast.json b verse 4 has a translation
+  [PASS] book.ru-iast.json b verse 5 starts «govinda dāmodara»
+  [PASS] book.ru-iast.json b verse 5 has «пословно» (wbw) of «слово — значение»
+  [PASS] book.ru-iast.json b verse 5: no source -> translation empty (not invented)
+  [PASS] book.ru-iast.json b verse 6 starts «śyāmasundara śikhaṇḍa-śekhara»
+  [PASS] book.ru-iast.json b verse 6 has «пословно» (wbw) of «слово — значение»
+  [PASS] book.ru-iast.json b verse 6 has a translation
+  [PASS] book.ru-iast.json b verse 7 starts «tavaivāsmi»
+  [PASS] book.ru-iast.json b verse 7 has «пословно» (wbw) of «слово — значение»
+  [PASS] book.ru-iast.json b verse 7 has a translation
+  [PASS] book.ru-iast.json b verse 8 starts «aṅga-śyāmalima»
+  [PASS] book.ru-iast.json b verse 8 has «пословно» (wbw) of «слово — значение»
+  [PASS] book.ru-iast.json b verse 8 has a translation
+  [PASS] book.ru-iast.json c the 8th verse is preceded by the note «Дополнительный стих на Картику»
+  [PASS] book.ru-iast.json a one-sentence intro first
+  [PASS] book.ru-iast.json b chapter numbered
+  [PASS] book.ru-iast.json e no Cyrillic+diacritics sanskrit
+  [PASS] book.json a chapter is the last of the part «Арати», right after purusha-sukta (A264, S 29.12: Пуруша-сукта after Брахма-самхита; A223, S 10196: Брахма-самхита between Ямунаштака and it)
+  [PASS] book.json a chapter follows purusha-sukta (after brahma-samhita, after yamunastaka) in the book order (A264, A223)
+  [PASS] book.json a title «Gurudeva’s Maṅgalācaraṇa»
+  [PASS] book.json b 8 verses
+  [PASS] book.json b verse 1 starts «nāma-śreṣṭhaṁ»
+  [PASS] book.json b verse 1 has «пословно» (wbw) of «слово — значение»
+  [PASS] book.json b verse 1 has a translation
+  [PASS] book.json b verse 2 starts «gurave gaura-candrāya»
+  [PASS] book.json b verse 2 has «пословно» (wbw) of «слово — значение»
+  [PASS] book.json b verse 2 has a translation
+  [PASS] book.json b verse 3 starts «ānanda-līlāmaya»
+  [PASS] book.json b verse 3 has «пословно» (wbw) of «слово — значение»
+  [PASS] book.json b verse 3 has a translation
+  [PASS] book.json b verse 4 starts «bhaktyā vihīnā»
+  [PASS] book.json b verse 4 has «пословно» (wbw) of «слово — значение»
+  [PASS] book.json b verse 4 has a translation
+  [PASS] book.json b verse 5 starts «govinda dāmodara»
+  [PASS] book.json b verse 5 has «пословно» (wbw) of «слово — значение»
+  [PASS] book.json b verse 5: no source -> translation empty (not invented)
+  [PASS] book.json b verse 6 starts «śyāmasundara śikhaṇḍa-śekhara»
+  [PASS] book.json b verse 6 has «пословно» (wbw) of «слово — значение»
+  [PASS] book.json b verse 6 has a translation
+  [PASS] book.json b verse 7 starts «tavaivāsmi»
+  [PASS] book.json b verse 7 has «пословно» (wbw) of «слово — значение»
+  [PASS] book.json b verse 7: no source -> translation empty (not invented)
+  [PASS] book.json b verse 8 starts «aṅga-śyāmalima»
+  [PASS] book.json b verse 8 has «пословно» (wbw) of «слово — значение»
+  [PASS] book.json b verse 8 has a translation
+  [PASS] book.json c the 8th verse is preceded by the note «Additional verse for Kārtika»
+  [PASS] book.json a one-sentence intro first
+  [PASS] book.json b chapter numbered
+  [PASS] book.json d «Картика»: no dhyana subsection
+  [PASS] book.json d «Картика»: 3 songs, Damodarashtaka first
+  [PASS] book.ru-iast.json d «Картика»: no dhyana subsection
+  [PASS] book.ru-iast.json d «Картика»: 3 songs, Damodarashtaka first
+  [PASS] book.ru.json d «Картика»: no dhyana subsection
+  [PASS] book.ru.json d «Картика»: 3 songs, Damodarashtaka first
+  [PASS] book.de.json d «Картика»: no dhyana subsection
+  [PASS] book.lv.json d «Картика»: no dhyana subsection
+71/71 passed
