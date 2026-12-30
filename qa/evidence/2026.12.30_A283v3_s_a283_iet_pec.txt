@@ -1,0 +1,7 @@
+  [PASS] book.ru.json 1 7.1 «…прочитайте/recite мантру очищения:» (v3, 11724)
+  [PASS] book.ru.json 2 7.1 «Затем окропите этой водой голову, произнося:» / «Then sprinkle…, saying:»
+  [PASS] book.ru-iast.json 1 7.1 «…прочитайте/recite мантру очищения:» (v3, 11724)
+  [PASS] book.ru-iast.json 2 7.1 «Затем окропите этой водой голову, произнося:» / «Then sprinkle…, saying:»
+  [PASS] book.json 1 7.1 «…прочитайте/recite мантру очищения:» (v3, 11724)
+  [PASS] book.json 2 7.1 «Затем окропите этой водой голову, произнося:» / «Then sprinkle…, saying:»
+6/6 passed

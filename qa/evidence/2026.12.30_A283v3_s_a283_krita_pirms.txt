@@ -1,0 +1,8 @@
+exit 1
+  [FAIL] book.ru.json 1 7.1 «…прочитайте/recite мантру очищения:» (v3, 11724) ['Перед комнатой Божеств совершите ачаман, произнося:', 'Налейте из ⟦панча-патры⟧ немного воды в правую ладонь и, держа её на уровне сердца, произнесите ⟦мантру⟧ очищения:', 'Затем окропите этой водой голову, произнося:', 'Подготовьте тарелки с ⟦бхогой⟧.']
+  [PASS] book.ru.json 2 7.1 «Затем окропите этой водой голову, произнося:» / «Then sprinkle…, saying:»
+  [FAIL] book.ru-iast.json 1 7.1 «…прочитайте/recite мантру очищения:» (v3, 11724) ['Перед комнатой Божеств совершите ачаман, произнося:', 'Налейте из ⟦панча-патры⟧ немного воды в правую ладонь и, держа её на уровне сердца, произнесите ⟦мантру⟧ очищения:', 'Затем окропите этой водой голову, произнося:', 'Подготовьте тарелки с ⟦бхогой⟧.']
+  [PASS] book.ru-iast.json 2 7.1 «Затем окропите этой водой голову, произнося:» / «Then sprinkle…, saying:»
+  [FAIL] book.json 1 7.1 «…прочитайте/recite мантру очищения:» (v3, 11724) ['Before the Deity room, perform ācamana, saying:', 'Pour a little water from the ⟦pañca-pātra⟧ into your right palm and, holding it at heart level, say the ⟦mantra⟧ of purification:', 'Then sprinkle this water on your head, saying:', 'Prepare the plates with ⟦bhoga⟧.']
+  [PASS] book.json 2 7.1 «Затем окропите этой водой голову, произнося:» / «Then sprinkle…, saying:»
+3/6 passed
