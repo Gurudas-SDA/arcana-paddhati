@@ -1,0 +1,8 @@
+exit 0
+  [PASS] book.ru.json 1 7.1 «…прочитайте/recite мантру очищения:»
+  [PASS] book.ru.json 2 7.1 «…три раза / three times… голову водой:»
+  [PASS] book.ru-iast.json 1 7.1 «…прочитайте/recite мантру очищения:»
+  [PASS] book.ru-iast.json 2 7.1 «…три раза / three times… голову водой:»
+  [PASS] book.json 1 7.1 «…прочитайте/recite мантру очищения:»
+  [PASS] book.json 2 7.1 «…три раза / three times… голову водой:»
+6/6 passed
