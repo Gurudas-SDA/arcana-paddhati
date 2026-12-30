@@ -1,7 +1,7 @@
-"""A283 — Satkirti msg 11710 (30.12.2026), burtiski: nodaļa 7 «Предложение бхоги», 7.1 «Подготовка» (offering-bhoga / preparation), divas rindas:
-1) bija «…произнесите ⟦мантру⟧ очищения:» → «…прочитайте ⟦мантру⟧ очищения:» (tikai viens vārds)
-2) bija «Произнося «⟦ш́рӣ виш̣н̣у⟧», окропите этой водой голову:» → «Произнося три раза «⟦ш́рӣ виш̣н̣у⟧», окропите голову водой:»
-Pieņemšana: ru, ru-iast, en (en: «recite» 1. rindā, «three times» 2. rindā; pārējais EN teksts nemainīts).
+"""A283 v2 — Satkirti msg 11716 (30.12.2026, atceļ 11710), burtiski (tr-11716.txt): «Не так. Произнесите мантру очищения… Затем окропите этой водой голову, произнося Шри Вишну, Шри Вишну, Шри Вишну»
+Nodaļa 7 «Предложение бхоги», 7.1 «Подготовка» (offering-bhoga / preparation):
+1) 1. rinda paliek sākotnējā: «…произнесите ⟦мантру⟧ очищения:» (EN «say the ⟦mantra⟧ of purification:»)
+2) 2. rinda: ru/ru-iast «Затем окропите этой водой голову, произнося:»; EN «Then sprinkle this water on your head, saying:»; mantras bloks zem tās («śrī viṣṇu» ×3) nemainīts.
 # tehniskais slieksnis Lipikāra, nav S noteikums: bloki meklēti pēc apakšnodaļas id (preparation).
 usage: python s_a283_bhoga_prep_two_lines.py   (DATA_DIR env = cita data mape)
 """
@@ -19,14 +19,14 @@ def check(where, name, ok, info=""):
     print(f"  [{'PASS' if ok else 'FAIL'}] {where} {name} {'' if ok else str(info)[:300]}".rstrip(), flush=True)
 
 
-R1 = "Налейте из ⟦панча-патры⟧ немного воды в правую ладонь и, держа её на уровне сердца, прочитайте ⟦мантру⟧ очищения:"
+R1 = "Налейте из ⟦панча-патры⟧ немного воды в правую ладонь и, держа её на уровне сердца, произнесите ⟦мантру⟧ очищения:"
 CASES = (
-    ("book.ru.json", R1, "Произнося три раза «⟦ш́рӣ виш̣н̣у⟧», окропите голову водой:", "произнесите ⟦мантру⟧ очищения", "окропите этой водой голову"),
-    ("book.ru-iast.json", R1, "Произнося три раза «⟦śrī viṣṇu⟧», окропите голову водой:", "произнесите ⟦мантру⟧ очищения", "окропите этой водой голову"),
+    ("book.ru.json", R1, "Затем окропите этой водой голову, произнося:", "прочитайте ⟦мантру⟧", "Произнося"),
+    ("book.ru-iast.json", R1, "Затем окропите этой водой голову, произнося:", "прочитайте ⟦мантру⟧", "Произнося"),
     ("book.json",
-     "Pour a little water from the ⟦pañca-pātra⟧ into your right palm and, holding it at heart level, recite the ⟦mantra⟧ of purification:",
-     "While saying “⟦śrī viṣṇu⟧” three times, sprinkle water on your head:",
-     "say the ⟦mantra⟧ of purification", "sprinkle this water on your head"),
+     "Pour a little water from the ⟦pañca-pātra⟧ into your right palm and, holding it at heart level, say the ⟦mantra⟧ of purification:",
+     "Then sprinkle this water on your head, saying:",
+     "recite the ⟦mantra⟧", "While saying"),
 )
 
 
@@ -51,7 +51,7 @@ for fn, new1, new2, old1, old2 in CASES:
     ch = find(d, "offering-bhoga")
     sub = {s["id"]: s for s in ch["subsections"]}
     pre = [b["content"] for b in sub["preparation"]["content"] if isinstance(b.get("content"), str)]
-    check(fn, "1 7.1 «…прочитайте/recite мантру очищения:»", new1 in pre and not any(old1 in t for t in pre), pre[:4])
-    check(fn, "2 7.1 «…три раза / three times… голову водой:»", new2 in pre and not any(old2 in t for t in pre), pre[:6])
+    check(fn, "1 7.1 «…произнесите/say мантру очищения:» (v2, 11716)", new1 in pre and not any(old1 in t for t in pre), pre[:4])
+    check(fn, "2 7.1 «Затем окропите этой водой голову, произнося:» / «Then sprinkle…, saying:»", new2 in pre and not any(old2 in t for t in pre), pre[:6])
 print(f"{sum(results)}/{len(results)} passed")
 sys.exit(0 if results and all(results) else 1)
