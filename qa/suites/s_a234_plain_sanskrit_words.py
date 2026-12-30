@@ -36,7 +36,9 @@ PROBE = r"""() => {
   const QUOTES = new Set(['śrī viṣṇu', 'prabho kṛpayā svāgataṁ kuru', 'jaya oṁ viṣṇupāda', 'kī jaya',
     'Śrī Śrī Guru-Gaurāṅga Gāndharvikā-Giridhārī Śrī Śrī Rādhā-Vinoda-bihārījī kī jaya',
     'мантрой puṣpe puṣpe mahā-puṣpe...', 'панча-патре мантрой gaṅge ca yamune caiva...',
-    'cāmara ḍulāye', 'rādhikāra dāsī yadi hoy abhimāna, śīghra milāiba tomāye gokula-kān', 'uṭho, nidrā chāḍi’ uṭha jīva']);
+    'cāmara ḍulāye', 'rādhikāra dāsī yadi hoy abhimāna, śīghra milāiba tomāye gokula-kān', 'uṭho, nidrā chāḍi’ uṭha jīva',
+    // 7.10 «Памятка пуджари» (Satkirti msg 11364, 29.12.2026: 13. versija = etalons, mantras treknrakstā)
+    'āvāhayāmi sthāpayāmi prabho kṛpayā svāgataṁ kuru']);
   const out = [];
   for (const e of document.querySelectorAll('.app-main article .sa-inline')) {
     const txt = e.textContent.trim();
