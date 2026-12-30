@@ -1,0 +1,24 @@
+  [PASS] book.ru.json 1 7.1: pirmā image-row = jaunie 2 faili (gesture-5-water-palm-heart, gesture-6-drops-on-head)
+  [PASS] book.ru.json 2 alt atbilst attēlam
+  [PASS] book.ru.json 3 paraksti (caption) nemainīti
+  [PASS] book.ru.json 4 width/height 1086×1448 (proporcija nesaspiesta)
+  [PASS] book.ru.json 5 vecie nosaukumi datu failā nekur nav
+  [PASS] book.ru-iast.json 1 7.1: pirmā image-row = jaunie 2 faili (gesture-5-water-palm-heart, gesture-6-drops-on-head)
+  [PASS] book.ru-iast.json 2 alt atbilst attēlam
+  [PASS] book.ru-iast.json 3 paraksti (caption) nemainīti
+  [PASS] book.ru-iast.json 4 width/height 1086×1448 (proporcija nesaspiesta)
+  [PASS] book.ru-iast.json 5 vecie nosaukumi datu failā nekur nav
+  [PASS] book.json 1 7.1: pirmā image-row = jaunie 2 faili (gesture-5-water-palm-heart, gesture-6-drops-on-head)
+  [PASS] book.json 2 alt atbilst attēlam
+  [PASS] book.json 3 paraksti (caption) nemainīti
+  [PASS] book.json 4 width/height 1086×1448 (proporcija nesaspiesta)
+  [PASS] book.json 5 vecie nosaukumi datu failā nekur nav
+  [PASS] bhoga/gesture-5-water-palm-heart.jpg 6 public jpg 1086×1448
+  [PASS] bhoga/gesture-5-water-palm-heart.jpg 7 masters jpg
+  [PASS] bhoga/gesture-5-water-palm-heart.jpg 8 webp kartē un fails eksistē
+  [PASS] bhoga/gesture-6-drops-on-head.jpg 6 public jpg 1086×1448
+  [PASS] bhoga/gesture-6-drops-on-head.jpg 7 masters jpg
+  [PASS] bhoga/gesture-6-drops-on-head.jpg 8 webp kartē un fails eksistē
+  [PASS] bhoga/gesture-5-water-palms.jpg 9 vecie faili (jpg/webp, public + masters) izņemti, kartē un skriptā nav
+  [PASS] bhoga/gesture-6-sprinkle-head.jpg 9 vecie faili (jpg/webp, public + masters) izņemti, kartē un skriptā nav
+23/23 passed

@@ -1,0 +1,25 @@
+exit 1
+  [FAIL] book.ru.json 1 7.1: pirmā image-row = jaunie 2 faili (gesture-5-water-palm-heart, gesture-6-drops-on-head) ['bhoga/gesture-5-water-palms.jpg', 'bhoga/gesture-6-sprinkle-head.jpg']
+  [FAIL] book.ru.json 2 alt atbilst attēlam ['Ладони с водой на уровне сердца', 'Рука с водой над головой — окропление головы']
+  [PASS] book.ru.json 3 paraksti (caption) nemainīti
+  [FAIL] book.ru.json 4 width/height 1086×1448 (proporcija nesaspiesta) [{'src': 'bhoga/gesture-5-water-palms.jpg', 'alt': 'Ладони с водой на уровне сердца', 'caption': '⟦ом̇ апавитрах̣…⟧ — ладони с водой на уровне сердца'}, {'src': 'bhoga/gesture-6-sprinkle-head.jpg', 'alt': 'Рука с водой над головой — окропление головы', 'caption': '⟦ш́рӣ виш̣н̣у…⟧ — окропите голову'}
+  [FAIL] book.ru.json 5 vecie nosaukumi datu failā nekur nav ['bhoga/gesture-5-water-palms.jpg', 'bhoga/gesture-6-sprinkle-head.jpg']
+  [FAIL] book.ru-iast.json 1 7.1: pirmā image-row = jaunie 2 faili (gesture-5-water-palm-heart, gesture-6-drops-on-head) ['bhoga/gesture-5-water-palms.jpg', 'bhoga/gesture-6-sprinkle-head.jpg']
+  [FAIL] book.ru-iast.json 2 alt atbilst attēlam ['Ладони с водой на уровне сердца', 'Рука с водой над головой — окропление головы']
+  [PASS] book.ru-iast.json 3 paraksti (caption) nemainīti
+  [FAIL] book.ru-iast.json 4 width/height 1086×1448 (proporcija nesaspiesta) [{'src': 'bhoga/gesture-5-water-palms.jpg', 'alt': 'Ладони с водой на уровне сердца', 'caption': '⟦oṁ apavitraḥ…⟧ — ладони с водой на уровне сердца'}, {'src': 'bhoga/gesture-6-sprinkle-head.jpg', 'alt': 'Рука с водой над головой — окропление головы', 'caption': '⟦śrī viṣṇu…⟧ — окропите голову'}]
+  [FAIL] book.ru-iast.json 5 vecie nosaukumi datu failā nekur nav ['bhoga/gesture-5-water-palms.jpg', 'bhoga/gesture-6-sprinkle-head.jpg']
+  [FAIL] book.json 1 7.1: pirmā image-row = jaunie 2 faili (gesture-5-water-palm-heart, gesture-6-drops-on-head) ['bhoga/gesture-5-water-palms.jpg', 'bhoga/gesture-6-sprinkle-head.jpg']
+  [FAIL] book.json 2 alt atbilst attēlam ['Palms with water at heart level', 'Hand holding water above the head—sprinkling the head']
+  [PASS] book.json 3 paraksti (caption) nemainīti
+  [FAIL] book.json 4 width/height 1086×1448 (proporcija nesaspiesta) [{'src': 'bhoga/gesture-5-water-palms.jpg', 'alt': 'Palms with water at heart level', 'caption': '⟦oṁ apavitraḥ…⟧ — hold the palms with water at heart level'}, {'src': 'bhoga/gesture-6-sprinkle-head.jpg', 'alt': 'Hand holding water above the head—sprinkling the head', 'caption': '⟦śrī viṣṇu…⟧ — spri
+  [FAIL] book.json 5 vecie nosaukumi datu failā nekur nav ['bhoga/gesture-5-water-palms.jpg', 'bhoga/gesture-6-sprinkle-head.jpg']
+  [FAIL] bhoga/gesture-5-water-palm-heart.jpg 6 public jpg 1086×1448 /home/satkirti/03_Satkirti/Arcana-paddhati/wt-a283/public/media/bhoga/gesture-5-water-palm-heart.jpg
+  [FAIL] bhoga/gesture-5-water-palm-heart.jpg 7 masters jpg /home/satkirti/03_Satkirti/Arcana-paddhati/wt-a283/masters/media/bhoga/gesture-5-water-palm-heart.jpg
+  [FAIL] bhoga/gesture-5-water-palm-heart.jpg 8 webp kartē un fails eksistē None
+  [FAIL] bhoga/gesture-6-drops-on-head.jpg 6 public jpg 1086×1448 /home/satkirti/03_Satkirti/Arcana-paddhati/wt-a283/public/media/bhoga/gesture-6-drops-on-head.jpg
+  [FAIL] bhoga/gesture-6-drops-on-head.jpg 7 masters jpg /home/satkirti/03_Satkirti/Arcana-paddhati/wt-a283/masters/media/bhoga/gesture-6-drops-on-head.jpg
+  [FAIL] bhoga/gesture-6-drops-on-head.jpg 8 webp kartē un fails eksistē None
+  [FAIL] bhoga/gesture-5-water-palms.jpg 9 vecie faili (jpg/webp, public + masters) izņemti, kartē un skriptā nav ['gesture-5-water-palms.jpg', 'gesture-5-water-palms-bc243c79.webp', 'gesture-5-water-palms.jpg']
+  [FAIL] bhoga/gesture-6-sprinkle-head.jpg 9 vecie faili (jpg/webp, public + masters) izņemti, kartē un skriptā nav ['gesture-6-sprinkle-head-e0d37361.webp', 'gesture-6-sprinkle-head.jpg', 'gesture-6-sprinkle-head.jpg']
+3/23 passed

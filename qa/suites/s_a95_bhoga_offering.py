@@ -162,7 +162,7 @@ for fn, lang in (("book.ru-iast.json", "ru-iast"), ("book.ru.json", "ru"), ("boo
         else:
             check(fn, f"d {uid}: EN paraksti — Sanskrit rinda tā pati", [c.split(" — ")[0] for c in caps] == [r[1] for r in spec["row"]], caps)
     allsrc = {x["src"] for _, _, b in rows for x in b["images"]}
-    check(fn, "d 3. zīmējums netiek lietots; tikai 1, 2, 4, 5, 6", allsrc == {"bhoga/gesture-%s.jpg" % n for n in ("1-palms-up", "2-palms-down", "4-welcome", "5-water-palms", "6-sprinkle-head")}, allsrc)
+    check(fn, "d 3. zīmējums netiek lietots; tikai 1, 2, 4, 5, 6 (A282: 5, 6 — jaunie faili)", allsrc == {"bhoga/gesture-%s.jpg" % n for n in ("1-palms-up", "2-palms-down", "4-welcome", "5-water-palm-heart", "6-drops-on-head")}, allsrc)
     for src in allsrc:
         check(fn, f"d attēla fails {src} eksistē (public/media)", os.path.isfile(os.path.join(HERE, "..", "..", "public", "media", src)), src)
     _all = json.dumps(sec, ensure_ascii=False)

@@ -89,7 +89,7 @@ export interface ContentItem {
    *  begins with in bold in the text colour (A240 «Пояснения»); absent = the gold dash «–». */
   marker?: "dot" | "none";
   /** "image-row" block (A95 v39): 1–3 small pictures side by side, each with a caption (Sanskrit parts in ⟦…⟧) and alt text. */
-  images?: { src: string; alt?: string; caption?: string }[];
+  images?: { src: string; alt?: string; caption?: string; width?: number; height?: number }[];
   /** "portrait" block (parampara page): the name under the portrait (`src` = the framed oval picture). */
   caption?: string;
   /** "checklist" block (A259, a quick-reference sheet such as «Памятка пуджари»): the part's name, shown thin and italic at the left. */

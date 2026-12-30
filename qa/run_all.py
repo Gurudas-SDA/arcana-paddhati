@@ -277,6 +277,8 @@ SUITES = [
          devices=None, fast=True, server=False),
     dict(id="a283", file="suites/s_a283_bhoga_prep_two_lines.py", title="A283 Satkirti msg 11710 30.12: 7.1 «Подготовка» — «прочитайте мантру очищения» un «Произнося три раза «ш́рӣ виш̣н̣у», окропите голову водой»; ru, ru-iast, en",
          devices=None, fast=True, server=False),
+    dict(id="a282", file="suites/s_a282_bhoga_two_pictures.py", title="A282 Satkirti msg 11734 30.12: 7.1 «Подготовка» — divi zīmējumi (plauksta pie sirds, piles uz galvas; 1086×1448) jauni faili, alt, width/height, webp; ru, ru-iast, en",
+         devices=None, fast=True, server=False),
     dict(id="a265", file="suites/s_a265_mood_vaidhi_clean.py", title="A265 (KSV) Satkirti msg 11467 29.12: «Порядок арчаны», «Настроение Гурудева», 1. citāts (CA 1940) — bez panta CC Madhya 8.69 (nānopacāra…, Rāmānanda Rāya) un bez atkārtotā «Vaidhi-bhakti.» / «Вайдхи-бхакти.»; otrais citāts (CA 7972) un avoti paliek; ru, ru-iast, en + moods.json",
          devices=None, fast=True, server=False),
     dict(id="a270", file="suites/s_a270_snana_srivasa_purusa_sukta.py", title="A270 Satkirti msg 11492 29.12: 5.8 «Снана (омовение)» — «Настроение Гурудева»: CA 3047 (Śrīvāsa Ṭhākura: «Bring water for abhiṣeka»… Puruṣa-sūkta), pilns fragments bez panta; ru, ru-iast, en + moods.json + transkripta lappuse",
