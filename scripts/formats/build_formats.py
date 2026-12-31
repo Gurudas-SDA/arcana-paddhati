@@ -864,7 +864,7 @@ PRINT_CSS = """
 @page :left { margin: 19mm 21mm 19mm 15mm; }
 @page cover { margin: 0; }
 html { font-size: 9pt; }
-body { margin: 0; line-height: 1.42; hyphens: auto; text-align: justify; orphans: 2; widows: 2; }
+body { margin: 0; line-height: 1.42; hyphens: manual; text-align: justify; orphans: 2; widows: 2; }
 p { margin: 0 0 0.45em 0; }
 /* A247 (S msg 12058): 9 pt body. The cover block must not be wider than the text box (112 mm) - otherwise Chromium shrinks the
    WHOLE PDF to ~76 %; the finished cover is drawn over the whole first page afterwards (build_print). Wide date tables: zoom. */
@@ -903,7 +903,12 @@ h3 { font-size: 9.45pt; margin: 4mm 0 1.5mm 0; text-align: left; break-after: av
 .subsec > h2 + .mood { margin-top: 6mm; }
 .verse { margin: 2.5mm 0 3mm 0; text-align: left; }
 .verse .sk { break-inside: avoid; break-after: avoid; }
-.verse .sk { font-size: 9pt; line-height: 1.5; }
+.verse .tr { break-inside: avoid; }  /* A293 (S msg 12073): a verse translation is not torn across pages (Chromium ignores it for a block taller than a page) */
+.verse .sk { font-size: 9.5pt; line-height: 1.5; }  /* A293: mantras/ślokas a little larger than the 9 pt text */
+.mantra-alone { font-size: 9.5pt; }
+/* A293: intro chapters and Conclusion - first-line indent 4 mm, no space between paragraphs (puja instructions keep theirs) */
+.lit > p:not(.sub):not(.instr):not(.srcnote), .lit .subsec > p:not(.instr):not(.srcnote) { text-indent: 4mm; margin: 0; }
+.lit .mantra-alone { text-indent: 0; }
 .verse .vn { font-size: 10.35pt; line-height: 1.3; break-after: avoid; }
 .verse.mantra { margin: 1.5mm 0; }
 .wbw { font-size: 7.92pt; line-height: 1.42; padding-left: 4mm; border-left: 0.54pt solid #D4B26A; margin: 1.5mm 0 1.5mm 1mm; text-align: left; }
@@ -945,7 +950,94 @@ h1 + .verse, h2 + .verse, h3 + .verse { break-before: avoid; }
 """
 
 
-def print_html(ed: Edition, fonts_url: dict, toc_pages=None, verse_pages=None, mood_pages=None) -> str:
+# A293 (S msg 12069): Chromium PDF does not hyphenate (hyphens:auto has no dictionary) - soft hyphens U+00AD are inserted into the print HTML.
+_SKIP_CLASS = re.compile(r"\b(toc|ix|sk|sa|vn|part|titlepage|imprint|coverpage|pcap|porn|ml|ml2|ms|mv-sa|mv-ref|mv-l|num|pl|pv-l|ap-ref|ix-entry)\b")
+_VOID = {"br", "img", "meta", "hr", "link", "input"}
+_WORD = re.compile(r"(?<![\ẁ-ͯ­])([A-Za-z]{6,}|[А-Яа-яЁё]{6,})(?![\ẁ-ͯ­])")
+_PYPHEN = {}
+
+
+def hyphenate_html(body: str, lang: str, nohyph=frozenset()) -> str:
+    """Soft hyphens in running text only: not in headings, contents, index, mantras/ślokas (.sk, b.sa, lang sa-*), words < 6 letters,
+    IAST words with diacritics (the word regex needs a pure A–z / А–я run); Latin words only in the English book, Cyrillic only in the others."""
+    import pyphen
+    en = lang == "en"
+    key = "en_US" if en else "ru_RU"
+    if key not in _PYPHEN:
+        _PYPHEN[key] = pyphen.Pyphen(lang=key, left=3, right=3)
+    dic = _PYPHEN[key]
+    latin = re.compile(r"[A-Za-z]")
+
+    def fix(m):
+        w = m.group(1)
+        if bool(latin.match(w)) != en:
+            return w
+        if w.lower() in nohyph:   # a word that was split across a page boundary - no soft hyphens in it (A293, S msg 12073)
+            return w
+        return dic.inserted(w, hyphen=SHY_CHAR)
+
+    def tok(m):   # a token with a diacritic letter (IAST word or a compound with one) or a combining mark is Sanskrit - left whole
+        t = m.group(0)
+        if re.search(r"[À-ɏḀ-ỿ̀-ͯ]", t):
+            return t
+        return _WORD.sub(fix, t)
+
+    out, stack, pos = [], [], 0
+    for tm in re.finditer(r"<(/?)([a-zA-Z0-9]+)([^>]*)>", body):
+        text = body[pos:tm.start()]
+        skip = any(s for _, s in stack)
+        out.append(text if skip or not text.strip() else re.sub(r"\S+", tok, text))
+        out.append(tm.group(0))
+        pos = tm.end()
+        closing, tag, attrs = tm.group(1), tm.group(2).lower(), tm.group(3)
+        if closing:
+            for i in range(len(stack) - 1, -1, -1):
+                if stack[i][0] == tag:
+                    del stack[i:]
+                    break
+        elif tag not in _VOID and not attrs.rstrip().endswith("/"):
+            cls = re.search(r'class="([^"]*)"', attrs)
+            lg = re.search(r'lang="([^"]*)"', attrs)
+            skip_this = tag in ("h1", "h2", "h3", "style", "title", "script") or bool(cls and _SKIP_CLASS.search(cls.group(1))) \
+                or bool(lg and lg.group(1).startswith("sa"))
+            stack.append((tag, skip_this))
+    out.append(body[pos:])
+    return "".join(out)
+
+
+SHY_CHAR = "­"
+
+
+def page_end_words(doc) -> set:
+    """Words split by a (soft-)hyphen break across a page boundary: the last text line of a page ends with U+2010 (Chromium's hyphen at a soft
+    hyphen; real hyphens are U+002D) - the word = that fragment + the start of the first line of the next page."""
+    mm = 72 / 25.4
+    words = set()
+
+    def lines(pg):
+        out = []
+        for b in pg.get_text("dict")["blocks"]:
+            for l in b.get("lines", []):
+                t = "".join(s["text"] for s in l["spans"]).replace("­", "").strip()   # (before the clean-up the text layer still has the invisible soft hyphens)
+                if t:
+                    out.append((l["bbox"][1], t))
+        return sorted(out)
+
+    for pno in range(len(doc) - 1):
+        a = lines(doc[pno])
+        if not a or not a[-1][1].endswith("‐"):
+            continue
+        b = lines(doc[pno + 1])
+        if not b:
+            continue
+        pre = re.findall(r"[^\W\d_]+", a[-1][1].split()[-1])
+        post = re.findall(r"[^\W\d_]+", b[0][1].split()[0])
+        if pre and post:
+            words.add((pre[-1] + post[0]).lower())
+    return words
+
+
+def print_html(ed: Edition, fonts_url: dict, toc_pages=None, verse_pages=None, mood_pages=None, nohyph=frozenset()) -> str:
     ed.show_wbw = False  # A242
     s, b = ed.s, ed.book
     pg = (lambda key: str(toc_pages.get(key, ""))) if toc_pages else (lambda key: "000")
@@ -976,7 +1068,13 @@ def print_html(ed: Edition, fonts_url: dict, toc_pages=None, verse_pages=None, m
                f'<a class="pg" href="#ix">{pg("ix")}</a></li></ol></div>')
     parts.append("".join(toc))
     for kind, si in ed.layout:
-        parts.append(ed.part_html(si) if kind == "part" else ed.section_html(si, b["sections"][si]))
+        if kind == "part":
+            parts.append(ed.part_html(si))
+            continue
+        sh = ed.section_html(si, b["sections"][si])
+        if ed.nums[si] is None and b["sections"][si].get("layout") != "portraits":   # A293: intro chapters and the Conclusion - indented paragraphs
+            sh = sh.replace('<section class="chap"', '<section class="chap lit"', 1)
+        parts.append(sh)
     if ed.appendix:
         mp = (lambda mid: str(mood_pages.get(mid, ""))) if mood_pages else (lambda mid: "000")
         parts.append(ed.appendix_html(lambda mid, si: f'{esc(s["pages"])}\u00a0<a href="#{mid}">{mp(mid)}</a>'))
@@ -1002,7 +1100,7 @@ def print_html(ed: Edition, fonts_url: dict, toc_pages=None, verse_pages=None, m
     css = font_face_css(fonts_url) + BASE_CSS + PRINT_CSS
     return (f'<!DOCTYPE html><html lang="{ed.html_lang}"><head><meta charset="utf-8"/>'
             f'<title>{esc(b["title"])}</title><style>{css}</style></head><body>\n'
-            + "\n".join(parts) + "\n</body></html>")
+            + hyphenate_html("\n".join(parts), ed.lang, nohyph) + "\n</body></html>")
 
 
 def chrome_pdf(chrome: Path, html_file: Path, pdf_file: Path, profile: Path):
@@ -1032,10 +1130,17 @@ def build_print(ed: Edition, fonts: dict, chrome: Path, work: Path, out_pdf: Pat
     furl = {k: Path(v).resolve().as_uri() for k, v in fonts.items()}
     profile = work / "chrome-profile"
     html1, pdf1 = work / "pass1.html", work / "pass1.pdf"
-    html1.write_text(print_html(ed, furl), encoding="utf-8")
-    chrome_pdf(chrome, html1, pdf1, profile)
-
-    d1 = fitz.open(pdf1)
+    nohyph: set = set()   # A293: words that Chromium split across a page boundary lose their soft hyphens (repeat until none left)
+    for _ in range(8):
+        html1.write_text(print_html(ed, furl, nohyph=nohyph), encoding="utf-8")
+        chrome_pdf(chrome, html1, pdf1, profile)
+        d1 = fitz.open(pdf1)
+        new = page_end_words(d1) - nohyph
+        if not new:
+            break
+        nohyph |= new
+        d1.close()
+    print(f"[{ed.lang}] page-end split words without soft hyphens: {len(nohyph)}", flush=True)
     toc_keys = []
     for si, sec in enumerate(ed.book["sections"]):
         toc_keys.append(f"s{si}")
@@ -1058,9 +1163,29 @@ def build_print(ed: Edition, fonts: dict, chrome: Path, work: Path, out_pdf: Pat
     d1.close()
 
     html2, pdf2 = work / "pass2.html", work / "pass2.pdf"
-    html2.write_text(print_html(ed, furl, toc_pages, verse_pages, mood_pages), encoding="utf-8")
+    html2.write_text(print_html(ed, furl, toc_pages, verse_pages, mood_pages, nohyph), encoding="utf-8")
     chrome_pdf(chrome, html2, pdf2, profile)
     doc = fitz.open(pdf2)
+    # A293: Chromium writes every soft hyphen that did not break a line as an invisible glyph with ActualText U+00AD into the text layer
+    # (search / copy would see «любо­вью»). The glyph is removed (its Td offset stays: it has the position of the next glyph).
+    # (also the variant «f·SHY·f» = ligature glyph + the SHY glyph last in the span: the last glyph goes, U+00AD leaves the ActualText)
+    _shy = re.compile(rb"/Span\s*<<\s*/ActualText\s*<FEFF((?:[0-9A-Fa-f]{4})*?00AD(?:[0-9A-Fa-f]{4})*)>\s*>>\s*BDC(.*?)EMC", re.S)
+
+    def _unshy(m):
+        txt = b"".join(m.group(1)[i:i + 4] for i in range(0, len(m.group(1)), 4) if m.group(1)[i:i + 4].upper() != b"00AD")
+        body = m.group(2)
+        last = list(re.finditer(rb"\s*<[0-9A-Fa-f]{4}>\s*Tj", body))
+        body = body[:last[-1].start()] + body[last[-1].end():] if last else body
+        if not txt:   # the span was only the SHY glyph: no marked content left
+            return body
+        return b"/Span<</ActualText <FEFF" + txt + b"> >> BDC" + body + b"EMC"
+
+    for page in doc:
+        for xr in page.get_contents():
+            raw = doc.xref_stream(xr)
+            new = _shy.sub(_unshy, raw)
+            if new != raw:
+                doc.update_stream(xr, new)
     # Night 21.10.2026: Chromium on the Linux server lays the cover picture at ~76 % of the page (317 x 451 pt of
     # 420 x 595, also in the 19./20.10 builds) — the cover is drawn again over the whole first page, edge to edge.
     doc[0].insert_image(doc[0].rect, filename=str(work / "cover.jpg"), keep_proportion=False)

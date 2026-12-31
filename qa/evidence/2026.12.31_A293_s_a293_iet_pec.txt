@@ -1,0 +1,23 @@
+  [PASS] CSS: .verse .sk (mantras/šlokas) 9,5–10 pt 
+  [PASS] CSS: pamatteksts paliek 9 pt 
+  [PASS] CSS: .lit rindkopas text-indent 4mm 
+  [PASS] CSS: .lit rindkopām margin 0 
+  [PASS] ru-iast: .lit tieši ievadnodaļām un noslēgumam (7) 
+  [PASS] ru-iast: pamattekstā ir mīkstie pārnesumi (U+00AD) ≥ 5000 
+  [PASS] ru-iast: nav pārnesumu virsrakstos, saturā, rādītājā, mantrās 
+  [PASS] ru-iast: nav pārnesumu vārdos < 6 burtiem un IAST vārdos ar diakritiku 
+  [PASS] ru-iast: pirms/pēc pārnesuma vismaz 3 burti 
+  [PASS] en: .lit tieši ievadnodaļām un noslēgumam (7) 
+  [PASS] en: pamattekstā ir mīkstie pārnesumi (U+00AD) ≥ 5000 
+  [PASS] en: nav pārnesumu virsrakstos, saturā, rādītājā, mantrās 
+  [PASS] en: nav pārnesumu vārdos < 6 burtiem un IAST vārdos ar diakritiku 
+  [PASS] en: pirms/pēc pārnesuma vismaz 3 burti 
+  [PASS] datu faili data/ nemainīti 
+  [PASS] Арчана-паддхати (рус.) — для печати.pdf: PDF tekstā nav U+00AD (meklēšana/kopēšana nesalūst) 
+  [PASS] Арчана-паддхати (рус.) — для печати.pdf: meklēšana atrod parastus vārdus ('Академия', 'Чайтанья') 
+  [PASS] Арчана-паддхати (рус.) — для печати.pdf: neviena lappuse nebeidzas ar vārda pārnesumu 
+  [PASS] Арчана-паддхати (рус.) — для печати.pdf: PDF ir rindu beigu pārnesumi (≥ 300) 
+  [PASS] Arcana Paddhati (EN) — print.pdf: PDF tekstā nav U+00AD (meklēšana/kopēšana nesalūst) 
+  [PASS] Arcana Paddhati (EN) — print.pdf: meklēšana atrod parastus vārdus ('Chaitanya', 'Academy') 
+  [PASS] Arcana Paddhati (EN) — print.pdf: neviena lappuse nebeidzas ar vārda pārnesumu 
+  [PASS] Arcana Paddhati (EN) — print.pdf: PDF ir rindu beigu pārnesumi (≥ 300) 

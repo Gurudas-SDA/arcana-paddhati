@@ -1,0 +1,15 @@
+  [FAIL] CSS: .verse .sk (mantras/šlokas) 9,5–10 pt 9
+  [PASS] CSS: pamatteksts paliek 9 pt 
+  [FAIL] CSS: .lit rindkopas text-indent 4mm 
+  [FAIL] CSS: .lit rindkopām margin 0 
+  [FAIL] ru-iast: .lit tieši ievadnodaļām un noslēgumam (7) ([], [0, 2, 3, 4, 5, 6, 30])
+  [FAIL] ru-iast: pamattekstā ir mīkstie pārnesumi (U+00AD) ≥ 5000 0
+  [PASS] ru-iast: nav pārnesumu virsrakstos, saturā, rādītājā, mantrās 
+  [PASS] ru-iast: nav pārnesumu vārdos < 6 burtiem un IAST vārdos ar diakritiku 
+  [PASS] ru-iast: pirms/pēc pārnesuma vismaz 3 burti 
+  [FAIL] en: .lit tieši ievadnodaļām un noslēgumam (7) ([], [0, 2, 3, 4, 5, 6, 30])
+  [FAIL] en: pamattekstā ir mīkstie pārnesumi (U+00AD) ≥ 5000 0
+  [PASS] en: nav pārnesumu virsrakstos, saturā, rādītājā, mantrās 
+  [PASS] en: nav pārnesumu vārdos < 6 burtiem un IAST vārdos ar diakritiku 
+  [PASS] en: pirms/pēc pārnesuma vismaz 3 burti 
+  [PASS] datu faili data/ nemainīti 

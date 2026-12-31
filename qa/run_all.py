@@ -293,6 +293,8 @@ SUITES = [
          devices=None, fast=True, server=False),
     dict(id="a247", file="suites/s_a247_print_9pt.py", title="A247 Satkirti msg 12058 31.12: «всю книгу нашу на девять пунктов… все девять пунктов — это стандарт» — drukas PDF pamatteksts 9 pt (CSS: html 9pt, vāks ≤ teksta lauks, table.dt zoom); ar PDF ceļu — izmērs, lapa A5, vāks, teksts lauka robežās",
          devices=None, fast=True, server=False),
+    dict(id="a293", file="suites/s_a293_print_typo.py", title="A293 Satkirti msg 12069 31.12: drukas PDF — mīkstie pārnesumi pamattekstā (ne mantrās/IAST/virsrakstos/saturā), mantras 9,5–10 pt, ievadnodaļās un noslēgumā rindkopu atkāpe 4 mm bez atstarpes; ar PDF ceļu — U+00AD nav teksta slānī, lappuse nebeidzas ar pārnesumu",
+         devices=None, fast=True, server=False),
     dict(id="a259", file="suites/s_a259_pujari_sheet.py", title="A259 Satkirti msg 11364/11367 29.12: 7.10 «Памятка пуджари» (checklist bloki) — 7. nodaļas pēdējā apakšnodaļa pēc lapas v13: 6 daļas, mantras (burts burtā kā 7.1–7.8), darbības, 3×/1×/8×/10×, beigu «× — …»; ru, ru-iast, en («Pūjārī’s Quick Reference»); lietotne un PDF/EPUB",
          devices=None, fast=True, server=False),
     dict(id="a254", file="suites/s_a254_round_brackets.py", title="A254 Satkirti msg 11201/11204: «нужно унифицировать всё в скобки или квадрат» — paskaidrojumi, norādījumi un avotu norādes apaļajās iekavās; kvadrātiekavas tikai tulkotāja iespraudumiem pantu/lūgšanu tulkojumos un citātos (ru, ru-iast, en)",
