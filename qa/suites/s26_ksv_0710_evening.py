@@ -112,6 +112,13 @@ def run(p, dev, eng, o):
             except Exception:
                 pass
 
+    def home():
+        # S 12621 (A309): «В начало» — the 1st tap folds the contents (panel stays), the 2nd closes it and opens the cover
+        for _ in range(2):
+            if not pg.locator(".mobile-menu[data-open]").count():
+                break
+            tap(".mobile-menu[data-open] [data-toc-cover]")
+
     def close_menu():
         if pg.locator(".mobile-menu[data-open]").count():
             pg.keyboard.press("Escape")
@@ -178,7 +185,7 @@ def run(p, dev, eng, o):
     pg.evaluate("document.querySelector('.mobile-menu[data-open] .toc-scroll').scrollTop = 0")
 
     # ---------- 4: full-width rows ----------
-    tap(".mobile-menu[data-open] [data-toc-cover]")          # opens the cover on one tap
+    home()          # opens the cover (S 12621: 1st tap folds, 2nd opens)
     contents()
     # open «Введение» and part I, and chapter 1's list (to have every row type)
     for sel in (".mobile-menu[data-open] [data-toc-toggle=introduction]", ".mobile-menu[data-open] [data-toc-toggle=temple-worship]",
@@ -202,7 +209,7 @@ def run(p, dev, eng, o):
 
     def prepare_rows():
         contents()
-        tap(".mobile-menu[data-open] [data-toc-cover]")
+        home()
         contents()
         for sel in (".mobile-menu[data-open] [data-toc-toggle=introduction]", ".mobile-menu[data-open] [data-toc-toggle=temple-worship]",
                     ".mobile-menu[data-open] button[data-toc-chapter=daily-duties-brahma-muhurta]"):
@@ -284,7 +291,16 @@ def run(p, dev, eng, o):
                 if q['exp'] is None:
                     want = urlsplit(urljoin(pg.url, q['href']))
                     target = unquote(want.path) + ('#' + unquote(want.fragment) if want.fragment else '')
-                    reacted = not after['menu'] and unquote(after['url']) == target
+                    if r == 'cover':
+                        # S 12621 (A309): the 1st tap on «В начало» folds everything, the panel stays, only it is lit; the 2nd opens the cover
+                        reacted = after['menu'] and after['open'] == [] and after['lit'] == ['cover'] and after['url'] == before['url']
+                        if reacted:
+                            tapxy(q["x"], q["y"], 300)
+                            settled(before['url'], moves)
+                            after = flow.state()
+                            reacted = not after['menu'] and unquote(after['url']) == target
+                    else:
+                        reacted = not after['menu'] and unquote(after['url']) == target
                 else:
                     row = flow.row(r)
                     reacted = after['menu'] and row.get_attribute('aria-expanded') != q['exp'] and marks_place(after)
@@ -327,7 +343,7 @@ def run(p, dev, eng, o):
     goto("introduction/", 300)     # (a goto to the URL shown is a reload: it keeps that menu step)
     goto("kartika-bhajans/")
     contents()
-    tap(".mobile-menu[data-open] [data-toc-cover]")
+    home()
     contents()
     REVEAL = """(sel) => { const sc = document.querySelector('.mobile-menu[data-open] .toc-scroll'); const row = document.querySelector(sel);
         const li = row.closest('li'); const n = sc.getBoundingClientRect(), g = li.getBoundingClientRect(), r = row.getBoundingClientRect();
@@ -917,6 +933,11 @@ def run_v781(p, dev, eng, o):
                     if not ok:
                         return ((kind, r, "one tap did not toggle/open", before, after, q1))
                 else:
+                    if kind == 'cover':
+                        # S 12621 (A309): «В начало» — the 1st tap folds the contents and keeps the panel (only it lit); the 2nd tap opens the cover
+                        if not (after['menu'] and after['open'] == [] and after['lit'] == ['cover'] and pg.url == u0):
+                            return ((kind, r, "first tap did not fold the contents", before, after))
+                        tapxy(q["x"], q["y"], 400)
                     want = urlsplit(urljoin(u0, q["href"]))
                     got = urlsplit(pg.url)
                     if after['menu'] or pg.url == u0 or (unquote(got.path).rstrip('/'), unquote(got.fragment)) != (unquote(want.path).rstrip('/'), unquote(want.fragment)):

@@ -522,8 +522,14 @@ export default function Sidebar({
    * rule 9 literally: after «Назад» the highlight still shows the place being
    * read, because taps do not move it. The earlier two-tap mode is gone.
    */
-  /** Row highlighted: the place being read. Nothing else moves it. */
-  const lit = (_id: string, byDefault: boolean) => byDefault;
+  /**
+   * A309 (Satkirti msg 12598 / 12609 / 12612 / 12621): the first tap on the first row «В начало» folds the whole contents and highlights
+   * ONLY that row (`homeArmed`); the highlight lasts while everything stays folded (`homeLit`, computed below from the open lists).
+   * Anything expanded by hand, another page or a freshly opened panel (it mounts anew) gives the highlight back to the reader's place.
+   */
+  const [homeArmed, setHomeArmed] = useState(false);
+  /** Row highlighted: the place being read. Nothing else moves it (A309: except the folded «В начало» state). */
+  const lit = (id: string, byDefault: boolean) => (homeLit ? id === "cover" : byDefault);
   /**
    * One step in the contents: highlight `id` and (optionally) set what is
    * open — as a NEW history entry (menu depth +1), so "back" returns to the
@@ -1103,6 +1109,22 @@ export default function Sidebar({
         : (partOfSection.get(selectedId) ??
           (sectionById.get(selectedId)?.members?.length ? selectedId : null));
   const [isPartOpen] = usePartsOpen(selectedId, currentPartId);
+  // A309: the contents are in the base view when no group and no chapter list is open.
+  const allCollapsed =
+    parts.every((p) => !isPartOpen(p.id)) &&
+    sections.every(
+      (s) => (!s.members?.length || !isPartOpen(s.id)) && !((s.subsections?.length ?? 0) > 0 && isPartOpen(chapterKey(s.id)))
+    );
+  const homeLit = homeArmed && allCollapsed;
+  // «В начало» is lit as the folded base view, or as the reader's place on the cover itself.
+  const coverLit = homeLit || selectedId === null;
+  // Something expanded by hand, or another page: the highlight goes back to the reader's place.
+  useEffect(() => {
+    if (homeArmed && !allCollapsed) setHomeArmed(false);
+  }, [homeArmed, allCollapsed]);
+  useEffect(() => {
+    setHomeArmed(false);
+  }, [selectedId]);
 
   /** The row just opened by its second tap: its list is brought into view once rendered. */
   const [openedRow, setOpenedRow] = useState<{ id: string; at: number } | null>(null);
@@ -1489,7 +1511,8 @@ export default function Sidebar({
             className="contents-title text-lg font-semibold leading-snug break-words"
             style={{ color: "var(--ap-gold)" }}
           >
-            {t(ui, "sidebar.contents")}
+            {/* A309 (S 12598): the head link is «Обложка» (one tap closes the panel and opens the cover); the tab stays «Содержание» */}
+            {t(ui, "sidebar.cover")}
           </h2>
         </Link>
         {/* Mobile close button */}
@@ -2038,8 +2061,23 @@ export default function Sidebar({
           <Link
             href={localeHref(lang)}
             onClick={(e) => {
-              // «Обложка»: one tap opens the cover and resets the contents to
-              // its base view (every group and chapter closed).
+              // A309 (S 12598 / 12609 / 12612 / 12621) «В начало»: the first tap folds the whole contents to the base view (every group and
+              // chapter list closed, the list at the top) — the panel stays, the page / URL stay, only this row is lit. The next tap, while
+              // it is lit and everything is folded, closes the panel and opens the cover. Folding is not a history step (V89).
+              if (!(coverLit && allCollapsed)) {
+                e.preventDefault();
+                setHomeArmed(true);
+                step("cover", baseParts(parts, sections));
+                const toTop = () => {
+                  if (navRef.current) navRef.current.scrollTop = 0;
+                };
+                toTop();
+                requestAnimationFrame(() => {
+                  toTop();
+                  saveNavScroll();
+                });
+                return;
+              }
               setPartsState(baseParts(parts, sections));
               if (isMenuEntry()) setView({ apParts: partsSnapshot() });
               leaveTo(e, localeHref(lang));
@@ -2077,7 +2115,7 @@ export default function Sidebar({
                   : "text-[#2C1810]"
               }`}
             >
-              {t(ui, "sidebar.cover")}
+              {t(ui, "sidebar.home")}
             </span>
             {loadingNote("cover")}
           </Link>

@@ -269,6 +269,8 @@ SUITES = [
          devices=["pixel7"], fast=True),
     dict(id="a306", file="suites/s_a306_mood_retelling.py", title="A306 + A307 Satkirti msg 12544/12568/12574 31.12: nodaļu 7 un 9 sākumā logs «Настроение Гурудева» (pārstāsts), citāti pa apakšnodaļām (7.4=2, 7.5=2, 7.7=4, 9.3=5), visi citātu logi «Цитаты Гурудева · N», poga vienā rindā 360/412/820 px, saglabātie izcēlumi atrodami jaunajā vietā",
          devices=["pixel7", "ipad-portrait"], fast=True, fast_devices=["pixel7"]),
+    dict(id="a309", file="suites/s_a309_toc_home.py", title="A309 Satkirti msg 12598/12609/12612/12621/12630: satura paneļa galva «Обложка» (viens pieskāriens), pirmā rinda «В начало» — 1. pieskāriens sakļauj un izceļ tikai to (panelis un URL paliek, bez vēstures ieraksta), 2. aizver paneli un atver obложку; izvēršana noņem izcēlumu; no jauna atvērts panelis — izcēlums lasītāja vietā; Android, iPhone, iPad, dators",
+         devices=["pixel7", "iphone14", "ipad-portrait", "ipad-landscape", "desktop"], fast=True, fast_devices=["pixel7", "iphone14"]),
     dict(id="a255", file="suites/s_a255_lampada.py", title="A255 Satkirti 27.12 msg 11211: «Упачара: не лампа, а лампада» — ru un ru-iast bez formas «лампа/лампу/лампы/лампой», visur «лампада» pareizā locījumā",
          devices=None, fast=True, server=False),
     dict(id="a256", file="suites/s_a256_greeting_deities.py", title="A256 Satkirti msg 11223: «Надо писать «Приветствие божеств»» — 2.6 virsraksts ru un ru-iast «Шрингара-арати — приветствие Божеств»",

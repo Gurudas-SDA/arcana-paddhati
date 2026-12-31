@@ -132,7 +132,7 @@ def run(p,dev,eng,kw,mode):
     # A105 (23.10): «Эпиграф» right after the cover (S msg 6152 «сразу же после обложки», title msg 6241) and
     # «Джая-дхвани» AFTER «Гуру-парампара», BEFORE «Мангалачарана» (S msg 6180 p.3) — the same order s101 checks in the data
     ck(dev, '3 contents: Обложка → Эпиграф → Гуру-парампара → Джая-дхвани → Мангалачарана → ВВЕДЕНИЕ',
-       order[:6] == ['Обложка', 'Эпиграф', 'Гуру-парампара', 'Джая-дхвани', 'Мангалачарана', 'ВВЕДЕНИЕ'], order)
+       order[:6] == ['В начало', 'Эпиграф', 'Гуру-парампара', 'Джая-дхвани', 'Мангалачарана', 'ВВЕДЕНИЕ'], order)
     # 1: the bottom bar on screen and on top while the menu is open. V17 (Vraja Lila msg 796): its
     # buttons are the previous / next chapter — the cover has none (it is not a chapter), so the bar itself.
     # Vraja msg 7768, cancels the V35 part: the bar is back (V35 had hidden it); the menu ends above it.

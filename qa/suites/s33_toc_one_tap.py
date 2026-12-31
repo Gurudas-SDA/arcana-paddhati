@@ -127,6 +127,10 @@ def run(browser, device, options, mode, theme):
         tap(close())
         assert not state()["menu"] and state()["url"] == opened["url"] and state()["scroll"] < 2
         contents()
+        # S 12621 (A309): the row «В начало» — the 1st tap folds everything and keeps the panel (only it lit), the 2nd closes the panel and opens the cover
+        first_home = state()
+        tap(page.locator("[data-toc-cover]"), right=True, wait=800)
+        assert state()["menu"] and not state()["open"] and state()["lit"] == ["cover"] and state()["url"] == first_home["url"], state()
         tap(page.locator("[data-toc-cover]"), right=True, wait=800)
         assert not state()["menu"] and not state()["open"] and state()["lit"] == []
         assert not state()["menu"] and state()["url"].rstrip("/").endswith("/ru-iast")
