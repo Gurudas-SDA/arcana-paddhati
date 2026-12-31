@@ -138,10 +138,16 @@ def run(p, dev, eng, o, mode):
     chk(dev, "(4) ✕ close >= 44x44", d["cw"] >= 44 and d["ch"] >= 44, str(d))
     # «Стандарты» 21а (Satkirti 18.10 msg 4527): quotes in the opened block numbered 1 … N; Satkirti 18.10
     # msg 4497–4519: no «машинный перевод» mark at the quotes.
+    # A306 (S 12544/12568): the FIRST toggle of the chapter is now the retelling window «Настроение Гурудева» (no number, no numbered quotes);
+    # the numbering 1 … N belongs to the windows «Цитаты Гурудева · N». So the sizes above are measured on the retelling window, and
+    # the numbering is checked on a quotes window with N >= 2 (so that «1 … N» is more than the single «1.»).
+    import re
+    act(pg.locator(".mood-close")); pg.wait_for_timeout(400)
+    act(qa.reading_locator(pg,".mood-toggle").filter(has_text=re.compile(r"·\s*[2-9]")).first); pg.wait_for_timeout(500)
     nm = pg.evaluate("""() => ({nums: [...document.querySelectorAll('.mood-dialog .mood-num')].map(e => e.textContent.trim()),
       quotes: document.querySelectorAll('.mood-dialog .mood-quote').length,
       machine: /машинн/i.test(document.querySelector('.mood-dialog').textContent)})""")
-    chk(dev, "(4) 21а: quotes numbered 1 … N in the opened block", nm["quotes"] >= 1 and nm["nums"] == [f"{i}." for i in range(1, nm["quotes"] + 1)], str(nm))
+    chk(dev, "(4) 21а: quotes numbered 1 … N in the opened block", nm["quotes"] >= 2 and nm["nums"] == [f"{i}." for i in range(1, nm["quotes"] + 1)], str(nm))
     chk(dev, "(4) no «машинный перевод» mark at the quotes", not nm["machine"], str(nm))
     shot("4-mood-window")
     act(pg.locator(".mood-close")); pg.wait_for_timeout(400)

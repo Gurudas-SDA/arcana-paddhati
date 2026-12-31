@@ -242,8 +242,10 @@ def run(p, dev, engine, opts, lang, mode):
     link=pg.locator(".mobile-menu[data-open] [data-toc-cover]");href=link.get_attribute('href')
     before=flow.state();act(link);pg.wait_for_timeout(350)
     first=flow.state()
-    check(tag,"contents: first tap follows the selected model",not first['menu'] and first['url'].rstrip('/').endswith(prefix) if mode.one else first['menu'] and first['url']==before['url'] and first['lit']==['cover'],str(first))
-    if not mode.one:act(link)
+    # S 12598/12609/12612/12621 (A309): the row «В начало» — in BOTH models the 1st tap folds the contents and lights only that row (the panel
+    # and the page stay), the 2nd tap closes the panel and opens the cover.
+    check(tag,"contents: first tap on «В начало» folds + lights it, panel and page stay (A309)",first['menu'] and first['url']==before['url'] and first['lit']==['cover'] and first['open']==[],str(first))
+    act(link)
     check(tag,"contents link navigates, menu closed",pg.url.rstrip('/')==f"{BASE}{prefix}" and not flow.state()['menu'],pg.url)
     flow.nav('back',native=True)
     check(tag,"contents after navigation and Back mark the reading place",flow.state()['menu'] and flow.state()['url']==before['url'] and marks_place(flow.state()),str(flow.state()))
