@@ -7,6 +7,7 @@
 # tehniskais slieksnis Lipikāra, nav S noteikums: mantru izmērs 9,5 pt (S diapazons 9,5–10), pārnesumu min. 3+3 burti.
 usage: python s_a293_print_typo.py [<drukas.pdf> ...]   (bez PDF — tikai HTML/CSS pārbaude)"""
 import importlib.util
+import unicodedata
 import re
 import sys
 from pathlib import Path
@@ -35,7 +36,7 @@ check("CSS: pamatteksts paliek 9 pt", bool(m) and abs(float(m.group(1)) - 9.0) <
 
 # (4) S msg 12073 + Lipikāra apskate: tulkojums nedrīkst būt break-inside:avoid (tukša ceturtdaļa lappuses apakšā); pants nedalās un paliek ar tulkojuma pirmajām 2 rindām
 check("CSS: .verse .tr bez break-inside:avoid", not re.search(r"\.verse \.tr\s*\{[^}]*break-inside:\s*avoid", css))
-check("CSS: pants .verse .sk — break-inside:avoid un break-after:avoid", bool(re.search(r"\.verse \.sk\s*\{[^}]*break-inside:\s*avoid[^}]*break-after:\s*avoid", css)))
+check("CSS: pantam nav break-after:avoid pret tulkojumu; rindu pāri (.pr) un ≤3 rindu bloks nedalās; kp", not re.search(r"\.verse \.sk\s*\{[^}]*break-after:\s*avoid", css) and ".verse .sk .pr" in css and ".sk.nb" in css and "p.kp" in css)
 check("CSS: orphans:2 un widows:2 (tulkojuma pirmās 2 rindas ar pantu)", bool(re.search(r"body\s*\{[^}]*orphans:\s*2;\s*widows:\s*2", css)))
 
 # (6) S msg 12081: «Слова гурудева делай на 9» — citātu rāmja teksts 9 pt; uzraksts «СЛОВА ГУРУДЕВА» un avota rinda paliek mazāki kā bija (6,0 un 6,5 pt)
@@ -45,6 +46,10 @@ m = re.search(r"\.mood \.ml\s*\{[^}]*font-size:\s*([\d.]+)pt", css)
 check("CSS: uzraksts «СЛОВА ГУРУДЕВА» paliek 6 pt", bool(m) and abs(float(m.group(1)) - 6.0) < 0.1, m and m.group(1))
 m = re.search(r"\.mood \.ms[^{]*\{[^}]*font-size:\s*([\d.]+)pt", css)
 check("CSS: avota rinda zem citāta paliek 6,5 pt", bool(m) and abs(float(m.group(1)) - 6.5) < 0.1, m and m.group(1))
+
+# (9) S msg 1663: .mood un .verse .tr izlīdzināti
+check("CSS: .mood text-align:justify, avota rinda/uzraksts pa kreisi", bool(re.search(r"\.mood\s*\{[^}]*text-align:\s*justify", css)) and bool(re.search(r"\.mood \.ms[^{]*\{[^}]*text-align:\s*left", css)))
+check("CSS: .verse .tr izlīdzināts", bool(re.search(r"\.verse \.tr[^{]*\{[^}]*text-align:\s*justify", css)))
 
 # (3) atkāpe ievadnodaļās
 m = re.search(r"\.lit\b[^{]*\{[^}]*text-indent:\s*4mm", css)
@@ -66,6 +71,9 @@ for lang in ("ru-iast", "en"):
     txt_nodes = re.sub(r"<[^>]*>", "\x00", body[body.index("</style>") if "</style>" in body else 0:])
     sp_dash = len(re.findall(r"[^\s\x00] +—", txt_nodes))
     check(f"{lang}: pirms «—» pēc vārda ir nedalāma atstarpe (parastu ' —' nav)", sp_dash == 0 and body.count(" —") > 100, (sp_dash, body.count(" —")))
+    # (9) numurs nedalās no zīmes / saīsinājuma: «№ 10183», «No. 5», «с. 255», «гл. 7», «т. 1», «p. 12», «ch. 7»
+    split_num = re.findall(r"(?:№|\bNo\.|\b(?:с|гл|т|стр|ст|рис|пп|лл|лекц|p|pp|ch|vol|Ch|Vol|Fig|fig)\.|\b(?:Lecture|lecture|лекция|лекции)) +\d", txt_nodes)
+    check(f"{lang}: «№ N», «с. N», «гл. N», «т. N», «p. N» ar nedalāmu atstarpi", not split_num and body.count("№ ") > 20, (split_num[:3], body.count("№ ")))
     # (1) mīkstie pārnesumi
     check(f"{lang}: pamattekstā ir mīkstie pārnesumi (U+00AD) ≥ 3000", body.count(SHY) >= 3000, body.count(SHY))
     # kur nedrīkst: virsraksti, saturs, mantras, IAST, īsi vārdi
@@ -84,31 +92,44 @@ for lang in ("ru-iast", "en"):
         if SHY in blk:
             bad.append(("b.sa", blk[:60]))
     check(f"{lang}: nav pārnesumu virsrakstos, saturā, rādītājā, mantrās", not bad, bad[:3])
-    # (5) zilbes dalīt TIKAI tekstā, kas izlīdzināts pa abām malām: nav pantu tulkojumos (.tr), «Слова Гурудева» (.mood), pas-pa-ras sarakstos, tabulās
-    free = []
-    for cls in ("tr", "mood", "pairs", "pvl", "dt", "cl", "bl", "list", "wbw"):
-        for m_ in re.finditer(rf'<(p|div|table|ul|ol) class="[^"]*\b{cls}\b[^"]*"[^>]*>', body):
-            tag = m_.group(1)
-            depth, pos = 1, m_.end()
+    # (5) S msg 1663: pantu tulkojumi (.tr, .pv-v) un «Слова Гурudeva» rāmji — izlīdzināti pa platumu, AR zilbju pārnesumiem; avota rinda, uzraksts, mantras, saraksti, tabulas — nē
+    def blocks(cls_re, tags="p|div"):
+        res = []
+        for m_ in re.finditer(rf'<({tags}) class="[^"]*\b(?:{cls_re})\b[^"]*"[^>]*>', body):
+            tag, depth, pos = m_.group(1), 1, m_.end()
+            seg = body[pos:pos + 3000]
             for t_ in re.finditer(rf"<(/?){tag}\b[^>]*>", body[pos:]):
                 depth += -1 if t_.group(1) else 1
                 if depth == 0:
                     seg = body[pos:pos + t_.start()]
                     break
-            else:
-                seg = body[pos:pos + 3000]
-            if SHY in seg:
-                free.append((cls, seg[:50]))
-                break
-    check(f"{lang}: nav pārnesumu tekstā ar brīvu labo malu (tulkojumi, Gurudeva vārdi, tabulas, saraksti)", not free, free[:3])
+            res.append(seg)
+        return res
+    tr_segs = blocks("tr")
+    mood_segs = blocks("mood")
+    n_tr = sum(1 for sg in tr_segs if SHY in sg)
+    n_mood = sum(1 for sg in mood_segs if SHY in sg)
+    check(f"{lang}: tulkojumos (.tr) ir zilbju pārnesumi ({n_tr} no {len(tr_segs)}) un Gurudeva rāmjos ({n_mood} no {len(mood_segs)})", n_tr > 100 and n_mood > 20, (n_tr, n_mood))
+    free = [(c, sg[:50]) for c in ("ms", "ml", "mv-sa", "mv-ref", "pairs", "pvl", "dt", "cl", "bl", "list", "wbw") for sg in blocks(c, "p|div|table|ul|ol|span") if SHY in sg]
+    check(f"{lang}: nav pārnesumu avota rindā, uzrakstā, mantrās, tabulās, sarakstos (brīva labā mala)", not free, free[:3])
     words = re.findall(r"[^\s<>]*" + SHY + r"[^\s<>]*", re.sub(r"<[^>]+>", " ", body))
-    short = [w for w in words if len(re.sub(r"[^A-Za-zА-Яа-яЁё]", "", w.replace(SHY, ""))) < 6]
-    # vārds ar pārnesumiem sastāv tikai no vienas rakstības burtiem (IAST/diakritika neiet iekšā)
-    diac = [w for w in words if re.search("[̀-ͯ]|[^\\W\\d_]", w.replace(SHY, "")) and re.search(r"[āīūṛṝḷṅñṭḍṇśṣḥṁ]", w.replace(SHY, "").lower())]
-    check(f"{lang}: nav pārnesumu vārdos < 6 burtiem un IAST vārdos ar diakritiku", not short and not diac, (short[:3], diac[:3]))
-    # pārnesums nedrīkst atstāt < 3 burtus malā
-    edge = [w for w in words if re.match(r"^[A-Za-zА-Яа-яЁё]{0,2}" + SHY, w) or re.search(SHY + r"[A-Za-zА-Яа-яЁё]{0,2}$", w)]
-    check(f"{lang}: pirms/pēc pārnesuma vismaz 3 burti", not edge, edge[:3])
+    short = [w for w in words if len(re.sub(r"[^A-Za-zА-Яа-яЁё\u00c0-\u024f\u1e00-\u1eff]", "", w.replace(SHY, ""))) < 6]
+    check(f"{lang}: nav pārnesumu vārdos < 6 burtiem", not short, short[:3])
+    # IAST vārdi (ar diakritiku) dalās pēc sanskrita likuma: lūzums pirms līdzskaņa + patskaņa, aspirātus nedala, ≥ 2 burti abās pusēs
+    VOW = "aāiīuūṛṝḷḹeo"
+    iast_bad, n_iast = [], 0
+    for w in words:
+        w0 = unicodedata.normalize("NFC", w)
+        parts_ = [pt for pt in re.split("[—–]", w0) if re.search(r"[āīūṛṝḷṅñṭḍṇśṣḥṁ]", pt.lower())]   # (an English word joined by a dash is not IAST)
+        for run in (r_ for pt in parts_ for r_ in re.findall(r"[^\W\d_]+(?:" + SHY + r"[^\W\d_]+)+", pt)):
+            n_iast += 1
+            pcs = run.split(SHY)
+            for a_, b_ in zip(pcs, pcs[1:]):
+                bu = b_.lower()
+                m2 = re.match(r"(kh|gh|ch|jh|ṭh|ḍh|th|dh|ph|bh|.)(.)", bu)
+                if len(a_) < 2 or len(b_) < 2 or not m2 or m2.group(2) not in VOW or m2.group(1)[0] in VOW + "ṁṃḥ" or (a_[-1].lower() + bu[0]) in ("kh", "gh", "ch", "jh", "ṭh", "ḍh", "th", "dh", "ph", "bh"):
+                    iast_bad.append("·".join(pcs))
+    check(f"{lang}: IAST vārdi dalās pēc sanskrita likuma ({n_iast} vārdi; lūzums pirms līdzskaņa + patskaņa, bh/kh… nedala, ≥ 2 burti)", n_iast > 100 and not iast_bad, (n_iast, iast_bad[:4]))
 
 # datu faili nav mainīti (nekas nerakstīts data/)
 import subprocess
@@ -170,6 +191,64 @@ if paths:
                     prev = t
         # (vientuļa «—» tabulas šūnā netiek skaitīta; ≤ 2 = rinda, ko lauž pēc mantras defises)  # tehniskais slieksnis Lipikāra, nav S noteikums
         check(f"{name}: rindu sākumā «—» pēc vārda (nav rindkopas sākums) ≤ 2 (bija RU 32, EN 62)", dash <= 2, dash)
+        # (8) S msg 12089 (BBT): pants lappuses robežā tiek dalīts tikai pa rindu pāriem — nekad 1 vientuļa rinda; virsraksts nepaliek viens apakšā
+        def body_lines(pg):
+            out_ = []
+            for b in pg.get_text("dict")["blocks"]:
+                for l in b.get("lines", []):
+                    t = "".join(s["text"] for s in l["spans"]).strip()
+                    if t and 18 * MMP < l["bbox"][1] and l["bbox"][3] < 192 * MMP:
+                        out_.append((l["bbox"][1], l["bbox"][3], t, max(round(s["size"], 1) for s in l["spans"]), min(round(s["size"], 1) for s in l["spans"])))
+            return sorted(out_)
+
+        def run(lines, from_end):
+            n_ = 0
+            for ln_ in (reversed(lines) if from_end else lines):
+                if ln_[3] == 9.5 and ln_[4] == 9.5:
+                    n_ += 1
+                else:
+                    break
+            return n_
+
+        lone, heads = [], []
+        pages_l = [body_lines(pg) for pg in doc]
+        for pno in range(5, len(doc) - 1):
+            a_, b_ = pages_l[pno], pages_l[pno + 1]
+            if a_ and b_:
+                la, lb = run(a_, True), run(b_, False)
+                if la and lb and (la < 2 or lb < 2 or la + lb < 4):
+                    lone.append((pno + 1, la, lb))
+                if a_[-1][3] in (11.2, 15.3) and len(a_) > 1:   # (a page with only a chapter title = a chapter without own text, not a stranded heading)
+                    heads.append(pno + 1)
+        check(f"{name}: pants lappuses robežā netiek dalīts 1+n (tikai ≥2 un ≥2 rindas, kopā ≥4)", not lone, lone[:8])
+        check(f"{name}: virsraksts nepaliek viens lappuses apakšā", not heads, heads[:8])
+        if "EN" not in name:
+            i41 = next(i for i in range(5, len(doc)) if "Итак, что такое виграха" in " ".join(doc[i].get_text().split()))
+            last_bottom = max(l[1] for l in pages_l[i41]) / MMP
+            check(f"{name}: 41. lpp. («Итак, что такое виграха») baltums apakšā < 2 rindas (teksta apakša ≥ 182 mm)", last_bottom >= 182, round(last_bottom, 1))
+        # (10) robi izlīdzinātajās šaurajās rindās (tulkojumi slīprakstā, Gurudeva rāmji): atstarpe starp vārdiem > 2,5× parastās (0,26 em)
+        wide, nlines = [], 0
+        for pno, pg in enumerate(doc):
+            if pno < 5:
+                continue
+            left_m = (21 if (pno + 1) % 2 == 1 else 15) * MMP
+            for b in pg.get_text("rawdict")["blocks"]:
+                lns = b.get("lines", [])
+                for li, l in enumerate(lns[:-1]):    # (last line of a block is ragged)
+                    sp = l["spans"]
+                    if not sp or round(sp[0]["size"], 1) != 9.0 or any("Bold" in s["font"] for s in sp):
+                        continue
+                    italic = all("Italic" in s["font"] for s in sp)
+                    if not italic and l["bbox"][0] - left_m < 4.5 * MMP + 0.1:
+                        continue
+                    nlines += 1
+                    gaps = [(c["bbox"][2] - c["bbox"][0]) for s in sp for c in s["chars"] if c["c"] in "  "]
+                    if gaps and max(gaps) > 2.5 * 0.26 * 9.0:
+                        txt_l = "".join(c["c"] for s in sp for c in s["chars"])
+                        wide.append((round(max(gaps) / (0.26 * 9.0), 1), pno + 1, txt_l[:50]))
+        wide.sort(reverse=True)
+        print(f"  [INFO] {name}: izlīdzinātas rindas {nlines}, ar robu > 2,5× parastās atstarpes: {len(wide)}; sliktākās 3: {wide[:3]}", flush=True)
+        check(f"{name}: sliktākais robs < 5× parastās atstarpes", not wide or wide[0][0] < 5.0, wide[:3])
         ends = len(re.findall("[a-zа-яё]{3}[-‐]\n[a-zа-яё]{3}", txt))
         check(f"{name}: PDF ir rindu beigu pārnesumi (≥ 150)", ends >= 150, ends)
 sys.exit(0 if results and all(results) else 1)

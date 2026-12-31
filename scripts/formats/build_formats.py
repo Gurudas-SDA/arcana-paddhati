@@ -895,6 +895,7 @@ table.dt { zoom: 0.86; }
 h2 { font-size: 11.25pt; line-height: 1.25; margin: 6mm 0 2.5mm 0; text-align: left; break-after: avoid; }
 .chap > h1, .subsec > h2 { text-align: center; }  /* A250 (S msg 10992, 10995): chapter and subchapter titles with the number — centred */
 h3 { font-size: 9.45pt; margin: 4mm 0 1.5mm 0; text-align: left; break-after: avoid; }
+h1, h2, h3 { break-inside: avoid; break-after: avoid; }  /* A293 (S msg 12089): a heading is never torn between pages and is not left alone at the bottom */
 .subsec.sheet { break-before: page; border-top: 0; margin-top: 0; }  /* A259: 7.10 starts on a new page (2 pages, not 3) */
 .cl { font-size: 95%; }  /* A259: the longest row «idaṁ ācamanīyaṁ klīṁ gaurāya … namaḥ — 3×» fits one line */
 .subsec { border-top: 0.45pt solid #E8DCC8; margin-top: 5mm; }
@@ -902,7 +903,11 @@ h3 { font-size: 9.45pt; margin: 4mm 0 1.5mm 0; text-align: left; break-after: av
 .subsec > h2 { margin-bottom: 5mm; }
 .subsec > h2 + .mood { margin-top: 6mm; }
 .verse { margin: 2.5mm 0 3mm 0; text-align: left; }
-.verse .sk { break-inside: avoid; break-after: avoid; }
+/* A293 (S msg 12089, BBT practice): a verse is split at a page boundary only between PAIRS of lines (2+2, 2+4, 4+2 ...), never 1+n; 2-3 line verses
+   are never split; a verse may stay at the bottom with its translation on the next page; a lead-in paragraph ending with a colon keeps with the verse */
+.verse .sk.nb, .verse .sk.mantra-list { break-inside: avoid; }
+.verse .sk .pr { display: block; break-inside: avoid; }
+p.kp { break-after: avoid; }
 .verse .sk { font-size: 9.5pt; line-height: 1.5; }  /* A293: mantras/ślokas a little larger than the 9 pt text */
 .mantra-alone { font-size: 9.5pt; }
 /* A293: intro chapters and Conclusion - first-line indent 4 mm, no space between paragraphs (puja instructions keep theirs) */
@@ -912,7 +917,9 @@ h3 { font-size: 9.45pt; margin: 4mm 0 1.5mm 0; text-align: left; break-after: av
 .verse.mantra { margin: 1.5mm 0; }
 .wbw { font-size: 7.92pt; line-height: 1.42; padding-left: 4mm; border-left: 0.54pt solid #D4B26A; margin: 1.5mm 0 1.5mm 1mm; text-align: left; }
 .tr { padding-left: 4mm; border-left: 0.54pt solid #999; margin: 1.5mm 0 0 1mm; text-align: left; }
-.mood { padding: 2.5mm 3.5mm; margin: 3mm 0; font-size: 9pt; break-inside: avoid; text-align: left; }  /* A293 (S msg 12081): Gurudev's words 9 pt */
+.mood { padding: 2.5mm 3.5mm; margin: 3mm 0; font-size: 9pt; break-inside: avoid; text-align: justify; }  /* A293 (S msg 12081): Gurudev's words 9 pt; S msg 1663: justified with syllable breaks, last line left */
+.mood .ms, .mood .mv-ref, .mood .ml { text-align: left; }
+.verse .tr, .pv-v { text-align: justify; }  /* S msg 1663: verse translations justified, with syllable breaks */
 .mood .ml { font-size: 6pt; }  /* the label and the source line stay as small as before */
 .mood .ms, .mood .mv-ref { font-size: 6.5pt; }
 .img { margin: 3mm 0; break-inside: avoid; }
@@ -952,10 +959,31 @@ h1 + .verse, h2 + .verse, h3 + .verse { break-before: avoid; }
 
 
 # A293 (S msg 12069): Chromium PDF does not hyphenate (hyphens:auto has no dictionary) - soft hyphens U+00AD are inserted into the print HTML.
-_SKIP_CLASS = re.compile(r"\b(toc|ix|sk|sa|vn|part|titlepage|imprint|coverpage|pcap|porn|ml|ml2|ms|mv-sa|mv-ref|mv-l|num|pl|pv-l|ap-ref|ix-entry|tr|mq|mt|mood|mv|mv-tr|pv-v|pvl|wbw|pairs|cl|cl-r|list|bl|dt|imr|note|ap-q|mantra-alone)\b")
+_SKIP_CLASS = re.compile(r"\b(toc|ix|sk|sa|vn|part|titlepage|imprint|coverpage|pcap|porn|ml|ml2|ms|mv-sa|mv-ref|mv-l|num|pl|pv-l|ap-ref|ix-entry|pvl|wbw|pairs|cl|cl-r|list|bl|dt|imr|note|ap-q|mantra-alone)\b")
 _VOID = {"br", "img", "meta", "hr", "link", "input"}
 _WORD = re.compile(r"(?<![\ẁ-ͯ­])([A-Za-z]{6,}|[А-Яа-яЁё]{6,})(?![\ẁ-ͯ­])")
 _PYPHEN = {}
+
+
+_IAST_RUN = re.compile(r"[A-Za-zĀ-ɏḀ-ỿ]{6,}")
+_IAST_UNIT = re.compile(r"kh|gh|ch|jh|ṭh|ḍh|th|dh|ph|bh|Kh|Gh|Ch|Jh|Ṭh|Ḍh|Th|Dh|Ph|Bh|[ṁṃḥ]|[aāiīuūṛṝḷḹeoAĀIĪUŪṚṜḶḸEO]|.", re.S)
+_IAST_V = set("aāiīuūṛṝḷḹeoAĀIĪUŪṚṜḶḸEO")
+
+
+def iast_hyphenate(word: str) -> str:
+    """A293 (S msg 1663): syllables of an IAST word - a break BEFORE a consonant that is followed by a vowel (kṛṣ-ṇa, bha-ga-vān, sā-dha-na);
+    bh kh gh ch jh ṭh ḍh th dh ph are one consonant (never split); ṁ ṃ ḥ stay with the preceding vowel; at least 2 letters on both sides."""
+    units = _IAST_UNIT.findall(word)
+    out, left = [], 0
+    for i, u in enumerate(units):
+        is_c = u not in _IAST_V and u not in ("ṁ", "ṃ", "ḥ") and u[0].isalpha()
+        nxt_v = i + 1 < len(units) and units[i + 1] in _IAST_V
+        if i > 0 and is_c and nxt_v and left >= 2:   # (the right piece has this consonant + a vowel = at least 2 letters)
+            out.append(SHY_CHAR)
+            left = 0
+        out.append(u)
+        left += len(u)
+    return "".join(out)
 
 
 def hyphenate_html(body: str, lang: str, nohyph=frozenset()) -> str:
@@ -977,11 +1005,15 @@ def hyphenate_html(body: str, lang: str, nohyph=frozenset()) -> str:
             return w
         return dic.inserted(w, hyphen=SHY_CHAR)
 
-    def tok(m):   # a token with a diacritic letter (IAST word or a compound with one) or a combining mark is Sanskrit - left whole
+    def part(m):   # a piece between em dashes: a token with a diacritic (IAST word / compound with one) is Sanskrit - syllables by the Sanskrit rule (S msg 1663)
         t = m.group(0)
         if re.search(r"[À-ɏḀ-ỿ̀-ͯ]", t):
-            return t
+            t = unicodedata.normalize("NFC", t)
+            return _IAST_RUN.sub(lambda r: iast_hyphenate(r.group(0)) if r.group(0).lower() not in nohyph else r.group(0), t)
         return _WORD.sub(fix, t)
+
+    def tok(m):
+        return re.sub(r"[^—–]+", part, m.group(0))
 
     out, stack, pos = [], [], 0
     for tm in re.finditer(r"<(/?)([a-zA-Z0-9]+)([^>]*)>", body):
@@ -1012,7 +1044,40 @@ SHY_CHAR = "­"
 def nbsp_dashes(body: str) -> str:
     """A293 (S msg 12081 sample): a line of the print PDF must not begin with « — » - the space before an em dash becomes U+00A0 in the text
     (not in tags / attributes; a dash with no space before it, e.g. a direct-speech line start, is left alone)."""
-    return "".join(p if p.startswith("<") else re.sub(r" +—", " —", p) for p in re.split(r"(<[^>]*>)", body))
+    def fix(t):
+        t = re.sub(r" +—", "\u00a0—", t)
+        # A293 (S msg 12089 «лекция № / 10183»): a number never parts from its sign / abbreviation: «№ 10183», «No. 5», «с. 255», «гл. 7», «т. 1», «p. 12», «ch. 7»
+        t = re.sub(r"(№|\bNo\.|\b(?:с|гл|т|стр|ст|рис|пп|лл|лекц|p|pp|ch|vol|Ch|Vol|Fig|fig)\.|\b(?:Lecture|lecture|лекция|лекции)(?= \d)) +(?=\d)", "\\1\u00a0", t)
+        return t
+    return "".join(p if p.startswith("<") else fix(p) for p in re.split(r"(<[^>]*>)", body))
+
+
+def pair_verse_lines(body: str) -> str:
+    """A293: every stanza of a verse/mantra block of >= 4 lines is cut into pairs of lines (<span class="pr">, never broken inside); a block of
+    <= 3 lines is one unbreakable block (class nb); a paragraph that ends with a colon before a verse gets class kp (kept with the verse)."""
+    def sk(m):
+        cls, attrs, inner = m.group(1), m.group(2) or "", m.group(3)
+        ps = re.findall(r"<p>(.*?)</p>", inner, re.S)
+        if not ps:
+            return m.group(0)
+        if sum(p.count("<br/>") + 1 for p in ps) <= 3:
+            return f'<div class="{cls} nb"{attrs}>{inner}</div>'
+        out = []
+        for p in ps:
+            ls = p.split("<br/>")
+            groups, i = [], 0
+            while i < len(ls):
+                if len(ls) - i == 3:
+                    groups.append(ls[i:])
+                    break
+                groups.append(ls[i:i + 2])
+                i += 2
+            out.append("<p>" + "".join('<span class="pr">' + "<br/>".join(g) + "</span>" for g in groups) + "</p>")
+        return f'<div class="{cls}"{attrs}>' + "".join(out) + "</div>"
+
+    # (a block of the class «sk mantra-list» does not match: it stays one unbreakable block by CSS)
+    body = re.sub(r'<div class="(sk)"( lang="[^"]*")?>(.*?)</div>', sk, body, flags=re.S)
+    return re.sub(r'<p>((?:(?!</p>).)*:)</p>(\s*)<div class="verse', r'<p class="kp">\1</p>\2<div class="verse', body, flags=re.S)
 
 
 def page_end_words(doc) -> set:
@@ -1107,7 +1172,7 @@ def print_html(ed: Edition, fonts_url: dict, toc_pages=None, verse_pages=None, m
     css = font_face_css(fonts_url) + BASE_CSS + PRINT_CSS
     return (f'<!DOCTYPE html><html lang="{ed.html_lang}"><head><meta charset="utf-8"/>'
             f'<title>{esc(b["title"])}</title><style>{css}</style></head><body>\n'
-            + hyphenate_html(nbsp_dashes("\n".join(parts)), ed.lang, nohyph) + "\n</body></html>")
+            + hyphenate_html(pair_verse_lines(nbsp_dashes("\n".join(parts))), ed.lang, nohyph) + "\n</body></html>")
 
 
 def chrome_pdf(chrome: Path, html_file: Path, pdf_file: Path, profile: Path):
