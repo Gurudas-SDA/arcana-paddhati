@@ -1,0 +1,78 @@
+=== job a306-pirms start 2026-12-31T18:18:13+02:00
+  [FAIL] pixel7 en/offering-bhoga: logi nodaļā (vieta, nosaukums, skaitlis) = [('', "Gurudev's mood"), ('guru-ceremony', "Gurudev's quotes · 2"), ('bhoga-procedure', "Gurudev's quotes · 2"), ('maha-prasad-distribution', "Gurudev's quotes · 4")] [["", "Gurudev's mood · 4"], ["guru-ceremony", "Gurudev's mood · 1"], ["maha-prasad-distribution", "Gurudev's mood · 3"]]
+  [FAIL] pixel7 en/offering-bhoga: nodaļas sākumā tieši viens logs «Gurudev's mood» bez skaitļa [{"sub": "", "text": "Gurudev's mood · 4"}, {"sub": "guru-ceremony", "text": "Gurudev's mood · 1"}, {"sub": "maha-prasad-distribution", "text": "Gurudev's mood · 3"}]
+  [PASS] pixel7 en/offering-bhoga: guru-ceremony — 2 citāti (S 12574) 
+  [PASS] pixel7 en/offering-bhoga: bhoga-procedure — 2 citāti (S 12574) 
+  [PASS] pixel7 en/offering-bhoga: maha-prasad-distribution — 4 citāti (S 12574) 
+  [FAIL] pixel7 en/offering-bhoga: pārstāsta logs — galva «Gurudev's mood» bez skaitļa, virsraksts = nodaļas nosaukums ["Gurudev's mood · 4", "Procedure for Offering Bhoga"]
+  [FAIL] pixel7 en/offering-bhoga: pārstāsta logā nav numuru, avota rindas, «Gurudev's words» [4, 4, ["1.Gurudev's words", "2.Gurudev's words", "3.Gurudev's words", "4.Gurudev's words"]]
+  [FAIL] pixel7 en/offering-bhoga: EN pārstāsts logā = data/pereskaz.en.json burtiski, tikpat rindkopu kā RU (7) [0, 7]
+  [FAIL] pixel7 en/offering-bhoga: EN pārstāstā nav kirilicas ""
+  [FAIL] pixel7 en/offering-bhoga guru-ceremony: logā 2 citāti, teksti un secība kā datos (pārceltie pirmie) [1, ["Even here it's described how to offer fl"]]
+  [FAIL] pixel7 en/offering-bhoga guru-ceremony: galva «Gurudev's quotes · 2», 2 numurēti, ir avota rindas ["Gurudev's mood · 1", 1, 1]
+  [FAIL] pixel7 en/offering-bhoga "ERR Page.evaluate: TypeError: Cannot read properties of undefined (reading 'scrollIntoView')\n    at eval (eval at evaluate (:291:30), <anonymous>:2:14)\n    at UtilityScript.evaluate (<anonymous>:298:18)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)"
+  [FAIL] pixel7 en/maha-abhiseka: logi nodaļā (vieta, nosaukums, skaitlis) = [('', "Gurudev's mood"), ('abhiseka-bathing', "Gurudev's quotes · 5")] [["", "Gurudev's mood · 4"], ["abhiseka-bathing", "Gurudev's mood · 1"]]
+  [FAIL] pixel7 en/maha-abhiseka: nodaļas sākumā tieši viens logs «Gurudev's mood» bez skaitļa [{"sub": "", "text": "Gurudev's mood · 4"}, {"sub": "abhiseka-bathing", "text": "Gurudev's mood · 1"}]
+  [PASS] pixel7 en/maha-abhiseka: abhiseka-bathing — 5 citāti (S 12574) 
+  [FAIL] pixel7 en/maha-abhiseka: pārstāsta logs — galva «Gurudev's mood» bez skaitļa, virsraksts = nodaļas nosaukums ["Gurudev's mood · 4", "Maha Abhiseka"]
+  [FAIL] pixel7 en/maha-abhiseka: pārstāsta logā nav numuru, avota rindas, «Gurudev's words» [4, 4, ["1.Gurudev's words", "2.Gurudev's words", "3.Gurudev's words", "4.Gurudev's words"]]
+  [FAIL] pixel7 en/maha-abhiseka: EN pārstāsts logā = data/pereskaz.en.json burtiski, tikpat rindkopu kā RU (5) [0, 5]
+  [FAIL] pixel7 en/maha-abhiseka: EN pārstāstā nav kirilicas ""
+  [FAIL] pixel7 en/maha-abhiseka abhiseka-bathing: logā 5 citāti, teksti un secība kā datos (pārceltie pirmie) [1, ["So this is a very beautiful metaphor. If"]]
+  [FAIL] pixel7 en/maha-abhiseka abhiseka-bathing: galva «Gurudev's quotes · 5», 5 numurēti, ir avota rindas ["Gurudev's mood · 1", 1, 1]
+  [PASS] pixel7 en/maha-abhiseka: 360 px — visas pogas vienā rindā un ietilpst ekrānā 
+  [PASS] pixel7 en/maha-abhiseka: 412 px — visas pogas vienā rindā un ietilpst ekrānā 
+  [FAIL] pixel7 en: visās pārējās nodaļās citātu logi «Gurudev's quotes · N», skaits un vieta kā datos [["upadesha-sara", [["", "Gurudev's mood · 5"]], [["", "Gurudev's quotes · 5"]]], ["vigraha-tattva", [["", "Gurudev's mood · 1"], ["vigraha-not-idol", "Gurudev's mood · 2"], ["vigraha-sac-cid-ananda", "Gurudev's mood · 2"], ["vigraha-fourth-form", "Gurudev's mood · 2"], ["vigraha-service-for-all", "Gurudev's mood · 1"], ["vigraha-three-senses", "Gurudev's mood · 1"], ["vigraha-diksa", "Gurudev's mood · 2"], ["vigraha-not-symbol", "Gurudev's mood · 1"], ["vigraha-four-madhuris", "Gurudev's mood ·
+  [FAIL] pixel7 ru-iast/offering-bhoga: logi nodaļā (vieta, nosaukums, skaitlis) = [('', 'Настроение Гурудева'), ('guru-ceremony', 'Цитаты Гурудева · 2'), ('bhoga-procedure', 'Цитаты Гурудева · 2'), ('maha-prasad-distribution', 'Цитаты Гурудева · 4')] [["", "Настроение Гурудева · 4"], ["guru-ceremony", "Настроение Гурудева · 1"], ["maha-prasad-distribution", "Настроение Гурудева · 3"]]
+  [FAIL] pixel7 ru-iast/offering-bhoga: nodaļas sākumā tieši viens logs «Настроение Гурудева» bez skaitļa [{"sub": "", "text": "Настроение Гурудева · 4"}, {"sub": "guru-ceremony", "text": "Настроение Гурудева · 1"}, {"sub": "maha-prasad-distribution", "text": "Настроение Гурудева · 3"}]
+  [PASS] pixel7 ru-iast/offering-bhoga: guru-ceremony — 2 citāti (S 12574) 
+  [PASS] pixel7 ru-iast/offering-bhoga: bhoga-procedure — 2 citāti (S 12574) 
+  [PASS] pixel7 ru-iast/offering-bhoga: maha-prasad-distribution — 4 citāti (S 12574) 
+  [FAIL] pixel7 ru-iast/offering-bhoga: pārstāsta logs — galva «Настроение Гурудева» bez skaitļa, virsraksts = nodaļas nosaukums ["Настроение Гурудева · 4", "Предложение бхоги"]
+  [FAIL] pixel7 ru-iast/offering-bhoga: pārstāsta logā nav numuru, avota rindas, «Слова Гурудева» [4, 4, ["1.Слова Гурудева", "2.Слова Гурудева", "3.Слова Гурудева", "4.Слова Гурудева"]]
+  [FAIL] pixel7 ru-iast/offering-bhoga: pārstāsta rindkopas logā = data/pereskaz.ru.json burtiski []
+  [PASS] pixel7 ru-iast/offering-bhoga: RU pārstāsts = S apstiprinātais teksts (sha256) 
+  [FAIL] pixel7 ru-iast/offering-bhoga guru-ceremony: logā 2 citāti, teksti un secība kā datos (pārceltie pirmie) [1, ["Итак, даже здесь описывается, как предла"]]
+  [FAIL] pixel7 ru-iast/offering-bhoga guru-ceremony: galva «Цитаты Гурудева · 2», 2 numurēti, ir avota rindas ["Настроение Гурудева · 1", 1, 1]
+  [FAIL] pixel7 ru-iast/offering-bhoga "ERR Page.evaluate: TypeError: Cannot read properties of undefined (reading 'scrollIntoView')\n    at eval (eval at evaluate (:291:30), <anonymous>:2:14)\n    at UtilityScript.evaluate (<anonymous>:298:18)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)"
+  [FAIL] pixel7 ru-iast/maha-abhiseka: logi nodaļā (vieta, nosaukums, skaitlis) = [('', 'Настроение Гурудева'), ('abhiseka-bathing', 'Цитаты Гурудева · 5')] [["", "Настроение Гурудева · 4"], ["abhiseka-bathing", "Настроение Гурудева · 1"]]
+  [FAIL] pixel7 ru-iast/maha-abhiseka: nodaļas sākumā tieši viens logs «Настроение Гурудева» bez skaitļa [{"sub": "", "text": "Настроение Гурудева · 4"}, {"sub": "abhiseka-bathing", "text": "Настроение Гурудева · 1"}]
+  [PASS] pixel7 ru-iast/maha-abhiseka: abhiseka-bathing — 5 citāti (S 12574) 
+  [FAIL] pixel7 ru-iast/maha-abhiseka: pārstāsta logs — galva «Настроение Гурудева» bez skaitļa, virsraksts = nodaļas nosaukums ["Настроение Гурудева · 4", "Маха-абхишека"]
+  [FAIL] pixel7 ru-iast/maha-abhiseka: pārstāsta logā nav numuru, avota rindas, «Слова Гурудева» [4, 4, ["1.Слова Гурудева", "2.Слова Гурудева", "3.Слова Гурудева", "4.Слова Гурудева"]]
+  [FAIL] pixel7 ru-iast/maha-abhiseka: pārstāsta rindkopas logā = data/pereskaz.ru.json burtiski []
+  [PASS] pixel7 ru-iast/maha-abhiseka: RU pārstāsts = S apstiprinātais teksts (sha256) 
+  [FAIL] pixel7 ru-iast/maha-abhiseka abhiseka-bathing: logā 5 citāti, teksti un secība kā datos (pārceltie pirmie) [1, ["Это очень красивая метафора. Если кто-то"]]
+  [FAIL] pixel7 ru-iast/maha-abhiseka abhiseka-bathing: galva «Цитаты Гурудева · 5», 5 numurēti, ir avota rindas ["Настроение Гурудева · 1", 1, 1]
+  [PASS] pixel7 ru-iast/maha-abhiseka: 360 px — visas pogas vienā rindā un ietilpst ekrānā 
+  [PASS] pixel7 ru-iast/maha-abhiseka: 412 px — visas pogas vienā rindā un ietilpst ekrānā 
+  [FAIL] pixel7 ru-iast: visās pārējās nodaļās citātu logi «Цитаты Гурудева · N», skaits un vieta kā datos [["upadesha-sara", [["", "Настроение Гурудева · 5"]], [["", "Цитаты Гурудева · 5"]]], ["vigraha-tattva", [["", "Настроение Гурудева · 1"], ["vigraha-not-idol", "Настроение Гурудева · 2"], ["vigraha-sac-cid-ananda", "Настроение Гурудева · 2"], ["vigraha-fourth-form", "Настроение Гурудева · 2"], ["vigraha-service-for-all", "Настроение Гурудева · 1"], ["vigraha-three-senses", "Настроение Гурудева · 1"], ["vigraha-diksa", "Настроение Гурудева · 2"], ["vigraha-not-symbol", "Настроение Гурудева · 1"],
+  [FAIL] pixel7 en/offering-bhoga izcēlums: vecais citāts 1 → guru-ceremony #1: jauns izcēlums saglabāts ar logu (msub='guru-ceremony', mood=0) un uzkrāsots [[{"lang": "en", "section": "offering-bhoga", "mood": 0, "start": 0, "end": 31, "quote": "Even here it's described how to", "before": "", "after": " offer flowers to Rādhā-Kṛṣṇa, i", "color": 1, "id": "h31014349e6734520", "created": 1798734011458, "updated": 1798734011458}], "Even here it's described how to"]
+  [PASS] pixel7 en/offering-bhoga izcēlums: vecais citāts 1 → guru-ceremony #1: vecais (bez msub) izcēlums atrasts jaunajā vietā 
+  [PASS] pixel7 en/offering-bhoga izcēlums: vecais citāts 1 → guru-ceremony #1: citos logos neparādās 
+  [FAIL] pixel7 en/offering-bhoga izcēlums: vecais citāts 2 → bhoga-procedure #1 "ERR Page.evaluate: TypeError: Cannot read properties of undefined (reading 'scrollIntoView')\n    at eval (eval at evaluate (:291:30), <anonymous>:2:14)\n    at UtilityScript.evaluate (<anonymous>:298:18)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)"
+  [FAIL] pixel7 en/offering-bhoga izcēlums: vecais citāts 3 → bhoga-procedure #2 "ERR Page.evaluate: TypeError: Cannot read properties of undefined (reading 'scrollIntoView')\n    at eval (eval at evaluate (:291:30), <anonymous>:2:14)\n    at UtilityScript.evaluate (<anonymous>:298:18)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)"
+  [FAIL] pixel7 en/offering-bhoga izcēlums: vecais citāts 4 → maha-prasad-distribution #1: jauns izcēlums saglabāts ar logu (msub='maha-prasad-distribution', mood=0) un uzkrāsots [[{"lang": "en", "section": "offering-bhoga", "mood": 0, "start": 0, "end": 36, "quote": "Now this plate with the mahā-prasāda", "before": "", "after": " of Rādhā and Kṛṣṇa, before you ", "color": 1, "id": "h1947c37150ab48e9", "created": 1798734028059, "updated": 1798734028059}], "Now this plate with the mahā-prasāda"]
+  [FAIL] pixel7 en/offering-bhoga izcēlums: vecais citāts 4 → maha-prasad-distribution #1: vecais (bez msub) izcēlums atrasts jaunajā vietā 0
+  [PASS] pixel7 en/offering-bhoga izcēlums: vecais citāts 4 → maha-prasad-distribution #1: citos logos neparādās 
+  [FAIL] pixel7 en/offering-bhoga izcēlums pārstāsta logā: saglabāts (msub='retell') un uzkrāsots [[{"lang": "en", "section": "offering-bhoga", "mood": 0, "start": 0, "end": 57, "quote": "Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura said, \"Mahāprabhu", "before": "", "after": " is the most merciful incarnatio", "color": 2, "id": "h1ef4e4757fb54d65", "created": 1798734038008, "updated": 1798734038008}], "Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura said, \"Mahāprabhu"]
+  [PASS] pixel7 en/offering-bhoga izcēlums pārstāsta logā: pēc pārlādes uzkrāsots no jauna 
+  [FAIL] pixel7 en/maha-abhiseka izcēlums: vecais citāts 2 → abhiseka-bathing #2 "ERR Page.wait_for_selector: Timeout 4000ms exceeded.\nCall log:\n  - waiting for locator(\"[data-hl-menu]\") to be visible\n"
+  [FAIL] pixel7 en/maha-abhiseka izcēlums pārstāsta logā: saglabāts (msub='retell') un uzkrāsots [[{"lang": "en", "section": "maha-abhiseka", "mood": 0, "start": 0, "end": 25, "quote": "How blissful it was to do", "before": "", "after": " the abhiṣeka of Śrī Kṛṣṇa. By d", "color": 2, "id": "h0e9ddf79c31f44c9", "created": 1798734053480, "updated": 1798734053480}], "How blissful it was to do"]
+  [PASS] pixel7 en/maha-abhiseka izcēlums pārstāsta logā: pēc pārlādes uzkrāsots no jauna 
+  [FAIL] pixel7 ru-iast/offering-bhoga izcēlums: vecais citāts 1 → guru-ceremony #1: jauns izcēlums saglabāts ar logu (msub='guru-ceremony', mood=0) un uzkrāsots [[{"lang": "ru-iast", "section": "offering-bhoga", "mood": 0, "start": 0, "end": 44, "quote": "Итак, даже здесь описывается, как предлагать", "before": "", "after": " цветы Радха-Кришне, приглашать ", "color": 1, "id": "hfbc5c9a72d9b4522", "created": 1798734061216, "updated": 1798734061216}], "Итак, даже здесь описывается, как предлагать"]
+  [PASS] pixel7 ru-iast/offering-bhoga izcēlums: vecais citāts 1 → guru-ceremony #1: vecais (bez msub) izcēlums atrasts jaunajā vietā 
+  [PASS] pixel7 ru-iast/offering-bhoga izcēlums: vecais citāts 1 → guru-ceremony #1: citos logos neparādās 
+  [FAIL] pixel7 ru-iast/offering-bhoga izcēlums: vecais citāts 2 → bhoga-procedure #1 "ERR Page.evaluate: TypeError: Cannot read properties of undefined (reading 'scrollIntoView')\n    at eval (eval at evaluate (:291:30), <anonymous>:2:14)\n    at UtilityScript.evaluate (<anonymous>:298:18)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)"
+  [FAIL] pixel7 ru-iast/offering-bhoga izcēlums: vecais citāts 3 → bhoga-procedure #2 "ERR Page.evaluate: TypeError: Cannot read properties of undefined (reading 'scrollIntoView')\n    at eval (eval at evaluate (:291:30), <anonymous>:2:14)\n    at UtilityScript.evaluate (<anonymous>:298:18)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)"
+  [FAIL] pixel7 ru-iast/offering-bhoga izcēlums: vecais citāts 4 → maha-prasad-distribution #1: jauns izcēlums saglabāts ar logu (msub='maha-prasad-distribution', mood=0) un uzkrāsots [[{"lang": "ru-iast", "section": "offering-bhoga", "mood": 0, "start": 0, "end": 38, "quote": "Итак, эту тарелку с махапрасадом Радхи", "before": "", "after": " и Кришны, прежде чем отдавать к", "color": 1, "id": "h19a26360dd4b4181", "created": 1798734078486, "updated": 1798734078486}], "Итак, эту тарелку с махапрасадом Радхи"]
+  [FAIL] pixel7 ru-iast/offering-bhoga izcēlums: vecais citāts 4 → maha-prasad-distribution #1: vecais (bez msub) izcēlums atrasts jaunajā vietā 0
+  [PASS] pixel7 ru-iast/offering-bhoga izcēlums: vecais citāts 4 → maha-prasad-distribution #1: citos logos neparādās 
+  [FAIL] pixel7 ru-iast/offering-bhoga izcēlums pārstāsta logā: saglabāts (msub='retell') un uzkrāsots [[{"lang": "ru-iast", "section": "offering-bhoga", "mood": 0, "start": 0, "end": 58, "quote": "Шрила Бхактисиддханта Сарасвати Тхакур сказал: «Махапрабху", "before": "", "after": " — самое милостивое воплощение В", "color": 2, "id": "hbb04312fc6ca492f", "created": 1798734090242, "updated": 1798734090242}], "Шрила Бхактисиддханта Сарасвати Тхакур сказал: «Махапрабху"]
+  [PASS] pixel7 ru-iast/offering-bhoga izcēlums pārstāsta logā: pēc pārlādes uzkrāsots no jauna 
+  [FAIL] pixel7 ru-iast/maha-abhiseka izcēlums: vecais citāts 2 → abhiseka-bathing #2 "ERR Page.wait_for_selector: Timeout 4000ms exceeded.\nCall log:\n  - waiting for locator(\"[data-hl-menu]\") to be visible\n"
+  [FAIL] pixel7 ru-iast/maha-abhiseka izcēlums pārstāsta logā: saglabāts (msub='retell') un uzkrāsots [[{"lang": "ru-iast", "section": "maha-abhiseka", "mood": 0, "start": 0, "end": 44, "quote": "Каким же блаженством было совершать абхишеку", "before": "", "after": " Шри Кришны! Совершая абхишеку, ", "color": 2, "id": "h11fe2124961d4ba3", "created": 1798734103897, "updated": 1798734103897}], "Каким же блаженством было совершать абхишеку"]
+  [PASS] pixel7 ru-iast/maha-abhiseka izcēlums pārstāsta logā: pēc pārlādes uzkrāsots no jauna 
+
+24/74 passed
+=== job a306-pirms end 2026-12-31T18:21:47+02:00 rc=1

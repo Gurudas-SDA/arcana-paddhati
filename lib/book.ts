@@ -79,6 +79,10 @@ export interface ContentItem {
   more?: MoodQuote[];
   /** "mood" block: the verse(s) of the chosen (main) quote — see MoodQuote.verse (A206). */
   verse?: MoodVerse | MoodVerse[];
+  /** "mood" block of the APP (A306, S 12544/12568): the retelling «Настроение Гурудева» — paragraphs; no quotes, no source (lib/moodApp.mjs). */
+  retell?: string[];
+  /** "mood" block of the APP (A306): the window's id for the highlights when it is not a subsection's ("end" = a chapter's end). */
+  msub?: string;
   /** "table" block: column headings (the first column labels each row, e.g. the year). */
   header?: string[];
   /** "table" block: rows; `highlight` marks a row (e.g. a year with Puruṣottama-māsa), `badge` is shown with it. */

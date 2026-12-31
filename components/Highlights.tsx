@@ -33,6 +33,7 @@ import {
   HL_REVEAL_EVENT,
   HL_TOAST_EVENT,
   coveredBy,
+  inMoodWindow,
   dedupeHighlights,
   upsertHighlight,
   applyAdd,
@@ -72,6 +73,8 @@ interface SelInfo {
   section: string;
   sub?: string;
   mood?: number;
+  /** A306: which window of quotes `mood` counts in (lib/highlights.ts Highlight.msub). */
+  msub?: string;
   kind?: "verse" | "poslovno";
   start: number;
   end: number;
@@ -99,8 +102,8 @@ function currentSection(): string | undefined {
 }
 
 /** The chapters shown now (one in «Листать», several in «Прокручивать») and the opened mood window's quotes. */
-function chapterRoots(): { section: string; root: Element; mood?: number }[] {
-  const out: { section: string; root: Element; mood?: number }[] = [];
+function chapterRoots(): { section: string; root: Element; mood?: number; msub?: string }[] {
+  const out: { section: string; root: Element; mood?: number; msub?: string }[] = [];
   const m = document.querySelector(".app-main");
   if (!m) return out;
   const cs = [...m.querySelectorAll("[data-book-section]")];
@@ -112,9 +115,14 @@ function chapterRoots(): { section: string; root: Element; mood?: number }[] {
   }
   const sec = currentSection();
   if (sec) {
-    [...document.querySelectorAll(".mood-overlay .mood-quote")].forEach((q, i) => out.push({ section: sec, root: q, mood: i }));
+    [...document.querySelectorAll(".mood-overlay .mood-quote")].forEach((q, i) => out.push({ section: sec, root: q, mood: i, msub: moodSubOf(q) }));
   }
   return out;
+}
+
+/** A306: which window of quotes an element is in (the overlay's data-mood-sub: a subsection id, "" = chapter start, "retell"). */
+function moodSubOf(el: Element): string {
+  return el.closest(".mood-overlay")?.getAttribute("data-mood-sub") ?? "";
 }
 
 function elementOf(n: Node | null): Element | null {
@@ -131,12 +139,14 @@ function takeSelection(): SelInfo | null {
   if (a.closest("[data-hl-ui],input,textarea,[contenteditable]") || b.closest("[data-hl-ui],input,textarea,[contenteditable]")) return null;
   let root: Element | null;
   let mood: number | undefined;
+  let msub: string | undefined;
   let section = currentSection();
   const q = a.closest(".mood-overlay .mood-quote");
   if (q) {
     if (!q.contains(b)) return null;
     root = q;
     mood = [...document.querySelectorAll(".mood-overlay .mood-quote")].indexOf(q);
+    msub = moodSubOf(q);
   } else {
     if (a.closest(".mood-overlay") || b.closest(".mood-overlay")) return null;
     const m = a.closest(".app-main");
@@ -170,6 +180,7 @@ function takeSelection(): SelInfo | null {
     section,
     sub: mood === undefined ? a.closest("section[id]")?.id || undefined : undefined,
     mood,
+    msub,
     kind: a.closest(".verse-wbw") ? "poslovno" : undefined,
     ...f,
     rect: { left: Math.min(first.left, last.left), right: last.right, top: first.top, bottom: last.bottom },
@@ -275,7 +286,7 @@ export default function HighlightsLayer({ ui, lang }: Props) {
     const ncRanges: Range[] = [];
     const indexes = new Map<Element, TextIndex>();
     for (const c of chapterRoots()) {
-      const mine = list.filter((h) => h.section === c.section && h.lang === lang && (h.mood ?? undefined) === c.mood);
+      const mine = list.filter((h) => h.section === c.section && h.lang === lang && inMoodWindow(h, c));
       if (!mine.length) continue;
       const idx = indexes.get(c.root) ?? textIndex(c.root);
       indexes.set(c.root, idx);
@@ -537,7 +548,7 @@ export default function HighlightsLayer({ ui, lang }: Props) {
   const create = (sel: SelInfo, color: number, note?: string) => {
     upsertHighlight({
       title: titleRef.current.trim() || undefined,
-      lang, section: sel.section, sub: sel.sub, mood: sel.mood, kind: sel.kind,
+      lang, section: sel.section, sub: sel.sub, mood: sel.mood, msub: sel.msub, kind: sel.kind,
       start: sel.start, end: sel.end, quote: sel.quote, before: sel.before, after: sel.after, color, note: note || undefined,
     });
   };
@@ -765,7 +776,7 @@ export default function HighlightsLayer({ ui, lang }: Props) {
       if (e.color >= 0 || note) create(e.sel, e.color, note);
       else {
         // V100b: no colour and no note = nothing to keep: the marked place is cleared
-        const cov = coveredBy(readHighlights(), { lang, section: e.sel.section, mood: e.sel.mood, start: e.sel.start, end: e.sel.end });
+        const cov = coveredBy(readHighlights(), { lang, section: e.sel.section, mood: e.sel.mood, msub: e.sel.msub, start: e.sel.start, end: e.sel.end });
         if (cov.length) writeHighlights(readHighlights().filter((x) => !cov.some((c) => c.id === x.id)));
       }
     }
@@ -876,7 +887,7 @@ export default function HighlightsLayer({ ui, lang }: Props) {
                 data-hl-note=""
                 disabled={menu.sel.cross}
                 onClick={() => {
-                  const old = coveredBy(itemsRef.current, { lang, section: menu.sel.section, mood: menu.sel.mood, start: menu.sel.start, end: menu.sel.end })
+                  const old = coveredBy(itemsRef.current, { lang, section: menu.sel.section, mood: menu.sel.mood, msub: menu.sel.msub, start: menu.sel.start, end: menu.sel.end })
                     .sort((a, b) => b.updated - a.updated)[0];
                   setEditor({ sel: menu.sel, color: old?.color ?? NO_COLOR, note: old?.note ?? "", quote: menu.sel.quote, inMood: menu.sel.inMood });
                   setMenu(null);

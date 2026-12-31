@@ -297,8 +297,11 @@ function ContentBlock({
   hsText,
   verseNum,
   toneNote = false,
+  subId,
 }: {
   item: ContentItem;
+  /** Id of the subsection the block is in (none at a chapter's start): tells the quote windows apart for the highlights (A306). */
+  subId?: string;
   index: number;
   /** Running number of this verse in a numbered subsection (Subsection.numbered), shown above it. */
   verseNum?: number;
@@ -615,6 +618,8 @@ function ContentBlock({
       return (
         <MoodBlock
           key={index}
+          retell={item.retell}
+          sub={item.msub ?? subId}
           quote={item.quote ?? ""}
           translation={item.translation || undefined}
           source={item.source}
@@ -751,10 +756,12 @@ function ContentBlocks({
   labels,
   title,
   numbered = false,
+  subId,
 }: {
   items: ContentItem[];
   labels: VerseLabels;
   title: string;
+  subId?: string;
   /** Number the verses 1, 2, … (Subsection.numbered, A120). */
   numbered?: boolean;
 }) {
@@ -806,6 +813,7 @@ function ContentBlocks({
       hsText={linkedText(item, idx)}
       verseNum={verseNums[idx]}
       toneNote={toneNotes[idx]}
+      subId={subId}
     />
   ));
   return pictures.length ? <HotspotProvider>{blocks}</HotspotProvider> : <>{blocks}</>;
@@ -839,6 +847,7 @@ function SubsectionBlock({
         labels={labels}
         title={subsection.title}
         numbered={!!subsection.numbered}
+        subId={subsection.id}
       />
     </section>
   );
@@ -908,6 +917,7 @@ export default function SectionContent({ section, ui, num = null, note, after }:
     toneShift: t(ui, "verse.toneShift"),
     mood: {
       button: t(ui, "mood.button"),
+      quotes: t(ui, "mood.quotes"),
       words: t(ui, "mood.words"),
       translation: t(ui, "mood.translation"),
       machine: t(ui, "mood.machine"),

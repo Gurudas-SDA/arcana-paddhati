@@ -1,0 +1,30 @@
+{
+  "lang": "en",
+  "note": "A306 + A307: English retelling «Gurudev's mood» of the chapter-start window in the APP (lib/content.ts retellFor). Translated from data/pereskaz.ru.json by scripts/translate/pereskaz_en.py (AnyModel, model per section in `model`). Print does not read it.",
+  "sections": {
+    "offering-bhoga": {
+      "label": "Gurudev's mood",
+      "paragraphs": [
+        "Gurudeva offers bhoga to the Deities, and the pūjārī only assists him. Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura said that Mahāprabhu is the most merciful incarnation of the Supreme Lord, but He will not accept even water from a person who does not chant 64 rounds. Therefore, the pūjārī does not offer bhoga himself, but prays to Gurudeva to offer it to Kṛṣṇa, and then Mahāprabhu will accept it.",
+        "The ceremony is first performed for Gurudeva. The pūjārī invites him and meditates on Gurudeva coming out of his picture, arriving, and sitting on the āsana. Now he is here.",
+        "Rādhā-Kṛṣṇa are never worshipped without Mahāprabhu. If Gaurāṅga is not on the altar, the pūjārī remembers that He is there; if there is only Gaurāṅga, he remembers that Rādhā-Kṛṣṇa are there as well. There is one mantra for Them, and no separate offering is made to Gaurāṅga: the pūjārī goes one-pointedly to Rādhā-Kṛṣṇa and sees Gaurāṅga as his śikṣā-guru or as the combined form of Rādhā and Kṛṣṇa. In this way, the vaidhī-bhakti taught by Gurudeva is directed toward rāgānugā-bhakti from the very beginning and enters into it smoothly.",
+        "While offering bhoga, the pūjārī meditates on Rādhā and Kṛṣṇa coming, sitting down, and actually eating everything. Then they wash, take tāmbūla, and are happy.",
+        "Before distributing mahā-prasāda, it is offered to Gurudeva, then to the guru-paramparā, and all of them are sakhīs. For those who have received the second initiation, this is the beginning of mānasī-sevā: the pūjārī does not send the offering somewhere far away; he is actually in the kuñja, serving Rādhā and Kṛṣṇa together with guru in the form of a sakhī and with the other sakhīs.",
+        "When Rādhikā cooks, all Her love enters the dishes. Kṛṣṇa tastes them, and what She felt appears in His heart. And when Rādhikā tastes His remnants, what He experienced is revealed to Her. In this way, their hearts meet through mahā-prasāda, and the mañjarīs, by accepting Rādhikā’s remnants, also realize this.",
+        "Then mahā-prasāda is distributed to the Vaiṣṇavas. Feeding the prasāda to the Vaiṣṇavas and accepting their remnants is an exchange of love described by Rūpa Gosvāmī. In this way, Hlādinī-śakti is passed on to the jīva, who has no strength to overcome the anarthas on his own, especially the last one, pratiṣṭhā. In this mood, prasāda is honored, not simply eaten."
+      ],
+      "model": "cx/gpt-6.1-sol"
+    },
+    "maha-abhiseka": {
+      "label": "Gurudev's mood",
+      "paragraphs": [
+        "Abhiṣeka is a bathing ceremony. In Vedic culture, a person may be bathed when he completes his studies at the gurukula: the guru bathes the disciple to show that he has been bathed in knowledge, and the disciple returns home. Bathing is also performed at a wedding. But the greatest bathing ceremony is a coronation, when a young prince becomes king and a princess becomes queen.",
+        "At such a time, conch shells are blown, cāmaras and fans are waved. They are massaged with fragrant oils and bathed with fragrant water, milk, yogurt, ghee, sugar, honey and fruit juice. Then they are dried, painted with designs in sandalwood paste and musk, decorated with beautiful cloth, flowers and jewels, and āratī is performed. In this way, we perform the coronation abhiṣeka of Śrī Rādhā.",
+        "Kṛṣṇa in Vṛndāvana wants His devotees to pamper Him. This desire is called lālanecchā, and it is His mercy. The devotees bathe Kṛṣṇa, massage Him, smear Him with sandalwood paste, decorate Him, offer Him many preparations and please Him in every way, especially the gopīs. To the degree that a devotee fulfills Kṛṣṇa’s desire, he himself drowns in an ocean of nectar, and this bestows incomparable bliss.",
+        "When bathing Kṛṣṇa, a devotee feels as though his own heart is being bathed with nectar. When the root of a tree is watered, the trunk and all the branches receive strength. Kṛṣṇa is the root of everything, and every service to Him brings benefit to us ourselves. On Janmāṣṭamī, everyone can experience this, even a new person who knows nothing, although we may not yet have realization of our constitutional position. We perform the abhiṣeka, simply trying to please Kṛṣṇa—and suddenly we feel complete satisfaction: all our senses become blissful, and there is no feeling of insufficiency or deficiency at all. In this way, one can realize in practice: I am part and parcel of Śrī Kṛṣṇa, and only by giving happiness to Him can I experience complete happiness myself.",
+        "The Deity is also bathed with pañcāmṛta—the five kinds of nectar: milk, yogurt, honey, cane sugar and ghee. After the bathing, this pañcāmṛta may be drunk. Raghunātha dāsa Gosvāmī takes it as a metaphor: every day, one should drink the pañcāmṛta of the five kinds of service to Rādhā-Kṛṣṇa. These are worshiping Them, chanting Their glories, meditating on Them, hearing about Them and offering obeisances to Them."
+      ],
+      "model": "cx/gpt-6.1-sol"
+    }
+  }
+}

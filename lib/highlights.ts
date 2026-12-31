@@ -9,6 +9,7 @@
 // the note is kept. The page's DOM is never changed: the colours are drawn with the CSS Custom Highlight API (::highlight(hl-N)),
 // as the search does (lib/searchMark.ts).
 import { liveLang } from "./i18n";
+import { moodTarget } from "./moodApp.mjs";
 
 export const HL_KEY = "ap.highlights";
 export const HL_BACKUP_KEY = "ap.highlights.backup";
@@ -42,6 +43,9 @@ export interface Highlight {
   sub?: string;
   /** In the window «Настроение Гурудева»: the number of the quote (0-based) in the opened window. Offsets are inside that quote. */
   mood?: number;
+  /** A306: WHICH window of quotes `mood` counts in — the id of the subsection the window is in, "" = the chapter's start, "retell" = the retelling
+   *  «Настроение Гурудева». Absent in highlights stored before A306 (see inMoodWindow). */
+  msub?: string;
   start: number;
   end: number;
   quote: string;
@@ -148,12 +152,25 @@ export function updateHighlight(id: string, patch: Partial<Highlight>) {
   writeHighlights(next.filter((h) => !(h.id === id && h.color === NO_COLOR && !h.note)));
 }
 
+/**
+ * A306: is highlight `h` (a quote-window highlight: `mood` set) in the window `c` that is open now (`c.msub` = its data-mood-sub, `c.mood` = the quote's number)?
+ * A highlight stored before A306 has no `msub`: in a chapter whose chapter-start quotes moved into subsections (lib/moodApp.mjs) it was made in the old
+ * chapter-start window, so it is looked for where that quote is now; elsewhere it counts as before (the number alone).
+ */
+export function inMoodWindow(h: Pick<Highlight, "section" | "mood" | "msub">, c: { mood?: number; msub?: string }): boolean {
+  if (h.mood === undefined || c.mood === undefined) return (h.mood ?? undefined) === c.mood;
+  if (h.msub !== undefined) return h.msub === c.msub && h.mood === c.mood;
+  const t = moodTarget(h.section, h.mood);
+  return t ? t.sub === c.msub && t.idx === c.mood : h.mood === c.mood;
+}
+
 /** V100 (Vraja Lila: one fragment = one highlight, one colour, one note): the stored highlights a new selection covers (same chapter, language
  *  and window; the overlap is at least half of the shorter one). */
 // tehniskais slieksnis Lipikāra, nav S noteikums: «covers» = overlap >= 50 % of the shorter stretch
-export function coveredBy(items: Highlight[], h: Pick<Highlight, "lang" | "section" | "mood" | "start" | "end">): Highlight[] {
+export function coveredBy(items: Highlight[], h: Pick<Highlight, "lang" | "section" | "mood" | "start" | "end"> & { msub?: string }): Highlight[] {
   return items.filter((x) => {
-    if (x.lang !== h.lang || x.section !== h.section || (x.mood ?? undefined) !== (h.mood ?? undefined)) return false;
+    if (x.lang !== h.lang || x.section !== h.section) return false;
+    if (h.mood === undefined ? x.mood !== undefined : !inMoodWindow(x, { mood: h.mood, msub: h.msub })) return false;
     const ov = Math.min(x.end, h.end) - Math.max(x.start, h.start);
     return ov > 0 && ov >= 0.5 * Math.min(x.end - x.start, h.end - h.start);
   });
@@ -167,7 +184,7 @@ export function upsertHighlight(h: Omit<Highlight, "id" | "created" | "updated">
   const first = [...same].sort((a, b) => a.created - b.created)[0];
   const keptNote = [...same].sort((a, b) => b.updated - a.updated).find((x) => x.note)?.note;
   const item: Highlight = {
-    ...first, start: h.start, end: h.end, quote: h.quote, before: h.before, after: h.after, sub: h.sub ?? first.sub, kind: h.kind ?? first.kind,
+    ...first, mood: h.mood, msub: h.msub, start: h.start, end: h.end, quote: h.quote, before: h.before, after: h.after, sub: h.sub ?? first.sub, kind: h.kind ?? first.kind,
     color: h.color, note: h.note || keptNote || undefined, lost: undefined, updated: Date.now(),
   };
   const drop = new Set(same.map((x) => x.id));
@@ -177,7 +194,7 @@ export function upsertHighlight(h: Omit<Highlight, "id" | "created" | "updated">
 
 /** Old duplicates (the same stretch stored several times, one per colour tap) become one: the newest colour, the notes kept. */
 export function dedupeHighlights(items: Highlight[]): Highlight[] {
-  const key = (x: Highlight) => `${x.lang}|${x.section}|${x.mood ?? ""}|${x.start}|${x.end}|${x.quote}`;
+  const key = (x: Highlight) => `${x.lang}|${x.section}|${x.mood ?? ""}|${x.msub ?? ""}|${x.start}|${x.end}|${x.quote}`;
   const groups = new Map<string, Highlight[]>();
   for (const x of items) groups.set(key(x), [...(groups.get(key(x)) ?? []), x]);
   const out: Highlight[] = [];
@@ -351,7 +368,7 @@ export function parseFile(text: string): Import {
       if (valid(x)) {
         const h = x as Highlight;
         items.push({
-          id: h.id, lang: h.lang, section: h.section, sub: typeof h.sub === "string" ? h.sub : undefined, mood: Number.isInteger(h.mood) ? h.mood : undefined,
+          id: h.id, lang: h.lang, section: h.section, sub: typeof h.sub === "string" ? h.sub : undefined, mood: Number.isInteger(h.mood) ? h.mood : undefined, msub: Number.isInteger(h.mood) && typeof h.msub === "string" ? h.msub : undefined,
           start: h.start, end: h.end, quote: h.quote, before: typeof h.before === "string" ? h.before : "", after: typeof h.after === "string" ? h.after : "",
           color: h.color, title: typeof h.title === "string" && h.title.trim() ? h.title.trim().slice(0, 120) : undefined,
           note: typeof h.note === "string" && h.note ? h.note.slice(0, HL_NOTE_MAX) : undefined,

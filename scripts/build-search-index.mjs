@@ -6,6 +6,7 @@
 import { existsSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { applyMoodApp, retellText } from "../lib/moodApp.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const languages = JSON.parse(
@@ -31,6 +32,8 @@ function blockText(block) {
     case "table":
       return [...(block.header ?? []), ...(block.rows ?? []).flatMap((r) => [...r.cells, r.badge ?? ""])].join(" ");
     case "mood":
+      // A306: the retelling window «Настроение Гурудева» (data/pereskaz.<lang>.json) — its paragraphs are searchable.
+      if (block.retell) return retellText(block.retell);
       // «Стандарты» 30: a book with a translation shows only the translation (the English words only in the
       // English book) — search the text the reader sees.
       return [block, ...(block.more ?? [])]
@@ -52,9 +55,22 @@ function plain(blocks) {
     .trim();
 }
 
-function buildEntries(book) {
+/** The retelling paragraphs per chapter for language `code` (data/pereskaz.<code>.json; ru-iast: pereskaz.ru.json) — same rule as lib/content.ts retellFor. */
+function retellsFor(code) {
+  for (const f of code === "ru-iast" ? ["pereskaz.ru-iast.json", "pereskaz.ru.json"] : [`pereskaz.${code}.json`]) {
+    const file = join(root, "data", f);
+    if (!existsSync(file)) continue;
+    const d = JSON.parse(readFileSync(file, "utf8"));
+    if (d.lang === code) return d.sections ?? {};
+  }
+  return {};
+}
+
+function buildEntries(book, code) {
   const entries = [];
-  for (const s of book.sections) {
+  const retells = retellsFor(code);
+  // A306 + A307: the app shows the chapter-start quotes in the subsections (lib/moodApp.mjs) — the index follows the app.
+  for (const s of book.sections.map((x) => applyMoodApp(x, retells[x.id]?.paragraphs))) {
     entries.push({
       section: s.id,
       title: s.title,
@@ -90,7 +106,7 @@ for (const { code, replacedBy } of languages) {
     console.log(`search index: ${code} — no ${file.slice(root.length + 1)}, skipped (English fallback)`);
     continue;
   }
-  const entries = buildEntries(JSON.parse(readFileSync(file, "utf8")));
+  const entries = buildEntries(JSON.parse(readFileSync(file, "utf8")), code);
   writeFileSync(join(root, "public", `search-index.${code}.json`), JSON.stringify(entries));
   console.log(`search index: ${code} — ${entries.length} entries -> public/search-index.${code}.json`);
 }

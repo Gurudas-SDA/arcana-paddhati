@@ -18,6 +18,7 @@ import {
   type TocPart,
   type TocSection,
 } from "./book";
+import { applyMoodApp } from "./moodApp.mjs";
 import {
   DEFAULT_LANG,
   OFFERED_LANGUAGES,
@@ -74,11 +75,29 @@ function isFallbackSection(lang: string, id: string): boolean {
   return !own || !own.sections.some((s) => s.id === id);
 }
 
+/** A306 + A307: the retelling «Настроение Гурудева» of a chapter (data/pereskaz.<lang>.json; ru-iast: pereskaz.ru.json), if it has one. */
+function retellFor(lang: string, id: string): string[] | undefined {
+  for (const f of lang === "ru-iast" ? ["pereskaz.ru-iast.json", "pereskaz.ru.json"] : [`pereskaz.${lang}.json`]) {
+    const d = readJson<{ lang?: string; sections?: Record<string, { paragraphs?: string[] }> }>(f);
+    if (d && d.lang === lang) return d.sections?.[id]?.paragraphs;
+  }
+  return undefined;
+}
+
+const appSections = new Map<string, Section>();
+
+/** The section as the APP shows it (lib/moodApp.mjs: the chapter-start quotes moved into subsections, the retelling at the start). */
 export function getSection(lang: string, id: string): Section | undefined {
-  return (
+  const key = `${lang}|${id}`;
+  const hit = appSections.get(key);
+  if (hit) return hit;
+  const raw =
     getBook(lang).sections.find((s) => s.id === id) ??
-    englishBook().sections.find((s) => s.id === id)
-  );
+    englishBook().sections.find((s) => s.id === id);
+  if (!raw) return undefined;
+  const section = applyMoodApp(raw, retellFor(lang, id));
+  appSections.set(key, section);
+  return section;
 }
 
 /**

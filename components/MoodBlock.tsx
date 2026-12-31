@@ -8,10 +8,14 @@ import { moodVerses } from "@/lib/book";
 import type { MoodQuote, MoodSource, MoodVerse } from "@/lib/book";
 import Pill from "@/design-system/Pill";
 import WindowClose from "@/components/WindowClose";
+import { RETELL_WINDOW } from "@/lib/moodApp.mjs";
 
 /** Localised labels of the mood block (data/ui.<lang>.json, keys mood.*). */
 export interface MoodLabels {
+  /** A306 (S 12544): the retelling window's name — «Настроение Гурудева» / «Gurudev's mood». */
   button: string;
+  /** A306 (S 12544): the name of every window of Gurudev's quotes — «Цитаты Гурудева · N» / «Gurudev's quotes · N». */
+  quotes: string;
   words: string;
   translation: string;
   machine: string;
@@ -242,7 +246,7 @@ function QuoteBody({
  * described below them, with the source. The English book shows his own English
  * words; every other book shows them in translation into its language («Стандарты» 30).
  *
- * Screen: a button ("Gurudev's mood · N") opens ALL quotes at once in a focused
+ * Screen: a button ("Gurudev's quotes · N"; A306: the retelling window — "Gurudev's mood", no number) opens ALL quotes at once in a focused
  * overlay — full screen on phones, a centred modal from 640px up. The overlay has
  * its own scroll container (overscroll-behavior: contain) and the page behind it
  * is locked (the .app-main scroller and, for iOS Safari, the body via
@@ -264,6 +268,8 @@ function QuoteBody({
  * (the print/Kindle book has them in an appendix).
  */
 export default function MoodBlock({
+  retell,
+  sub,
   quote,
   translation,
   source,
@@ -272,6 +278,10 @@ export default function MoodBlock({
   title,
   labels,
 }: {
+  /** A306 (S 12544/12568): the retelling window «Настроение Гурудева» (paragraphs; no quotes, no number, no source, no print panel). */
+  retell?: string[];
+  /** Id of the subsection the window is in (none at a chapter's start): the highlights tell the windows apart by it (A306). */
+  sub?: string;
   quote: string;
   translation?: string;
   source?: MoodSource;
@@ -295,6 +305,8 @@ export default function MoodBlock({
   const titleId = useId();
   const dialogId = useId();
   const count = 1 + (more?.length ?? 0);
+  // A306: the retelling window carries «Настроение Гурудева» and no number; every window of quotes «Цитаты Гурудева · N».
+  const name = retell ? labels.button : labels.quotes;
 
   const openOverlay = () => {
     // Same URL; Next.js' internal history state is kept (spread in), so its
@@ -414,6 +426,7 @@ export default function MoodBlock({
     <div
       ref={overlayRef}
       className="mood-overlay no-print fixed inset-0 z-[60] flex items-center justify-center"
+      data-mood-sub={retell ? RETELL_WINDOW : sub ?? ""}
       // A tap / click outside the window closes it like the ✕ (Vraja Lila msg 5391): only when the
       // press both starts and ends outside, so a scroll or a text selection that begins inside the
       // window and is released over the backdrop never closes it.
@@ -438,8 +451,8 @@ export default function MoodBlock({
         <header className="mood-dialog-head flex shrink-0 items-center gap-3 border-b border-[color:var(--line-hairline)] bg-[#FDF8F0] px-4 py-2.5 rounded-t-md sm:px-6">
           <div className="min-w-0 flex-1">
             <p className="mood-label text-[11px] font-semibold uppercase tracking-wider text-[var(--ap-gold)]">
-              {labels.button}
-              <span className="font-normal">{` · ${count}`}</span>
+              {name}
+              {!retell && <span className="font-normal">{` · ${count}`}</span>}
             </p>
             <h2
               id={titleId}
@@ -453,8 +466,16 @@ export default function MoodBlock({
         </header>
         <div className="mood-scroll min-h-0 flex-1 overflow-y-auto px-4 py-4 sm:px-6 sm:py-5">
           <div className="rounded-sm border-l-2 border-[var(--ap-gold)] bg-white/60 px-4 py-3 sm:px-5">
-            <QuoteBody quote={quote} translation={translation} num={1} source={source} verse={verse} labels={labels} />
-            {more?.map((m, i) => <AltQuote key={i} m={m} num={i + 2} labels={labels} />)}
+            {retell ? (
+              <div className="mood-quote mood-retell space-y-3">
+                <Paragraphs text={retell.join("\n\n")} className="text-[15px] leading-7 text-[#2C1810]" />
+              </div>
+            ) : (
+              <>
+                <QuoteBody quote={quote} translation={translation} num={1} source={source} verse={verse} labels={labels} />
+                {more?.map((m, i) => <AltQuote key={i} m={m} num={i + 2} labels={labels} />)}
+              </>
+            )}
           </div>
         </div>
       </div>
@@ -476,13 +497,15 @@ export default function MoodBlock({
         onClick={openOverlay}
         className="mood-toggle"
       >
-        {labels.button}
-        <span className="font-normal">{` · ${count}`}</span>
+        {name}
+        {!retell && <span className="font-normal">{` · ${count}`}</span>}
       </Pill>
       {/* Print only: the chosen quote inline (hidden on screen, see .mood-panel in globals.css). */}
-      <div className="mood-panel mt-2 rounded-sm border-l-2 border-[var(--ap-gold)] bg-[#FDF8F0] px-4 py-3 sm:px-5">
-        <QuoteBody quote={quote} translation={translation} source={source} verse={verse} labels={labels} />
-      </div>
+      {!retell && (
+        <div className="mood-panel mt-2 rounded-sm border-l-2 border-[var(--ap-gold)] bg-[#FDF8F0] px-4 py-3 sm:px-5">
+          <QuoteBody quote={quote} translation={translation} source={source} verse={verse} labels={labels} />
+        </div>
+      )}
       {open && createPortal(overlay, document.body)}
     </div>
   );
