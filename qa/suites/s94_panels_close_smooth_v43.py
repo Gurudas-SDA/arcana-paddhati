@@ -88,10 +88,11 @@ def shown(pg):
 
 FREE_Y = """(x) => { const bad = 'a, button, input, textarea, select, option, label, summary, [role=button], [role=dialog], [role=switch], [role=slider], [contenteditable]';
   for (const dy of [0, 24, -24, 48, -48, 72, -72, 96, -96, 120, -120, 150, -150]) { const y = 430 + dy, e = document.elementFromPoint(x, y);
-    if (e && !e.closest(bad) && !e.closest('.reader-chrome')) return y; } return 430; }"""
+    if (e && !e.closest(bad) && !e.closest('.reader-chrome, .mood-toggle, .verse-chips, .mantra-chips, [data-no-reader-tap]')) return y; } return 430; }"""
 
 
 def tap_page(pg, dev, touch):
+    # 31.12.2026 (QA full run 52713605403): also not on the empty part of a verse-chips row (desktop x=200)
     # A250g: the tap must land on page text, not on a button (a verse chip sitting at that point is correctly not a «toggle the bars» target)
     y = pg.evaluate(FREE_Y, 200)
     (pg.touchscreen.tap if touch else pg.mouse.click)(200, y)
