@@ -1,0 +1,7 @@
+  [PASS] book.ru-iast.json 1 7.11 «Подготовка»: praṇāma aiz mānasa-snāna (S msg 12476)
+  [PASS] book.ru-iast.json 2 pilnā kartīte 7.10 nemainīta (bez jaunā «praṇāma» rindas starp mānasa-snāna un zvaniņu)
+  [PASS] book.ru.json 1 7.11 «Подготовка»: praṇāma aiz mānasa-snāna (S msg 12476)
+  [PASS] book.ru.json 2 pilnā kartīte 7.10 nemainīta (bez jaunā «praṇāma» rindas starp mānasa-snāna un zvaniņu)
+  [PASS] book.json 1 7.11 «Подготовка»: praṇāma aiz mānasa-snāna (S msg 12476)
+  [PASS] book.json 2 pilnā kartīte 7.10 nemainīta (bez jaunā «praṇāma» rindas starp mānasa-snāna un zvaniņu)
+6/6 passed

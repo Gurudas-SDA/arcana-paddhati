@@ -19,7 +19,7 @@ results = []
 
 # v10 saturs (IAST; «A» = parasts teksts, kas tāds paliek visās valodās): (RU, EN, [vienības])
 PARTS = [
-    ("Подготовка", "Preparation", ["ācamana", "mānasa-snāna", ("закрыть занавес", "close the curtain"), "puṣpa-śuddhi-mantra"]),
+    ("Подготовка", "Preparation", ["ācamana", "mānasa-snāna", "praṇāma", ("закрыть занавес", "close the curtain"), "puṣpa-śuddhi-mantra"]),
     ("Гурудев", "Gurudeva", ["eṣa puṣpāñjaliḥ", "idaṁ āsanaṁ", "svāgataṁ", "etat pādyaṁ", "idaṁ ācamanīyaṁ"]),
     ("Божества", "Deities", ["veṇu", "eṣa puṣpāñjaliḥ", "idaṁ āsanaṁ", "svāgataṁ", "etat pādyaṁ", "idaṁ ācamanīyaṁ"]),
     ("Предложение", "Offering", ["idaṁ naivedyaṁ", "gopāla-mantra", "kāma-gāyatrī", "gaura-gāyatrī"]),
@@ -27,7 +27,7 @@ PARTS = [
     ("Махапрасад", "Mahā-prasād", ["idaṁ mahā-prasādaṁ", "idaṁ ācamanīyaṁ", "idaṁ āsanaṁ", ("открыть занавес", "open the curtain")]),
 ]
 # ru.json: nosaukumi kirilicē bez diakritikas kā 7.10 («Гопала-мантра», «ачамана»), mantru fragmenti — kā 7.1–7.10 mantrās (kirilica ar diakritiku)
-RU_NAMES = {"ācamana": "ачамана", "mānasa-snāna": "манаса-снана", "puṣpa-śuddhi-mantra": "пушпа-шуддхи-мантра", "veṇu": "вену",
+RU_NAMES = {"ācamana": "ачамана", "mānasa-snāna": "манаса-снана", "praṇāma": "пранама", "puṣpa-śuddhi-mantra": "пушпа-шуддхи-мантра", "veṇu": "вену",
             "gopāla-mantra": "гопала-мантра", "kāma-gāyatrī": "кама-гаятри", "gaura-gāyatrī": "гаура-гаятри"}
 TITLE = {"ru": "Памятка пуджари — полная", "en": "Pūjārī’s Quick Reference — full"}
 TITLE_SHORT = {"ru": "Памятка пуджари — короткая", "en": "Pūjārī’s Quick Reference — short"}
@@ -132,7 +132,7 @@ try:
         check(f"druka {lang}", "6 compact bloki, katrs viena rindkopā ar nosaukumu (trekns kursīvs, kols) un nedalāmām vienībām", len(htm) == 6 and all(h.startswith('<div class="cl cl-c">') and h.count("<p") == 1 and 'class="clt"' in h and "cl-i" in h for h in htm), htm[:1])
         check(f"druka {lang}", "nav lodīšu (.cl-r) un nav <h3>", all("cl-r" not in h and "<h3" not in h for h in htm))
         first = htm[0]
-        check(f"druka {lang}", "pirmā rinda: nosaukums + «:» + atdalītāji «·» starp vienībām (3 atdalītāji)", first.count('class="cl-s"') == 3 and re.search(r"<b class=\"clt\">[^<]*:</b>", first) is not None, first)
+        check(f"druka {lang}", "pirmā rinda: nosaukums + «:» + atdalītāji «·» starp vienībām (4 atdalītāji; A305: + praṇāma)", first.count('class="cl-s"') == 4 and re.search(r"<b class=\"clt\">[^<]*:</b>", first) is not None, first)
         full = [x for x in sec["subsections"] if x["id"] == "pujari-sheet"][0]
         check(f"druka {lang}", "7.10 bloks bez izmaiņām (cl ar h3, cl-r)", ed.block_html(full["content"][0], False).startswith('<div class="cl"><h3>'))
         # EPUB: tas pats block_html (epub=True) ģenerē to pašu bloku
