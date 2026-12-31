@@ -1,4 +1,9 @@
-=== job a293f-fin2 start 2026-12-31T07:29:28+02:00
+=== job a293-tipo18 start 2026-12-31T07:35:19+02:00
+warning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+[ru-iast] page-end split words without soft hyphens: 18
+[ru-iast] PDF  /home/satkirti/03_Satkirti/scripts/state/a247/out293/2 Для печати/Арчана-паддхати (рус.) — для печати.pdf  (367 pages, appendix p. 260 (40 blocks))
+[en] page-end split words without soft hyphens: 10
+[en] PDF  /home/satkirti/03_Satkirti/scripts/state/a247/out293/2 Для печати/Arcana Paddhati (EN) — print.pdf  (349 pages, appendix p. 251 (40 blocks))
 warning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
   [PASS] CSS: .verse .sk (mantras/šlokas) 9,5–10 pt 
   [PASS] CSS: pamatteksts paliek 9 pt 
@@ -54,7 +59,7 @@ warning: The `fitz` API is deprecated and will be removed in future. Use `import
   [PASS] Арчана-паддхати (рус.) — для печати.pdf: sliktākais robs < 5× parastās atstarpes 
   [PASS] Арчана-паддхати (рус.) — для печати.pdf: nav lapu ar > 45 % tukšuma apakšā (nodaļas beigas, 7.10, attēlu lapas izņemtas) 
   [PASS] Арчана-паддхати (рус.) — для печати.pdf: nodaļas virsraksta lapa nav tukša (virsraksts nepaliek viens) 
-  [PASS] Арчана-паддхати (рус.) — для печати.pdf: rāmja apakšā nav tukšas smilškrāsas joslas > 45 mm (dalītajam rāmim; pants ar tulkojumu nedalās, tāpēc josla līdz ~40 mm ir pieļaujama) 
+  [PASS] Арчана-паддхати (рус.) — для печати.pdf: rāmja apakšā nav tukšas smilškrāsas joslas > 6 mm 
   [PASS] Арчана-паддхати (рус.) — для печати.pdf: rāmja uzraksts nepaliek viens lapas apakšā (≥ 3 teksta rindas, ja rāmis turpinās) 
   [PASS] Арчана-паддхати (рус.) — для печати.pdf: avota rinda nav viena nākamajā lapā (≥ 2 pēdējās teksta rindas kopā ar to) 
   [PASS] Арчана-паддхати (рус.) — для печати.pdf: PDF ir rindu beigu pārnesumi (≥ 150) 
@@ -70,8 +75,8 @@ warning: The `fitz` API is deprecated and will be removed in future. Use `import
   [PASS] Arcana Paddhati (EN) — print.pdf: sliktākais robs < 5× parastās atstarpes 
   [PASS] Arcana Paddhati (EN) — print.pdf: nav lapu ar > 45 % tukšuma apakšā (nodaļas beigas, 7.10, attēlu lapas izņemtas) 
   [PASS] Arcana Paddhati (EN) — print.pdf: nodaļas virsraksta lapa nav tukša (virsraksts nepaliek viens) 
-  [PASS] Arcana Paddhati (EN) — print.pdf: rāmja apakšā nav tukšas smilškrāsas joslas > 45 mm (dalītajam rāmim; pants ar tulkojumu nedalās, tāpēc josla līdz ~40 mm ir pieļaujama) 
+  [PASS] Arcana Paddhati (EN) — print.pdf: rāmja apakšā nav tukšas smilškrāsas joslas > 6 mm 
   [PASS] Arcana Paddhati (EN) — print.pdf: rāmja uzraksts nepaliek viens lapas apakšā (≥ 3 teksta rindas, ja rāmis turpinās) 
   [PASS] Arcana Paddhati (EN) — print.pdf: avota rinda nav viena nākamajā lapā (≥ 2 pēdējās teksta rindas kopā ar to) 
   [PASS] Arcana Paddhati (EN) — print.pdf: PDF ir rindu beigu pārnesumi (≥ 150) 
-=== job a293f-fin2 end 2026-12-31T07:30:12+02:00 rc=0
+=== job a293-tipo18 end 2026-12-31T07:38:28+02:00 rc=0

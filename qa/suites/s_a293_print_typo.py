@@ -303,14 +303,16 @@ if paths:
                 has_lab = any(l_[2].upper() == lab for l_ in inn)
                 has_src = any(abs(l_[3] - 6.5) < 0.1 for l_ in inn)
                 n_txt = sum(1 for l_ in inn if l_[3] > 8)
-                # tukša smilškrāsas josla rāmja apakšā (rāmis stiepjas līdz lapas apakai, bet teksts beidzas augstāk) > 45 mm  # tehniskais slieksnis Lipikāra, nav S noteikums
-                if inn and y1_ > MAX_Y - 4 * MMP and y1_ - max(l_[1] for l_ in inn) > 45 * MMP:
+                # tukša smilškrāsas josla rāmja apakšā (rāmis stiepjas līdz lapas apakšai, bet teksts beidzas augstāk; būve to nokrāso baltu) > 6 mm  # tehniskais slieksnis Lipikāra, nav S noteikums
+                white = [g_["rect"].y0 for g_ in doc[pno].get_drawings() if g_.get("fill") == (1.0, 1.0, 1.0) and abs(g_["rect"].y1 - y1_) < 3]
+                y1_ = min([y1_] + white)
+                if inn and y1_ - max(l_[1] for l_ in inn) > 6 * MMP:
                     blank_box.append((pno + 1, round((y1_ - max(l_[1] for l_ in inn)) / MMP)))
                 if has_lab and not has_src and n_txt < 3:
                     alone_lab.append((pno + 1, n_txt))
                 if not has_lab and has_src and y0_ < MIN_Y + 3 * MMP and n_txt < 2:
                     alone_src.append((pno + 1, n_txt))
-        check(f"{name}: rāmja apakšā nav tukšas smilškrāsas joslas > 45 mm (dalītajam rāmim; pants ar tulkojumu nedalās, tāpēc josla līdz ~40 mm ir pieļaujama)", not blank_box, blank_box[:10])
+        check(f"{name}: rāmja apakšā nav tukšas smilškrāsas joslas > 6 mm", not blank_box, blank_box[:10])
         check(f"{name}: rāmja uzraksts nepaliek viens lapas apakšā (≥ 3 teksta rindas, ja rāmis turpinās)", not alone_lab, alone_lab[:8])
         check(f"{name}: avota rinda nav viena nākamajā lapā (≥ 2 pēdējās teksta rindas kopā ar to)", not alone_src, alone_src[:8])
         ends = len(re.findall("[a-zа-яё]{3}[-‐]\n[a-zа-яё]{3}", txt))

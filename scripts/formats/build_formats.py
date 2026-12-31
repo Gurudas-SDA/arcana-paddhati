@@ -1297,6 +1297,17 @@ def build_print(ed: Edition, fonts: dict, chrome: Path, work: Path, out_pdf: Pat
             new = _shy.sub(_unshy, raw)
             if new != raw:
                 doc.update_stream(xr, new)
+    # A293f: a «Слова Гурудева» frame that continues on the next page is stretched by Chromium to the page bottom - the empty tail
+    # under the last line (more than the 2.5 mm padding) is painted white, so that the frame ends right after its text.
+    for page in doc:
+        boxes = [g["rect"] for g in page.get_drawings() if g.get("fill") and tuple(round(c, 2) for c in g["fill"]) == (0.98, 0.96, 0.90) and g["rect"].height > 30]
+        if not boxes:
+            continue
+        ys = [l["bbox"][3] for b in page.get_text("dict")["blocks"] for l in b.get("lines", []) if "".join(s["text"] for s in l["spans"]).strip()]
+        for r in boxes:
+            inside = [y for y in ys if r.y0 < y <= r.y1 + 1]
+            if inside and r.y1 - max(inside) > 16:
+                page.draw_rect(fitz.Rect(r.x0 - 2, max(inside) + 7, r.x1 + 2, r.y1 + 1), color=None, fill=(1, 1, 1), width=0)
     # Night 21.10.2026: Chromium on the Linux server lays the cover picture at ~76 % of the page (317 x 451 pt of
     # 420 x 595, also in the 19./20.10 builds) — the cover is drawn again over the whole first page, edge to edge.
     doc[0].insert_image(doc[0].rect, filename=str(work / "cover.jpg"), keep_proportion=False)
