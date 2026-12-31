@@ -107,6 +107,7 @@ html:not([data-x]) .bl-none .sa-inline {
 .reader-article h3.checklist-title[class] {
   font-style: italic;
   font-weight: 400;
+  color: var(--ap-num); /* A299b (Satkirti msg 12358/12363): the part's name in the colour of the subchapter number («7.10.») */
   text-align: left;
   margin: var(--space-24) 0 var(--space-12);
 }
@@ -135,6 +136,10 @@ html:not([data-x]) .checklist .sa-inline {
 .checklist-compact .checklist-compact-title {
   font-style: italic;
   font-weight: 700;
+}
+/* A299b (Satkirti msg 12358/12363): the colour of the subchapter number («7.11.»); the reader's «:is(.text-[#2C1810])» rule has the same weight, so one class more */
+.reader-article .checklist-compact .checklist-compact-title {
+  color: var(--ap-num);
 }
 .checklist-compact .checklist-compact-item {
   white-space: nowrap;

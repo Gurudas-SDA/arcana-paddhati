@@ -888,7 +888,7 @@ ul.bl.none b.sa { color: inherit; }
 .instr { padding-left: 1.1em; text-indent: -1.1em; }
 .instr::before { content: "•\\00a0\\00a0"; color: #5C3D2E; }
 /* A259 «Памятка пуджари»: the name of a sheet part thin italic at the left (never alone at the bottom of a page); one bullet per mantra (bold) / action (plain); .gap = a wider gap between groups */
-.cl h3 { font-style: italic; font-weight: 400; text-align: left; margin: 5mm 0 2.5mm 0; break-after: avoid; page-break-after: avoid; }
+.cl h3 { font-style: italic; font-weight: 400; color: #9C7A4E; text-align: left; margin: 5mm 0 2.5mm 0; break-after: avoid; page-break-after: avoid; }
 .cl-r { text-align: left; margin: 0.7mm 0 0 0; padding-left: 1.1em; text-indent: -1.1em; break-inside: avoid; page-break-inside: avoid; }
 .cl-r::before { content: "•"; display: inline-block; width: 1.1em; text-indent: 0; color: #5C3D2E; }  /* fixed width = the text of every line (also after a mantra's own line break) begins at one x */
 .cl-r.gap { margin-top: 2.5mm; }
@@ -898,7 +898,7 @@ ul.bl.none b.sa { color: inherit; }
 /* A299 (S msg 12305 «Памятка пуджари — короткая», v10): a whole part in ONE paragraph — name bold italic + colon, items plain (400), thin « · » between, small gaps between paragraphs; an item never breaks inside */
 .cl-c { margin: 0 0 1.5mm 0; }
 .cl-c p { margin: 0; text-align: left; text-indent: 0; hyphens: none; }
-.cl-c .clt { font-style: italic; font-weight: 700; font-size: 115%; }
+.cl-c .clt { font-style: italic; font-weight: 700; font-size: 115%; color: #9C7A4E; }  /* A299b (S msg 12358/12363): = .num */
 .cl-c .cl-i { white-space: nowrap; }
 .cl-c .cl-s { font-weight: 400; color: #5C3D2E; }
 .cl-c b.sa { white-space: inherit; text-indent: 0; font-weight: 400; }

@@ -301,6 +301,8 @@ SUITES = [
          devices=None, fast=True, server=False),
     dict(id="a299", file="suites/s_a299_pujari_sheet_short.py", title="А299 Satkirti msg 12305 31.12: 7.10 «Памятка пуджари — полная» + jauna pēdējā 7.11 «Памятка пуджари — короткая» (checklist compact, sešas rindas burtiski pēc v10; sadaļas nosaukums trekns kursīvs, teksts 400, «·», bez lodītēm); ru, ru-iast, en; lietotne, druka, EPUB",
          devices=None, fast=True, server=False),
+    dict(id="a299b", file="suites/s_a299b_pujari_title_colour.py", title="А299b Satkirti msg 12358/12363 31.12: «Памятка пуджари» (7.10 полная, 7.11 короткая) — названия шести частей тем же цветом, что номер подглавы (7.10., 7.11.); приложение (--ap-num, все темы), печать и EPUB (.num)",
+         devices=None, fast=True, server=False),
     dict(id="a254", file="suites/s_a254_round_brackets.py", title="A254 Satkirti msg 11201/11204: «нужно унифицировать всё в скобки или квадрат» — paskaidrojumi, norādījumi un avotu norādes apaļajās iekavās; kvadrātiekavas tikai tulkotāja iespraudumiem pantu/lūgšanu tulkojumos un citātos (ru, ru-iast, en)",
          devices=None, fast=True, server=False),
     dict(id="a250f", file="suites/s_a250f_neutral_titles.py", title="A250f Satkirti msg 11081-11084 28.12: apakšnodaļu nosaukumi neitrāli (7.6 «После предложения Господу», 7.7 «Предложение махапрасада», EN; «Омовение»), id nemainīti",
