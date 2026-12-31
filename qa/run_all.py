@@ -297,6 +297,8 @@ SUITES = [
          devices=None, fast=True, server=False),
     dict(id="a247", file="suites/s_a247_print_9pt.py", title="A247 Satkirti msg 12058 31.12: «всю книгу нашу на девять пунктов… все девять пунктов — это стандарт» — drukas PDF pamatteksts 9 pt (CSS: html 9pt, vāks ≤ teksta lauks, table.dt zoom); ar PDF ceļu — izmērs, lapa A5, vāks, teksts lauka robežās",
          devices=None, fast=True, server=False),
+    dict(id="a311", file="suites/s_a311_print_quote_refs.py", title="A311 nakts audits 01.01.2027 (tehnisks, nav S noteikums): drukas PDF un EPUB (ru-iast, en; druka visos --quotes režīmos) — atsauces «см. «Настроение Гурудева»» (14 datos + pielikuma ievads) ved uz to, kas formātā ir: rāmis «Слова Гурудева» un/vai pielikums «Цитаты Гурудева», pēc tā, kur minētā lekcija tiešām ir; bez pielikuma — atsauces uz to nav",
+         devices=None, fast=True, server=False),
     dict(id="a293", file="suites/s_a293_print_typo.py", title="A293 Satkirti msg 12069 31.12: drukas PDF — mīkstie pārnesumi pamattekstā (ne mantrās/IAST/virsrakstos/saturā), mantras 9,5–10 pt, ievadnodaļās un noslēgumā rindkopu atkāpe 4 mm bez atstarpes; ar PDF ceļu — U+00AD nav teksta slānī, lappuse nebeidzas ar pārnesumu",
          devices=None, fast=True, server=False),
     dict(id="a294", file="suites/s_a294_bhoga_text_fixes.py", title="A294 Satkirti msg 12230 31.12: 7. nodaļa «Предложение бхоги» — 10 teksta labojumi (ievads, 7.4, 7.5, 7.6, 7.8, 7.9) ru un ru-iast, en 4/6/8; 7.7 nemainīts; retell prefiksi atrodas",

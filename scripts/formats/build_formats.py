@@ -151,7 +151,7 @@ LANG_STRINGS = {
         "cover": "Cover",
         "pages": "p.",
         "appendix": "Gurudev's words — all quotes",
-        "appendix_note": "For each “Gurudev's mood” block: the other quotes of Gurudev on the same theme (the block itself has the chosen one). Verbatim from the lecture transcripts, with the source.",
+        "appendix_note": "For each “Gurudev's words” frame: the other quotes of Gurudev on the same theme (the frame itself has the chosen one). Verbatim from the lecture transcripts, with the source.",   # A311: the frame is called «Gurudev's words» in print / EPUB (not «mood»)
         "appendix_block": "block on",
     },
     "ru": {
@@ -167,7 +167,7 @@ LANG_STRINGS = {
         "cover": "Обложка",
         "pages": "с.",
         "appendix": "Цитаты Гурудева — все варианты",
-        "appendix_note": "Для каждого блока «Настроение Гурудева» — остальные цитаты Гурудева на ту же тему (в самом блоке напечатана выбранная). Дословно из транскриптов лекций, в переводе на русский, с источником.",
+        "appendix_note": "Для каждой рамки «Слова Гурудева» — остальные цитаты Гурудева на ту же тему (в самой рамке напечатана выбранная). Дословно из транскриптов лекций, в переводе на русский, с источником.",   # A311: в печати и EPUB рамка называется «Слова Гурудева» (не «Настроение»)
         "appendix_block": "блок на",
     },
 }
@@ -789,6 +789,74 @@ class Edition:
         out.append("</section>")
         return "\n".join(out)
 
+    # A311 (nakts audits 01.01.2027; tehnisks): the book's text says «см. «Настроение Гурудева»» (the app's old window, A306c renamed it there
+    # to «Цитаты Гурудева»). Print and EPUB have no such window: the quote is in the chapter's frame «Слова Гурудева» or in the appendix
+    # «Цитаты Гурудева — все варианты». The data stays as it is (the app reads it); the reference is rewritten here, per output and per
+    # --quotes mode, by where the cited lecture really is: frame (F), appendix (A), or nowhere (the clause is dropped).
+    _QREF_SEE = re.compile(r"; (?:см\. «Настроени[ея] Гурудева»|see (?:“Gurudev['’]s Mood”|Gurudev['’]s Mood))")
+    _QREF_IN = re.compile(r"; (?:его слова — дословно в «Настроении Гурудева» каждого раздела|his words are quoted verbatim in “Gurudev['’]s Mood” in each section)")
+
+    def _qref_phrase(self, locs, kind) -> str:
+        ru = self.lang != "en"
+        fr = self.ui["mood.words"].replace("'", "’")
+        ap = self.s["appendix"].replace("'", "’")
+        if ru:
+            ap = ap.split(" — ")[0]   # «Цитаты Гурудева» (the appendix title is «Цитаты Гурудева — все варианты»)
+            f, a = f"«{fr}»", f"«{ap}»"
+            if kind == "in":
+                parts = ([f"в рамках {f}"] if "F" in locs else []) + ([f"в приложении {a}"] if "A" in locs else [])
+                return "; его слова — дословно " + " и ".join(parts) + (" каждого раздела" if locs == {"F"} else "")
+            parts = ([f"рамку {f}"] if "F" in locs else []) + ([f"приложение {a}"] if "A" in locs else [])
+            return "; см. " + " и ".join(parts)
+        f, a = f"“{fr}”", f"“{ap}”"
+        if kind == "in":
+            parts = ([f"the {f} frames"] if "F" in locs else []) + ([f"the appendix {a}"] if "A" in locs else [])
+            return "; his words are quoted verbatim in " + " and in ".join(parts) + (" in each section" if locs == {"F"} else "")
+        parts = ([f"the {f} frame"] if "F" in locs else []) + ([f"the appendix {a}"] if "A" in locs else [])
+        return "; see " + " and ".join(parts)
+
+    def fix_quote_refs(self, orig, shown, sid, epub, scope=()):
+        """`shown` (the blocks printed) with the references to the quotes window rewritten; `orig` = the whole content list (with the mood blocks),
+        `scope` = the other lists of the chapter (a mood block outside this list). Blocks are copied, the data is not changed."""
+        mode = self.quotes if getattr(self, "print_mode", False) and not epub else "current"
+        moods = [b for b in orig if b.get("type") == "mood"] or [b for lst in scope for b in lst if b.get("type") == "mood"]
+        retold = mode == "retell" and sid in self.retell
+        frame_nrs = {str((b.get("source") or {}).get("nr")) for b in moods}
+        more_nrs = {str((m.get("source") or {}).get("nr")) for b in moods for m in b.get("more", [])} - {"None"}
+
+        def where(nr):
+            if mode == "none":
+                return "X"
+            if nr in frame_nrs:
+                return "A" if retold else "F"
+            if nr in more_nrs:
+                return {"first": "X", "all": "F"}.get(mode, "A")
+            return "U"
+
+        out = []
+        for b in shown:
+            c = b.get("content")
+            if b.get("type") in ("mood", "verse") or not isinstance(c, str) or not (self._QREF_SEE.search(c) or self._QREF_IN.search(c)):
+                out.append(b)
+                continue
+
+            def see(m, c=c):
+                par = c[:m.start()]
+                par = par[par.rfind("("):]
+                found = [where(n) for n in re.findall(r"(?:№|no\.) (\d+)", par)]
+                locs = {x for x in found if x in "FA"}
+                if not locs and "X" not in found:   # no cited lecture is in the window (the data): the chapter's own windows
+                    locs = {"none": set(), "first": {"F"}, "all": {"F"}, "retell": {"A"} if retold else {"F", "A"}}.get(mode, {"F", "A"})
+                    locs = {x for x in locs if x != "A" or self.appendix}
+                return self._qref_phrase(locs, "see") if locs else ""
+
+            def inn(m):
+                locs = set() if mode == "none" else {"A"} if retold else {"F"}
+                return self._qref_phrase(locs, "in") if locs else ""
+
+            out.append({**b, "content": self._QREF_IN.sub(inn, self._QREF_SEE.sub(see, c))})
+        return out
+
     def section_html(self, si, sec, epub=False) -> str:
         if sec.get("layout") == "portraits":
             return self.portraits_html(si, sec)
@@ -813,7 +881,8 @@ class Edition:
             out.append(anch)   # the appendix still points to these frames: invisible anchors keep the references
             out.append(f'<p class="pr-l">{esc(rt["label"])}</p><div class="mood pr"><div>'
                        + "".join(f'<p class="mq">{esc(x)}</p>' for x in rt["paragraphs"]) + "</div></div>")   # no source line (Satkirti msg 12159)
-        out.append(self.blocks_html(content, epub, bool(sec.get("numbered"))))
+        out.append(self.blocks_html(self.fix_quote_refs(sec.get("content", []), content, sec.get("id"), epub, [x.get("content", []) for x in sec.get("subsections", [])]),
+                                    epub, bool(sec.get("numbered"))))   # A311: references to the quotes window
         for sj, sub in enumerate(sec.get("subsections", [])):
             subc = [b for b in sub.get("content", []) if not (rt and b.get("type") == "mood")]
             first_blk = (sub.get("content") or [{}])[0]
@@ -821,7 +890,7 @@ class Edition:
             out.append(f'<section class="subsec{sheet}" id="s{si}-{sj}"><h2>{self.label_html(si, sj)}</h2>')
             if rt:
                 out.append("".join(f'<span id="{self.mood_ids[id(b)]}"></span>' for b in sub.get("content", []) if b.get("type") == "mood" and id(b) in self.mood_ids))
-            out.append(self.blocks_html(subc, epub, bool(sub.get("numbered"))))
+            out.append(self.blocks_html(self.fix_quote_refs(sub.get("content", []), subc, sec.get("id"), epub, [sec.get("content", [])]), epub, bool(sub.get("numbered"))))
             out.append("</section>")
         out.append("</section>")
         return "\n".join(out)
