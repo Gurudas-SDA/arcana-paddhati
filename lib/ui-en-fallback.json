@@ -60,6 +60,7 @@
     "notes.search",
     "reader.nextChapter",
     "reader.prevChapter",
+    "sidebar.home",
     "sidebar.notes"
   ]
 }

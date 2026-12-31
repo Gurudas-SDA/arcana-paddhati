@@ -1,0 +1,79 @@
+  [PASS] pixel7 1 galvas virsraksts «Обложка», cilne «Содержание» 
+  [PASS] pixel7 1 viens pieskāriens galvai: panelis aizvērts, atvērta obложка 
+  [PASS] pixel7 2 rindas teksts «В начало» 
+  [PASS] pixel7 2 pirms: daļa izvērsta, lasītāja vietā ir izcēlums 
+  [PASS] pixel7 2 1. pieskāriens: panelis atvērts, URL un vēsture nemainās 
+  [PASS] pixel7 2 1. pieskāriens: viss sakļauts, saraksts augšā 
+  [PASS] pixel7 2 1. pieskāriens: izcelta TIKAI «В начало», nodaļai/daļai nav izcēluma 
+  [PASS] pixel7 3 2. pieskāriens: panelis aizvērts, atvērta obложка 
+  [PASS] pixel7 4 pēc izvēršanas «В начало» izcēlums pazūd, lasītāja vieta izcelta 
+  [PASS] pixel7 4 nākamais pieskāriens atkal sakļauj (panelis paliek, izcelta «В начало») 
+  [PASS] pixel7 5 panelis aizvērts un atvērts no jauna: izcēlums lasītāja vietā, ne «В начало» 
+  [PASS] pixel7 6 uz obложки, saturs sakļauts: «В начало» jau izcelta 
+  [PASS] pixel7 6 pieskāriens aizver paneli 
+  [PASS] pixel7 6 uz obложки ar izvērstu daļu: 1. pieskāriens sakļauj, panelis paliek 
+  [PASS] pixel7 6 un 2. pieskāriens aizver paneli 
+  [PASS] iphone14 1 galvas virsraksts «Обложка», cilne «Содержание» 
+  [PASS] iphone14 1 viens pieskāriens galvai: panelis aizvērts, atvērta obложка 
+  [PASS] iphone14 2 rindas teksts «В начало» 
+  [PASS] iphone14 2 pirms: daļa izvērsta, lasītāja vietā ir izcēlums 
+  [PASS] iphone14 2 1. pieskāriens: panelis atvērts, URL un vēsture nemainās 
+  [PASS] iphone14 2 1. pieskāriens: viss sakļauts, saraksts augšā 
+  [PASS] iphone14 2 1. pieskāriens: izcelta TIKAI «В начало», nodaļai/daļai nav izcēluma 
+  [PASS] iphone14 3 2. pieskāriens: panelis aizvērts, atvērta obложка 
+  [PASS] iphone14 4 pēc izvēršanas «В начало» izcēlums pazūd, lasītāja vieta izcelta 
+  [PASS] iphone14 4 nākamais pieskāriens atkal sakļauj (panelis paliek, izcelta «В начало») 
+  [PASS] iphone14 5 panelis aizvērts un atvērts no jauna: izcēlums lasītāja vietā, ne «В начало» 
+  [PASS] iphone14 6 uz obложки, saturs sakļauts: «В начало» jau izcelta 
+  [PASS] iphone14 6 pieskāriens aizver paneli 
+  [PASS] iphone14 6 uz obложки ar izvērstu daļu: 1. pieskāriens sakļauj, panelis paliek 
+  [PASS] iphone14 6 un 2. pieskāriens aizver paneli 
+  [PASS] ipad-portrait 1 galvas virsraksts «Обложка», cilne «Содержание» 
+  [PASS] ipad-portrait 1 viens pieskāriens galvai: panelis aizvērts, atvērta obложка 
+  [PASS] ipad-portrait 2 rindas teksts «В начало» 
+  [PASS] ipad-portrait 2 pirms: daļa izvērsta, lasītāja vietā ir izcēlums 
+  [PASS] ipad-portrait 2 1. pieskāriens: panelis atvērts, URL un vēsture nemainās 
+  [PASS] ipad-portrait 2 1. pieskāriens: viss sakļauts, saraksts augšā 
+  [PASS] ipad-portrait 2 1. pieskāriens: izcelta TIKAI «В начало», nodaļai/daļai nav izcēluma 
+  [PASS] ipad-portrait 3 2. pieskāriens: panelis aizvērts, atvērta obложка 
+  [PASS] ipad-portrait 4 pēc izvēršanas «В начало» izcēlums pazūd, lasītāja vieta izcelta 
+  [PASS] ipad-portrait 4 nākamais pieskāriens atkal sakļauj (panelis paliek, izcelta «В начало») 
+  [PASS] ipad-portrait 5 panelis aizvērts un atvērts no jauna: izcēlums lasītāja vietā, ne «В начало» 
+  [PASS] ipad-portrait 6 uz obложки, saturs sakļauts: «В начало» jau izcelta 
+  [PASS] ipad-portrait 6 pieskāriens aizver paneli 
+  [PASS] ipad-portrait 6 uz obложки ar izvērstu daļu: 1. pieskāriens sakļauj, panelis paliek 
+  [PASS] ipad-portrait 6 un 2. pieskāriens aizver paneli 
+  [PASS] ipad-landscape 1 galvas virsraksts «Обложка», cilne «Содержание» 
+  [PASS] ipad-landscape 1 viens pieskāriens galvai: panelis aizvērts, atvērta obложка 
+  [PASS] ipad-landscape 2 rindas teksts «В начало» 
+  [PASS] ipad-landscape 2 pirms: daļa izvērsta, lasītāja vietā ir izcēlums 
+  [PASS] ipad-landscape 2 1. pieskāriens: panelis atvērts, URL un vēsture nemainās 
+  [PASS] ipad-landscape 2 1. pieskāriens: viss sakļauts, saraksts augšā 
+  [PASS] ipad-landscape 2 1. pieskāriens: izcelta TIKAI «В начало», nodaļai/daļai nav izcēluma 
+  [PASS] ipad-landscape 3 2. pieskāriens: panelis aizvērts, atvērta obложка 
+  [PASS] ipad-landscape 4 pēc izvēršanas «В начало» izcēlums pazūd, lasītāja vieta izcelta 
+  [PASS] ipad-landscape 4 nākamais pieskāriens atkal sakļauj (panelis paliek, izcelta «В начало») 
+  [PASS] ipad-landscape 5 panelis aizvērts un atvērts no jauna: izcēlums lasītāja vietā, ne «В начало» 
+  [PASS] ipad-landscape 6 uz obложки, saturs sakļauts: «В начало» jau izcelta 
+  [PASS] ipad-landscape 6 pieskāriens aizver paneli 
+  [PASS] ipad-landscape 6 uz obложки ar izvērstu daļu: 1. pieskāriens sakļauj, panelis paliek 
+  [PASS] ipad-landscape 6 un 2. pieskāriens aizver paneli 
+  [PASS] desktop 1 galvas virsraksts «Обложка», cilne «Содержание» 
+  [PASS] desktop 1 viens pieskāriens galvai: panelis aizvērts, atvērta obложка 
+  [PASS] desktop 2 rindas teksts «В начало» 
+  [PASS] desktop 2 pirms: daļa izvērsta, lasītāja vietā ir izcēlums 
+  [PASS] desktop 2 1. pieskāriens: panelis atvērts, URL un vēsture nemainās 
+  [PASS] desktop 2 1. pieskāriens: viss sakļauts, saraksts augšā 
+  [PASS] desktop 2 1. pieskāriens: izcelta TIKAI «В начало», nodaļai/daļai nav izcēluma 
+  [PASS] desktop 3 2. pieskāriens: panelis aizvērts, atvērta obложка 
+  [PASS] desktop 4 pēc izvēršanas «В начало» izcēlums pazūd, lasītāja vieta izcelta 
+  [PASS] desktop 4 nākamais pieskāriens atkal sakļauj (panelis paliek, izcelta «В начало») 
+  [PASS] desktop 5 panelis aizvērts un atvērts no jauna: izcēlums lasītāja vietā, ne «В начало» 
+  [PASS] desktop 6 uz obложки, saturs sakļauts: «В начало» jau izcelta 
+  [PASS] desktop 6 pieskāriens aizver paneli 
+  [PASS] desktop 6 uz obложки ar izvērstu daļu: 1. pieskāriens sakļauj, panelis paliek 
+  [PASS] desktop 6 un 2. pieskāriens aizver paneli 
+
+75/75 passed
+
+exit=0

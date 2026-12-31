@@ -178,8 +178,9 @@ def run(p, dev, eng, o, mode):
         if gid not in flow.state()['open']:flow.activate(flow.group(gid))
     before=flow.state();chk(dev,'2 setup: groups and a chapter list open',len(before['open'])>=3,str(before))
     flow.tap(pg.locator('.mobile-menu[data-open] [data-toc-cover]'),right=True,wait=350);first=flow.state()
-    chk(dev,'2 first tap «Обложка»: default opens; legacy resets + highlights',not first['menu'] and first['url'].rstrip('/').endswith('/'+L) if mode.one else first['menu'] and first['open']==[] and first['lit']==['cover'] and first['url']==before['url'],str(first))
-    if not mode.one:flow.tap(pg.locator('.mobile-menu[data-open] [data-toc-cover]'),wait=350)
+    # S 12621 (A309): the row «В начало» — the 1st tap resets + highlights it (both modes), the 2nd closes the panel and opens the cover
+    chk(dev,'2 first tap «В начало»: resets + highlights, the panel stays',first['menu'] and first['open']==[] and first['lit']==['cover'] and first['url']==before['url'],str(first))
+    flow.tap(pg.locator('.mobile-menu[data-open] [data-toc-cover]'),wait=350)
     chk(dev,'2 action tap «Обложка» opens the cover',not flow.state()['menu'] and pg.url.rstrip('/').endswith('/'+L))
     flow.contents();state=flow.state();chk(dev,'2 contents reopened on the cover: base view, «Обложка» lit',state['open']==[] and state['lit']==['cover'],str(state))
     # 3: the original multi-chapter path, with actual action counts and exact states.
