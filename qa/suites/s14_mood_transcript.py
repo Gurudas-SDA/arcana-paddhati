@@ -17,6 +17,10 @@ from playwright.sync_api import sync_playwright  # noqa: E402
 
 BASE = sys.argv[1].rstrip("/")
 res = []
+# A306 (S 12574): in chapters 7 and 9 the page no longer starts with a quote window — it starts with the retelling window «Настроение
+# Гурудева» (no transcript link), the quote windows «Цитаты Гурудева» moved to subsections. The test therefore taps the first QUOTE
+# window (the one with a print panel `.mood-panel`), not the first `.mood-toggle` on the page.
+QUOTES_TOGGLE = ".mood:has(.mood-panel) .mood-toggle"
 TRANSCRIPTS = json.load(open(os.path.join(qa.REPO, "lib", "transcripts.json"), encoding="utf-8"))
 
 
@@ -73,7 +77,7 @@ def run(p, dev, eng, o, plist):
     def open_and_tap(url):
         pg.goto(url, wait_until="load")
         pg.wait_for_timeout(800)
-        q = center(".mood-toggle")
+        q = center(QUOTES_TOGGLE)
         tap(q["x"], q["y"])
         pg.wait_for_timeout(700)
         if not pg.evaluate("!!document.querySelector('.mood-dialog a[data-transcript-link]')"):
@@ -111,7 +115,7 @@ def run(p, dev, eng, o, plist):
         try:
             pg.goto(first_ok, wait_until="load")
             pg.wait_for_timeout(800)
-            q = center(".mood-toggle")
+            q = center(QUOTES_TOGGLE)
             tap(q["x"], q["y"])
             pg.wait_for_timeout(700)
             u0, t0 = pg.url, time.time()

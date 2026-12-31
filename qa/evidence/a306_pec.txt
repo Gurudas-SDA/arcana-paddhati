@@ -1,0 +1,27 @@
+=== job a306-t2 start 2026-12-31T18:30:13+02:00
+QA full: 9 darbi, 2 paralēli, serveris http://127.0.0.1:48811/arcana-paddhati (out/)
+  OK   s01    pixel7                        118 pass   0 fail     186s
+  OK   s01    ipad-portrait                 118 pass   0 fail     198s
+  OK   s57    pixel7                         26 pass   0 fail      20s
+  OK   s89    pixel7                          9 pass   0 fail      10s
+  FAIL s14    pixel7                         15 pass   2 fail      75s
+  OK   a250   pixel7                        495 pass   0 fail      73s
+  OK   a237   pixel7                         95 pass   0 fail      76s
+  OK   a306   pixel7                        101 pass   0 fail     205s
+  OK   a306   ipad-portrait                  97 pass   0 fail     243s
+  atkārtoju 1 kritušos darbus vienu reizi …
+  FAIL s14    pixel7                       (atkārtoti)   2 fail
+
+QA full: 1074 pass, 2 fail, 0 skip, 10.7 min
+  FAIL s14 pixel7 §8 тап «транскрипт» в окне «Настроение» открывает транскрипт в приложении (ru-iast/offering-bhoga) окно не открылось или в нём нет ссылки «транскрипт»
+  FAIL s14 pixel7 §8 тап «транскрипт» в окне «Настроение» открывает транскрипт в приложении (ru-iast/maha-abhiseka) окно не открылось или в нём нет ссылки «транскрипт»
+
+Pārkāptie Satkirti likumi:
+  UI-9.11 Ссылка «транскрипт» в окне «Настроение Гурудева» открывает транскрипт внутри приложения с одного касания — на   (2 fail)
+=== job a306-t2 end 2026-12-31T18:41:35+02:00 rc=1
+=== job a306-t3 start 2026-12-31T18:42:21+02:00
+QA full: 1 darbi, 2 paralēli, serveris http://127.0.0.1:47171/arcana-paddhati (out/)
+  OK   s14    pixel7                         17 pass   0 fail      62s
+
+QA full: 17 pass, 0 fail, 0 skip, 1.0 min
+=== job a306-t3 end 2026-12-31T18:43:24+02:00 rc=0
