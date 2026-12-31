@@ -1,0 +1,75 @@
+  [PASS] book.ru.json 7.10 «pujari-sheet», tūlīt aiz tās PĒDĒJĀ 7.11 «pujari-sheet-short»; kopā 11 apakšnodaļas
+  [PASS] book.ru.json 7.10 nosaukums «Памятка пуджари — полная»
+  [PASS] book.ru.json 7.11 nosaukums «Памятка пуджари — короткая»
+  [PASS] book.ru.json 7.10 saturs nemainīts: 6 «checklist» + beigu teksts, bez «compact»
+  [PASS] book.ru.json 7.11: tieši 6 «checklist» bloki ar compact: true (sešas rindas), nekā cita
+  [PASS] book.ru.json 7.11 sadaļu nosaukumi kā v10 (EN — kā esošajā EN 7.10)
+  [PASS] book.ru.json «Подготовка»: vienības burtiski kā v10, atdalītājs « · »
+  [PASS] book.ru.json «Гурудев»: vienības burtiski kā v10, atdalītājs « · »
+  [PASS] book.ru.json «Божества»: vienības burtiski kā v10, atdalītājs « · »
+  [PASS] book.ru.json «Предложение»: vienības burtiski kā v10, atdalītājs « · »
+  [PASS] book.ru.json «После предложения»: vienības burtiski kā v10, atdalītājs « · »
+  [PASS] book.ru.json «Махапрасад»: vienības burtiski kā v10, atdalītājs « · »
+  [PASS] book.ru.json 7.11 saturā nav rindu pārnesumu (katra sadaļa vienā rindkopā)
+  [PASS] book.ru-iast.json 7.10 «pujari-sheet», tūlīt aiz tās PĒDĒJĀ 7.11 «pujari-sheet-short»; kopā 11 apakšnodaļas
+  [PASS] book.ru-iast.json 7.10 nosaukums «Памятка пуджари — полная»
+  [PASS] book.ru-iast.json 7.11 nosaukums «Памятка пуджари — короткая»
+  [PASS] book.ru-iast.json 7.10 saturs nemainīts: 6 «checklist» + beigu teksts, bez «compact»
+  [PASS] book.ru-iast.json 7.11: tieši 6 «checklist» bloki ar compact: true (sešas rindas), nekā cita
+  [PASS] book.ru-iast.json 7.11 sadaļu nosaukumi kā v10 (EN — kā esošajā EN 7.10)
+  [PASS] book.ru-iast.json «Подготовка»: vienības burtiski kā v10, atdalītājs « · »
+  [PASS] book.ru-iast.json «Гурудев»: vienības burtiski kā v10, atdalītājs « · »
+  [PASS] book.ru-iast.json «Божества»: vienības burtiski kā v10, atdalītājs « · »
+  [PASS] book.ru-iast.json «Предложение»: vienības burtiski kā v10, atdalītājs « · »
+  [PASS] book.ru-iast.json «После предложения»: vienības burtiski kā v10, atdalītājs « · »
+  [PASS] book.ru-iast.json «Махапрасад»: vienības burtiski kā v10, atdalītājs « · »
+  [PASS] book.ru-iast.json 7.11 saturā nav rindu pārnesumu (katra sadaļa vienā rindkopā)
+  [PASS] book.json 7.10 «pujari-sheet», tūlīt aiz tās PĒDĒJĀ 7.11 «pujari-sheet-short»; kopā 11 apakšnodaļas
+  [PASS] book.json 7.10 nosaukums «Pūjārī’s Quick Reference — full»
+  [PASS] book.json 7.11 nosaukums «Pūjārī’s Quick Reference — short»
+  [PASS] book.json 7.10 saturs nemainīts: 6 «checklist» + beigu teksts, bez «compact»
+  [PASS] book.json 7.11: tieši 6 «checklist» bloki ar compact: true (sešas rindas), nekā cita
+  [PASS] book.json 7.11 sadaļu nosaukumi kā v10 (EN — kā esošajā EN 7.10)
+  [PASS] book.json «Preparation»: vienības burtiski kā v10, atdalītājs « · »
+  [PASS] book.json «Gurudeva»: vienības burtiski kā v10, atdalītājs « · »
+  [PASS] book.json «Deities»: vienības burtiski kā v10, atdalītājs « · »
+  [PASS] book.json «Offering»: vienības burtiski kā v10, atdalītājs « · »
+  [PASS] book.json «After the offering»: vienības burtiski kā v10, atdalītājs « · »
+  [PASS] book.json «Mahā-prasād»: vienības burtiski kā v10, atdalītājs « · »
+  [PASS] book.json 7.11 saturā nav rindu pārnesumu (katra sadaļa vienā rindkopā)
+  [PASS] book.ts bloka lauks `compact` aprakstīts «checklist» blokam
+  [PASS] book.ts compactItems(): vienības pa « · » (kopīga loģika ar druku)
+  [PASS] SectionContent.tsx «checklist» + compact: atsevišķs zars ar compactItems, nosaukums + kols
+  [PASS] SectionContent.tsx compact zarā nav lodīšu (&bull;) un nav role=list
+  [PASS] globals.css compact: sadaļas nosaukums trekns kursīvs (700 + italic)
+  [PASS] globals.css compact: teksts svars 400, vienība nedalāma (white-space)
+  [PASS] globals.css compact: vienība white-space: nowrap (lūst tikai pie «·»)
+  [PASS] globals.css compact: atdalītājs «·» tievs (400)
+  [PASS] globals.css compact: mazas atstarpes starp rindām ar var(--space-…)
+  [PASS] build_formats.py druka/EPUB: «sheet» (jauna lapa) tikai ne-compact checklistam — 7.11 seko tūlīt aiz 7.10
+warning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+  [PASS] build_formats.py compact_items() = vienības pa « · »
+  [PASS] druka ru 6 compact bloki, katrs viena rindkopā ar nosaukumu (trekns kursīvs, kols) un nedalāmām vienībām
+  [PASS] druka ru nav lodīšu (.cl-r) un nav <h3>
+  [PASS] druka ru pirmā rinda: nosaukums + «:» + atdalītāji «·» starp vienībām (3 atdalītāji)
+  [PASS] druka ru 7.10 bloks bez izmaiņām (cl ar h3, cl-r)
+  [PASS] EPUB ru EPUB bloks = druka (viens kods)
+  [PASS] druka ru 7.10 un 7.11 ir saturā (ed.label)
+  [PASS] druka ru-iast 6 compact bloki, katrs viena rindkopā ar nosaukumu (trekns kursīvs, kols) un nedalāmām vienībām
+  [PASS] druka ru-iast nav lodīšu (.cl-r) un nav <h3>
+  [PASS] druka ru-iast pirmā rinda: nosaukums + «:» + atdalītāji «·» starp vienībām (3 atdalītāji)
+  [PASS] druka ru-iast 7.10 bloks bez izmaiņām (cl ar h3, cl-r)
+  [PASS] EPUB ru-iast EPUB bloks = druka (viens kods)
+  [PASS] druka ru-iast 7.10 un 7.11 ir saturā (ed.label)
+  [PASS] druka en 6 compact bloki, katrs viena rindkopā ar nosaukumu (trekns kursīvs, kols) un nedalāmām vienībām
+  [PASS] druka en nav lodīšu (.cl-r) un nav <h3>
+  [PASS] druka en pirmā rinda: nosaukums + «:» + atdalītāji «·» starp vienībām (3 atdalītāji)
+  [PASS] druka en 7.10 bloks bez izmaiņām (cl ar h3, cl-r)
+  [PASS] EPUB en EPUB bloks = druka (viens kods)
+  [PASS] druka en 7.10 un 7.11 ir saturā (ed.label)
+  [PASS] build_formats.py druka: compact rindkopa — mazas atstarpes (margin)
+  [PASS] build_formats.py druka: nosaukums trekns kursīvs
+  [PASS] build_formats.py druka: vienība white-space: nowrap
+  [PASS] build_formats.py druka/EPUB: compact teksta svars 400 (b.sa)
+  [PASS] build_formats.py druka: 7.10 sākas jaunā lapā kā līdz šim (.subsec.sheet)
+73/73 passed

@@ -123,6 +123,29 @@ html:not([data-x]) .bl-none .sa-inline {
 html:not([data-x]) .checklist .sa-inline {
   color: inherit;
 }
+/* A299 (Satkirti msg 12305, «Памятка пуджари — короткая», version v10): the compact «checklist» — a whole part in ONE paragraph, the name bold italic with a colon,
+   the items plain (400) with a thin « · » between, small gaps between the paragraphs, no bullets; an item never breaks inside (a line breaks only at « · »). */
+.checklist.checklist-compact + .checklist.checklist-compact {
+  margin-top: var(--space-8);
+}
+.checklist-compact .checklist-compact-p {
+  margin: 0;
+  text-align: left;
+}
+.checklist-compact .checklist-compact-title {
+  font-style: italic;
+  font-weight: 700;
+}
+.checklist-compact .checklist-compact-item {
+  white-space: nowrap;
+}
+.checklist-compact .checklist-compact-sep {
+  font-weight: 400;
+}
+.checklist-compact .sa-inline {
+  white-space: inherit;
+  font-weight: 400;
+}
 /*@/a259*/
 
 /* Word-by-word panel: the Sanskrit word bold (as in the verse), its meaning regular */

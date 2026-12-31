@@ -299,6 +299,8 @@ SUITES = [
          devices=None, fast=True, server=False),
     dict(id="a259", file="suites/s_a259_pujari_sheet.py", title="A259 Satkirti msg 11364/11367 29.12: 7.10 «Памятка пуджари» (checklist bloki) — 7. nodaļas pēdējā apakšnodaļa pēc lapas v13: 6 daļas, mantras (burts burtā kā 7.1–7.8), darbības, 3×/1×/8×/10×, beigu «× — …»; ru, ru-iast, en («Pūjārī’s Quick Reference»); lietotne un PDF/EPUB",
          devices=None, fast=True, server=False),
+    dict(id="a299", file="suites/s_a299_pujari_sheet_short.py", title="А299 Satkirti msg 12305 31.12: 7.10 «Памятка пуджари — полная» + jauna pēdējā 7.11 «Памятка пуджари — короткая» (checklist compact, sešas rindas burtiski pēc v10; sadaļas nosaukums trekns kursīvs, teksts 400, «·», bez lodītēm); ru, ru-iast, en; lietotne, druka, EPUB",
+         devices=None, fast=True, server=False),
     dict(id="a254", file="suites/s_a254_round_brackets.py", title="A254 Satkirti msg 11201/11204: «нужно унифицировать всё в скобки или квадрат» — paskaidrojumi, norādījumi un avotu norādes apaļajās iekavās; kvadrātiekavas tikai tulkotāja iespraudumiem pantu/lūgšanu tulkojumos un citātos (ru, ru-iast, en)",
          devices=None, fast=True, server=False),
     dict(id="a250f", file="suites/s_a250f_neutral_titles.py", title="A250f Satkirti msg 11081-11084 28.12: apakšnodaļu nosaukumi neitrāli (7.6 «После предложения Господу», 7.7 «Предложение махапрасада», EN; «Омовение»), id nemainīti",

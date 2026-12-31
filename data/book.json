@@ -4929,7 +4929,7 @@
         },
         {
           "id": "pujari-sheet",
-          "title": "Pūjārī’s Quick Reference",
+          "title": "Pūjārī’s Quick Reference — full",
           "content": [
             {
               "type": "checklist",
@@ -4964,6 +4964,48 @@
             {
               "type": "text",
               "content": "× — number of offerings of water"
+            }
+          ]
+        },
+        {
+          "id": "pujari-sheet-short",
+          "title": "Pūjārī’s Quick Reference — short",
+          "content": [
+            {
+              "type": "checklist",
+              "title": "Preparation",
+              "compact": true,
+              "content": "⟦ācamana⟧ · ⟦mānasa-snāna⟧ · close the curtain · ⟦puṣpa-śuddhi-mantra⟧"
+            },
+            {
+              "type": "checklist",
+              "title": "Gurudeva",
+              "compact": true,
+              "content": "⟦eṣa puṣpāñjaliḥ⟧ · ⟦idaṁ āsanaṁ⟧ · ⟦svāgataṁ⟧ · ⟦etat pādyaṁ⟧ · ⟦idaṁ ācamanīyaṁ⟧"
+            },
+            {
+              "type": "checklist",
+              "title": "Deities",
+              "compact": true,
+              "content": "⟦veṇu⟧ · ⟦eṣa puṣpāñjaliḥ⟧ · ⟦idaṁ āsanaṁ⟧ · ⟦svāgataṁ⟧ · ⟦etat pādyaṁ⟧ · ⟦idaṁ ācamanīyaṁ⟧"
+            },
+            {
+              "type": "checklist",
+              "title": "Offering",
+              "compact": true,
+              "content": "⟦idaṁ naivedyaṁ⟧ · ⟦gopāla-mantra⟧ · ⟦kāma-gāyatrī⟧ · ⟦gaura-gāyatrī⟧"
+            },
+            {
+              "type": "checklist",
+              "title": "After the offering",
+              "compact": true,
+              "content": "⟦idaṁ ācamanīyaṁ⟧ · ⟦idaṁ tāmbūlaṁ⟧ · ⟦idaṁ āsanaṁ⟧ · ⟦veṇu⟧"
+            },
+            {
+              "type": "checklist",
+              "title": "Mahā-prasād",
+              "compact": true,
+              "content": "⟦idaṁ mahā-prasādaṁ⟧ · ⟦idaṁ ācamanīyaṁ⟧ · ⟦idaṁ āsanaṁ⟧ · open the curtain"
             }
           ]
         }

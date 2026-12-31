@@ -67,7 +67,7 @@ PARTS = [
         [("a", "Открыть занавес", "Open the curtain", None)],
     ]),
 ]
-TITLE = {"ru": "Памятка пуджари", "en": "Pūjārī’s Quick Reference"}
+TITLE = {"ru": "Памятка пуджари — полная", "en": "Pūjārī’s Quick Reference — full"}  # A299 (S msg 12305): «— полная» / «— full»
 NOTE = {"ru": "× — количество предложений воды", "en": "× — number of offerings of water"}
 
 
@@ -131,9 +131,9 @@ for fn, lang in (("book.ru.json", "ru"), ("book.ru-iast.json", "ru-iast"), ("boo
     d = json.load(open(os.path.join(DATA, fn), encoding="utf-8"))
     ch = chapter(d)
     subs = ch["subsections"]
-    last = subs[-1]
-    ok_last = last["id"] == "pujari-sheet" and len(subs) == 10 and subs[-2]["id"] == "explanations"
-    check(fn, "7.10 ir pēdējā apakšnodaļa, tūlīt pēc 7.9 «Пояснения» (id pujari-sheet)", ok_last, [s["id"] for s in subs][-3:])
+    last = subs[-2]  # A299 (S msg 12305): 7.10 vairs nav pēdējā — aiz tās 7.11 «pujari-sheet-short» (saturu pārbauda s_a299)
+    ok_last = last["id"] == "pujari-sheet" and len(subs) == 11 and subs[-3]["id"] == "explanations" and subs[-1]["id"] == "pujari-sheet-short"
+    check(fn, "7.10 tūlīt pēc 7.9 «Пояснения», aiz tās tikai 7.11 (id pujari-sheet; A299 msg 12305)", ok_last, [s["id"] for s in subs][-3:])
     if last["id"] != "pujari-sheet":
         check(fn, "7.10 nosaukums", False, last["title"])
         continue

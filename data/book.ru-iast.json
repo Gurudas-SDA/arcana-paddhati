@@ -4945,7 +4945,7 @@
         },
         {
           "id": "pujari-sheet",
-          "title": "Памятка пуджари",
+          "title": "Памятка пуджари — полная",
           "content": [
             {
               "type": "checklist",
@@ -4980,6 +4980,48 @@
             {
               "type": "text",
               "content": "× — количество предложений воды"
+            }
+          ]
+        },
+        {
+          "id": "pujari-sheet-short",
+          "title": "Памятка пуджари — короткая",
+          "content": [
+            {
+              "type": "checklist",
+              "title": "Подготовка",
+              "compact": true,
+              "content": "⟦ācamana⟧ · ⟦mānasa-snāna⟧ · закрыть занавес · ⟦puṣpa-śuddhi-mantra⟧"
+            },
+            {
+              "type": "checklist",
+              "title": "Гурудев",
+              "compact": true,
+              "content": "⟦eṣa puṣpāñjaliḥ⟧ · ⟦idaṁ āsanaṁ⟧ · ⟦svāgataṁ⟧ · ⟦etat pādyaṁ⟧ · ⟦idaṁ ācamanīyaṁ⟧"
+            },
+            {
+              "type": "checklist",
+              "title": "Божества",
+              "compact": true,
+              "content": "⟦veṇu⟧ · ⟦eṣa puṣpāñjaliḥ⟧ · ⟦idaṁ āsanaṁ⟧ · ⟦svāgataṁ⟧ · ⟦etat pādyaṁ⟧ · ⟦idaṁ ācamanīyaṁ⟧"
+            },
+            {
+              "type": "checklist",
+              "title": "Предложение",
+              "compact": true,
+              "content": "⟦idaṁ naivedyaṁ⟧ · ⟦gopāla-mantra⟧ · ⟦kāma-gāyatrī⟧ · ⟦gaura-gāyatrī⟧"
+            },
+            {
+              "type": "checklist",
+              "title": "После предложения",
+              "compact": true,
+              "content": "⟦idaṁ ācamanīyaṁ⟧ · ⟦idaṁ tāmbūlaṁ⟧ · ⟦idaṁ āsanaṁ⟧ · ⟦veṇu⟧"
+            },
+            {
+              "type": "checklist",
+              "title": "Махапрасад",
+              "compact": true,
+              "content": "⟦idaṁ mahā-prasādaṁ⟧ · ⟦idaṁ ācamanīyaṁ⟧ · ⟦idaṁ āsanaṁ⟧ · открыть занавес"
             }
           ]
         }

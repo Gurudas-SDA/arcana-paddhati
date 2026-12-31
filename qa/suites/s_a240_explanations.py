@@ -72,7 +72,7 @@ for fn, rows, title in FILES:
     subs = sec["subsections"]
     ids = [u["id"] for u in subs]
     # A259 (S msg 11364/11367, 29.12.2026): aiz 7.9 «explanations» — jauna PĒDĒJĀ apakšnodaļa 7.10 «pujari-sheet» («Памятка пуджари»); «explanations» paliek tūlīt aiz 7.8
-    check(fn, "a 7.8 «concluding-duties», tūlīt aiz tās 7.9 «explanations» (A259: pēc tās vēl tikai 7.10 «pujari-sheet»)", ids[-3:] == ["concluding-duties", "explanations", "pujari-sheet"], ids)
+    check(fn, "a 7.8 «concluding-duties», tūlīt aiz tās 7.9 «explanations» (A259: pēc tās vēl tikai 7.10 «pujari-sheet»)", ids[-4:] == ["concluding-duties", "explanations", "pujari-sheet", "pujari-sheet-short"], ids)  # A299 (S msg 12305): + 7.11
     cd = [u for u in subs if u["id"] == "concluding-duties"][0]["content"]
     check(fn, "a «concluding-duties»: tikai 5 soļi (instruction), bez tabulas un saraksta", [b["type"] for b in cd] == ["instruction"] * 5, [b["type"] for b in cd])
     check(fn, "a «concluding-duties» beidzas ar «Вымойте тарелки…» / «Wash Kṛṣṇa’s plates…»",

@@ -94,6 +94,9 @@ export interface ContentItem {
   caption?: string;
   /** "checklist" block (A259, a quick-reference sheet such as «Памятка пуджари»): the part's name, shown thin and italic at the left. */
   title?: string;
+  /** "checklist" block, compact form (A299, Satkirti msg 12305, «Памятка пуджари — короткая»): the whole part in ONE paragraph — the name in bold italic with a colon,
+   *  then the items of `content` separated by « · » (thin); no bullets; a line breaks only at « · ». */
+  compact?: boolean;
 }
 
 /**
@@ -115,6 +118,11 @@ export function checklistRows(content: string): { text: string; gap: boolean }[]
     gap = false;
   }
   return rows;
+}
+
+/** Items of a compact "checklist" block (A299): `content` split at « · » (same split in scripts/formats/build_formats.py, compact_items). */
+export function compactItems(content: string): string[] {
+  return content.split(" · ").map((s) => s.trim()).filter(Boolean);
 }
 
 /** Transcript / audio links of one lecture in a "sources" block. */

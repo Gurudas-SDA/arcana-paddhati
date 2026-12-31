@@ -7,6 +7,7 @@ import { BASE_PATH } from "@/lib/basePath";
 import { webpFor } from "@/lib/webpImages";
 import {
   checklistRows,
+  compactItems,
   isMantraRun,
   isShortMantra,
   isMantraList,
@@ -444,6 +445,34 @@ function ContentBlock({
     case "checklist":
       // A259 (Satkirti msg 11364/11367 «Памятка пуджари»): a quick-reference sheet part — its name thin and italic at the left, then one
       // bullet per mantra (bold) or action (plain, with « — 3×»); a blank row in the data = a gap between groups. Reusable in any chapter.
+      if (item.compact) {
+        // A299 (Satkirti msg 12305, «Памятка пуджари — короткая»): the whole part in one paragraph — bold italic name with a colon, items thin, « · » between; no bullets
+        return (
+          <section key={index} className="checklist checklist-compact">
+            <p className="checklist-compact-p text-[15px] leading-6 text-[#1a1a1a]">
+              {item.title && (
+                <span className="checklist-compact-title text-[#2C1810]" style={HEADING_FONT}>
+                  <Inline text={item.title} />
+                  {":"}
+                </span>
+              )}
+              {compactItems(item.content ?? "").map((it, ci, all) => (
+                <span key={ci}>
+                  {" "}
+                  <span className="checklist-compact-item">
+                    <Inline text={it} bold="all" />
+                  </span>
+                  {ci < all.length - 1 && (
+                    <span aria-hidden="true" className="checklist-compact-sep select-none text-[#5C3D2E]">
+                      {" ·"}
+                    </span>
+                  )}
+                </span>
+              ))}
+            </p>
+          </section>
+        );
+      }
       return (
         <section key={index} className="checklist">
           {item.title && (

@@ -80,9 +80,9 @@ for fn, lang in (("book.ru-iast.json", "ru-iast"), ("book.ru.json", "ru"), ("boo
     # a) apakšnodaļas
     # A259 (S msg 11364/11367): aiz 7.9 — 7.10 «pujari-sheet» (saturu pārbauda s_a259)
     # A240 (S msg 10897): aiz 7.8 «Завершение» — papildu 7.9 «explanations» («Пояснения»; saturu pārbauda s_a240); šeit — 7.1–7.8 kā v39
-    check(fn, "a apakšnodaļu id secība (7.2–7.10; A240: 7.9 «explanations»; A259: 7.10 «pujari-sheet» pēdējā)", [u["id"] for u in subs] == FX["sub_ids"] + ["explanations", "pujari-sheet"], [u["id"] for u in subs])
+    check(fn, "a apakšnodaļu id secība (7.2–7.11; A240: 7.9 «explanations»; A259: 7.10 «pujari-sheet»; A299 msg 12305: 7.11 «pujari-sheet-short» pēdējā)", [u["id"] for u in subs] == FX["sub_ids"] + ["explanations", "pujari-sheet", "pujari-sheet-short"], [u["id"] for u in subs])
     titles = FX["sub_titles_en"] if lang == "en" else FX["sub_titles_ru"]
-    check(fn, "a apakšnodaļu nosaukumi (7.9 — A240)", {u["id"]: u["title"] for u in subs if u["id"] not in ("explanations", "pujari-sheet")} == titles, {u["id"]: u["title"] for u in subs})
+    check(fn, "a apakšnodaļu nosaukumi (7.9 — A240)", {u["id"]: u["title"] for u in subs if u["id"] not in ("explanations", "pujari-sheet", "pujari-sheet-short")} == titles, {u["id"]: u["title"] for u in subs})
     # b) soļi
     steps = [(uid, strip(b["content"])) for uid, b in all_blocks(sec) if b["type"] == "instruction"]
     check(fn, "b 40 soļi (instruction)", len(steps) == 40, len(steps))

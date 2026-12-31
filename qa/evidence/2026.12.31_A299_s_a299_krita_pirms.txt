@@ -1,0 +1,21 @@
+  [FAIL] book.ru.json 7.10 «pujari-sheet», tūlīt aiz tās PĒDĒJĀ 7.11 «pujari-sheet-short»; kopā 11 apakšnodaļas ['preparation', 'bhoga-on-altar', 'flowers-purification', 'guru-ceremony', 'bhoga-procedure', 'after-lords-meal', 'maha-prasad-distribution', 'concluding-duties', 'explanations', 'pujari-sheet']
+  [FAIL] book.ru-iast.json 7.10 «pujari-sheet», tūlīt aiz tās PĒDĒJĀ 7.11 «pujari-sheet-short»; kopā 11 apakšnodaļas ['preparation', 'bhoga-on-altar', 'flowers-purification', 'guru-ceremony', 'bhoga-procedure', 'after-lords-meal', 'maha-prasad-distribution', 'concluding-duties', 'explanations', 'pujari-sheet']
+  [FAIL] book.json 7.10 «pujari-sheet», tūlīt aiz tās PĒDĒJĀ 7.11 «pujari-sheet-short»; kopā 11 apakšnodaļas ['preparation', 'bhoga-on-altar', 'flowers-purification', 'guru-ceremony', 'bhoga-procedure', 'after-lords-meal', 'maha-prasad-distribution', 'concluding-duties', 'explanations', 'pujari-sheet']
+  [FAIL] book.ts bloka lauks `compact` aprakstīts «checklist» blokam
+  [FAIL] book.ts compactItems(): vienības pa « · » (kopīga loģika ar druku)
+  [FAIL] SectionContent.tsx «checklist» + compact: atsevišķs zars ar compactItems, nosaukums + kols
+  [PASS] SectionContent.tsx compact zarā nav lodīšu (&bull;) un nav role=list
+  [FAIL] globals.css compact: sadaļas nosaukums trekns kursīvs (700 + italic) None
+  [FAIL] globals.css compact: teksts svars 400, vienība nedalāma (white-space) None
+  [FAIL] globals.css compact: vienība white-space: nowrap (lūst tikai pie «·») None
+  [FAIL] globals.css compact: atdalītājs «·» tievs (400) None
+  [FAIL] globals.css compact: mazas atstarpes starp rindām ar var(--space-…) None
+  [FAIL] build_formats.py druka/EPUB: «sheet» (jauna lapa) tikai ne-compact checklistam — 7.11 seko tūlīt aiz 7.10
+warning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+  [FAIL] build_formats.py importējams un 7.11 renderējams AttributeError("module 'build_formats' has no attribute 'compact_items'")
+  [FAIL] build_formats.py druka: compact rindkopa — mazas atstarpes (margin) None
+  [FAIL] build_formats.py druka: nosaukums trekns kursīvs None
+  [FAIL] build_formats.py druka: vienība white-space: nowrap None
+  [FAIL] build_formats.py druka/EPUB: compact teksta svars 400 (b.sa) None
+  [PASS] build_formats.py druka: 7.10 sākas jaunā lapā kā līdz šim (.subsec.sheet)
+2/19 passed

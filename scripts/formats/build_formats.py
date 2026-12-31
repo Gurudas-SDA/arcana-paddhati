@@ -279,6 +279,11 @@ def checklist_rows(content: str) -> list:
     return rows
 
 
+def compact_items(content: str) -> list:
+    """A299: the items of a compact "checklist" block (mirror of compactItems() in lib/book.ts) — `content` split at « · »."""
+    return [s.strip() for s in (content or "").split(" · ") if s.strip()]
+
+
 def strip_inline(text: str) -> str:
     return re.sub(r"[⟦⟧]", "", text or "")
 
@@ -611,6 +616,12 @@ class Edition:
                 lab = (f"{nums[i]})" if nums[i] else "–") if nums and i < len(nums) else f"{i + 1})"
                 lis.append(f'<li><span class="n">{esc(lab)}</span> <span class="t">{inline(line, "lead", True)}</span></li>')
             return '<ol class="list">' + "".join(lis) + "</ol>"
+        if t == "checklist" and it.get("compact"):  # A299 (S msg 12305 «Памятка пуджари — короткая»): a whole part in one paragraph, bold italic name + colon, items nowrap, « · » between
+            parts = []
+            items = compact_items(it.get("content") or "")
+            for i, x in enumerate(items):
+                parts.append(f'<span class="cl-i">{inline(x, "all")}</span>' + (' <span class="cl-s">·</span>' if i < len(items) - 1 else ""))
+            return f'<div class="cl cl-c"><p><b class="clt">{inline(it.get("title", ""))}:</b> ' + " ".join(parts) + "</p></div>"
         if t == "checklist":  # A259 (S msg 11364/11367 «Памятка пуджари»): the sheet part — thin italic name, one bullet per mantra / action
             rows = "".join(f'<p class="cl-r{" gap" if r["gap"] else ""}">{inline(r["text"], "all")}</p>' for r in checklist_rows(it.get("content") or ""))
             return f'<div class="cl"><h3>{inline(it.get("title", ""))}</h3>{rows}</div>'
@@ -799,7 +810,8 @@ class Edition:
         out.append(self.blocks_html(content, epub, bool(sec.get("numbered"))))
         for sj, sub in enumerate(sec.get("subsections", [])):
             subc = [b for b in sub.get("content", []) if not (rt and b.get("type") == "mood")]
-            sheet = " sheet" if (sub.get("content") or [{}])[0].get("type") == "checklist" else ""  # A259: a quick-reference sheet starts on a new page
+            first_blk = (sub.get("content") or [{}])[0]
+            sheet = " sheet" if first_blk.get("type") == "checklist" and not first_blk.get("compact") else ""  # A259: a quick-reference sheet starts on a new page (A299: not the compact one — it follows 7.10)
             out.append(f'<section class="subsec{sheet}" id="s{si}-{sj}"><h2>{self.label_html(si, sj)}</h2>')
             if rt:
                 out.append("".join(f'<span id="{self.mood_ids[id(b)]}"></span>' for b in sub.get("content", []) if b.get("type") == "mood" and id(b) in self.mood_ids))
@@ -883,6 +895,13 @@ ul.bl.none b.sa { color: inherit; }
 .cl + p { margin-top: 2.5mm; text-align: left; }
 .cl { break-inside: avoid; page-break-inside: avoid; }
 .cl-r b.sa { white-space: pre-line; text-indent: 0; font-weight: 400; }  /* A259b (S msg 12262/12266): plain mantra weight on the sheet */
+/* A299 (S msg 12305 «Памятка пуджари — короткая», v10): a whole part in ONE paragraph — name bold italic + colon, items plain (400), thin « · » between, small gaps between paragraphs; an item never breaks inside */
+.cl-c { margin: 0 0 1.5mm 0; }
+.cl-c p { margin: 0; text-align: left; text-indent: 0; hyphens: none; }
+.cl-c .clt { font-style: italic; font-weight: 700; font-size: 115%; }
+.cl-c .cl-i { white-space: nowrap; }
+.cl-c .cl-s { font-weight: 400; color: #5C3D2E; }
+.cl-c b.sa { white-space: inherit; text-indent: 0; font-weight: 400; }
 .pv-v { margin: 0.2em 0 0.6em 0.2em; padding-left: 0.8em; border-left: 0.6pt solid #999; font-style: italic; }  /* A250: the translation under a centred mantra — as .tr */
 .pv-l { margin: 0; }
 .sub { font-style: italic; color: #555; }
