@@ -1,0 +1,44 @@
+  [PASS] book.ru.json ievads: abi teksti burtiski, katrs tieši vienu reizi
+  [PASS] book.ru.json s74: bloks guru-ceremony[1] = jaunais teksts
+  [PASS] book.ru.json s74: jaunais teksts nodaļā tieši vienu reizi
+  [PASS] book.ru.json s75: bloks bhoga-procedure[16] = jaunais teksts
+  [PASS] book.ru.json s75: jaunais teksts nodaļā tieši vienu reizi
+  [PASS] book.ru.json s76: bloks after-lords-meal[6] = jaunais teksts
+  [PASS] book.ru.json s76: jaunais teksts nodaļā tieši vienu reizi
+  [PASS] book.ru.json s77: bloks maha-prasad-distribution[5] = jaunais teksts
+  [PASS] book.ru.json s77: jaunais teksts nodaļā tieši vienu reizi
+  [PASS] book.ru.json s78: bloks concluding-duties[1] = jaunais teksts
+  [PASS] book.ru.json s78: jaunais teksts nodaļā tieši vienu reizi
+  [PASS] book.ru.json 7.9: «…и другие). Таких сосудов три.» tieši vienu reizi
+  [PASS] book.ru.json vecie teikumi 7. nodaļā (ārpus Gurudeva citātiem) nav nekur
+  [PASS] book.ru.json 7.7: «Произнесите соответствующую мантру…» un pārējais nemainīts
+  [PASS] book.ru.json retell prefikss atrasts tieši vienā blokā: ⟦Бхога⟧ предлагается с мыслью
+  [PASS] book.ru.json retell prefikss atrasts tieši vienā blokā: ⟦Гаура-мула-мантра⟧ произносится всегда
+  [PASS] book.ru.json retell prefikss atrasts tieši vienā blokā: Если какого-либо предмета нет
+  [PASS] book.ru.json retell prefikss atrasts tieši vienā blokā: Все действия, связанные с поклонением
+  [PASS] book.ru.json retell prefikss atrasts tieši vienā blokā: Все действия поклонения следует совершат
+  [PASS] book.ru-iast.json ievads: abi teksti burtiski, katrs tieši vienu reizi
+  [PASS] book.ru-iast.json s74: bloks guru-ceremony[1] = jaunais teksts
+  [PASS] book.ru-iast.json s74: jaunais teksts nodaļā tieši vienu reizi
+  [PASS] book.ru-iast.json s75: bloks bhoga-procedure[16] = jaunais teksts
+  [PASS] book.ru-iast.json s75: jaunais teksts nodaļā tieši vienu reizi
+  [PASS] book.ru-iast.json s76: bloks after-lords-meal[6] = jaunais teksts
+  [PASS] book.ru-iast.json s76: jaunais teksts nodaļā tieši vienu reizi
+  [PASS] book.ru-iast.json s77: bloks maha-prasad-distribution[5] = jaunais teksts
+  [PASS] book.ru-iast.json s77: jaunais teksts nodaļā tieši vienu reizi
+  [PASS] book.ru-iast.json s78: bloks concluding-duties[1] = jaunais teksts
+  [PASS] book.ru-iast.json s78: jaunais teksts nodaļā tieši vienu reizi
+  [PASS] book.ru-iast.json 7.9: «…и другие). Таких сосудов три.» tieši vienu reizi
+  [PASS] book.ru-iast.json vecie teikumi 7. nodaļā (ārpus Gurudeva citātiem) nav nekur
+  [PASS] book.ru-iast.json 7.7: «Произнесите соответствующую мантру…» un pārējais nemainīts
+  [PASS] book.ru-iast.json retell prefikss atrasts tieši vienā blokā: ⟦Бхога⟧ предлагается с мыслью
+  [PASS] book.ru-iast.json retell prefikss atrasts tieši vienā blokā: ⟦Гаура-мула-мантра⟧ произносится всегда
+  [PASS] book.ru-iast.json retell prefikss atrasts tieši vienā blokā: Если какого-либо предмета нет
+  [PASS] book.ru-iast.json retell prefikss atrasts tieši vienā blokā: Все действия, связанные с поклонением
+  [PASS] book.ru-iast.json retell prefikss atrasts tieši vienā blokā: Все действия поклонения следует совершат
+  [PASS] pereskaz.ru.json drop_prefixes = 5 pēc jaunā teksta
+  [PASS] book.json en s75: jaunais teksts un tieši vienu reizi
+  [PASS] book.json en s76: jaunais teksts un tieši vienu reizi
+  [PASS] book.json en s77: jaunais teksts un tieši vienu reizi
+  [PASS] book.json en 7.7 pārējais nemainīts
+43/43 passed

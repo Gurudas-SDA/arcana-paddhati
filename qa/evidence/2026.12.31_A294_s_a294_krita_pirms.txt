@@ -1,0 +1,44 @@
+  [FAIL] book.ru.json ievads: abi teksti burtiski, katrs tieši vienu reizi [0, 0]
+  [FAIL] book.ru.json s74: bloks guru-ceremony[1] = jaunais teksts Предложите ⟦пушпанджали⟧ к лотосным стопам ⟦Гурудева⟧:
+  [FAIL] book.ru.json s74: jaunais teksts nodaļā tieši vienu reizi 0
+  [FAIL] book.ru.json s75: bloks bhoga-procedure[16] = jaunais teksts Выйдите из комнаты Божеств, закройте за собой дверь, сядьте и повторите десять раз ⟦кама-гаятри⟧, затем десять раз ⟦гаура-гаятри⟧. Если время предложения совпало со временем повторения ваших ⟦мантр⟧, можно повторить все свои ⟦мантры⟧ (⟦дикша-гаятри⟧). Закончив читать ⟦мантры⟧, сделайте поклон.
+  [FAIL] book.ru.json s75: jaunais teksts nodaļā tieši vienu reizi 0
+  [FAIL] book.ru.json s76: bloks after-lords-meal[6] = jaunais teksts Попросите Божества вернуться на свою ⟦асану⟧, показывая жестом руки, и произнесите:
+  [FAIL] book.ru.json s76: jaunais teksts nodaļā tieši vienu reizi 0
+  [FAIL] book.ru.json s77: bloks maha-prasad-distribution[5] = jaunais teksts Попросите ⟦Гурудева⟧ вернуться на свою ⟦асану⟧, показывая жестом руки, и произнесите:
+  [FAIL] book.ru.json s77: jaunais teksts nodaļā tieši vienu reizi 0
+  [FAIL] book.ru.json s78: bloks concluding-duties[1] = jaunais teksts Окропите водой из ⟦панча-патры⟧ и протрите место, где было предложение.
+  [FAIL] book.ru.json s78: jaunais teksts nodaļā tieši vienu reizi 0
+  [FAIL] book.ru.json 7.9: «…и другие). Таких сосудов три.» tieši vienu reizi (0, 1)
+  [FAIL] book.ru.json vecie teikumi 7. nodaļā (ārpus Gurudeva citātiem) nav nekur ['медитируйте на него', 'предложите вместо него воду', 'Все действия поклонения совершайте', '⟦пушпанджали⟧ к лотосным стопам', 'закройте за собой дверь, сядьте', 'Закончив читать', 'показывая жестом руки,', 'Окропите водой из ⟦панча-патры⟧ и протрите место', 'и другие). Их три.']
+  [PASS] book.ru.json 7.7: «Произнесите соответствующую мантру…» un pārējais nemainīts
+  [PASS] book.ru.json retell prefikss atrasts tieši vienā blokā: ⟦Бхога⟧ предлагается с мыслью
+  [PASS] book.ru.json retell prefikss atrasts tieši vienā blokā: ⟦Гаура-мула-мантра⟧ произносится всегда
+  [PASS] book.ru.json retell prefikss atrasts tieši vienā blokā: Если какого-либо предмета нет
+  [PASS] book.ru.json retell prefikss atrasts tieši vienā blokā: Все действия, связанные с поклонением
+  [FAIL] book.ru.json retell prefikss atrasts tieši vienā blokā: Все действия поклонения следует совершат 0
+  [FAIL] book.ru-iast.json ievads: abi teksti burtiski, katrs tieši vienu reizi [0, 0]
+  [FAIL] book.ru-iast.json s74: bloks guru-ceremony[1] = jaunais teksts Предложите ⟦пушпанджали⟧ к лотосным стопам ⟦Гурудева⟧:
+  [FAIL] book.ru-iast.json s74: jaunais teksts nodaļā tieši vienu reizi 0
+  [FAIL] book.ru-iast.json s75: bloks bhoga-procedure[16] = jaunais teksts Выйдите из комнаты Божеств, закройте за собой дверь, сядьте и повторите десять раз ⟦кама-гаятри⟧, затем десять раз ⟦гаура-гаятри⟧. Если время предложения совпало со временем повторения ваших ⟦мантр⟧, можно повторить все свои ⟦мантры⟧ (⟦дикша-гаятри⟧). Закончив читать ⟦мантры⟧, сделайте поклон.
+  [FAIL] book.ru-iast.json s75: jaunais teksts nodaļā tieši vienu reizi 0
+  [FAIL] book.ru-iast.json s76: bloks after-lords-meal[6] = jaunais teksts Попросите Божества вернуться на свою ⟦асану⟧, показывая жестом руки, и произнесите:
+  [FAIL] book.ru-iast.json s76: jaunais teksts nodaļā tieši vienu reizi 0
+  [FAIL] book.ru-iast.json s77: bloks maha-prasad-distribution[5] = jaunais teksts Попросите ⟦Гурудева⟧ вернуться на свою ⟦асану⟧, показывая жестом руки, и произнесите:
+  [FAIL] book.ru-iast.json s77: jaunais teksts nodaļā tieši vienu reizi 0
+  [FAIL] book.ru-iast.json s78: bloks concluding-duties[1] = jaunais teksts Окропите водой из ⟦панча-патры⟧ и протрите место, где было предложение.
+  [FAIL] book.ru-iast.json s78: jaunais teksts nodaļā tieši vienu reizi 0
+  [FAIL] book.ru-iast.json 7.9: «…и другие). Таких сосудов три.» tieši vienu reizi (0, 1)
+  [FAIL] book.ru-iast.json vecie teikumi 7. nodaļā (ārpus Gurudeva citātiem) nav nekur ['медитируйте на него', 'предложите вместо него воду', 'Все действия поклонения совершайте', '⟦пушпанджали⟧ к лотосным стопам', 'закройте за собой дверь, сядьте', 'Закончив читать', 'показывая жестом руки,', 'Окропите водой из ⟦панча-патры⟧ и протрите место', 'и другие). Их три.']
+  [PASS] book.ru-iast.json 7.7: «Произнесите соответствующую мантру…» un pārējais nemainīts
+  [PASS] book.ru-iast.json retell prefikss atrasts tieši vienā blokā: ⟦Бхога⟧ предлагается с мыслью
+  [PASS] book.ru-iast.json retell prefikss atrasts tieši vienā blokā: ⟦Гаура-мула-мантра⟧ произносится всегда
+  [PASS] book.ru-iast.json retell prefikss atrasts tieši vienā blokā: Если какого-либо предмета нет
+  [PASS] book.ru-iast.json retell prefikss atrasts tieši vienā blokā: Все действия, связанные с поклонением
+  [FAIL] book.ru-iast.json retell prefikss atrasts tieši vienā blokā: Все действия поклонения следует совершат 0
+  [FAIL] pereskaz.ru.json drop_prefixes = 5 pēc jaunā teksta ['⟦Бхога⟧ предлагается с мыслью', '⟦Гаура-мула-мантра⟧ произносится всегда', 'Если какого-либо предмета нет', 'Все действия, связанные с поклонением', 'Все действия поклонения совершайте']
+  [FAIL] book.json en s75: jaunais teksts un tieši vienu reizi Leave the Deity room, close the door behind you, sit down and repeat the ⟦kāma-gāyatrī⟧ ten times, then the ⟦gaura-gāyatrī⟧ ten times. If the time of the offering coincides with the time of your japa, you may repeat all your ⟦mantras⟧ (⟦dīkṣā-gāyatrī⟧). When you finish the ⟦mantras⟧, offer obeisance
+  [FAIL] book.json en s76: jaunais teksts un tieši vienu reizi Ask the Deities to return to Their ⟦āsana⟧, showing it with a gesture of the hand, and say:
+  [FAIL] book.json en s77: jaunais teksts un tieši vienu reizi Ask ⟦Gurudeva⟧ to return to his ⟦āsana⟧, showing it with a gesture of the hand, and say:
+  [PASS] book.json en 7.7 pārējais nemainīts
+11/43 passed

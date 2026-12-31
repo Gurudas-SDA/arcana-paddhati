@@ -295,6 +295,8 @@ SUITES = [
          devices=None, fast=True, server=False),
     dict(id="a293", file="suites/s_a293_print_typo.py", title="A293 Satkirti msg 12069 31.12: drukas PDF — mīkstie pārnesumi pamattekstā (ne mantrās/IAST/virsrakstos/saturā), mantras 9,5–10 pt, ievadnodaļās un noslēgumā rindkopu atkāpe 4 mm bez atstarpes; ar PDF ceļu — U+00AD nav teksta slānī, lappuse nebeidzas ar pārnesumu",
          devices=None, fast=True, server=False),
+    dict(id="a294", file="suites/s_a294_bhoga_text_fixes.py", title="A294 Satkirti msg 12230 31.12: 7. nodaļa «Предложение бхоги» — 10 teksta labojumi (ievads, 7.4, 7.5, 7.6, 7.8, 7.9) ru un ru-iast, en 4/6/8; 7.7 nemainīts; retell prefiksi atrodas",
+         devices=None, fast=True, server=False),
     dict(id="a259", file="suites/s_a259_pujari_sheet.py", title="A259 Satkirti msg 11364/11367 29.12: 7.10 «Памятка пуджари» (checklist bloki) — 7. nodaļas pēdējā apakšnodaļa pēc lapas v13: 6 daļas, mantras (burts burtā kā 7.1–7.8), darbības, 3×/1×/8×/10×, beigu «× — …»; ru, ru-iast, en («Pūjārī’s Quick Reference»); lietotne un PDF/EPUB",
          devices=None, fast=True, server=False),
     dict(id="a254", file="suites/s_a254_round_brackets.py", title="A254 Satkirti msg 11201/11204: «нужно унифицировать всё в скобки или квадрат» — paskaidrojumi, norādījumi un avotu norādes apaļajās iekavās; kvadrātiekavas tikai tulkotāja iespraudumiem pantu/lūgšanu tulkojumos un citātos (ru, ru-iast, en)",
