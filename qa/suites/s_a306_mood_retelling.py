@@ -219,7 +219,7 @@ def toggle_name(lang, n):
 
 
 with sync_playwright() as p:
-    for di, (dev, eng, o) in enumerate(qa.devices(["pixel7", "ipad-portrait"])):
+    for di, (dev, eng, o) in enumerate(qa.devices(["pixel7", "iphone14", "ipad-portrait", "desktop"])):   # S 12630: Android, iPhone, iPad, computer
         b = getattr(p, eng).launch()
         c = b.new_context(service_workers="block", locale="ru-RU", **o)
         c.add_init_script("try{localStorage.setItem('ap.readerHintSeen','1');localStorage.setItem('installDismissed','true')}catch(e){}")
@@ -273,7 +273,7 @@ with sync_playwright() as p:
                         chk(dev, f"{tag} {s_}: galva «{toggle_name(lang, len(qs))}», {len(qs)} numurēti, ir avota rindas", d["nums"] == len(qs) and norm(d["label"]) == toggle_name(lang, len(qs)) and d["sources"] == len(qs), [d["label"], d["nums"], d["sources"]])
                         close_dialog(pg)
                     # one line at the phone widths (S 12544 names are longer than before)
-                    widths = [(360, 780), (412, 915)] if dev == "pixel7" else [(820, 1180)]
+                    widths = {"pixel7": [(360, 780), (412, 915)], "iphone14": [(390, 844)], "ipad-portrait": [(820, 1180)], "desktop": [(1440, 900)]}[dev]   # S 12630
                     for w_, h_ in widths:
                         pg.set_viewport_size({"width": w_, "height": h_})
                         pg.wait_for_timeout(300)

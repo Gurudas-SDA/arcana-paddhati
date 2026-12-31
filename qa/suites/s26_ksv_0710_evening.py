@@ -938,7 +938,8 @@ def run_v781(p, dev, eng, o):
                         if not (after['menu'] and after['open'] == [] and after['lit'] == ['cover'] and pg.url == u0):
                             return ((kind, r, "first tap did not fold the contents", before, after))
                         tapxy(q["x"], q["y"], 400)
-                    want = urlsplit(urljoin(u0, q["href"]))
+                        after = flow.state()   # S 12621: judge the state after the 2nd tap, not the stale one after the 1st
+                    want =urlsplit(urljoin(u0, q["href"]))
                     got = urlsplit(pg.url)
                     if after['menu'] or pg.url == u0 or (unquote(got.path).rstrip('/'), unquote(got.fragment)) != (unquote(want.path).rstrip('/'), unquote(want.fragment)):
                         return ((kind, r, "one tap did not open", q['href'], pg.url))

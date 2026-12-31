@@ -89,6 +89,11 @@ def run(browser, device, options, mode, theme):
         for locator in (group, chapter):
             step_before = state()
             tap(locator(), wait=700)
+            if locator is not group:
+                # S 12621 (A309 run): under CPU load the navigation can land after the fixed wait (history.length read too early,
+                # night/iphone14) — wait for the state (the history step), do not lengthen the sleep
+                page.wait_for_function("n => history.length >= n", arg=step_before["length"] + 1, timeout=8000)
+                page.wait_for_timeout(300)
             assert marks_place(state())
             assert locator().get_attribute("aria-expanded") == "true"
             # V89: Vraja msg 7859 Nr.3 A - expanding a group writes no history entry; opening a chapter is one (a navigation)
