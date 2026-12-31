@@ -63,7 +63,7 @@ TIMING = """(s) => { const c = getComputedStyle(document.querySelector(s)); retu
 
 def check(dev, name, ok, evidence=""):
     results.append(bool(ok))
-    print(f"  [{'PASS' if ok else 'FAIL'}] {dev} {name} {json.dumps(evidence, ensure_ascii=False)[:900]}", flush=True)
+    print(f"  [{'PASS' if ok else 'FAIL'}] {dev} {name} {json.dumps(evidence, ensure_ascii=False)[:2400]}", flush=True)
 
 
 def rec(pg, action, ms=900):
@@ -87,8 +87,13 @@ def shown(pg):
 
 
 FREE_Y = """(x) => { const bad = 'a, button, input, textarea, select, option, label, summary, [role=button], [role=dialog], [role=switch], [role=slider], [contenteditable]';
-  for (const dy of [0, 24, -24, 48, -48, 72, -72, 96, -96, 120, -120, 150, -150]) { const y = 430 + dy, e = document.elementFromPoint(x, y);
-    if (e && !e.closest(bad) && !e.closest('.reader-chrome, .mood-toggle, .verse-chips, .mantra-chips, [data-no-reader-tap]')) return y; } return 430; }"""
+  // 31.12.2026 (a306t, pixel7): a touch tap is snapped to a button within ~the finger radius (Chromium touch adjustment), so a point whose own
+  // element is plain page can still land on a verse chip beside it (events showed pointerdown/up on BUTTON.verse-chip at y=454 while
+  // elementFromPoint said SECTION): the point must also be at least 44 px from every button / link / chip row.
+  const near = (y) => [...document.querySelectorAll(bad + ', .mood-toggle, .verse-chips, .mantra-chips, [data-no-reader-tap]')].some((el) => { const r = el.getBoundingClientRect();
+    return r.width > 0 && r.height > 0 && x > r.left - 44 && x < r.right + 44 && y > r.top - 44 && y < r.bottom + 44; });
+  for (const dy of [0, 24, -24, 48, -48, 72, -72, 96, -96, 120, -120, 150, -150, 200, -200, 250, -250, 300, -300]) { const y = 430 + dy, e = document.elementFromPoint(x, y);
+    if (e && !e.closest(bad) && !e.closest('.reader-chrome, .mood-toggle, .verse-chips, .mantra-chips, [data-no-reader-tap]') && !near(y)) return y; } return 430; }"""
 
 
 def tap_page(pg, dev, touch):
@@ -115,7 +120,7 @@ def bars_case(pg, dev, touch):
             moved = len(set(ys)) > 1
             check(dev, f"A {name} bar {way}: one smooth movement (one way, opacity one way, never display:none)",
                   moved and one_way(ys, 0.5) and one_way(ops, 0.01) and not gone,
-                  {"y": ys[:16], "op": ops[:16], "displayNone": gone[:3]})
+                  {"y": ys[:60], "op": ops[:60], "displayNone": gone[:3]})
 
 
 def menu_case(pg, dev, how, touch):
