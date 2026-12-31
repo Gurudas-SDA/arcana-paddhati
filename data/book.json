@@ -4930,6 +4930,7 @@
         {
           "id": "pujari-sheet",
           "title": "Pūjārī’s Quick Reference — full",
+          "appOnly": true,
           "content": [
             {
               "type": "checklist",
@@ -4970,6 +4971,7 @@
         {
           "id": "pujari-sheet-short",
           "title": "Pūjārī’s Quick Reference — short",
+          "appOnly": true,
           "content": [
             {
               "type": "checklist",

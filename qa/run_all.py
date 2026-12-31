@@ -303,6 +303,8 @@ SUITES = [
          devices=None, fast=True, server=False),
     dict(id="a299b", file="suites/s_a299b_pujari_title_colour.py", title="А299b Satkirti msg 12358/12363 31.12: «Памятка пуджари» (7.10 полная, 7.11 короткая) — названия шести частей тем же цветом, что номер подглавы (7.10., 7.11.); приложение (--ap-num, все темы), печать и EPUB (.num)",
          devices=None, fast=True, server=False),
+    dict(id="a259c", file="suites/s_a259c_pujari_app_only.py", title="А259c Satkirti msg 12394 31.12: «Эти памятки в книгу не включаем. В приложение включаем» — 7.10 un 7.11 (appOnly) tikai lietotnē, ne PDF/EPUB (ru, ru-iast, en); lietotnē pilnajā kartītē viena atstarpe starp visām darbībām (S drukas paraugs 2,1 mm)",
+         devices=None, fast=True, server=False),
     dict(id="a254", file="suites/s_a254_round_brackets.py", title="A254 Satkirti msg 11201/11204: «нужно унифицировать всё в скобки или квадрат» — paskaidrojumi, norādījumi un avotu norādes apaļajās iekavās; kvadrātiekavas tikai tulkotāja iespraudumiem pantu/lūgšanu tulkojumos un citātos (ru, ru-iast, en)",
          devices=None, fast=True, server=False),
     dict(id="a250f", file="suites/s_a250f_neutral_titles.py", title="A250f Satkirti msg 11081-11084 28.12: apakšnodaļu nosaukumi neitrāli (7.6 «После предложения Господу», 7.7 «Предложение махапрасада», EN; «Омовение»), id nemainīti",

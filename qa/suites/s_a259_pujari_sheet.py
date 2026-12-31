@@ -171,8 +171,9 @@ check("SectionContent.tsx", "bloks «checklist» ir (daļas virsraksts + rindas,
 css = read("app/globals.css")
 m_title = re.search(r"\.checklist-title[^{]*\{([^}]*)\}", css)
 check("globals.css", "daļas nosaukums: tievs kursīvs, pa kreisi", bool(m_title) and "italic" in m_title.group(1) and re.search(r"font-weight:\s*400", m_title.group(1)) and "text-align: left" in m_title.group(1), m_title and m_title.group(1))
-m_gap = re.search(r"\.checklist-gap[^{]*\{([^}]*)\}", css)
-check("globals.css", "atstarpe starp grupām — ar dizaina mainīgo var(--space-…)", bool(m_gap) and "var(--space-" in m_gap.group(1), m_gap and m_gap.group(1))
+# A259c (S msg 12394): atsevišķa «grupu» atstarpe atcelta — viena atstarpe starp visām darbībām (saturs s_a259c), ar dizaina mainīgo
+m_gap = re.search(r"\.checklist-rows \.checklist-row \+ \.checklist-row\s*\{([^}]*)\}", css)
+check("globals.css", "atstarpe starp darbībām — ar dizaina mainīgo var(--space-…)", bool(m_gap) and "var(--space-" in m_gap.group(1), m_gap and m_gap.group(1))
 bf = read("scripts/formats/build_formats.py")
 check("build_formats.py", "drukas/EPUB: bloks «checklist» ar «nosaukums nepaliek viens lapas apakšā»", 't == "checklist"' in bf and re.search(r"\.cl h3[^{]*\{[^}]*break-after:\s*avoid", bf) is not None)
 

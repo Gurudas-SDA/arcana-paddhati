@@ -147,6 +147,9 @@ export interface Subsection {
    *  (A120, Satkirti msg 6787/6793/6803 «По середине строки над стихом жирную»). Switched on per
    *  subsection in data/book*.json (the chapter generator's source); a layout flag, not translated. */
   numbered?: boolean;
+  /** A259c (Satkirti msg 12394 «Эти памятки в книгу не включаем. В приложение включаем»): the subsection is in the app only —
+   *  scripts/formats/build_formats.py (Edition.__init__) leaves it out of the printed PDF and the EPUB. */
+  appOnly?: boolean;
 }
 
 export interface Section {

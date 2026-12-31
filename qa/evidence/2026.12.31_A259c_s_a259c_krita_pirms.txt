@@ -1,0 +1,36 @@
+  [FAIL] book.ru.json karogs appOnly: true tieši abām (7.10, 7.11) []
+  [PASS] book.ru.json nevienai citai apakšnodaļai nav appOnly
+  [PASS] book.ru.json abas paliek datos (lietotnē), 7.10 un 7.11 ir pēdējās; kopā 11
+  [FAIL] book.ru-iast.json karogs appOnly: true tieši abām (7.10, 7.11) []
+  [PASS] book.ru-iast.json nevienai citai apakšnodaļai nav appOnly
+  [PASS] book.ru-iast.json abas paliek datos (lietotnē), 7.10 un 7.11 ir pēdējās; kopā 11
+  [FAIL] book.json karogs appOnly: true tieši abām (7.10, 7.11) []
+  [PASS] book.json nevienai citai apakšnodaļai nav appOnly
+  [PASS] book.json abas paliek datos (lietotnē), 7.10 un 7.11 ir pēdējās; kopā 11
+  [FAIL] book.ts Subsection.appOnly aprakstīts
+  [PASS] lib+components+app lietotne apakšnodaļas pēc appOnly nefiltrē
+  [FAIL] build_formats.py viena agrīna vieta: Edition.__init__ izlaiž appOnly
+warning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+  [FAIL] ru druka/EPUB: 7. nodaļā 9 apakšnodaļas, kartīšu nav ['preparation', 'bhoga-on-altar', 'flowers-purification', 'guru-ceremony', 'bhoga-procedure', 'after-lords-meal', 'maha-prasad-distribution', 'concluding-duties', 'explanations', 'pujari-sheet', 'pujari-sheet-short']
+  [FAIL] ru druka: sekcijas HTML bez kartītēm (.cl / .cl-c / .sheet) ['class="cl"', 'class="cl-r"']
+  [FAIL] ru EPUB: sekcijas HTML bez kartītēm (.cl / .cl-c / .sheet) ['class="cl"', 'class="cl-r"']
+  [FAIL] ru druka/EPUB: saturā un nosaukumos nav «Памятка пуджари» / «Pūjārī’s Quick Reference»
+  [PASS] ru druka/EPUB: rādītājā nav kartīšu
+  [FAIL] ru-iast druka/EPUB: 7. nodaļā 9 apakšnodaļas, kartīšu nav ['preparation', 'bhoga-on-altar', 'flowers-purification', 'guru-ceremony', 'bhoga-procedure', 'after-lords-meal', 'maha-prasad-distribution', 'concluding-duties', 'explanations', 'pujari-sheet', 'pujari-sheet-short']
+  [FAIL] ru-iast druka: sekcijas HTML bez kartītēm (.cl / .cl-c / .sheet) ['class="cl"', 'class="cl-r"']
+  [FAIL] ru-iast EPUB: sekcijas HTML bez kartītēm (.cl / .cl-c / .sheet) ['class="cl"', 'class="cl-r"']
+  [FAIL] ru-iast druka/EPUB: saturā un nosaukumos nav «Памятка пуджари» / «Pūjārī’s Quick Reference»
+  [PASS] ru-iast druka/EPUB: rādītājā nav kartīšu
+  [FAIL] en druka/EPUB: 7. nodaļā 9 apakšnodaļas, kartīšu nav ['preparation', 'bhoga-on-altar', 'flowers-purification', 'guru-ceremony', 'bhoga-procedure', 'after-lords-meal', 'maha-prasad-distribution', 'concluding-duties', 'explanations', 'pujari-sheet', 'pujari-sheet-short']
+  [FAIL] en druka: sekcijas HTML bez kartītēm (.cl / .cl-c / .sheet) ['class="cl"', 'class="cl-r"']
+  [FAIL] en EPUB: sekcijas HTML bez kartītēm (.cl / .cl-c / .sheet) ['class="cl"', 'class="cl-r"']
+  [FAIL] en druka/EPUB: saturā un nosaukumos nav «Памятка пуджари» / «Pūjārī’s Quick Reference»
+  [PASS] en druka/EPUB: rādītājā nav kartīšu
+  [FAIL] globals.css starp visām darbībām viena atstarpe (checklist-gap neatšķiras) ('var(--space-4)', '\n  margin-top: var(--space-12);\n')
+  [FAIL] globals.css starp darbībām ir lielāka nekā 4 px (S paraugs ~0,57 rindas) var(--space-4)
+  [FAIL] globals.css atstarpe pēc daļas nosaukuma mazāka nekā starp darbībām (3. vērtība margin) var(--space-24) 0 var(--space-12)
+  [PASS] globals.css daļas nosaukums = numura krāsa (var(--ap-num))
+  [FAIL] build_formats.py druka/EPUB .cl-r margin-top 2.1mm  text-align: left; margin: 0.7mm 0 0 0; padding-left: 1.1em; text-indent: -1.1em; break-inside: avoid; page-break-inside: avoid;
+  [FAIL] build_formats.py druka/EPUB .cl-r.gap atstarpe tā pati (nav atsevišķa)
+  [FAIL] build_formats.py druka/EPUB .cl h3 + .cl-r (0.7mm pēc nosaukuma)
+11/34 passed

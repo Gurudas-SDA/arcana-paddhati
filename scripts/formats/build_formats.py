@@ -426,12 +426,17 @@ class Edition:
     # word-by-word meanings (they are in the app); the EPUB keeps them.
     show_wbw = True
 
-    def __init__(self, lang: str):
+    def __init__(self, lang: str, include_app_only: bool = False):   # include_app_only: only for tests that render the app-only subsections (A259c)
         self.lang = lang
         f = DATA / ("book.json" if lang == "en" else f"book.{lang}.json")
         if not f.is_file():
             sys.exit(f"No data file for language '{lang}': {f}")
         self.book = json.loads(f.read_text(encoding="utf-8"))
+        # A259c (S msg 12394 «Эти памятки в книгу не включаем. В приложение включаем»): a subsection with "appOnly": true stays in the app only -
+        # the PDF and the EPUB leave it out here, once, before anything (numbers, contents, index, text) is derived from the book.
+        for sec in ([] if include_app_only else self.book["sections"]):
+            if any(u.get("appOnly") for u in sec.get("subsections", [])):
+                sec["subsections"] = [u for u in sec["subsections"] if not u.get("appOnly")]
         ui = json.loads((DATA / "ui.en.json").read_text(encoding="utf-8"))
         uf = DATA / f"ui.{lang}.json"
         if uf.is_file():
@@ -889,9 +894,9 @@ ul.bl.none b.sa { color: inherit; }
 .instr::before { content: "•\\00a0\\00a0"; color: #5C3D2E; }
 /* A259 «Памятка пуджари»: the name of a sheet part thin italic at the left (never alone at the bottom of a page); one bullet per mantra (bold) / action (plain); .gap = a wider gap between groups */
 .cl h3 { font-style: italic; font-weight: 400; color: #9C7A4E; text-align: left; margin: 5mm 0 2.5mm 0; break-after: avoid; page-break-after: avoid; }
-.cl-r { text-align: left; margin: 0.7mm 0 0 0; padding-left: 1.1em; text-indent: -1.1em; break-inside: avoid; page-break-inside: avoid; }
+.cl-r { text-align: left; margin: 2.1mm 0 0 0; padding-left: 1.1em; text-indent: -1.1em; break-inside: avoid; page-break-inside: avoid; }
 .cl-r::before { content: "•"; display: inline-block; width: 1.1em; text-indent: 0; color: #5C3D2E; }  /* fixed width = the text of every line (also after a mantra's own line break) begins at one x */
-.cl-r.gap { margin-top: 2.5mm; }
+/* A259c (S msg 12394, sample var3 12383): ONE space between all the actions (2.1 mm, also where the data has a blank row); after the part's name the h3 margin 2.5 mm collapses with it, as in the approved sample */
 .cl + p { margin-top: 2.5mm; text-align: left; }
 .cl { break-inside: avoid; page-break-inside: avoid; }
 .cl-r b.sa { white-space: pre-line; text-indent: 0; font-weight: 400; }  /* A259b (S msg 12262/12266): plain mantra weight on the sheet */

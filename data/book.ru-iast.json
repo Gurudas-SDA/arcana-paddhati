@@ -4946,6 +4946,7 @@
         {
           "id": "pujari-sheet",
           "title": "Памятка пуджари — полная",
+          "appOnly": true,
           "content": [
             {
               "type": "checklist",
@@ -4986,6 +4987,7 @@
         {
           "id": "pujari-sheet-short",
           "title": "Памятка пуджари — короткая",
+          "appOnly": true,
           "content": [
             {
               "type": "checklist",

@@ -125,7 +125,7 @@ try:
     import build_formats as bfm  # noqa: E402
     check("build_formats.py", "compact_items() = vienības pa « · »", bfm.compact_items("⟦a b⟧ · c d · ⟦e⟧") == ["⟦a b⟧", "c d", "⟦e⟧"], bfm.compact_items("⟦a b⟧ · c d · ⟦e⟧"))
     for lang in ("ru", "ru-iast", "en"):
-        ed = bfm.Edition(lang)
+        ed = bfm.Edition(lang, include_app_only=True)   # A259c: karte ir tikai lietotnē; renderējam ar karogu izslēgtu
         sec = [s for s in ed.book["sections"] if s["id"] == "offering-bhoga"][0]
         sub = [x for x in sec["subsections"] if x["id"] == "pujari-sheet-short"][0]
         htm = [ed.block_html(b, False) for b in sub["content"]]

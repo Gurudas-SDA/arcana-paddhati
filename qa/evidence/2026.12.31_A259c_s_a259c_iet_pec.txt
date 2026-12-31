@@ -1,0 +1,35 @@
+  [PASS] book.ru.json karogs appOnly: true tieši abām (7.10, 7.11)
+  [PASS] book.ru.json nevienai citai apakšnodaļai nav appOnly
+  [PASS] book.ru.json abas paliek datos (lietotnē), 7.10 un 7.11 ir pēdējās; kopā 11
+  [PASS] book.ru-iast.json karogs appOnly: true tieši abām (7.10, 7.11)
+  [PASS] book.ru-iast.json nevienai citai apakšnodaļai nav appOnly
+  [PASS] book.ru-iast.json abas paliek datos (lietotnē), 7.10 un 7.11 ir pēdējās; kopā 11
+  [PASS] book.json karogs appOnly: true tieši abām (7.10, 7.11)
+  [PASS] book.json nevienai citai apakšnodaļai nav appOnly
+  [PASS] book.json abas paliek datos (lietotnē), 7.10 un 7.11 ir pēdējās; kopā 11
+  [PASS] book.ts Subsection.appOnly aprakstīts
+  [PASS] lib+components+app lietotne apakšnodaļas pēc appOnly nefiltrē
+  [PASS] build_formats.py viena agrīna vieta: Edition.__init__ izlaiž appOnly
+warning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+  [PASS] ru druka/EPUB: 7. nodaļā 9 apakšnodaļas, kartīšu nav
+  [PASS] ru druka: sekcijas HTML bez kartītēm (.cl / .cl-c / .sheet)
+  [PASS] ru EPUB: sekcijas HTML bez kartītēm (.cl / .cl-c / .sheet)
+  [PASS] ru druka/EPUB: saturā un nosaukumos nav «Памятка пуджари» / «Pūjārī’s Quick Reference»
+  [PASS] ru druka/EPUB: rādītājā nav kartīšu
+  [PASS] ru-iast druka/EPUB: 7. nodaļā 9 apakšnodaļas, kartīšu nav
+  [PASS] ru-iast druka: sekcijas HTML bez kartītēm (.cl / .cl-c / .sheet)
+  [PASS] ru-iast EPUB: sekcijas HTML bez kartītēm (.cl / .cl-c / .sheet)
+  [PASS] ru-iast druka/EPUB: saturā un nosaukumos nav «Памятка пуджари» / «Pūjārī’s Quick Reference»
+  [PASS] ru-iast druka/EPUB: rādītājā nav kartīšu
+  [PASS] en druka/EPUB: 7. nodaļā 9 apakšnodaļas, kartīšu nav
+  [PASS] en druka: sekcijas HTML bez kartītēm (.cl / .cl-c / .sheet)
+  [PASS] en EPUB: sekcijas HTML bez kartītēm (.cl / .cl-c / .sheet)
+  [PASS] en druka/EPUB: saturā un nosaukumos nav «Памятка пуджари» / «Pūjārī’s Quick Reference»
+  [PASS] en druka/EPUB: rādītājā nav kartīšu
+  [PASS] globals.css starp visām darbībām viena atstarpe (checklist-gap neatšķiras)
+  [PASS] globals.css starp darbībām ir lielāka nekā 4 px (S paraugs ~0,57 rindas)
+  [PASS] globals.css atstarpe pēc daļas nosaukuma nav lielāka par S parauga proporciju (3. vērtība margin ≤ starp darbībām)
+  [PASS] globals.css daļas nosaukums = numura krāsa (var(--ap-num))
+  [PASS] build_formats.py druka/EPUB .cl-r margin-top 2.1mm
+  [PASS] build_formats.py druka/EPUB .cl-r.gap atsevišķas atstarpes nav (un datos tukšā rinda to neliek)
+33/33 passed
