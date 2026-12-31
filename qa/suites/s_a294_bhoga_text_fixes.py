@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""А294, S msg 12230 (31.12.2026): 7. nodaļa «Предложение бхоги» (offering-bhoga) — Satkirti apstiprinātie teksta labojumi (ru un ru-iast; en tikai 4, 6, 8).
+"""А294, S msg 12230, 12253 (31.12.2026): 7. nodaļa «Предложение бхоги» (offering-bhoga) — Satkirti apstiprinātie teksta labojumi (ru un ru-iast; en tikai 4, 6, 8).
 Katrs jaunais teikums ir abos RU failos tieši vienu reizi savā vietā, vecie teikumi 7. nodaļā nav nekur, 7.7 «Произнесите соответствующую мантру…» nemainīts,
 retell prefiksi (data/pereskaz.ru.json drop_prefixes) atrodas (katrs tieši vienā blokā) — citādi `--quotes retell` krīt ar assert.
 # tehniskais slieksnis Lipikāra, nav S noteikums: p.7 nemainīšanas atbalsts = sha1 no 7.7 apakšnodaļas bez 6./8. bloka.
@@ -48,22 +48,22 @@ def count(sec, s):
     return sum(t.count(s) for t in texts(sec))
 
 
-NEW = dict(  # (apakšnodaļa, bloks) -> jaunais teksts (S msg 12230)
+NEW = dict(  # (apakšnodaļa, bloks) -> jaunais teksts (S msg 12230, 12253)
     intro1="Если какого-либо предмета нет, следует медитировать на него и, произнося его ⟦мантру⟧, предложить вместо него воду из ⟦панча-патры⟧, слив её в ⟦висарджана-патру⟧.",
     intro2="Все действия поклонения следует совершать, звоня в колокольчик.",
     s74="Предложите ⟦пушпанджали⟧ лотосным стопам ⟦Гурудева⟧:",
     s75="Выйдите из комнаты Божеств и закройте за собой дверь. Сядьте на ⟦асану⟧ и повторите десять раз ⟦кама-гаятри⟧, затем десять раз ⟦гаура-гаятри⟧. "
         "Если время предложения совпало со временем повторения ваших ⟦мантр⟧, можно повторить все свои ⟦мантры⟧ (⟦дикша-гаятри⟧). "
         "Закончив повторять ⟦мантры⟧, сделайте поклон.",
-    s76="Попросите Божества вернуться на свою ⟦асану⟧, показывая жестом руки направление, и произнесите:",
-    s77="Попросите ⟦Гурудева⟧ вернуться на свою ⟦асану⟧, показывая жестом руки направление, и произнесите:",
+    s76="Попросите Божества вернуться на алтарь, показывая жестом руки, и произнесите:",
+    s77="Попросите ⟦Гурудева⟧ вернуться на алтарь, показывая жестом руки, и произнесите:",
     s78="Окропите водой из ⟦панча-патры⟧ место, где было предложение, и протрите его.",
     s79="(Ганга, Ямуна, Годавари, Сарасвати и другие). Таких сосудов три.",
 )
 OLD = [
     "медитируйте на него", "предложите вместо него воду",
     "Все действия поклонения совершайте", "⟦пушпанджали⟧ к лотосным стопам", "закройте за собой дверь, сядьте",
-    "Закончив читать", "показывая жестом руки,", "Окропите водой из ⟦панча-патры⟧ и протрите место", "и другие). Их три.",
+    "Закончив читать", "вернуться на свою", "жестом руки направление", "Окропите водой из ⟦панча-патры⟧ и протрите место", "и другие). Их три.",
 ]
 RETELL_PRE = ["⟦Бхога⟧ предлагается с мыслью", "⟦Гаура-мула-мантра⟧ произносится всегда", "Если какого-либо предмета нет",
               "Все действия, связанные с поклонением", "Все действия поклонения следует совершать"]
@@ -102,8 +102,8 @@ sec = load("book.json")
 en = {
     "s75": "Leave the Deity room, close the door behind you, sit on the ⟦āsana⟧ and repeat the ⟦kāma-gāyatrī⟧ ten times, then the ⟦gaura-gāyatrī⟧ ten times. "
            "If the time of the offering coincides with the time of your japa, you may repeat all your ⟦mantras⟧ (⟦dīkṣā-gāyatrī⟧). When you finish the ⟦mantras⟧, offer obeisances.",
-    "s76": "Ask the Deities to return to Their ⟦āsana⟧, showing the direction with a gesture of the hand, and say:",
-    "s77": "Ask ⟦Gurudeva⟧ to return to his ⟦āsana⟧, showing the direction with a gesture of the hand, and say:",
+    "s76": "Ask the Deities to return to the altar, showing it with a gesture of the hand, and say:",
+    "s77": "Ask ⟦Gurudeva⟧ to return to the altar, showing it with a gesture of the hand, and say:",
 }
 for k, sid, i in (("s75", "bhoga-procedure", 16), ("s76", "after-lords-meal", 6), ("s77", "maha-prasad-distribution", 5)):
     b = sub(sec, sid)["content"][i]
