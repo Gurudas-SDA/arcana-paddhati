@@ -473,6 +473,7 @@ class Edition:
         # Mood blocks: anchor id per block; those with other quotes go to the appendix.
         self.mood_ids = {}
         self.appendix = []  # (mood id, section index, subsection index or None, block)
+        self.mood_all = []  # A297: the same for every mood block (also those without other quotes)
         n = 0
         for si, sec in enumerate(self.book["sections"]):
             nodes = [(sec, None)] + [(sub, sj) for sj, sub in enumerate(sec.get("subsections", []))]
@@ -481,6 +482,7 @@ class Edition:
                     if blk.get("type") == "mood":
                         n += 1
                         self.mood_ids[id(blk)] = f"m{n}"
+                        self.mood_all.append((f"m{n}", si, sj, blk))
                         if blk.get("more"):
                             self.appendix.append((f"m{n}", si, sj, blk))
         # A297: print only - the variant of Gurudev's quotes (set_quotes); the default «current» is the book as it was
@@ -500,7 +502,8 @@ class Edition:
         if mode not in QUOTE_MODES:
             sys.exit(f"--quotes: one of {QUOTE_MODES}")
         self.quotes = mode
-        self.appendix = list(self.appendix_full) if mode in ("current", "retell") else []
+        self.appendix = list(self.appendix_full) if mode == "current" else [] if mode != "retell" else [
+            e for e in self.mood_all if e[3].get("more") or self.book["sections"][e[1]]["id"] in self.retell]   # retell: every block of a retold section is in the appendix
 
     def num(self, si, sj=None):
         """'2' for chapter si, '2.1' for its subsection sj."""
@@ -749,7 +752,8 @@ class Edition:
             ctx = f"{self.label_html(si)} · " if sj is not None else ""
             out.append(f'<div class="ap-block"><h2>{title}</h2>'
                        f'<p class="ap-ref">{ctx}{esc(s["appendix_block"])} {ref(mid, si)}</p>')
-            for alt in blk["more"]:
+            first = [blk] if self.quotes == "retell" and self.book["sections"][si]["id"] in self.retell else []   # A297: the frame left out of the chapter - its own quote first (blk is not changed)
+            for alt in first + blk.get("more", []):
                 out.append(f'<div class="mood ap-q">{self.quote_html(alt, epub=True)}</div>')
             out.append("</div>")
         out.append("</section>")
