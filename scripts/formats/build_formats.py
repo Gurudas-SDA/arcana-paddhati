@@ -413,6 +413,9 @@ def toc_layout(section_ids, parts):
 
 # ---------------------------------------------------------------- data
 
+QUOTE_MODES = ("current", "retell", "first", "all", "none")   # A297: --quotes (print PDF)
+
+
 class Edition:
     # A242 (Satkirti msg 10923 28.12.2026: «в книге пословного перевода не надо… много места займёт»): the printed book has no
     # word-by-word meanings (they are in the app); the EPUB keeps them.
@@ -480,6 +483,24 @@ class Edition:
                         self.mood_ids[id(blk)] = f"m{n}"
                         if blk.get("more"):
                             self.appendix.append((f"m{n}", si, sj, blk))
+        # A297: print only - the variant of Gurudev's quotes (set_quotes); the default «current» is the book as it was
+        self.quotes = "current"
+        self.appendix_full = list(self.appendix)
+        self.retell = {}
+        rf = DATA / "pereskaz.ru.json"
+        if rf.is_file():
+            rd = json.loads(rf.read_text(encoding="utf-8"))
+            if rd.get("lang") == lang:
+                self.retell = rd["sections"]
+
+    def set_quotes(self, mode: str):
+        """A297 (print PDF only; EPUB and app untouched): current = first quote in the chapter, the others in the appendix; retell = sections that have
+        a retelling (data/pereskaz.ru.json) print it instead of the frames, the quotes stay in the appendix; first = first quote only, no appendix;
+        all = every quote in the chapter in place, no appendix; none = no quotes of Gurudev and no appendix."""
+        if mode not in QUOTE_MODES:
+            sys.exit(f"--quotes: one of {QUOTE_MODES}")
+        self.quotes = mode
+        self.appendix = list(self.appendix_full) if mode in ("current", "retell") else []
 
     def num(self, si, sj=None):
         """'2' for chapter si, '2.1' for its subsection sj."""
@@ -622,6 +643,8 @@ class Edition:
             thead = f"<thead><tr>{head}</tr></thead>" if head else ""
             return f'<table class="dt">{thead}<tbody>{body}</tbody></table>'
         if t == "mood":
+            if getattr(self, "print_mode", False) and not epub and self.quotes == "none":   # A297
+                return ""
             return self.mood_html(it, epub)
         if t == "sources":  # source line of an intro chapter: one line per lecture + its transcript / audio links
             links = it.get("links") or []
@@ -664,16 +687,22 @@ class Edition:
         out.append("</div>")
         return "".join(out)
 
-    def mood_html(self, it, epub) -> str:
-        mid = self.mood_ids.get(id(it))
-        attr = f' id="{mid}"' if mid else ""
+    def mood_cls(self, it) -> str:
         cls = "mood"
         if getattr(self, "print_mode", False):
             # A293f (S msg 12113): a frame splits between pages; a short one (~8 lines of 9 pt, no verse) stays whole (class .short, print only)
             txt = it.get("translation") or it.get("quote", "")
             if not it.get("verse") and len(txt) <= 460:
                 cls += " short"
-        return f'<div class="{cls}"{attr}>{self.quote_html(it, epub)}</div>'
+        return cls
+
+    def mood_html(self, it, epub) -> str:
+        mid = self.mood_ids.get(id(it))
+        attr = f' id="{mid}"' if mid else ""
+        out = f'<div class="{self.mood_cls(it)}"{attr}>{self.quote_html(it, epub)}</div>'
+        if getattr(self, "print_mode", False) and not epub and self.quotes == "all":   # A297: the other quotes follow in place (no appendix)
+            out += "".join(f'<div class="{self.mood_cls(alt)}">{self.quote_html(alt, epub)}</div>' for alt in it.get("more", []))
+        return out
 
     def quote_html(self, it, epub) -> str:
         """Gurudev's words, source line (+ links in EPUB). «Стандарты» 30 (Satkirti 17.10.2026): the book in
@@ -749,11 +778,28 @@ class Edition:
         # (ui.<lang>.json «book.machineNote», only those languages have it; the cover stays only the cover — rule 25).
         if sec.get("id") == "introduction" and self.ui.get("book.machineNote") and self.lang != "en":
             out.append(f'<p class="sub machine-note">{esc(self.ui["book.machineNote"])}</p>')
-        out.append(self.blocks_html(sec.get("content", []), epub, bool(sec.get("numbered"))))
+        rt = self.retell.get(sec.get("id")) if getattr(self, "print_mode", False) and not epub and self.quotes == "retell" else None
+        content = sec.get("content", [])
+        if rt:  # A297 (from the A295 sample cdec98d): the retelling instead of the «Слова Гурудева» frames; the quotes stay in the appendix
+            anch = "".join(f'<span id="{self.mood_ids[id(b)]}"></span>' for b in content if b.get("type") == "mood" and id(b) in self.mood_ids)
+            content = [b for b in content if b.get("type") != "mood"]
+            left = []
+            for pre in rt["drop_prefixes"]:   # the paragraphs left out in print: each prefix is exactly one block (Satkirti msg 12139, 12159)
+                hit = [b for b in content if str(b.get("content", "")).startswith(pre)]
+                assert len(hit) == 1, f"retell: {pre!r} found {len(hit)} times"
+                left += hit
+            content = [b for b in content if not any(b is o for o in left)]
+            out.append(anch)   # the appendix still points to these frames: invisible anchors keep the references
+            out.append(f'<p class="pr-l">{esc(rt["label"])}</p><div class="mood pr"><div>'
+                       + "".join(f'<p class="mq">{esc(x)}</p>' for x in rt["paragraphs"]) + "</div></div>")   # no source line (Satkirti msg 12159)
+        out.append(self.blocks_html(content, epub, bool(sec.get("numbered"))))
         for sj, sub in enumerate(sec.get("subsections", [])):
+            subc = [b for b in sub.get("content", []) if not (rt and b.get("type") == "mood")]
             sheet = " sheet" if (sub.get("content") or [{}])[0].get("type") == "checklist" else ""  # A259: a quick-reference sheet starts on a new page
             out.append(f'<section class="subsec{sheet}" id="s{si}-{sj}"><h2>{self.label_html(si, sj)}</h2>')
-            out.append(self.blocks_html(sub.get("content", []), epub, bool(sub.get("numbered"))))
+            if rt:
+                out.append("".join(f'<span id="{self.mood_ids[id(b)]}"></span>' for b in sub.get("content", []) if b.get("type") == "mood" and id(b) in self.mood_ids))
+            out.append(self.blocks_html(subc, epub, bool(sub.get("numbered"))))
             out.append("</section>")
         out.append("</section>")
         return "\n".join(out)
@@ -1090,7 +1136,7 @@ def nbsp_dashes(body: str) -> str:
     return "".join(out)
 
 
-def pair_verse_lines(body: str) -> str:
+def pair_verse_lines(body: str, keep_instr: bool = False) -> str:
     """A293: every stanza of a verse/mantra block of >= 4 lines is cut into pairs of lines (<span class="pr">, never broken inside); a block of
     <= 3 lines is one unbreakable block (class nb); a paragraph that ends with a colon before a verse gets class kp (kept with the verse)."""
     def sk(m):
@@ -1115,6 +1161,8 @@ def pair_verse_lines(body: str) -> str:
 
     # (a block of the class «sk mantra-list» does not match: it stays one unbreakable block by CSS)
     body = re.sub(r'<div class="(sk)"( lang="[^"]*")?>(.*?)</div>', sk, body, flags=re.S)
+    if keep_instr:   # A297 (retell only): an instruction that ends with a colon stays with the next mantra (7.3 «…произнося мантру:»)
+        body = re.sub(r'<p class="instr">((?:(?!</p>).)*:)</p>(\s*)<div class="verse', r'<p class="instr kp">\1</p>\2<div class="verse', body, flags=re.S)
     return re.sub(r'<p>((?:(?!</p>).)*:)</p>(\s*)<div class="verse', r'<p class="kp">\1</p>\2<div class="verse', body, flags=re.S)
 
 
@@ -1145,6 +1193,13 @@ def page_end_words(doc) -> set:
         if pre and post:
             words.add((pre[-1] + post[0]).lower())
     return words
+
+
+# A297: the retelling at the start of a chapter (only --quotes retell; was inline style in the A295 sample)
+RETELL_CSS = """
+section.chap p.pr-l { text-align: left; font-size: 9pt; font-weight: 700; color: #000; margin: 6.5mm 0 1.5mm 0; break-after: avoid; }
+.mood.pr { margin-top: 0; }
+"""
 
 
 def print_html(ed: Edition, fonts_url: dict, toc_pages=None, verse_pages=None, mood_pages=None, nohyph=frozenset()) -> str:
@@ -1208,10 +1263,10 @@ def print_html(ed: Edition, fonts_url: dict, toc_pages=None, verse_pages=None, m
         ix.append("</div>")
     ix.append("</div>")
     parts.append("".join(ix))
-    css = font_face_css(fonts_url) + BASE_CSS + PRINT_CSS
+    css = font_face_css(fonts_url) + BASE_CSS + PRINT_CSS + (RETELL_CSS if ed.quotes == "retell" else "")
     return (f'<!DOCTYPE html><html lang="{ed.html_lang}"><head><meta charset="utf-8"/>'
             f'<title>{esc(b["title"])}</title><style>{css}</style></head><body>\n'
-            + hyphenate_html(pair_verse_lines(nbsp_dashes("\n".join(parts))), ed.lang, nohyph) + "\n</body></html>")
+            + hyphenate_html(pair_verse_lines(nbsp_dashes("\n".join(parts)), ed.quotes == "retell"), ed.lang, nohyph) + "\n</body></html>")
 
 
 def chrome_pdf(chrome: Path, html_file: Path, pdf_file: Path, profile: Path):
@@ -1638,6 +1693,7 @@ def main():
     ap.add_argument("--formats", default="print,epub", help="print (PDF) and/or epub - the only formats produced")
     ap.add_argument("--out", default=str(DEFAULT_OUT), help="output folder (default: %(default)s)")
     ap.add_argument("--work", default="", help="keep intermediate files here (default: temp dir)")
+    ap.add_argument("--quotes", default="current", choices=QUOTE_MODES, help="print PDF only: Gurudev's quotes variant (A297); current = as the book is")
     args = ap.parse_args()
     langs = [l.strip() for l in args.lang.split(",") if l.strip()]
     # S 23.10.2026 (Padomnieks 934–941): the book is only en + ru-iast; a retired language (lib/languages.json
@@ -1665,7 +1721,9 @@ def main():
         name = ed.s["name"]
         if "print" in formats:
             pdf = out / "2 Для печати" / f'{name}{ed.s["print_suffix"]}.pdf'
+            ed.set_quotes(args.quotes)
             info = build_print(ed, fonts, chrome, work / "print", pdf)
+            ed.set_quotes("current")   # the EPUB is built from the whole book
             ap = f", appendix p. {info['toc_pages']['ap']} ({len(ed.appendix)} blocks)" if "ap" in info["toc_pages"] else ""
             print(f"[{lang}] PDF  {pdf}  ({info['pages']} pages{ap})")
         if "epub" in formats:
