@@ -1,0 +1,37 @@
+  [PASS] CSS: .verse .sk (mantras/šlokas) 9,5–10 pt 
+  [PASS] CSS: pamatteksts paliek 9 pt 
+  [PASS] CSS: .verse .tr bez break-inside:avoid 
+  [PASS] CSS: pants .verse .sk — break-inside:avoid un break-after:avoid 
+  [PASS] CSS: orphans:2 un widows:2 (tulkojuma pirmās 2 rindas ar pantu) 
+  [PASS] CSS: .mood (Слова Гурудева) teksts 9 pt 
+  [PASS] CSS: uzraksts «СЛОВА ГУРУДЕВА» paliek 6 pt 
+  [PASS] CSS: avota rinda zem citāta paliek 6,5 pt 
+  [PASS] CSS: .lit rindkopas text-indent 4mm 
+  [PASS] CSS: .lit rindkopām margin 0 
+  [PASS] ru-iast: .lit tieši ievadnodaļām un noslēgumam (7) 
+  [FAIL] ru-iast: pirms «—» pēc vārda ir nedalāma atstarpe (parastu ' —' nav) (1023, 17)
+  [PASS] ru-iast: pamattekstā ir mīkstie pārnesumi (U+00AD) ≥ 3000 
+  [PASS] ru-iast: nav pārnesumu virsrakstos, saturā, rādītājā, mantrās 
+  [PASS] ru-iast: nav pārnesumu tekstā ar brīvu labo malu (tulkojumi, Gurudeva vārdi, tabulas, saraksti) 
+  [PASS] ru-iast: nav pārnesumu vārdos < 6 burtiem un IAST vārdos ar diakritiku 
+  [PASS] ru-iast: pirms/pēc pārnesuma vismaz 3 burti 
+  [PASS] en: .lit tieši ievadnodaļām un noslēgumam (7) 
+  [FAIL] en: pirms «—» pēc vārda ir nedalāma atstarpe (parastu ' —' nav) (145, 17)
+  [PASS] en: pamattekstā ir mīkstie pārnesumi (U+00AD) ≥ 3000 
+  [PASS] en: nav pārnesumu virsrakstos, saturā, rādītājā, mantrās 
+  [PASS] en: nav pārnesumu tekstā ar brīvu labo malu (tulkojumi, Gurudeva vārdi, tabulas, saraksti) 
+  [PASS] en: nav pārnesumu vārdos < 6 burtiem un IAST vārdos ar diakritiku 
+  [PASS] en: pirms/pēc pārnesuma vismaz 3 burti 
+  [PASS] datu faili data/ nemainīti 
+  [PASS] Арчана-паддхати (рус.) — для печати.pdf: PDF tekstā nav U+00AD (meklēšana/kopēšana nesalūst) 
+  [PASS] Арчана-паддхати (рус.) — для печати.pdf: meklēšana atrod parastus vārdus ('Академия', 'Чайтанья') 
+  [PASS] Арчана-паддхати (рус.) — для печати.pdf: neviena lappuse nebeidzas ar vārda pārnesumu 
+  [PASS] Арчана-паддхати (рус.) — для печати.pdf: lapas ar tukšumu > 1/4 ≤ 14 % no lapām 
+  [FAIL] Арчана-паддхати (рус.) — для печати.pdf: rindu sākumā «—» pēc vārda (nav rindkopas sākums) = 0 32
+  [PASS] Арчана-паддхати (рус.) — для печати.pdf: PDF ir rindu beigu pārnesumi (≥ 150) 
+  [PASS] Arcana Paddhati (EN) — print.pdf: PDF tekstā nav U+00AD (meklēšana/kopēšana nesalūst) 
+  [PASS] Arcana Paddhati (EN) — print.pdf: meklēšana atrod parastus vārdus ('Chaitanya', 'Academy') 
+  [PASS] Arcana Paddhati (EN) — print.pdf: neviena lappuse nebeidzas ar vārda pārnesumu 
+  [PASS] Arcana Paddhati (EN) — print.pdf: lapas ar tukšumu > 1/4 ≤ 14 % no lapām 
+  [FAIL] Arcana Paddhati (EN) — print.pdf: rindu sākumā «—» pēc vārda (nav rindkopas sākums) = 0 62
+  [PASS] Arcana Paddhati (EN) — print.pdf: PDF ir rindu beigu pārnesumi (≥ 150) 

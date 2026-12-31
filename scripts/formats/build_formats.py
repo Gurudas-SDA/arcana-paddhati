@@ -1009,6 +1009,12 @@ def hyphenate_html(body: str, lang: str, nohyph=frozenset()) -> str:
 SHY_CHAR = "­"
 
 
+def nbsp_dashes(body: str) -> str:
+    """A293 (S msg 12081 sample): a line of the print PDF must not begin with « — » - the space before an em dash becomes U+00A0 in the text
+    (not in tags / attributes; a dash with no space before it, e.g. a direct-speech line start, is left alone)."""
+    return "".join(p if p.startswith("<") else re.sub(r" +—", " —", p) for p in re.split(r"(<[^>]*>)", body))
+
+
 def page_end_words(doc) -> set:
     """Words split by a (soft-)hyphen break across a page boundary: the last text line of a page ends with U+2010 (Chromium's hyphen at a soft
     hyphen; real hyphens are U+002D) - the word = that fragment + the start of the first line of the next page."""
@@ -1101,7 +1107,7 @@ def print_html(ed: Edition, fonts_url: dict, toc_pages=None, verse_pages=None, m
     css = font_face_css(fonts_url) + BASE_CSS + PRINT_CSS
     return (f'<!DOCTYPE html><html lang="{ed.html_lang}"><head><meta charset="utf-8"/>'
             f'<title>{esc(b["title"])}</title><style>{css}</style></head><body>\n'
-            + hyphenate_html("\n".join(parts), ed.lang, nohyph) + "\n</body></html>")
+            + hyphenate_html(nbsp_dashes("\n".join(parts)), ed.lang, nohyph) + "\n</body></html>")
 
 
 def chrome_pdf(chrome: Path, html_file: Path, pdf_file: Path, profile: Path):

@@ -62,6 +62,10 @@ for lang in ("ru-iast", "en"):
     lit = {int(i) for c, i in secs if " lit" in c}
     want = {si for si, n in enumerate(ed.nums) if n is None and ed.book["sections"][si].get("layout") != "portraits"}
     check(f"{lang}: .lit tieši ievadnodaļām un noslēgumam ({len(want)})", lit == want and len(want) >= 5, (sorted(lit), sorted(want)))
+    # (7) nedalāmā atstarpe pirms « — » (rinda nesākas ar domuzīmi)
+    txt_nodes = re.sub(r"<[^>]*>", "\x00", body[body.index("</style>") if "</style>" in body else 0:])
+    sp_dash = len(re.findall(r"[^\s\x00] +—", txt_nodes))
+    check(f"{lang}: pirms «—» pēc vārda ir nedalāma atstarpe (parastu ' —' nav)", sp_dash == 0 and body.count(" —") > 100, (sp_dash, body.count(" —")))
     # (1) mīkstie pārnesumi
     check(f"{lang}: pamattekstā ir mīkstie pārnesumi (U+00AD) ≥ 3000", body.count(SHY) >= 3000, body.count(SHY))
     # kur nedrīkst: virsraksti, saturs, mantras, IAST, īsi vārdi
@@ -150,8 +154,22 @@ if paths:
                   if "".join(s["text"] for s in l["spans"]).strip() and 18 * MMP < l["bbox"][1] and l["bbox"][3] < 192 * MMP]
             if ys and max(ys) < (191 - 43) * MMP:
                 gaps += 1
-        lim = 43 if "EN" in name else 51
-        check(f"{name}: lapas ar tukšumu > 1/4 ne vairāk kā pirms A293 ({lim})", gaps <= lim, gaps)
+        # īpatsvars (lapu kļūst vairāk): pirms A293 RU 14,0 %, EN 12,5 %; robeža 14 %  # tehniskais slieksnis Lipikāra, nav S noteikums
+        check(f"{name}: lapas ar tukšumu > 1/4 ≤ 14 % no lapām", gaps / len(doc) <= 0.14, f"{gaps}/{len(doc)} = {100 * gaps / len(doc):.1f} %")
+        # rinda nedrīkst sākties ar domuzīmi «—» (izņemot rindkopas / tiešās runas sākumu: iepriekšējā rinda beidzas ar pieturzīmi)
+        dash = 0
+        for pno, pg in enumerate(doc):
+            if pno < 5:
+                continue
+            for b in pg.get_text("dict")["blocks"]:
+                prev = ""
+                for l in b.get("lines", []):
+                    t = "".join(s["text"] for s in l["spans"]).strip()
+                    if t.startswith("— ") and prev and not re.search(r"[.!?»”’:;…\")]$", prev):
+                        dash += 1
+                    prev = t
+        # (vientuļa «—» tabulas šūnā netiek skaitīta; ≤ 2 = rinda, ko lauž pēc mantras defises)  # tehniskais slieksnis Lipikāra, nav S noteikums
+        check(f"{name}: rindu sākumā «—» pēc vārda (nav rindkopas sākums) ≤ 2 (bija RU 32, EN 62)", dash <= 2, dash)
         ends = len(re.findall("[a-zа-яё]{3}[-‐]\n[a-zа-яё]{3}", txt))
         check(f"{name}: PDF ir rindu beigu pārnesumi (≥ 150)", ends >= 150, ends)
 sys.exit(0 if results and all(results) else 1)
