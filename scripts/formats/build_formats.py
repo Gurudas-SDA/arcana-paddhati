@@ -903,7 +903,6 @@ h3 { font-size: 9.45pt; margin: 4mm 0 1.5mm 0; text-align: left; break-after: av
 .subsec > h2 + .mood { margin-top: 6mm; }
 .verse { margin: 2.5mm 0 3mm 0; text-align: left; }
 .verse .sk { break-inside: avoid; break-after: avoid; }
-.verse .tr { break-inside: avoid; }  /* A293 (S msg 12073): a verse translation is not torn across pages (Chromium ignores it for a block taller than a page) */
 .verse .sk { font-size: 9.5pt; line-height: 1.5; }  /* A293: mantras/ślokas a little larger than the 9 pt text */
 .mantra-alone { font-size: 9.5pt; }
 /* A293: intro chapters and Conclusion - first-line indent 4 mm, no space between paragraphs (puja instructions keep theirs) */
@@ -913,7 +912,9 @@ h3 { font-size: 9.45pt; margin: 4mm 0 1.5mm 0; text-align: left; break-after: av
 .verse.mantra { margin: 1.5mm 0; }
 .wbw { font-size: 7.92pt; line-height: 1.42; padding-left: 4mm; border-left: 0.54pt solid #D4B26A; margin: 1.5mm 0 1.5mm 1mm; text-align: left; }
 .tr { padding-left: 4mm; border-left: 0.54pt solid #999; margin: 1.5mm 0 0 1mm; text-align: left; }
-.mood { padding: 2.5mm 3.5mm; margin: 3mm 0; font-size: 8.37pt; break-inside: avoid; text-align: left; }
+.mood { padding: 2.5mm 3.5mm; margin: 3mm 0; font-size: 9pt; break-inside: avoid; text-align: left; }  /* A293 (S msg 12081): Gurudev's words 9 pt */
+.mood .ml { font-size: 6pt; }  /* the label and the source line stay as small as before */
+.mood .ms, .mood .mv-ref { font-size: 6.5pt; }
 .img { margin: 3mm 0; break-inside: avoid; }
 .img img { max-height: 95mm; }
 .pairs { margin: 2mm 0; text-align: left; }
@@ -951,7 +952,7 @@ h1 + .verse, h2 + .verse, h3 + .verse { break-before: avoid; }
 
 
 # A293 (S msg 12069): Chromium PDF does not hyphenate (hyphens:auto has no dictionary) - soft hyphens U+00AD are inserted into the print HTML.
-_SKIP_CLASS = re.compile(r"\b(toc|ix|sk|sa|vn|part|titlepage|imprint|coverpage|pcap|porn|ml|ml2|ms|mv-sa|mv-ref|mv-l|num|pl|pv-l|ap-ref|ix-entry)\b")
+_SKIP_CLASS = re.compile(r"\b(toc|ix|sk|sa|vn|part|titlepage|imprint|coverpage|pcap|porn|ml|ml2|ms|mv-sa|mv-ref|mv-l|num|pl|pv-l|ap-ref|ix-entry|tr|mq|mt|mood|mv|mv-tr|pv-v|pvl|wbw|pairs|cl|cl-r|list|bl|dt|imr|note|ap-q|mantra-alone)\b")
 _VOID = {"br", "img", "meta", "hr", "link", "input"}
 _WORD = re.compile(r"(?<![\ẁ-ͯ­])([A-Za-z]{6,}|[А-Яа-яЁё]{6,})(?![\ẁ-ͯ­])")
 _PYPHEN = {}

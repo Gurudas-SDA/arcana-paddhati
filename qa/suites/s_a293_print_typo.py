@@ -33,6 +33,19 @@ check("CSS: .verse .sk (mantras/šlokas) 9,5–10 pt", bool(m) and 9.5 <= float(
 m = re.search(r"html\s*\{\s*font-size:\s*([\d.]+)pt", css)
 check("CSS: pamatteksts paliek 9 pt", bool(m) and abs(float(m.group(1)) - 9.0) < 0.01, m and m.group(1))
 
+# (4) S msg 12073 + Lipikāra apskate: tulkojums nedrīkst būt break-inside:avoid (tukša ceturtdaļa lappuses apakšā); pants nedalās un paliek ar tulkojuma pirmajām 2 rindām
+check("CSS: .verse .tr bez break-inside:avoid", not re.search(r"\.verse \.tr\s*\{[^}]*break-inside:\s*avoid", css))
+check("CSS: pants .verse .sk — break-inside:avoid un break-after:avoid", bool(re.search(r"\.verse \.sk\s*\{[^}]*break-inside:\s*avoid[^}]*break-after:\s*avoid", css)))
+check("CSS: orphans:2 un widows:2 (tulkojuma pirmās 2 rindas ar pantu)", bool(re.search(r"body\s*\{[^}]*orphans:\s*2;\s*widows:\s*2", css)))
+
+# (6) S msg 12081: «Слова гурудева делай на 9» — citātu rāmja teksts 9 pt; uzraksts «СЛОВА ГУРУДЕВА» un avota rinda paliek mazāki kā bija (6,0 un 6,5 pt)
+m = re.search(r"\.mood\s*\{[^}]*font-size:\s*([\d.]+)pt", css)
+check("CSS: .mood (Слова Гурудева) teksts 9 pt", bool(m) and abs(float(m.group(1)) - 9.0) < 0.01, m and m.group(1))
+m = re.search(r"\.mood \.ml\s*\{[^}]*font-size:\s*([\d.]+)pt", css)
+check("CSS: uzraksts «СЛОВА ГУРУДЕВА» paliek 6 pt", bool(m) and abs(float(m.group(1)) - 6.0) < 0.1, m and m.group(1))
+m = re.search(r"\.mood \.ms[^{]*\{[^}]*font-size:\s*([\d.]+)pt", css)
+check("CSS: avota rinda zem citāta paliek 6,5 pt", bool(m) and abs(float(m.group(1)) - 6.5) < 0.1, m and m.group(1))
+
 # (3) atkāpe ievadnodaļās
 m = re.search(r"\.lit\b[^{]*\{[^}]*text-indent:\s*4mm", css)
 check("CSS: .lit rindkopas text-indent 4mm", bool(m))
@@ -50,7 +63,7 @@ for lang in ("ru-iast", "en"):
     want = {si for si, n in enumerate(ed.nums) if n is None and ed.book["sections"][si].get("layout") != "portraits"}
     check(f"{lang}: .lit tieši ievadnodaļām un noslēgumam ({len(want)})", lit == want and len(want) >= 5, (sorted(lit), sorted(want)))
     # (1) mīkstie pārnesumi
-    check(f"{lang}: pamattekstā ir mīkstie pārnesumi (U+00AD) ≥ 5000", body.count(SHY) >= 5000, body.count(SHY))
+    check(f"{lang}: pamattekstā ir mīkstie pārnesumi (U+00AD) ≥ 3000", body.count(SHY) >= 3000, body.count(SHY))
     # kur nedrīkst: virsraksti, saturs, mantras, IAST, īsi vārdi
     bad = []
     for tag in ("h1", "h2", "h3"):
@@ -67,6 +80,23 @@ for lang in ("ru-iast", "en"):
         if SHY in blk:
             bad.append(("b.sa", blk[:60]))
     check(f"{lang}: nav pārnesumu virsrakstos, saturā, rādītājā, mantrās", not bad, bad[:3])
+    # (5) zilbes dalīt TIKAI tekstā, kas izlīdzināts pa abām malām: nav pantu tulkojumos (.tr), «Слова Гурудева» (.mood), pas-pa-ras sarakstos, tabulās
+    free = []
+    for cls in ("tr", "mood", "pairs", "pvl", "dt", "cl", "bl", "list", "wbw"):
+        for m_ in re.finditer(rf'<(p|div|table|ul|ol) class="[^"]*\b{cls}\b[^"]*"[^>]*>', body):
+            tag = m_.group(1)
+            depth, pos = 1, m_.end()
+            for t_ in re.finditer(rf"<(/?){tag}\b[^>]*>", body[pos:]):
+                depth += -1 if t_.group(1) else 1
+                if depth == 0:
+                    seg = body[pos:pos + t_.start()]
+                    break
+            else:
+                seg = body[pos:pos + 3000]
+            if SHY in seg:
+                free.append((cls, seg[:50]))
+                break
+    check(f"{lang}: nav pārnesumu tekstā ar brīvu labo malu (tulkojumi, Gurudeva vārdi, tabulas, saraksti)", not free, free[:3])
     words = re.findall(r"[^\s<>]*" + SHY + r"[^\s<>]*", re.sub(r"<[^>]+>", " ", body))
     short = [w for w in words if len(re.sub(r"[^A-Za-zА-Яа-яЁё]", "", w.replace(SHY, ""))) < 6]
     # vārds ar pārnesumiem sastāv tikai no vienas rakstības burtiem (IAST/diakritika neiet iekšā)
@@ -111,6 +141,17 @@ if paths:
             if ln and max(ln)[1].endswith("‐"):
                 bad_end.append(pno + 1)
         check(f"{name}: neviena lappuse nebeidzas ar vārda pārnesumu", not bad_end, bad_end[:10])
+        # lapas ar tukšumu apakšā > 1/4 teksta lauka: ne vairāk kā pirms A293 (9 pt versija 95942cd: RU 51, EN 43) # tehniskais slieksnis Lipikāra
+        gaps = 0
+        for pno, pg in enumerate(doc):
+            if pno < 5:
+                continue
+            ys = [l["bbox"][3] for b in pg.get_text("dict")["blocks"] for l in b.get("lines", [])
+                  if "".join(s["text"] for s in l["spans"]).strip() and 18 * MMP < l["bbox"][1] and l["bbox"][3] < 192 * MMP]
+            if ys and max(ys) < (191 - 43) * MMP:
+                gaps += 1
+        lim = 43 if "EN" in name else 51
+        check(f"{name}: lapas ar tukšumu > 1/4 ne vairāk kā pirms A293 ({lim})", gaps <= lim, gaps)
         ends = len(re.findall("[a-zа-яё]{3}[-‐]\n[a-zа-яё]{3}", txt))
-        check(f"{name}: PDF ir rindu beigu pārnesumi (≥ 300)", ends >= 300, ends)
+        check(f"{name}: PDF ir rindu beigu pārnesumi (≥ 150)", ends >= 150, ends)
 sys.exit(0 if results and all(results) else 1)
