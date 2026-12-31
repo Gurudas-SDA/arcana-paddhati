@@ -47,9 +47,12 @@ with sync_playwright() as p:
                         tg.scroll_into_view_if_needed()
                         txt = tg.inner_text()
                         m = re.search(r"·\s*(\d+)\s*$", txt.strip())
-                        retelling = m is None and sid in ("offering-bhoga", "maha-abhiseka") and not tg.evaluate("(b) => !!b.closest('section[data-subsection]')")
                         tg.click()
                         pg.wait_for_timeout(500)
+                        # A306/A308 (S 12544/12568/12592): every chapter that has a retelling opens with the retelling window (offering-bhoga,
+                        # vigraha-tattva, major-festivals, ...): no number, no numbered quotes. It is recognised by the window itself (.mood-retell),
+                        # not by the chapter name; a quotes window without a number still fails below.
+                        retelling = pg.locator(".mood-dialog .mood-retell").count() > 0 and m is None
                         quotes = pg.locator(".mood-dialog .mood-num").count()
                         head = pg.locator(".mood-dialog-head .mood-label").first.inner_text()
                         mh = re.search(r"·\s*(\d+)\s*$", head.strip())
@@ -66,7 +69,7 @@ with sync_playwright() as p:
                         if pg.locator(".mood-dialog").count():
                             pg.locator(".mood-close").first.click()
                             pg.wait_for_timeout(300)
-                    if sid == "offering-bhoga":
+                    if True:   # A308: all three chapters have exactly one retelling window
                         chk(dev, f"{lang}/{sid}: в главе одно окно пересказа (S 12544)", retell_n == 1, retell_n)
                 except Exception as e:
                     chk(dev, f"{lang}/{sid}", False, "ERR " + str(e)[:200])
