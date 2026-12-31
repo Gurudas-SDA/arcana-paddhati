@@ -1,0 +1,26 @@
+  [FAIL] globals.css A259d: starp darbībām šaura atstarpe (kā pirms A259c): var(--space-4) var(--space-12)
+  [FAIL] globals.css A259d: lielāka atstarpe tikai pie checklist-gap (darbību grupas): var(--space-12) None
+  [FAIL] globals.css atstarpe pēc daļas nosaukuma = lielā atstarpe (3. vērtība margin = checklist-gap) var(--space-24) 0 var(
+  [FAIL] build_formats.py A259d: .cl-r margin 0.7mm (šauri starp rindām, kā pirms A259c)  text-align: left; margin: 2.1mm 0 0 0
+  [FAIL] build_formats.py A259d: .cl-r.gap margin-top 2.5mm (lielāka atstarpe ap darbībām) None
+28/33 passed
+  [FAIL] book.ru.json «Гурудев»: mantras, darbības, skaitļi un atstarpes kā lapā v13 '⟦еш̣а пуш̣па̄н̃�
+  [FAIL] book.ru.json «Божества»: mantras, darbības, skaitļi un atstarpes kā lapā v13 'Снять флейту\n\n�
+  [FAIL] book.ru.json «Предложение»: mantras, darbības, skaitļi un atstarpes kā lapā v13 '⟦идам̇ наив�
+  [FAIL] book.ru.json «После предложения»: mantras, darbības, skaitļi un atstarpes kā lapā v13 '⟦идам�
+  [FAIL] book.ru.json «Махапрасад»: mantras, darbības, skaitļi un atstarpes kā lapā v13 '⟦идам̇ маха̄-
+  [FAIL] book.ru-iast.json «Гурудев»: mantras, darbības, skaitļi un atstarpes kā lapā v13 '⟦eṣa puṣpāñjaliḥ
+  [FAIL] book.ru-iast.json «Божества»: mantras, darbības, skaitļi un atstarpes kā lapā v13 'Снять флейту\
+  [FAIL] book.ru-iast.json «Предложение»: mantras, darbības, skaitļi un atstarpes kā lapā v13 '⟦idaṁ naivedya
+  [FAIL] book.ru-iast.json «После предложения»: mantras, darbības, skaitļi un atstarpes kā lapā v13 '⟦ida�
+  [FAIL] book.ru-iast.json «Махапрасад»: mantras, darbības, skaitļi un atstarpes kā lapā v13 '⟦idaṁ mahā-pras
+  [FAIL] book.json «Gurudeva»: mantras, darbības, skaitļi un atstarpes kā lapā v13 '⟦eṣa puṣpāñjaliḥ aiṁ gurave 
+  [FAIL] book.json «Deities»: mantras, darbības, skaitļi un atstarpes kā lapā v13 'Take the flute\n\n⟦eṣa puṣpāñjali
+  [FAIL] book.json «Offering»: mantras, darbības, skaitļi un atstarpes kā lapā v13 '⟦idaṁ naivedyaṁ sa-tulasī-pānīy
+  [FAIL] book.json «After the offering»: mantras, darbības, skaitļi un atstarpes kā lapā v13 '⟦idaṁ ācamanīyaṁ klī�
+  [FAIL] book.json «Mahā-prasād»: mantras, darbības, skaitļi un atstarpes kā lapā v13 '⟦idaṁ mahā-prasādaṁ aiṁ g
+  [FAIL] book.ts «— N×» ar nedalāmu atstarpi pirms domuzīmes (lietotne)
+  [FAIL] book.ru.json druka/EPUB: visas «— N×» rindas beidzas ar nedalāmu « — N×» ['намах̣⟧\xa0—\xa03×', '
+  [FAIL] book.ru-iast.json druka/EPUB: visas «— N×» rindas beidzas ar nedalāmu « — N×» [' namaḥ⟧\xa0—\xa03×', 
+  [FAIL] book.json druka/EPUB: visas «— N×» rindas beidzas ar nedalāmu « — N×» [' namaḥ⟧\xa0—\xa03×', ' nama�
+41/60 passed

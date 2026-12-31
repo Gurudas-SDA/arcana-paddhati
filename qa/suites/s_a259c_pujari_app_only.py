@@ -3,6 +3,8 @@ Pieņemšana: 7.10 «Памятка пуджари — полная» un 7.11 «
 cita apakšnodaļu numerācija nemainās (abas ir 7. nodaļas pēdējās). Viens datu karogs apakšnodaļā `appOnly: true`, ko build_formats.py izlaiž vienā vietā (Edition.__init__).
 Lietotnē pilnajā kartītē (7.10) VIENĀDA atstarpe starp visām darbībām (arī tur, kur bija `checklist-gap`), atstarpe pēc daļas nosaukuma kā S apstiprinātajā paraugā
 (variants 3, 2,1 mm starp rindām; nosaukuma h3 apakšmala 2,5 mm sakrīt ar rindas 2,1 mm — paraugā redzamā atstarpe; lietotnē tā pati proporcija).
+A259d (S msg 12488, 12494 «С этой версии полной памятки заканчиваем… в приложение», 31.12.2026), burtiski: «…уберите все промежутки, оставь, как это было раньше. Только промежутки, где закрыть занавес. Ну, и совершить поклон… и вот это эша пушпаньджали, промежуток убери… вот это три раза… чёрточка такая большая, а можно чёрточку поменьше сделать?»
+→ ATCEĻ vienādās atstarpes: šauri starp rindām, lielāka tikai ap darbībām (checklist-gap); svītra pirms skaita — en dash « – 3×» (s_a259).
 Īsā kartīte izskatā nemainās.
 # tehniskais slieksnis Lipikāra, nav S noteikums: karoga nosaukums `appOnly`, CSS atlasītāju nosaukumi, atstarpju vērtības (S paraugs: 2,1 / 0,7 mm).
 usage: python s_a259c_pujari_app_only.py   (DATA_DIR env = cita data mape)
@@ -82,16 +84,20 @@ def prop(block, name):
 
 
 row = prop(m_row and m_row.group(1), "margin-top")
-check("globals.css", "starp visām darbībām viena atstarpe (checklist-gap neatšķiras)", bool(row) and (m_gap is None or prop(m_gap.group(1), "margin-top") in (None, row)), (row, m_gap and m_gap.group(1)))
-check("globals.css", "starp darbībām ir lielāka nekā 4 px (S paraugs ~0,57 rindas)", row in ("var(--space-12)", "var(--space-8)"), row)
+# A259d (S msg 12488 «уберите все промежутки, оставь, как это было раньше. Только промежутки, где закрыть занавес. Ну, и совершить поклон… промежуток убери»;
+# 12494 «с этой версии полной памятки заканчиваем»): ATCEĻ A259c vienādās atstarpes — starp rindām šauri (4 px), lielāka tikai pie checklist-gap (12 px)
+gap_v = prop(m_gap and m_gap.group(1), "margin-top")
+check("globals.css", "A259d: starp darbībām šaura atstarpe (kā pirms A259c): var(--space-4)", row == "var(--space-4)", row)
+check("globals.css", "A259d: lielāka atstarpe tikai pie checklist-gap (darbību grupas): var(--space-12)", gap_v == "var(--space-12)", gap_v)
 tm = prop(m_title and m_title.group(1), "margin")
 parts = (tm or "").split()
-check("globals.css", "atstarpe pēc daļas nosaukuma nav lielāka par S parauga proporciju (3. vērtība margin ≤ starp darbībām)", len(parts) >= 3 and parts[2] == row, tm)
+check("globals.css", "atstarpe pēc daļas nosaukuma = lielā atstarpe (3. vērtība margin = checklist-gap)", len(parts) >= 3 and parts[2] == gap_v, tm)
 check("globals.css", "daļas nosaukums = numura krāsa (var(--ap-num))", prop(m_title and m_title.group(1), "color") == "var(--ap-num)")
 # izskats: druka (pilnā)
 m = re.search(r"^\.cl-r\s*\{([^}]*)\}", bf, re.M)
-check("build_formats.py", "druka/EPUB .cl-r margin-top 2.1mm", prop(m and m.group(1), "margin") is not None and "2.1mm" in prop(m.group(1), "margin"), m and m.group(1))
-check("build_formats.py", "druka/EPUB .cl-r.gap atsevišķas atstarpes nav (un datos tukšā rinda to neliek)", re.search(r"^\.cl-r\.gap\s*\{", bf, re.M) is None)
+check("build_formats.py", "A259d: .cl-r margin 0.7mm (šauri starp rindām, kā pirms A259c)", prop(m and m.group(1), "margin") is not None and "0.7mm" in prop(m.group(1), "margin"), m and m.group(1))
+mg = re.search(r"^\.cl-r\.gap\s*\{([^}]*)\}", bf, re.M)
+check("build_formats.py", "A259d: .cl-r.gap margin-top 2.5mm (lielāka atstarpe ap darbībām)", bool(mg) and "2.5mm" in (prop(mg.group(1), "margin-top") or ""), mg and mg.group(1))
 
 print(f"{sum(results)}/{len(results)} passed")
 sys.exit(0 if results and all(results) else 1)

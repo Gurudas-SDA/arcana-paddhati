@@ -112,7 +112,10 @@ html:not([data-x]) .bl-none .sa-inline {
   margin: var(--space-24) 0 var(--space-12); /* A259c (S msg 12394): the space after the part's name as in the approved print sample (~2.5 mm, the actions 2.1 mm) */
 }
 .checklist-rows .checklist-row + .checklist-row {
-  margin-top: var(--space-12); /* A259c: ONE space between all the actions (the print sample 2.1 mm; the old blank-row gap is the same) */
+  margin-top: var(--space-4); /* A259d (S msg 12488/12494): narrow between the rows as before A259c; a larger gap only around the actions (.checklist-gap) */
+}
+.checklist-rows .checklist-row.checklist-gap {
+  margin-top: var(--space-12);
 }
 .checklist .sa-inline {
   white-space: pre-line;

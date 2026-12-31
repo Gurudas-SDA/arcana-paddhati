@@ -274,7 +274,7 @@ def checklist_rows(content: str) -> list:
         if not line.strip():
             gap = bool(rows)
             continue
-        rows.append({"text": re.sub(r" —\u00a0(\d+×)$", "\u00a0—\u00a0\\1", line), "gap": gap})  # « — 3×» never alone on a new line
+        rows.append({"text": re.sub(r"[ \u00a0][—–]\u00a0(\d+×)$", "\u00a0–\u00a0\\1", line), "gap": gap})  # « — 3×» never alone on a new line
         gap = False
     return rows
 
@@ -896,9 +896,9 @@ ul.bl.none + ul.bl.dot { margin-top: 7mm; }   /* A304 (S msg 12455): 7.9 — cle
 .instr::before { content: "•\\00a0\\00a0"; color: #5C3D2E; }
 /* A259 «Памятка пуджари»: the name of a sheet part thin italic at the left (never alone at the bottom of a page); one bullet per mantra (bold) / action (plain); .gap = a wider gap between groups */
 .cl h3 { font-style: italic; font-weight: 400; color: #9C7A4E; text-align: left; margin: 5mm 0 2.5mm 0; break-after: avoid; page-break-after: avoid; }
-.cl-r { text-align: left; margin: 2.1mm 0 0 0; padding-left: 1.1em; text-indent: -1.1em; break-inside: avoid; page-break-inside: avoid; }
+.cl-r { text-align: left; margin: 0.7mm 0 0 0; padding-left: 1.1em; text-indent: -1.1em; break-inside: avoid; page-break-inside: avoid; }
 .cl-r::before { content: "•"; display: inline-block; width: 1.1em; text-indent: 0; color: #5C3D2E; }  /* fixed width = the text of every line (also after a mantra's own line break) begins at one x */
-/* A259c (S msg 12394, sample var3 12383): ONE space between all the actions (2.1 mm, also where the data has a blank row); after the part's name the h3 margin 2.5 mm collapses with it, as in the approved sample */
+.cl-r.gap { margin-top: 2.5mm; }   /* A259d (S msg 12488/12494): narrow between rows, larger only around the actions (the sheet is app-only; kept for tests) */
 .cl + p { margin-top: 2.5mm; text-align: left; }
 .cl { break-inside: avoid; page-break-inside: avoid; }
 .cl-r b.sa { white-space: pre-line; text-indent: 0; font-weight: 400; }  /* A259b (S msg 12262/12266): plain mantra weight on the sheet */

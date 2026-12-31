@@ -110,7 +110,7 @@ def expected_content(part, lang, m):
             else:
                 txt = r[1] if lang != "en" else r[2]
                 n = r[3]
-            rows.append(txt + (f" —{NB}{n}×" if n else ""))
+            rows.append(txt + (f"{NB}–{NB}{n}×" if n else ""))   # A259d (S msg 12488): īsāka svītra (en dash), nedalāma abās pusēs
         groups.append("\n".join(rows))
     return "\n\n".join(groups)
 
@@ -179,7 +179,7 @@ bf = read("scripts/formats/build_formats.py")
 check("build_formats.py", "drukas/EPUB: bloks «checklist» ar «nosaukums nepaliek viens lapas apakšā»", 't == "checklist"' in bf and re.search(r"\.cl h3[^{]*\{[^}]*break-after:\s*avoid", bf) is not None)
 
 # A259 izskata labojumi (koordinatora 29.12): «— 3×» nekad viens jaunā rindā; drukā 7.10 jaunā lapā, daļa netiek pārrauta, mantru rindas sākas vienā x, atstarpe pirms «× — …»
-check("book.ts", "«— N×» ar nedalāmu atstarpi pirms domuzīmes (lietotne)", '"\\u00a0—\\u00a0$1"' in read("lib/book.ts"), "")
+check("book.ts", "«— N×» ar nedalāmu atstarpi pirms domuzīmes (lietotne)", '"\\u00a0–\\u00a0$1"' in read("lib/book.ts"), "")
 sys.path.insert(0, os.path.join(ROOT, "scripts", "formats"))
 try:
     import build_formats as bfm  # noqa: E402
@@ -187,7 +187,7 @@ try:
         sub = [x for x in chapter(json.load(open(os.path.join(DATA, fn), encoding="utf-8")))["subsections"] if x["id"] == "pujari-sheet"]
         rows = [r["text"] for b in (sub[0]["content"] if sub else []) if b.get("type") == "checklist" for r in bfm.checklist_rows(b["content"])]
         counted = [t for t in rows if t.endswith("×")]
-        check(fn, "druka/EPUB: visas «— N×» rindas beidzas ar nedalāmu «\u00a0—\u00a0N×»", len(counted) >= 10 and all(re.search(r"\S\u00a0—\u00a0\d+×$", t) for t in counted), [t[-12:] for t in counted])
+        check(fn, "druka/EPUB: visas «— N×» rindas beidzas ar nedalāmu «\u00a0—\u00a0N×»", len(counted) >= 10 and all(re.search(r"\S\u00a0–\u00a0\d+×$", t) for t in counted), [t[-12:] for t in counted])
 except Exception as e:  # noqa: BLE001
     check("build_formats.py", "importējams", False, repr(e))
 m = re.search(r"\.subsec\.sheet\s*\{([^}]*)\}", bf)
