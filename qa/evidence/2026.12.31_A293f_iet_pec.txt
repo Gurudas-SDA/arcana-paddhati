@@ -1,0 +1,77 @@
+=== job a293f-fin2 start 2026-12-31T07:29:28+02:00
+warning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+  [PASS] CSS: .verse .sk (mantras/šlokas) 9,5–10 pt 
+  [PASS] CSS: pamatteksts paliek 9 pt 
+  [PASS] CSS: .verse .tr bez break-inside:avoid 
+  [PASS] CSS: pantam nav break-after:avoid pret tulkojumu; rindu pāri (.pr) un ≤3 rindu bloks nedalās; kp 
+  [PASS] CSS: orphans:2 un widows:2 (tulkojuma pirmās 2 rindas ar pantu) 
+  [PASS] CSS: .mood (Слова Гурудева) teksts 9 pt 
+  [PASS] CSS: uzraksts «СЛОВА ГУРУДЕВА» paliek 6 pt 
+  [PASS] CSS: avota rinda zem citāta paliek 6,5 pt 
+  [PASS] CSS: .mood text-align:justify, avota rinda/uzraksts pa kreisi 
+  [PASS] CSS: .verse .tr izlīdzināts 
+  [PASS] CSS: .mood nav break-inside:avoid (tikai .mood.short), orphans/widows 3 
+  [PASS] CSS: rāmja fons/zelta līnija turpinās (box-decoration-break:clone), avota rinda ar break-before:avoid 
+  [PASS] CSS: .lit rindkopas text-indent 4mm 
+  [PASS] CSS: .lit rindkopām margin 0 
+  [PASS] ru-iast: HTML: pirms «—» bez atstarpes ir U+2060 (word joiner) 
+  [PASS] ru-iast: HTML: «defise + nedalāma atstarpe + —» ar U+2060 starp defisi un atstarpi (RU 270 «sukīrtanānu- — следует») 
+  [PASS] ru-iast: HTML: īsie rāmji ir klase .short (nedalāmi), citi dalās 
+  [PASS] ru-iast: .lit tieši ievadnodaļām un noslēgumam (7) 
+  [PASS] ru-iast: pirms «—» pēc vārda ir nedalāma atstarpe (parastu ' —' nav) 
+  [PASS] ru-iast: «№ N», «с. N», «гл. N», «т. N», «p. N» ar nedalāmu atstarpi 
+  [PASS] ru-iast: pamattekstā ir mīkstie pārnesumi (U+00AD) ≥ 3000 
+  [PASS] ru-iast: nav pārnesumu virsrakstos, saturā, rādītājā, mantrās 
+  [PASS] ru-iast: tulkojumos (.tr) ir zilbju pārnesumi (322 no 631) un Gurudeva rāmjos (53 no 144) 
+  [PASS] ru-iast: nav pārnesumu avota rindā, uzrakstā, mantrās, tabulās, sarakstos (brīva labā mala) 
+  [PASS] ru-iast: nav pārnesumu vārdos < 6 burtiem 
+  [PASS] ru-iast: IAST vārdi ar defisi («sac-cid-ānanda-vigraha») nedalās citur kā pie defises 
+  [PASS] ru-iast: IAST vārdi dalās pēc sanskrita likuma (64 vārdi; lūzums pirms līdzskaņa + patskaņa, bh/kh… nedala, ≥ 2 burti) 
+  [PASS] en: HTML: pirms «—» bez atstarpes ir U+2060 (word joiner) 
+  [PASS] en: HTML: «defise + nedalāma atstarpe + —» ar U+2060 starp defisi un atstarpi (RU 270 «sukīrtanānu- — следует») 
+  [PASS] en: HTML: īsie rāmji ir klase .short (nedalāmi), citi dalās 
+  [PASS] en: .lit tieši ievadnodaļām un noslēgumam (7) 
+  [PASS] en: pirms «—» pēc vārda ir nedalāma atstarpe (parastu ' —' nav) 
+  [PASS] en: «№ N», «с. N», «гл. N», «т. N», «p. N» ar nedalāmu atstarpi 
+  [PASS] en: pamattekstā ir mīkstie pārnesumi (U+00AD) ≥ 3000 
+  [PASS] en: nav pārnesumu virsrakstos, saturā, rādītājā, mantrās 
+  [PASS] en: tulkojumos (.tr) ir zilbju pārnesumi (317 no 629) un Gurudeva rāmjos (53 no 144) 
+  [PASS] en: nav pārnesumu avota rindā, uzrakstā, mantrās, tabulās, sarakstos (brīva labā mala) 
+  [PASS] en: nav pārnesumu vārdos < 6 burtiem 
+  [PASS] en: IAST vārdi ar defisi («sac-cid-ānanda-vigraha») nedalās citur kā pie defises 
+  [PASS] en: IAST vārdi dalās pēc sanskrita likuma (2008 vārdi; lūzums pirms līdzskaņa + patskaņa, bh/kh… nedala, ≥ 2 burti) 
+  [PASS] datu faili data/ nemainīti 
+  [PASS] Арчана-паддхати (рус.) — для печати.pdf: PDF tekstā nav U+00AD (meklēšana/kopēšana nesalūst) 
+  [PASS] Арчана-паддхати (рус.) — для печати.pdf: meklēšana atrod parastus vārdus ('Академия', 'Чайтанья') 
+  [PASS] Арчана-паддхати (рус.) — для печати.pdf: neviena lappuse nebeidzas ar vārda pārnesumu 
+  [PASS] Арчана-паддхати (рус.) — для печати.pdf: lapas ar tukšumu > 1/4 ≤ 14 % no lapām 
+  [PASS] Арчана-паддхати (рус.) — для печати.pdf: neviena rinda nesākas ar «—» (arī bez atstarpes; rindkopas sākums/tiešā runa — drīkst) (S msg 12113: 44а p.11) 
+  [PASS] Арчана-паддхати (рус.) — для печати.pdf: PDF teksta slānī nav neredzamo U+2060 / U+00AD (meklēšana, kopēšana) 
+  [PASS] Арчана-паддхати (рус.) — для печати.pdf: pants lappuses robežā netiek dalīts 1+n (tikai ≥2 un ≥2 rindas, kopā ≥4) 
+  [PASS] Арчана-паддхати (рус.) — для печати.pdf: virsraksts nepaliek viens lappuses apakšā 
+  [PASS] Арчана-паддхати (рус.) — для печати.pdf: 41. lpp. («Итак, что такое виграха») baltums apakšā < 2 rindas (teksta apakša ≥ 182 mm) 
+  [INFO] Арчана-паддхати (рус.) — для печати.pdf: izlīdzinātas rindas 1643, ar robu > 2,5× parastās atstarpes: 0; sliktākās 3: []
+  [PASS] Арчана-паддхати (рус.) — для печати.pdf: sliktākais robs < 5× parastās atstarpes 
+  [PASS] Арчана-паддхати (рус.) — для печати.pdf: nav lapu ar > 45 % tukšuma apakšā (nodaļas beigas, 7.10, attēlu lapas izņemtas) 
+  [PASS] Арчана-паддхати (рус.) — для печати.pdf: nodaļas virsraksta lapa nav tukša (virsraksts nepaliek viens) 
+  [PASS] Арчана-паддхати (рус.) — для печати.pdf: rāmja apakšā nav tukšas smilškrāsas joslas > 45 mm (dalītajam rāmim; pants ar tulkojumu nedalās, tāpēc josla līdz ~40 mm ir pieļaujama) 
+  [PASS] Арчана-паддхати (рус.) — для печати.pdf: rāmja uzraksts nepaliek viens lapas apakšā (≥ 3 teksta rindas, ja rāmis turpinās) 
+  [PASS] Арчана-паддхати (рус.) — для печати.pdf: avota rinda nav viena nākamajā lapā (≥ 2 pēdējās teksta rindas kopā ar to) 
+  [PASS] Арчана-паддхати (рус.) — для печати.pdf: PDF ir rindu beigu pārnesumi (≥ 150) 
+  [PASS] Arcana Paddhati (EN) — print.pdf: PDF tekstā nav U+00AD (meklēšana/kopēšana nesalūst) 
+  [PASS] Arcana Paddhati (EN) — print.pdf: meklēšana atrod parastus vārdus ('Chaitanya', 'Academy') 
+  [PASS] Arcana Paddhati (EN) — print.pdf: neviena lappuse nebeidzas ar vārda pārnesumu 
+  [PASS] Arcana Paddhati (EN) — print.pdf: lapas ar tukšumu > 1/4 ≤ 14 % no lapām 
+  [PASS] Arcana Paddhati (EN) — print.pdf: neviena rinda nesākas ar «—» (arī bez atstarpes; rindkopas sākums/tiešā runa — drīkst) (S msg 12113: 44а p.11) 
+  [PASS] Arcana Paddhati (EN) — print.pdf: PDF teksta slānī nav neredzamo U+2060 / U+00AD (meklēšana, kopēšana) 
+  [PASS] Arcana Paddhati (EN) — print.pdf: pants lappuses robežā netiek dalīts 1+n (tikai ≥2 un ≥2 rindas, kopā ≥4) 
+  [PASS] Arcana Paddhati (EN) — print.pdf: virsraksts nepaliek viens lappuses apakšā 
+  [INFO] Arcana Paddhati (EN) — print.pdf: izlīdzinātas rindas 917, ar robu > 2,5× parastās atstarpes: 0; sliktākās 3: []
+  [PASS] Arcana Paddhati (EN) — print.pdf: sliktākais robs < 5× parastās atstarpes 
+  [PASS] Arcana Paddhati (EN) — print.pdf: nav lapu ar > 45 % tukšuma apakšā (nodaļas beigas, 7.10, attēlu lapas izņemtas) 
+  [PASS] Arcana Paddhati (EN) — print.pdf: nodaļas virsraksta lapa nav tukša (virsraksts nepaliek viens) 
+  [PASS] Arcana Paddhati (EN) — print.pdf: rāmja apakšā nav tukšas smilškrāsas joslas > 45 mm (dalītajam rāmim; pants ar tulkojumu nedalās, tāpēc josla līdz ~40 mm ir pieļaujama) 
+  [PASS] Arcana Paddhati (EN) — print.pdf: rāmja uzraksts nepaliek viens lapas apakšā (≥ 3 teksta rindas, ja rāmis turpinās) 
+  [PASS] Arcana Paddhati (EN) — print.pdf: avota rinda nav viena nākamajā lapā (≥ 2 pēdējās teksta rindas kopā ar to) 
+  [PASS] Arcana Paddhati (EN) — print.pdf: PDF ir rindu beigu pārnesumi (≥ 150) 
+=== job a293f-fin2 end 2026-12-31T07:30:12+02:00 rc=0

@@ -15,6 +15,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[2]
 SHY = "­"
 results = []
+EDS = {}
 
 
 def check(name, ok, info=""):
@@ -51,6 +52,11 @@ check("CSS: avota rinda zem citāta paliek 6,5 pt", bool(m) and abs(float(m.grou
 check("CSS: .mood text-align:justify, avota rinda/uzraksts pa kreisi", bool(re.search(r"\.mood\s*\{[^}]*text-align:\s*justify", css)) and bool(re.search(r"\.mood \.ms[^{]*\{[^}]*text-align:\s*left", css)))
 check("CSS: .verse .tr izlīdzināts", bool(re.search(r"\.verse \.tr[^{]*\{[^}]*text-align:\s*justify", css)))
 
+# (A293f, S msg 12113): rāmis «Слова Гурудева» dalās starp lapām; virsraksts/avota rinda nepaliek vieni
+check("CSS: .mood nav break-inside:avoid (tikai .mood.short), orphans/widows 3", bool(re.search(r"\.mood\s*\{(?![^}]*break-inside:\s*avoid)", css)) and bool(re.search(r"\.mood\.short[^{]*\{[^}]*break-inside:\s*avoid", css))
+      and bool(re.search(r"\.mood p[^{]*\{[^}]*orphans:\s*3;\s*widows:\s*3", css)))
+check("CSS: rāmja fons/zelta līnija turpinās (box-decoration-break:clone), avota rinda ar break-before:avoid", "box-decoration-break: clone" in css and bool(re.search(r"\.mood \.ms[^{]*\{[^}]*break-before:\s*avoid", css)))
+
 # (3) atkāpe ievadnodaļās
 m = re.search(r"\.lit\b[^{]*\{[^}]*text-indent:\s*4mm", css)
 check("CSS: .lit rindkopas text-indent 4mm", bool(m))
@@ -60,8 +66,19 @@ check("CSS: .lit rindkopām margin 0", bool(m))
 furl = {k: "x.ttf" for k in ("regular", "bold", "italic", "bolditalic")}
 for lang in ("ru-iast", "en"):
     ed = bf.Edition(lang)
+    EDS[lang] = ed
     html = bf.print_html(ed, furl)
     body = html[html.index("<body>"):]
+    # (A293f, S msg 12113, «Стандарты» 44а p.11) a line does not begin with «—»: every dash that follows a letter / punctuation WITHOUT a space has U+2060
+    # (word joiner) before it, also across tag borders («</i>—»); a hyphen + nbsp + dash (a break after the hyphen) as well
+    flat = re.sub(r"<(?:/?(?:p|div|li|td|th|tr|h[1-6]|section|ol|ul|table)|br)\b[^>]*>", "\n", body)
+    flat = re.sub(r"<[^>]*>", "", flat)
+    bare = re.findall(r".{12}(?<![\s⁠])—.{5}", flat)
+    check(f"{lang}: HTML: pirms «—» bez atstarpes ir U+2060 (word joiner)", not bare and (lang != "en" or flat.count("⁠—") > 100),(len(bare), bare[:3], flat.count("⁠—")))
+    hy = re.findall(r".{10}[-‐‑‒] —", flat)
+    check(f"{lang}: HTML: «defise + nedalāma atstarpe + —» ar U+2060 starp defisi un atstarpi (RU 270 «sukīrtanānu- — следует»)", not hy, hy[:3])
+    # (A293f p.2) the frame «Слова Гурудева» may be split between pages; only a short one stays whole
+    check(f"{lang}: HTML: īsie rāmji ir klase .short (nedalāmi), citi dalās", 0 < body.count('class="mood short"') < body.count('class="mood'), (body.count('class="mood short"'), body.count('class="mood')))
     # (3) klase .lit tikai nenumurētām nodaļām (ievads, noslēgums)
     secs = re.findall(r'<section class="(chap[^"]*)" id="s(\d+)"', body)
     lit = {int(i) for c, i in secs if " lit" in c}
@@ -190,11 +207,12 @@ if paths:
                 prev = ""
                 for l in b.get("lines", []):
                     t = "".join(s["text"] for s in l["spans"]).strip()
-                    if t.startswith("— ") and prev and not re.search(r"[.!?»”’:;…\")]$", prev):
+                    if t.startswith("—") and len(t) > 1 and prev and not re.search(r"[.!?»”’:;…\")]$", prev):   # A293f: also a dash with NO space («—already»)
                         dash += 1
                     prev = t
-        # (vientuļa «—» tabulas šūnā netiek skaitīta; ≤ 2 = rinda, ko lauž pēc mantras defises)  # tehniskais slieksnis Lipikāra, nav S noteikums
-        check(f"{name}: rindu sākumā «—» pēc vārda (nav rindkopas sākums) ≤ 2 (bija RU 32, EN 62)", dash <= 2, dash)
+        check(f"{name}: neviena rinda nesākas ar «—» (arī bez atstarpes; rindkopas sākums/tiešā runa — drīkst) (S msg 12113: 44а p.11)", dash == 0, dash)
+        txt_wj = "".join(p.get_text() for p in doc)
+        check(f"{name}: PDF teksta slānī nav neredzamo U+2060 / U+00AD (meklēšana, kopēšana)", "⁠" not in txt_wj and SHY not in txt_wj, (txt_wj.count("⁠"), txt_wj.count(SHY)))
         # (8) S msg 12089 (BBT): pants lappuses robežā tiek dalīts tikai pa rindu pāriem — nekad 1 vientuļa rinda; virsraksts nepaliek viens apakšā
         def body_lines(pg):
             out_ = []
@@ -253,6 +271,48 @@ if paths:
         wide.sort(reverse=True)
         print(f"  [INFO] {name}: izlīdzinātas rindas {nlines}, ar robu > 2,5× parastās atstarpes: {len(wide)}; sliktākās 3: {wide[:3]}", flush=True)
         check(f"{name}: sliktākais robs < 5× parastās atstarpes", not wide or wide[0][0] < 5.0, wide[:3])
+        # (A293f, S msg 12113, «Стандарты» 44а p.8: «страница заполняется до низа») tukšas lapas un rāmja uzraksts / avota rinda
+        MIN_Y, MAX_Y = 19 * MMP, 191 * MMP
+        lab = EDS["en" if "EN" in name else "ru-iast"].ui["mood.words"].upper()
+        GOLD = (0.7216, 0.5255, 0.0431)
+
+        def gold(pg):
+            return sorted((dr["rect"].y0, dr["rect"].y1) for dr in pg.get_drawings()
+                          if dr.get("fill") and all(abs(a_ - b_) < 0.02 for a_, b_ in zip(dr["fill"], GOLD)))
+        # lapa ar vairāk nekā 45 % tukšuma apakšā — izņemot nodaļas/daļas beigas (nākamā lapa sākas ar virsrakstu ≥ 14 pt), 7.10 jaunā lapā, lapas ar attēliem, pēdējo lapu
+        # tehniskais slieksnis Lipikāra, nav S noteikums: 45 % (S: «страница заполняется до низа»)
+        gap_pages, title_only = [], []
+        for pno in range(5, len(doc) - 1):
+            ln_ = pages_l[pno]
+            nx_ = pages_l[pno + 1]
+            if not ln_ or not nx_ or doc[pno].get_images() or doc[pno + 1].get_images():   # (the next page starts with a picture that did not fit)
+                continue
+            if any(l_[3] >= 17 for l_ in ln_) or any(l_[3] >= 17 for l_ in nx_) or nx_[0][3] >= 14 or re.match(r"7\.10\b", nx_[0][2]):   # (part title pages: 18 pt)
+                continue
+            if max(l_[1] for l_ in ln_) < MAX_Y - 0.45 * (MAX_Y - MIN_Y):
+                gap_pages.append(pno + 1)
+            # nodaļas virsraksts viens pats lapā (nākamā lapa nav nodaļa) — bez 15.3 pt virsraksta nākamās nodaļas
+            if any(l_[3] >= 15 for l_ in ln_) and len(ln_) <= 3:
+                title_only.append(pno + 1)
+        check(f"{name}: nav lapu ar > 45 % tukšuma apakšā (nodaļas beigas, 7.10, attēlu lapas izņemtas)", not gap_pages, gap_pages[:25])
+        check(f"{name}: nodaļas virsraksta lapa nav tukša (virsraksts nepaliek viens)", not title_only, title_only[:10])
+        alone_lab, alone_src, blank_box = [], [], []
+        for pno in range(5, len(doc)):
+            for (y0_, y1_) in gold(doc[pno]):
+                inn = [l_ for l_ in pages_l[pno] if l_[0] >= y0_ - 1 and l_[1] <= y1_ + 1]
+                has_lab = any(l_[2].upper() == lab for l_ in inn)
+                has_src = any(abs(l_[3] - 6.5) < 0.1 for l_ in inn)
+                n_txt = sum(1 for l_ in inn if l_[3] > 8)
+                # tukša smilškrāsas josla rāmja apakšā (rāmis stiepjas līdz lapas apakai, bet teksts beidzas augstāk) > 45 mm  # tehniskais slieksnis Lipikāra, nav S noteikums
+                if inn and y1_ > MAX_Y - 4 * MMP and y1_ - max(l_[1] for l_ in inn) > 45 * MMP:
+                    blank_box.append((pno + 1, round((y1_ - max(l_[1] for l_ in inn)) / MMP)))
+                if has_lab and not has_src and n_txt < 3:
+                    alone_lab.append((pno + 1, n_txt))
+                if not has_lab and has_src and y0_ < MIN_Y + 3 * MMP and n_txt < 2:
+                    alone_src.append((pno + 1, n_txt))
+        check(f"{name}: rāmja apakšā nav tukšas smilškrāsas joslas > 45 mm (dalītajam rāmim; pants ar tulkojumu nedalās, tāpēc josla līdz ~40 mm ir pieļaujama)", not blank_box, blank_box[:10])
+        check(f"{name}: rāmja uzraksts nepaliek viens lapas apakšā (≥ 3 teksta rindas, ja rāmis turpinās)", not alone_lab, alone_lab[:8])
+        check(f"{name}: avota rinda nav viena nākamajā lapā (≥ 2 pēdējās teksta rindas kopā ar to)", not alone_src, alone_src[:8])
         ends = len(re.findall("[a-zа-яё]{3}[-‐]\n[a-zа-яё]{3}", txt))
         check(f"{name}: PDF ir rindu beigu pārnesumi (≥ 150)", ends >= 150, ends)
 sys.exit(0 if results and all(results) else 1)

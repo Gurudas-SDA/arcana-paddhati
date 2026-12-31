@@ -667,7 +667,13 @@ class Edition:
     def mood_html(self, it, epub) -> str:
         mid = self.mood_ids.get(id(it))
         attr = f' id="{mid}"' if mid else ""
-        return f'<div class="mood"{attr}>{self.quote_html(it, epub)}</div>'
+        cls = "mood"
+        if getattr(self, "print_mode", False):
+            # A293f (S msg 12113): a frame splits between pages; a short one (~8 lines of 9 pt, no verse) stays whole (class .short, print only)
+            txt = it.get("translation") or it.get("quote", "")
+            if not it.get("verse") and len(txt) <= 460:
+                cls += " short"
+        return f'<div class="{cls}"{attr}>{self.quote_html(it, epub)}</div>'
 
     def quote_html(self, it, epub) -> str:
         """Gurudev's words, source line (+ links in EPUB). «Стандарты» 30 (Satkirti 17.10.2026): the book in
@@ -675,7 +681,8 @@ class Edition:
         Gurudev's words; the English original only in the English book (translation "")."""
         ui = self.ui
         def paras(text, cls):
-            return "".join(f'<p class="{cls}{" gap" if p.strip() == "[…]" else ""}">{esc(p)}</p>'
+            pm = getattr(self, "print_mode", False)   # A293f: print only - a paragraph shorter than ~6 lines (< 380 characters) is not split inside a frame
+            return "".join(f'<p class="{cls}{" gap" if p.strip() == "[…]" else ""}{" nb" if pm and len(p) < 380 else ""}">{esc(p)}</p>'
                            for p in (text or "").split("\n\n"))
         if it.get("translation"):
             # Satkirti 18.10.2026 (msg 4497–4519): no «machine translation» mark at the quotes — a machine-translated
@@ -690,7 +697,7 @@ class Edition:
             at = before if vv.get("place") == "before" else len(out)
             before += vv.get("place") == "before"
             out.insert(at, '<div class="mv"><p class="mv-sa" lang="sa-Latn">' + "<br/>".join(esc(x) for x in vv["sanskrit"].split("\n"))
-                       + f'</p><p class="mv-tr">{esc(vv["translation"])}</p><p class="mv-ref">{esc(vv["ref"])}</p></div>')
+                       + f'</p><p class="mv-tr{" nb" if getattr(self, "print_mode", False) and len(vv["translation"]) < 380 else ""}">{esc(vv["translation"])}</p><p class="mv-ref">{esc(vv["ref"])}</p></div>')
         src = it.get("source")
         if src:
             line = " · ".join(x for x in [src.get("title"), src.get("date"),
@@ -917,11 +924,20 @@ p.kp { break-after: avoid; }
 .verse.mantra { margin: 1.5mm 0; }
 .wbw { font-size: 7.92pt; line-height: 1.42; padding-left: 4mm; border-left: 0.54pt solid #D4B26A; margin: 1.5mm 0 1.5mm 1mm; text-align: left; }
 .tr { padding-left: 4mm; border-left: 0.54pt solid #999; margin: 1.5mm 0 0 1mm; text-align: left; }
-.mood { padding: 2.5mm 3.5mm; margin: 3mm 0; font-size: 9pt; break-inside: avoid; text-align: justify; }  /* A293 (S msg 12081): Gurudev's words 9 pt; S msg 1663: justified with syllable breaks, last line left */
+.mood { padding: 2.5mm 3.5mm; margin: 3mm 0; font-size: 9pt; break-inside: auto; text-align: justify; box-decoration-break: clone; -webkit-box-decoration-break: clone; }  /* A293 (S msg 12081): Gurudev's words 9 pt; S msg 1663: justified with syllable breaks, last line left */
 .mood .ms, .mood .mv-ref, .mood .ml { text-align: left; }
 .verse .tr, .pv-v { text-align: justify; }  /* S msg 1663: verse translations justified, with syllable breaks */
 .mood .ml { font-size: 6pt; }  /* the label and the source line stay as small as before */
 .mood .ms, .mood .mv-ref { font-size: 6.5pt; }
+/* A293f (S msg 12113, 44а p.8): the frame fills the page - it may split between pages: >= 3 lines of a paragraph on both sides of the cut, the label never
+   alone at the bottom (3 text lines after it), the source line never alone on the next page (with the last 3 lines), a verse inside whole; a short frame (class .short,
+   ~8 lines) stays whole; the background and the gold line continue on both pages (clone) */
+.mood.short, .mood .mv-sa, .mood p.nb { break-inside: avoid; }   /* (a paragraph < 6 lines cannot keep 3 + 3 lines - Chromium then ignores orphans/widows, so it is whole (.nb)) */
+.mood .mv-ref { break-before: avoid; }
+.mood .mv-sa { break-after: avoid; }   /* the label + verse never end a page without the first 3 lines of the translation */
+.mood p { orphans: 3; widows: 3; }
+.mood > div:not(.mv) { display: contents; }   /* (the quote wrapper: without a box of its own the paragraphs are siblings of the source line, so Chromium honours its break-before:avoid - it moves the last lines with it) */
+.mood .ms { break-before: avoid; }
 .img { margin: 3mm 0; break-inside: avoid; }
 .img img { max-height: 95mm; }
 .pairs { margin: 2mm 0; text-align: left; }
@@ -1054,7 +1070,24 @@ def nbsp_dashes(body: str) -> str:
         # A293 (S msg 12089 «лекция № / 10183»): a number never parts from its sign / abbreviation: «№ 10183», «No. 5», «с. 255», «гл. 7», «т. 1», «p. 12», «ch. 7»
         t = re.sub(r"(№|\bNo\.|\b(?:с|гл|т|стр|ст|рис|пп|лл|лекц|p|pp|ch|vol|Ch|Vol|Fig|fig)\.|\b(?:Lecture|lecture|лекция|лекции)(?= \d)) +(?=\d)", "\\1\u00a0", t)
         return t
-    return "".join(p if p.startswith("<") else fix(p) for p in re.split(r"(<[^>]*>)", body))
+    # A293f (S msg 12113, «Стандарты» 44а p.11): a line does not begin with «—» even when the dash has NO space before it («—already», «word</i>—»):
+    # U+2060 (word joiner) before such a dash removes the line-break opportunity there; the same between a hyphen and the nbsp before the dash
+    # (a break after the hyphen: «sukīrtanānu- — следует»). U+2060 is removed from the PDF text layer in build_print.
+    block = re.compile(r"<(?:/?(?:p|div|li|td|th|tr|h[1-6]|section|ol|ul|table)|br)\b", re.I)
+    last, out = "\n", []
+    for p in re.split(r"(<[^>]*>)", body):
+        if p.startswith("<"):
+            if block.match(p):
+                last = "\n"
+            out.append(p)
+            continue
+        t = fix(p)
+        t = re.sub("(?<=[-‐‑‒]) —", "⁠ —", t)
+        t = re.sub("—", lambda m, t=t, last=last: ("⁠" if (t[m.start() - 1] if m.start() else last) not in "  ⁠\n\t" else "") + "—", t)
+        out.append(t)
+        if t:
+            last = t[-1]
+    return "".join(out)
 
 
 def pair_verse_lines(body: str) -> str:
@@ -1116,6 +1149,7 @@ def page_end_words(doc) -> set:
 
 def print_html(ed: Edition, fonts_url: dict, toc_pages=None, verse_pages=None, mood_pages=None, nohyph=frozenset()) -> str:
     ed.show_wbw = False  # A242
+    ed.print_mode = True  # A293f: frames «Слова Гурудева» get class .short
     s, b = ed.s, ed.book
     pg = (lambda key: str(toc_pages.get(key, ""))) if toc_pages else (lambda key: "000")
     parts = [f'<div class="coverpage"><img src="cover.jpg" alt="{esc(s["cover"])}"/></div>',
@@ -1246,10 +1280,10 @@ def build_print(ed: Edition, fonts: dict, chrome: Path, work: Path, out_pdf: Pat
     # A293: Chromium writes every soft hyphen that did not break a line as an invisible glyph with ActualText U+00AD into the text layer
     # (search / copy would see «любо­вью»). The glyph is removed (its Td offset stays: it has the position of the next glyph).
     # (also the variant «f·SHY·f» = ligature glyph + the SHY glyph last in the span: the last glyph goes, U+00AD leaves the ActualText)
-    _shy = re.compile(rb"/Span\s*<<\s*/ActualText\s*<FEFF((?:[0-9A-Fa-f]{4})*?00AD(?:[0-9A-Fa-f]{4})*)>\s*>>\s*BDC(.*?)EMC", re.S)
+    _shy = re.compile(rb"/Span\s*<<\s*/ActualText\s*<FEFF((?:[0-9A-Fa-f]{4})*?(?:00AD|2060)(?:[0-9A-Fa-f]{4})*)>\s*>>\s*BDC(.*?)EMC", re.S)   # A293f: U+2060 (word joiner before «—») goes the same way
 
     def _unshy(m):
-        txt = b"".join(m.group(1)[i:i + 4] for i in range(0, len(m.group(1)), 4) if m.group(1)[i:i + 4].upper() != b"00AD")
+        txt = b"".join(m.group(1)[i:i + 4] for i in range(0, len(m.group(1)), 4) if m.group(1)[i:i + 4].upper() not in (b"00AD", b"2060"))
         body = m.group(2)
         last = list(re.finditer(rb"\s*<[0-9A-Fa-f]{4}>\s*Tj", body))
         body = body[:last[-1].start()] + body[last[-1].end():] if last else body
