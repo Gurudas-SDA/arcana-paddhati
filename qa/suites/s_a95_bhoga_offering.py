@@ -13,7 +13,7 @@ Pieņemšanas kritēriji: (1) teksts = galīgā versija (29) vārds vārdā (40 
 
 Pārbaude data/book.ru-iast.json, book.ru.json, book.json (EN) pret fixture s_a95_bhoga_offering.json (RU teksts no versijas faila):
   a) apakšnodaļu secība un nosaukumi (7.2–7.9);
-  b) 40 soļi (instruction bloki) secībā, RU/ru-iast teksts (bez ⟦⟧) = versija; EN — tikpat soļu, katrs sadaļā pēc versijas;
+  b) 42 soļi (instruction bloki; A303) secībā, RU/ru-iast teksts (bez ⟦⟧) = versija; EN — tikpat soļu, katrs sadaļā pēc versijas;
   c) visas mantras secībā (ru-iast/EN — IAST rindas, ru — kirilicas translit.), katrai wbw (bez iekavām un bez «или»/«or» ārpus vā);
   d) ievads: 6 teksti, 4 apakšvirsraksti, vārdu tabula (5 rindas); nav «Другие варианты»/«Other variations», nav vecā ievada;
   e) «Настроение Гурудева»: 8 citāti nemainīti (S msg 10651, 27.12.2026: «„Порядок подношения бхоги“, 7, „Настроение Гурудева“, 5 цитат: вторую убираем. 7.5 „Подношение Божествам“, „Настроение Гурудева“, 4 цитаты: все убираем.») (SHA1 pret commit 8fec99e), izvietojums pa sadaļām; citās valodās nodaļa nemainīta;
@@ -108,7 +108,7 @@ for fn, lang in (("book.ru-iast.json", "ru-iast"), ("book.ru.json", "ru"), ("boo
     intro = [b for b in sec["content"] if b["type"] != "mood"]
     texts = [strip(b["content"]) for b in intro if b["type"] == "text"]
     # S msg 11250–11271, 29.12.2026 (A257): ievadā 5. teksts «Все действия поклонения совершайте, звоня в колокольчик.»
-    check(fn, "d ievads: tikai 5 teksti (v39 «Вступление» + A257), bez apakšvirsrakstiem/tabulas/punktiem",
+    check(fn, "d ievads: tikai 1 teksts (v39 «Вступление»; A304: pārējie → 7.9), bez apakšvirsrakstiem/tabulas/punktiem",
           [b["type"] for b in intro] == ["text"], [b["type"] for b in intro])  # A304 (S msg 12455/12469): 4 noteikumi → 7.9 (s_a304)
     if lang != "en":
         check(fn, "d ievada 1. teksts = v39 (A304: pārējie → 7.9)", texts == [ru_fix(t, lang) for t in FX["intro_texts"][:1]], texts)
@@ -120,7 +120,7 @@ for fn, lang in (("book.ru-iast.json", "ru-iast"), ("book.ru.json", "ru"), ("boo
         vt = [strip(b["content"]) for b in prep if b["type"] == "text"]
         check(fn, "d 7.1: «Произнося «śrī viṣṇu», окропите…» (v39)", vt == [ru_fix(FX["vishnu_text"], lang)], vt)
     else:
-        pass  # A304: ievada 2.–5. rindkopa (ācamana/gāyatrī/āsana u.c.) pārceltas uz 7.9 — skat. s_a304
+        check(fn, "d EN: ievadā tieši 1 teksts (A304: pārējie → 7.9, s_a304)", len(texts) == 1 and texts[0].startswith("Bhoga is offered"), texts)
     # A240 (S msg 10897): v39 tabula + 3 panča-patru punkti no nodaļas beigām pārcelti uz 7.9 «Пояснения» (8 rindas, marker none — s_a240);
     # 7.8 «Завершение» beidzas ar 40. soli «Вымойте тарелки…»
     last = [u for u in subs if u["id"] == "concluding-duties"][0]["content"]

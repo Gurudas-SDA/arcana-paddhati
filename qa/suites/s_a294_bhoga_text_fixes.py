@@ -54,7 +54,7 @@ NEW = dict(  # (apakšnodaļa, bloks) -> jaunais teksts (S msg 12230, 12253, 122
     s74="Предложите ⟦пушпанджали⟧ лотосным стопам ⟦Гурудева⟧:",
     s75="Выйдите из комнаты Божеств и закройте за собой дверь. Сядьте на ⟦асану⟧ и повторите десять раз ⟦кама-гаятри⟧, затем десять раз ⟦гаура-гаятри⟧. "
         "Если время предложения совпало со временем повторения ваших ⟦мантр⟧, можно повторить все свои ⟦мантры⟧ (⟦дикша-гаятри⟧). "
-        "Закончив повторять ⟦мантры⟧, сделайте поклон.",
+        "Закончив повторять ⟦мантры⟧, совершите поклон.",
     s76="Медитируйте на то, как ⟦Гурудев⟧ провожает Божества на алтарь. Укажите путь жестом руки и произнесите:",
     s77="Медитируйте на то, как вы провожаете ⟦Гурудева⟧ на его место на алтаре. Укажите путь жестом руки и произнесите:",
     s78="Окропите водой из ⟦панча-патры⟧ место, где было предложение, и протрите его.",
@@ -95,7 +95,7 @@ for f in ("book.ru.json", "book.ru-iast.json"):
 
 # pārstāsta prefiksi failā = tie, ko meklē grāmata
 rd = json.load(open(os.path.join(DATA, "pereskaz.ru.json"), encoding="utf-8"))
-check("pereskaz.ru.json", "drop_prefixes = 5 pēc jaunā teksta", rd["sections"]["offering-bhoga"]["drop_prefixes"] == RETELL_PRE, rd["sections"]["offering-bhoga"]["drop_prefixes"])
+check("pereskaz.ru.json", "drop_prefixes = 1 (A304)", rd["sections"]["offering-bhoga"]["drop_prefixes"] == RETELL_PRE, rd["sections"]["offering-bhoga"]["drop_prefixes"])
 
 # en: tikai 4, 6, 8
 sec = load("book.json")

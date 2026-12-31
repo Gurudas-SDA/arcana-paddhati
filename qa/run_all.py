@@ -313,7 +313,7 @@ SUITES = [
          devices=None, fast=True, server=False),
     dict(id="a250f", file="suites/s_a250f_neutral_titles.py", title="A250f Satkirti msg 11081-11084 28.12: apakšnodaļu nosaukumi neitrāli (7.6 «После предложения Господу», 7.7 «Предложение махапрасада», EN; «Омовение»), id nemainīti",
          devices=None, fast=True, server=False),
-    dict(id="a95", file="suites/s_a95_bhoga_offering.py", title="A95 Satkirti msg 10431 26.12: «Порядок подношения бхоги» pēc galīgās versijas — 40 soļi, mantras, sadaļas 7.2–7.9 (bez numuriem), vārdu tabula, «Настроение Гурудева» 13 citāti nemainīti pa sadaļām, EN tikpat soļu, citās valodās nemainīta",
+    dict(id="a95", file="suites/s_a95_bhoga_offering.py", title="A95 Satkirti msg 10431 26.12: «Порядок подношения бхоги» pēc galīgās versijas — 42 soļi (A303), mantras, sadaļas 7.2–7.9 (bez numuriem), vārdu tabula, «Настроение Гурудева» 13 citāti nemainīti pa sadaļām, EN tikpat soļu, citās valodās nemainīta",
          devices=None, fast=True, server=False),
     dict(id="s146", file="suites/s146_a143_tone_arrows.py", title="A143 Satkirti msg 7447–7450 04.11: bultas pie pantiem, kas dziedami citā tonī (Maṅgala-ārati 2,4,6,8 ↑; 5,7,9 →; Vibhāvarī-śeṣa 3,5,7 ↑) + «jaya jaya paurṇamāsī, ābhīra-nāgarī» visās valodās",
          devices=["iphone14", "desktop"], fast=True, fast_devices=["iphone14", "desktop"]),
