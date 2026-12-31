@@ -4528,11 +4528,19 @@
             },
             {
               "type": "instruction",
+              "content": "Before entering the Deity room, offer obeisances."
+            },
+            {
+              "type": "instruction",
+              "content": "Purify your hands with water from the ⟦pañca-pātra⟧."
+            },
+            {
+              "type": "instruction",
               "content": "Knock, or clap your hands, or ring the bell and, glorifying the Lord by His name, enter the Deity room."
             },
             {
               "type": "instruction",
-              "content": "Purify your hands with water from the ⟦pañca-pātra⟧, then the bell."
+              "content": "Purify the bell with water from the ⟦pañca-pātra⟧."
             },
             {
               "type": "instruction",

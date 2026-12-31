@@ -1,0 +1,7 @@
+  [PASS] book.ru-iast.json 1 7.1 instruction bloki = 7 rindas S secībā (msg 12441/12445)
+  [PASS] book.ru-iast.json 2 vecās rindas «затем колокольчик» / «then the bell» nav
+  [PASS] book.ru.json 1 7.1 instruction bloki = 7 rindas S secībā (msg 12441/12445)
+  [PASS] book.ru.json 2 vecās rindas «затем колокольчик» / «then the bell» nav
+  [PASS] book.json 1 7.1 instruction bloki = 7 rindas S secībā (msg 12441/12445)
+  [PASS] book.json 2 vecās rindas «затем колокольчик» / «then the bell» nav
+6/6 passed

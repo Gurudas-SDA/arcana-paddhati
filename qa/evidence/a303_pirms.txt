@@ -1,0 +1,7 @@
+  [FAIL] book.ru-iast.json 1 7.1 instruction bloki = 7 rindas S secībā (msg 12441/12445) ['Подготовьте тарелки с ⟦бхогой⟧.', 'Постучите, или хлопните в ладоши, или позвоните в колокольчик и, прославляя Господа Его именем, войдите в комнату Божеств.', 'Очистите водой из ⟦панча-патры⟧ руки, затем колокольчик.', 'Звоня в колокольчик, закройте занавес алтаря.', 'Очистите столик водой из ⟦панча-патры⟧.']
+  [FAIL] book.ru-iast.json 2 vecās rindas «затем колокольчик» / «then the bell» nav
+  [FAIL] book.ru.json 1 7.1 instruction bloki = 7 rindas S secībā (msg 12441/12445) ['Подготовьте тарелки с ⟦бхогой⟧.', 'Постучите, или хлопните в ладоши, или позвоните в колокольчик и, прославляя Господа Его именем, войдите в комнату Божеств.', 'Очистите водой из ⟦панча-патры⟧ руки, затем колокольчик.', 'Звоня в колокольчик, закройте занавес алтаря.', 'Очистите столик водой из ⟦панча-патры⟧.']
+  [FAIL] book.ru.json 2 vecās rindas «затем колокольчик» / «then the bell» nav
+  [FAIL] book.json 1 7.1 instruction bloki = 7 rindas S secībā (msg 12441/12445) ['Prepare the plates with ⟦bhoga⟧.', 'Knock, or clap your hands, or ring the bell and, glorifying the Lord by His name, enter the Deity room.', 'Purify your hands with water from the ⟦pañca-pātra⟧, then the bell.', 'While ringing the bell, close the altar curtain.', 'Purify the small table with water from the ⟦pañca-pātra⟧.']
+  [FAIL] book.json 2 vecās rindas «затем колокольчик» / «then the bell» nav
+0/6 passed
