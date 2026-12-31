@@ -88,6 +88,22 @@ chk("unit", "no retelling entry and no map: the chapter is unchanged", U["none"]
 chk("unit", "retelling but no map: the chapter-start quotes stay after the retelling", [b.get("retell") and "r" or b["type"] for b in U["keep"]["content"]] == ["r", "mood"], U["keep"]["content"])
 
 
+# S 12544 «переименовать на „Цитаты Гурудева“»: the book's own text that sends the reader to the quotes («см. «Настроение Гурудева»») names the new window
+_r = subprocess.run(["node", "--input-type=module", "-e", """
+import fs from 'node:fs';
+import {applyMoodApp} from '""" + os.path.join(os.path.dirname(qa.DATA), "lib", "moodApp.mjs") + """';
+const out = {};
+for (const f of ['book.json', 'book.ru-iast.json']) {
+  const walk = (s) => [s.content ?? [], ...(s.subsections ?? []).map((u) => u.content ?? [])].flat().filter((b) => b.type !== 'mood' && b.type !== 'verse');
+  const n = (ss, re) => ss.flatMap(walk).filter((b) => re.test(JSON.stringify(b))).length;
+  const raw = JSON.parse(fs.readFileSync('""" + qa.DATA + """/' + f)).sections, app = raw.map((s) => applyMoodApp(s, undefined));
+  const old = /«Настроени[ея] Гурудева»|Gurudev['’]s Mood/, now = /«Цитат(ы|ах) Гурудева»|Gurudev’s quotes/;
+  out[f] = [n(raw, old), n(app, old), n(app, now)];
+}
+console.log(JSON.stringify(out));"""], capture_output=True, text=True, timeout=60)
+for _f, (_was, _left, _new) in json.loads(_r.stdout).items():
+    chk("unit", f"{_f}: every reference in the text to the quotes window has the new name", _was > 0 and _left == 0 and _new >= _was, [_was, _left, _new])
+
 BOOKS = {l: json.load(open(os.path.join(qa.DATA, BOOK_FILE[l]), encoding="utf-8")) for l in LANGS}
 PERESK_RU = json.load(open(os.path.join(qa.DATA, "pereskaz.ru.json"), encoding="utf-8"))["sections"]
 PERESK_EN_PATH = os.path.join(qa.DATA, "pereskaz.en.json")
