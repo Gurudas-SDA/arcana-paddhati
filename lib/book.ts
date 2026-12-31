@@ -113,8 +113,8 @@ export function checklistRows(content: string): { text: string; gap: boolean }[]
       gap = rows.length > 0;
       continue;
     }
-    // « – 3×» (A259d, S msg 12488: the shorter en dash) never stands alone on a new line: the space before the dash is a no-break space (A259, same in build_formats.py)
-    rows.push({ text: line.replace(/[ \u00a0][—–]\u00a0(\d+×)$/, "\u00a0–\u00a0$1"), gap });
+    // « – 3×» (A259d, S msg 12488: the shorter en dash) never stands alone on a new line: the space before the dash is a no-break space (A259, same in build_formats.py); a browser may still break after an en dash, so a word joiner (U+2060) follows it
+    rows.push({ text: line.replace(/[ \u00a0][—–]\u00a0(\d+×)$/, "\u00a0–\u2060\u00a0$1"), gap });
     gap = false;
   }
   return rows;

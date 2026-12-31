@@ -5,6 +5,7 @@ Pieņemšana (ru-iast; komponents kopīgs visām valodām):
   1) teikumos un rindkopās ⟦…⟧ vārdi (.sa-inline) ir tāds pats svars un krāsa kā apkārtējam tekstam (getComputedStyle), gaišā un nakts tēmā;
   2) treknraksts paliek: mantrām (…namaḥ / svāhā / phaṭ, oṁ…, idaṁ…, citāts ar «…»), saraksta rindas SĀKUMA nosaukumam («**дипа**, лампа…»);
      tajā pašā rindā tālākie ⟦…⟧ ir parasti («**пуджа-патра** для Шри Гурудева»); tabulas šūnas sākuma termins («**niśānta-līlā** — конец ночи», conclusion) trekns.
+  3) kartītes «Памятка пуджари» (7.10, 7.11; .checklist): mantras parastā rakstā, 400 — Satkirti msg 12262/12266 (31.12.2026), aizstāj 11364.
 Nodaļas: offering-bhoga, daily-duties-brahma-muhurta, daily-deity-schedule, worship-sixteen-articles, main-worship-sixteen-items (tilaka — 1. nodaļas apakšnodaļa).
 # tehniskais slieksnis Lipikāra, nav S noteikums: «mantra» tests = regulārā izteiksme zemāk (neatkarīga no koda); rindas sākums = pirms izcēluma
 # tajā pašā rindas konteinerā nav teksta.
@@ -37,7 +38,6 @@ PROBE = r"""() => {
     'Śrī Śrī Guru-Gaurāṅga Gāndharvikā-Giridhārī Śrī Śrī Rādhā-Vinoda-bihārījī kī jaya',
     'мантрой puṣpe puṣpe mahā-puṣpe...', 'панча-патре мантрой gaṅge ca yamune caiva...',
     'cāmara ḍulāye', 'rādhikāra dāsī yadi hoy abhimāna, śīghra milāiba tomāye gokula-kān', 'uṭho, nidrā chāḍi’ uṭha jīva',
-    // 7.10 «Памятка пуджари» (Satkirti msg 11364, 29.12.2026: 13. versija = etalons, mantras treknrakstā)
     'āvāhayāmi sthāpayāmi prabho kṛpayā svāgataṁ kuru']);
   const out = [];
   for (const e of document.querySelectorAll('.app-main article .sa-inline')) {
@@ -49,10 +49,12 @@ PROBE = r"""() => {
     if (li) {
       const box = e.closest('.min-w-0') || li;
       const r = document.createRange(); r.setStart(box, 0); r.setEndBefore(e);
-      lead = r.toString().trim() === '';
+      // 7.9 (A304, msg 12469): the row is a whole sentence «Гаура-мула-мантру всегда произносят…», not a name — plain (msg 10849)
+      lead = r.toString().trim() === '' && !/^Гаура-мула-мантру всегда произносят/.test(box.textContent.replace(/­/g, '').replace(/^[\s•]+/, ''));
     }
     const inGrid = !!e.closest('[style*="grid-template-columns"], thead, th');
-    out.push({txt, w: +cs.fontWeight, pw: +par.fontWeight, c: cs.color, pc: par.color, mantra: MANTRA.test(txt) || QUOTES.has(txt), lead, inGrid});
+    const sheet = !!e.closest('.checklist');
+    out.push({txt, w: +cs.fontWeight, pw: +par.fontWeight, c: cs.color, pc: par.color, mantra: MANTRA.test(txt) || QUOTES.has(txt), lead, inGrid, sheet});
   }
   return out;
 }"""
@@ -75,7 +77,10 @@ with sync_playwright() as p:
                     pg.wait_for_timeout(500)
                     spans = pg.evaluate(PROBE)
                     plain, bold = [], []
+                    sheet = [s for s in spans if s["sheet"]]
                     for s in spans:
+                        if s["sheet"]:
+                            continue
                         if s["mantra"] or s["lead"]:
                             bold.append(s)
                         elif not s["inGrid"]:
@@ -84,6 +89,9 @@ with sync_playwright() as p:
                     bad_bold = [(s["txt"], s["w"], s["pw"]) for s in bold if not (s["w"] > s["pw"])]
                     check(dev, f"{tag} teikuma vārdi parasti ({len(plain)} vārdi)", len(plain) > 0 and not bad_plain, bad_plain[:6])
                     check(dev, f"{tag} mantras un saraksta sākuma nosaukumi treknrakstā ({len(bold)})", not bad_bold, bad_bold[:6])
+                    if chap == "offering-bhoga":
+                        bad_sheet = [(s["txt"], s["w"]) for s in sheet if s["w"] != 400]
+                        check(dev, f"{tag} «Памятка пуджари»: mantras parastā rakstā ({len(sheet)})", len(sheet) > 0 and not bad_sheet, bad_sheet[:6])
                     c.close()
                 except Exception as e:  # noqa: BLE001
                     check(dev, tag, False, f"error: {e}")

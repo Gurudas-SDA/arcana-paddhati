@@ -871,6 +871,7 @@ b.sa { font-weight: 700; font-style: normal; }
 .imr.n2 .imr-i { width: 40%; }
 .imr.n1 .imr-i { width: 78mm; }   /* A305c (S msg 12499): one wide drawing, centred */
 .instr:has(+ .imr) { break-after: avoid; page-break-after: avoid; }   /* the instruction stays with its picture */
+.instr:has(+ .imr) { break-inside: avoid; page-break-inside: avoid; }   /* and whole: not one last line alone above the picture (EN p. 117) */
 .imr-i img { width: 100%; height: auto; }
 .imr-i figcaption { font-size: 0.72em; line-height: 1.25; color: #3a3a3a; margin-top: 0.2em; }
 .img img { max-width: 100%; }

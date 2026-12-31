@@ -179,7 +179,7 @@ bf = read("scripts/formats/build_formats.py")
 check("build_formats.py", "drukas/EPUB: bloks «checklist» ar «nosaukums nepaliek viens lapas apakšā»", 't == "checklist"' in bf and re.search(r"\.cl h3[^{]*\{[^}]*break-after:\s*avoid", bf) is not None)
 
 # A259 izskata labojumi (koordinatora 29.12): «— 3×» nekad viens jaunā rindā; drukā 7.10 jaunā lapā, daļa netiek pārrauta, mantru rindas sākas vienā x, atstarpe pirms «× — …»
-check("book.ts", "«— N×» ar nedalāmu atstarpi pirms domuzīmes (lietotne)", '"\\u00a0–\\u00a0$1"' in read("lib/book.ts"), "")
+check("book.ts", "«— N×» nedalāms abās pusēs: nedalāma atstarpe pirms svītras, U+2060 aiz tās (lietotne; 31.12 telefonā «–» un «3×» bija dažādās rindās)", '"\\u00a0–\\u2060\\u00a0$1"' in read("lib/book.ts"), "")
 sys.path.insert(0, os.path.join(ROOT, "scripts", "formats"))
 try:
     import build_formats as bfm  # noqa: E402
