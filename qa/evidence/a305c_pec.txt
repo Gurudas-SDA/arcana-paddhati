@@ -1,0 +1,24 @@
+  [PASS] book.ru-iast.json 1 tūlīt aiz instrukcijas «Держите правую руку над подношением…» — image-row ar vienu attēlu
+  [PASS] book.ru-iast.json 2 paraksts burtiski (S msg 12503)
+  [PASS] book.ru-iast.json 3 alt burtiski
+  [PASS] book.ru-iast.json 4 width/height 1448×1086
+  [PASS] book.ru-iast.json 5 instrukcija nemainīta («…закрыв её сверху левой ладонью» / «covering it from above with your left palm»)
+  [PASS] book.ru-iast.json 6 paraksts bez «Правая рука подношения сверху левой» (S msg 12503)
+  [PASS] book.ru.json 1 tūlīt aiz instrukcijas «Держите правую руку над подношением…» — image-row ar vienu attēlu
+  [PASS] book.ru.json 2 paraksts burtiski (S msg 12503)
+  [PASS] book.ru.json 3 alt burtiski
+  [PASS] book.ru.json 4 width/height 1448×1086
+  [PASS] book.ru.json 5 instrukcija nemainīta («…закрыв её сверху левой ладонью» / «covering it from above with your left palm»)
+  [PASS] book.ru.json 6 paraksts bez «Правая рука подношения сверху левой» (S msg 12503)
+  [PASS] book.json 1 tūlīt aiz instrukcijas «Hold your right hand over the offering…» — image-row ar vienu attēlu
+  [PASS] book.json 2 paraksts burtiski (S msg 12503)
+  [PASS] book.json 3 alt burtiski
+  [PASS] book.json 4 width/height 1448×1086
+  [PASS] book.json 5 instrukcija nemainīta («…закрыв её сверху левой ладонью» / «covering it from above with your left palm»)
+  [PASS] book.json 6 paraksts bez «Правая рука подношения сверху левой» (S msg 12503)
+  [PASS] faili 7 masters/media/bhoga/gesture-7-hands-over-bhoga.jpg eksistē
+  [PASS] faili 7 public/media/bhoga/gesture-7-hands-over-bhoga.jpg eksistē
+  [PASS] webp 8 lib/webp-images.json: attēlam ir webp, fails eksistē
+  [PASS] build_formats.py 9 druka/EPUB: viens attēls ~78 mm centrā; instrukcija un attēls nešķiras
+  [PASS] lietotne 10 viens attēls: klase image-row-1 un max-width 22rem
+23/23 passed

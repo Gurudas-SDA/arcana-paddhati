@@ -671,7 +671,7 @@ function ContentBlock({
       return (
         <div
           key={index}
-          className="image-row"
+          className={`image-row${imgs.length === 1 ? " image-row-1" : ""}`}
           style={{ "--n": Math.max(1, imgs.length) } as React.CSSProperties}
         >
           {imgs.map((im, i) => {

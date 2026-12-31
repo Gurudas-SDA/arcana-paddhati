@@ -74,7 +74,7 @@ for f in ("book.ru.json", "book.ru-iast.json"):
     w = f
     # A304: intro1/intro2 pārrakstīti un pārcelti uz 7.9 (s_a304) — vecie teksti nav
     check(w, "ievads: vecie intro1/intro2 teksti nav (A304)", all(count(sec, NEW[k]) == 0 for k in ("intro1", "intro2")), [count(sec, NEW[k]) for k in ("intro1", "intro2")])
-    ids = [(k, sid, i) for k, sid, i in (("s74", "guru-ceremony", 1), ("s75", "bhoga-procedure", 16), ("s76", "after-lords-meal", 6),
+    ids = [(k, sid, i) for k, sid, i in (("s74", "guru-ceremony", 1), ("s75", "bhoga-procedure", 17), ("s76", "after-lords-meal", 6),  # A305c (S msg 12499): s75 bloks pārvietots par 1 (attēls aiz instrukcijas)
                                          ("s77", "maha-prasad-distribution", 5), ("s78", "concluding-duties", 1))]
     for k, sid, i in ids:
         b = sub(sec, sid)["content"][i]
@@ -105,7 +105,7 @@ en = {
     "s76": "Meditate on ⟦Gurudeva⟧ escorting the Deities to the altar. Show the way with a gesture of the hand and say:",
     "s77": "Meditate on escorting ⟦Gurudeva⟧ to his place on the altar. Show the way with a gesture of the hand and say:",
 }
-for k, sid, i in (("s75", "bhoga-procedure", 16), ("s76", "after-lords-meal", 6), ("s77", "maha-prasad-distribution", 5)):
+for k, sid, i in (("s75", "bhoga-procedure", 17), ("s76", "after-lords-meal", 6), ("s77", "maha-prasad-distribution", 5)):
     b = sub(sec, sid)["content"][i]
     check("book.json", f"en {k}: jaunais teksts un tieši vienu reizi", b.get("content") == en[k] and count(sec, en[k]) == 1, b.get("content"))
 u = json.loads(json.dumps(sub(sec, "maha-prasad-distribution")))

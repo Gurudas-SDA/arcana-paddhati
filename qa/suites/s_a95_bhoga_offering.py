@@ -137,7 +137,7 @@ for fn, lang in (("book.ru-iast.json", "ru-iast"), ("book.ru.json", "ru"), ("boo
         check(fn, "d EN 7.1: 5. = purify hands/bell; 6. = close curtain ringing the bell", st5.startswith("Purify the bell") and "bell" in st6 and st6.startswith("While ringing the bell, close"), (st5, st6))  # S msg 11254, 29.12.2026
         check(fn, "d EN p.29, p.32 bez «three times»", "three times" not in steps[30][1] and "three times" not in steps[33][1], (steps[30][1], steps[33][1]))
     # zīmējumi (S 10767, 10773–10782, 10788, 10803): image-row bloki; pēc noteiktām mantrām; 3. zīmējums netiek lietots
-    rows = [(uid, i, b) for uid in [u["id"] for u in subs] for i, b in enumerate([u for u in subs if u["id"] == uid][0]["content"]) if b["type"] == "image-row"]
+    rows = [(uid, i, b) for uid in [u["id"] for u in subs] for i, b in enumerate([u for u in subs if u["id"] == uid][0]["content"]) if b["type"] == "image-row" and not any(x["src"].endswith("gesture-7-hands-over-bhoga.jpg") for x in b["images"])]  # A305c: 7.5 vienattēla rinda — s_a305c
     check(fn, "d 3 attēlu rindas (7.1, 7.4, 7.5)", [r[0] for r in rows] == ["preparation", "guru-ceremony", "bhoga-procedure"], [r[0] for r in rows])
     for (uid, i, b), spec in zip(rows, FX["images"]):
         cont = [u for u in subs if u["id"] == uid][0]["content"]

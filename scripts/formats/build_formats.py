@@ -869,6 +869,8 @@ b.sa { font-weight: 700; font-style: normal; }
 .imr { text-align: center; margin: 0.6em 0; break-inside: avoid; page-break-inside: avoid; }
 .imr-i { display: inline-block; vertical-align: top; width: 31%; margin: 0 0.8%; text-align: center; }
 .imr.n2 .imr-i { width: 40%; }
+.imr.n1 .imr-i { width: 78mm; }   /* A305c (S msg 12499): one wide drawing, centred */
+.instr:has(+ .imr) { break-after: avoid; page-break-after: avoid; }   /* the instruction stays with its picture */
 .imr-i img { width: 100%; height: auto; }
 .imr-i figcaption { font-size: 0.72em; line-height: 1.25; color: #3a3a3a; margin-top: 0.2em; }
 .img img { max-width: 100%; }

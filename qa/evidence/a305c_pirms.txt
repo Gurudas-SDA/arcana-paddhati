@@ -1,0 +1,24 @@
+  [FAIL] book.ru-iast.json 1 tūlīt aiz instrukcijas «Держите правую руку над подношением…» — image-row ar vienu attēlu {'type': 'instruction', 'content': 'Выйдите из комнаты Божеств и закройте за собой дверь. Сядьте на ⟦асану⟧ и повторите десять раз ⟦кама-гаятри⟧, затем десять раз ⟦гаура-гаятри⟧. Если время предложения совпало со временем повторения ваших ⟦мантр⟧, можно повторить все свои ⟦мантры⟧ (⟦дикша-гаятри⟧).
+  [FAIL] book.ru-iast.json 2 paraksts burtiski (S msg 12503) None
+  [FAIL] book.ru-iast.json 3 alt burtiski None
+  [FAIL] book.ru-iast.json 4 width/height 1448×1086 (None, None)
+  [PASS] book.ru-iast.json 5 instrukcija nemainīta («…закрыв её сверху левой ладонью» / «covering it from above with your left palm»)
+  [PASS] book.ru-iast.json 6 paraksts bez «Правая рука подношения сверху левой» (S msg 12503)
+  [FAIL] book.ru.json 1 tūlīt aiz instrukcijas «Держите правую руку над подношением…» — image-row ar vienu attēlu {'type': 'instruction', 'content': 'Выйдите из комнаты Божеств и закройте за собой дверь. Сядьте на ⟦асану⟧ и повторите десять раз ⟦кама-гаятри⟧, затем десять раз ⟦гаура-гаятри⟧. Если время предложения совпало со временем повторения ваших ⟦мантр⟧, можно повторить все свои ⟦мантры⟧ (⟦дикша-гаятри⟧).
+  [FAIL] book.ru.json 2 paraksts burtiski (S msg 12503) None
+  [FAIL] book.ru.json 3 alt burtiski None
+  [FAIL] book.ru.json 4 width/height 1448×1086 (None, None)
+  [PASS] book.ru.json 5 instrukcija nemainīta («…закрыв её сверху левой ладонью» / «covering it from above with your left palm»)
+  [PASS] book.ru.json 6 paraksts bez «Правая рука подношения сверху левой» (S msg 12503)
+  [FAIL] book.json 1 tūlīt aiz instrukcijas «Hold your right hand over the offering…» — image-row ar vienu attēlu {'type': 'instruction', 'content': 'Leave the Deity room, close the door behind you, sit on the ⟦āsana⟧ and repeat the ⟦kāma-gāyatrī⟧ ten times, then the ⟦gaura-gāyatrī⟧ ten times. If the time of the offering coincides with the time of your japa, you may repeat all your ⟦mantras⟧ (⟦dīkṣā-gāyatrī⟧).
+  [FAIL] book.json 2 paraksts burtiski (S msg 12503) None
+  [FAIL] book.json 3 alt burtiski None
+  [FAIL] book.json 4 width/height 1448×1086 (None, None)
+  [PASS] book.json 5 instrukcija nemainīta («…закрыв её сверху левой ладонью» / «covering it from above with your left palm»)
+  [PASS] book.json 6 paraksts bez «Правая рука подношения сверху левой» (S msg 12503)
+  [FAIL] faili 7 masters/media/bhoga/gesture-7-hands-over-bhoga.jpg eksistē masters/media/bhoga/gesture-7-hands-over-bhoga.jpg
+  [FAIL] faili 7 public/media/bhoga/gesture-7-hands-over-bhoga.jpg eksistē public/media/bhoga/gesture-7-hands-over-bhoga.jpg
+  [FAIL] webp 8 lib/webp-images.json: attēlam ir webp, fails eksistē None
+  [FAIL] build_formats.py 9 druka/EPUB: viens attēls ~78 mm centrā; instrukcija un attēls nešķiras
+  [FAIL] lietotne 10 viens attēls: klase image-row-1 un max-width 22rem
+6/23 passed

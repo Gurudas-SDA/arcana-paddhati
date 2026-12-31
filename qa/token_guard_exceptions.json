@@ -114,6 +114,12 @@
    "file": "app/globals.css",
    "reason": "V109: the note window of the approved variant 5 (title field, placeholders, clear cross, dark hairline, 2-line card title): exact pixel / colour values of the approved snapshots; no token has the same value",
    "who": "msg 8605/8609 (Vraja Lila, variant 5)"
+  },
+  {
+   "value": "max-width:22rem",
+   "file": "app/globals.css",
+   "reason": "A305c: width of the single wide drawing in 7.5 (1448x1086) — ~352 px, between the row of gestures (12.5rem) and the phone column; no spacing token of that size",
+   "who": "Satkirti msg 12499 (Mantri A305c)"
   }
  ]
 }

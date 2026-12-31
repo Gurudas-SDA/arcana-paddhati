@@ -207,6 +207,10 @@ html:not([data-x]) .checklist .sa-inline {
   color: #5C3D2E;
   overflow-wrap: anywhere;
 }
+/* A305c (S msg 12499): ONE picture (7.5, a wide drawing) — larger than a gesture of a row, but never the whole height of a phone screen */
+.image-row.image-row-1 {
+  max-width: 22rem;
+}
 html[data-reader-theme="night"] .image-row img {
   filter: invert(1) brightness(0.88);
   mix-blend-mode: screen;
