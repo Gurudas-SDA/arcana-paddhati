@@ -882,7 +882,7 @@ ul.bl.none b.sa { color: inherit; }
 .cl-r.gap { margin-top: 2.5mm; }
 .cl + p { margin-top: 2.5mm; text-align: left; }
 .cl { break-inside: avoid; page-break-inside: avoid; }
-.cl-r b.sa { white-space: pre-line; text-indent: 0; }
+.cl-r b.sa { white-space: pre-line; text-indent: 0; font-weight: 400; }  /* A259b (S msg 12262/12266): plain mantra weight on the sheet */
 .pv-v { margin: 0.2em 0 0.6em 0.2em; padding-left: 0.8em; border-left: 0.6pt solid #999; font-style: italic; }  /* A250: the translation under a centred mantra — as .tr */
 .pv-l { margin: 0; }
 .sub { font-style: italic; color: #555; }

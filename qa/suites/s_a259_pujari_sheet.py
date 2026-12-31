@@ -199,5 +199,22 @@ check("build_formats.py", "drukā bloka burts samazināts ne vairāk kā par 5 %
 m = re.search(r"\.cl \+ p\s*\{([^}]*)\}", bf)
 check("build_formats.py", "drukā maza atstarpe pirms «× — …» (margin-top)", bool(m) and "margin-top" in m.group(1), m and m.group(1))
 
+# А259, S msg 12262/12266 («шрифт сделать простой, не толстый, на мантры»): в памятке мантры — обычный вес 400 (лист, печать, EPUB); в остальной книге вес мантр не меняется
+# tehniskais slieksnis Lipikāra, nav S noteikums: svars 400 tiek pārbaudīts pēc CSS noteikumiem (lietotne, drukas/EPUB BASE_CSS)
+m = re.search(r"\n\.checklist \.sa-inline\s*\{([^}]*)\}", css)
+check("globals.css", "lietotne: checklist mantras svars 400 (msg 12262/12266)", bool(m) and re.search(r"font-weight:\s*400\b", m.group(1)) is not None, m and m.group(1))
+m = re.search(r"\n\.cl-r b\.sa\s*\{([^}]*)\}", bf)
+check("build_formats.py", "druka/EPUB: .cl-r b.sa svars 400 (msg 12262/12266)", bool(m) and re.search(r"font-weight:\s*400\b", m.group(1)) is not None, m and m.group(1))
+# druka un EPUB lieto vienu BASE_CSS; EPUB_CSS neatgriež treknrakstu checklistā
+m = re.search(r'EPUB_CSS = """(.*?)"""', bf, re.S)
+check("build_formats.py", "EPUB_CSS neatgriež treknrakstu checklist mantrām", bool(m) and not re.search(r"\.cl[^{]*\{[^}]*font-weight:\s*(700|bold|600|500)", m.group(1)), "")
+# pārējā grāmata nemainās: parastā mantra/⟦⟧
+m = re.search(r"\n\.sa-inline\s*\{([^}]*)\}", css)
+check("globals.css", "⟦⟧ .sa-inline pamatsvars joprojām 700", bool(m) and re.search(r"font-weight:\s*700\b", m.group(1)) is not None, m and m.group(1))
+m = re.search(r"\n\.reader-article \.sanskrit,\n\.reader-article \.mantra-block\[class\],[^{]*\{([^}]*)\}", css)
+check("globals.css", "verse/mantra bloks joprojām 700", bool(m) and re.search(r"font-weight:\s*700\b", m.group(1)) is not None, m and m.group(1))
+check("build_formats.py", "druka: b.sa un .verse .sk joprojām 700", re.search(r"\nb\.sa\s*\{[^}]*font-weight:\s*700", bf) is not None and re.search(r"\n\.verse \.sk, \.pv-l\s*\{[^}]*font-weight:\s*700", bf) is not None)
+check("build_formats.py", "druka: checklist mantru svars tikai .cl-r (nav globāla b.sa maiņa)", len(re.findall(r"font-weight:\s*400", re.search(r"\nb\.sa\s*\{([^}]*)\}", bf).group(1))) == 0)
+
 print(f"{sum(results)}/{len(results)} passed")
 sys.exit(0 if results and all(results) else 1)

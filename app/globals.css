@@ -118,6 +118,7 @@ html:not([data-x]) .bl-none .sa-inline {
 }
 .checklist .sa-inline {
   white-space: pre-line;
+  font-weight: 400; /* A259b (Satkirti msg 12262/12266): a plain, not heavy mantra on the sheet */
 }
 html:not([data-x]) .checklist .sa-inline {
   color: inherit;
