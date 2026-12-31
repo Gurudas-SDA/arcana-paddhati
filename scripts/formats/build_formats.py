@@ -863,82 +863,85 @@ PRINT_CSS = """
 @page :right { margin: 19mm 15mm 19mm 21mm; }
 @page :left { margin: 19mm 21mm 19mm 15mm; }
 @page cover { margin: 0; }
-html { font-size: 10pt; }
+html { font-size: 9pt; }
 body { margin: 0; line-height: 1.42; hyphens: auto; text-align: justify; orphans: 2; widows: 2; }
 p { margin: 0 0 0.45em 0; }
-.coverpage { page: cover; break-after: page; width: 148mm; height: 210mm; overflow: hidden; }
-.coverpage img { width: 148mm; height: 210mm; object-fit: cover; display: block; }
+/* A247 (S msg 12058): 9 pt body. The cover block must not be wider than the text box (112 mm) - otherwise Chromium shrinks the
+   WHOLE PDF to ~76 %; the finished cover is drawn over the whole first page afterwards (build_print). Wide date tables: zoom. */
+.coverpage { page: cover; break-after: page; width: 112mm; height: 160mm; overflow: hidden; }
+.coverpage img { width: 112mm; height: 160mm; object-fit: cover; display: block; }
+table.dt { zoom: 0.86; }
 .blank { break-after: page; height: 1px; }
 .titlepage { break-after: page; text-align: center; padding-top: 38mm; }
-.titlepage .t1 { font-size: 24pt; font-weight: 700; color: #2C1810; line-height: 1.2; margin-bottom: 6mm; }
-.titlepage .t2 { font-size: 13pt; font-style: italic; color: #5C3D2E; }
-.titlepage .orn { color: #B8860B; font-size: 14pt; margin: 9mm 0; }
+.titlepage .t1 { font-size: 21.6pt; font-weight: 700; color: #2C1810; line-height: 1.2; margin-bottom: 6mm; }
+.titlepage .t2 { font-size: 11.7pt; font-style: italic; color: #5C3D2E; }
+.titlepage .orn { color: #B8860B; font-size: 12.6pt; margin: 9mm 0; }
 .titlepage img { width: 22mm; margin-top: 40mm; }
-.imprint { break-after: page; padding-top: 140mm; font-size: 8.5pt; color: #5C3D2E; text-align: left; }
+.imprint { break-after: page; padding-top: 140mm; font-size: 7.65pt; color: #5C3D2E; text-align: left; }
 .toc { break-after: page; }
-.toc h1, .ix h1 { font-size: 16pt; text-align: center; margin: 0 0 6mm 0; }
+.toc h1, .ix h1 { font-size: 14.4pt; text-align: center; margin: 0 0 6mm 0; }
 .toc ol { list-style: none; margin: 0; padding: 0; }
 .toc li { display: flex; align-items: flex-end; text-align: left; }
 .toc li.l1 { font-weight: 700; margin-top: 2.2mm; }
-.toc li.l2 { padding-left: 5mm; font-size: 9pt; }
+.toc li.l2 { padding-left: 5mm; font-size: 8.1pt; }
 .toc li .tt { flex: 0 1 auto; }
-.toc li .dots { flex: 1 0 4mm; border-bottom: 0.6pt dotted #999; margin: 0 1.5mm 0.8mm 1.5mm; }
+.toc li .dots { flex: 1 0 4mm; border-bottom: 0.54pt dotted #999; margin: 0 1.5mm 0.8mm 1.5mm; }
 .toc li a { color: inherit; text-decoration: none; }
 .toc li .pg { flex: 0 0 auto; min-width: 7mm; text-align: right; font-variant-numeric: tabular-nums; }
 .chap { break-before: page; }
-.chap > h1 { font-size: 17pt; line-height: 1.2; margin: 6mm 0 2mm 0; text-align: center; }
+.chap > h1 { font-size: 15.3pt; line-height: 1.2; margin: 6mm 0 2mm 0; text-align: center; }
 .chap > .sub { margin-bottom: 4mm; }
 .chap > h1 + * { margin-top: 5mm; }
-h2 { font-size: 12.5pt; line-height: 1.25; margin: 6mm 0 2.5mm 0; text-align: left; break-after: avoid; }
+h2 { font-size: 11.25pt; line-height: 1.25; margin: 6mm 0 2.5mm 0; text-align: left; break-after: avoid; }
 .chap > h1, .subsec > h2 { text-align: center; }  /* A250 (S msg 10992, 10995): chapter and subchapter titles with the number — centred */
-h3 { font-size: 10.5pt; margin: 4mm 0 1.5mm 0; text-align: left; break-after: avoid; }
+h3 { font-size: 9.45pt; margin: 4mm 0 1.5mm 0; text-align: left; break-after: avoid; }
 .subsec.sheet { break-before: page; border-top: 0; margin-top: 0; }  /* A259: 7.10 starts on a new page (2 pages, not 3) */
 .cl { font-size: 95%; }  /* A259: the longest row «idaṁ ācamanīyaṁ klīṁ gaurāya … namaḥ — 3×» fits one line */
-.subsec { border-top: 0.5pt solid #E8DCC8; margin-top: 5mm; }
+.subsec { border-top: 0.45pt solid #E8DCC8; margin-top: 5mm; }
 /* A250d (S msg 11063): the space between a subchapter title and its first content is doubled (2.5 mm -> 5 mm; before a «Слова Гурудева» block 3 mm -> 6 mm); above the title unchanged */
 .subsec > h2 { margin-bottom: 5mm; }
 .subsec > h2 + .mood { margin-top: 6mm; }
 .verse { margin: 2.5mm 0 3mm 0; text-align: left; }
 .verse .sk { break-inside: avoid; break-after: avoid; }
-.verse .sk { font-size: 10pt; line-height: 1.5; }
-.verse .vn { font-size: 11.5pt; line-height: 1.3; break-after: avoid; }
+.verse .sk { font-size: 9pt; line-height: 1.5; }
+.verse .vn { font-size: 10.35pt; line-height: 1.3; break-after: avoid; }
 .verse.mantra { margin: 1.5mm 0; }
-.wbw { font-size: 8.8pt; line-height: 1.42; padding-left: 4mm; border-left: 0.6pt solid #D4B26A; margin: 1.5mm 0 1.5mm 1mm; text-align: left; }
-.tr { padding-left: 4mm; border-left: 0.6pt solid #999; margin: 1.5mm 0 0 1mm; text-align: left; }
-.mood { padding: 2.5mm 3.5mm; margin: 3mm 0; font-size: 9.3pt; break-inside: avoid; text-align: left; }
+.wbw { font-size: 7.92pt; line-height: 1.42; padding-left: 4mm; border-left: 0.54pt solid #D4B26A; margin: 1.5mm 0 1.5mm 1mm; text-align: left; }
+.tr { padding-left: 4mm; border-left: 0.54pt solid #999; margin: 1.5mm 0 0 1mm; text-align: left; }
+.mood { padding: 2.5mm 3.5mm; margin: 3mm 0; font-size: 8.37pt; break-inside: avoid; text-align: left; }
 .img { margin: 3mm 0; break-inside: avoid; }
 .img img { max-height: 95mm; }
 .pairs { margin: 2mm 0; text-align: left; }
 ol.list, ul.bl { margin: 2mm 0; text-align: left; }
 h1 + .verse, h2 + .verse, h3 + .verse { break-before: avoid; }
 .part { break-before: page; break-after: page; padding-top: 55mm; }
-.part .pl { font-size: 10pt; margin: 0 0 4mm 0; }
-.part h1 { font-size: 20pt; line-height: 1.25; margin: 0 0 10mm 0; text-align: center; }
-.part .pe { font-size: 10.5pt; text-align: center; }
-.toc li.l0 { font-weight: 700; margin-top: 4.5mm; text-transform: uppercase; letter-spacing: 0.06em; font-size: 9pt; color: #5C3D2E; }
+.part .pl { font-size: 9pt; margin: 0 0 4mm 0; }
+.part h1 { font-size: 18pt; line-height: 1.25; margin: 0 0 10mm 0; text-align: center; }
+.part .pe { font-size: 9.45pt; text-align: center; }
+.toc li.l0 { font-weight: 700; margin-top: 4.5mm; text-transform: uppercase; letter-spacing: 0.06em; font-size: 8.1pt; color: #5C3D2E; }
 .ix { break-before: page; }
-.ix .note { font-size: 8.5pt; font-style: italic; color: #555; text-align: center; margin-bottom: 5mm; }
-.ix-entry { margin: 0 0 3mm 0; text-align: left; break-inside: avoid; font-size: 9pt; }
+.ix .note { font-size: 7.65pt; font-style: italic; color: #555; text-align: center; margin-bottom: 5mm; }
+.ix-entry { margin: 0 0 3mm 0; text-align: left; break-inside: avoid; font-size: 8.1pt; }
 .ix-entry .ix-head { display: flex; align-items: baseline; }
 .ix-entry .ix-first { flex: 0 1 auto; }
-.ix-entry .dots { flex: 1 0 4mm; border-bottom: 0.6pt dotted #999; margin: 0 1.5mm 0.8mm 1.5mm; }
+.ix-entry .dots { flex: 1 0 4mm; border-bottom: 0.54pt dotted #999; margin: 0 1.5mm 0.8mm 1.5mm; }
 .ix-entry .pg { flex: 0 0 auto; text-align: right; }
 .ix-entry .pg a { color: inherit; text-decoration: none; }
-.ix-entry .wbw { font-size: 8.3pt; margin: 0.8mm 0 0.8mm 1mm; }
-.ix-entry .tr { font-size: 8.6pt; margin: 0.8mm 0 0 1mm; }
+.ix-entry .wbw { font-size: 7.47pt; margin: 0.8mm 0 0.8mm 1mm; }
+.ix-entry .tr { font-size: 7.74pt; margin: 0.8mm 0 0 1mm; }
 .ap { break-before: page; }
-.ap > h1 { font-size: 16pt; text-align: center; margin: 0 0 4mm 0; }
-.ap > .note { font-size: 8.5pt; text-align: center; margin-bottom: 5mm; }
+.ap > h1 { font-size: 14.4pt; text-align: center; margin: 0 0 4mm 0; }
+.ap > .note { font-size: 7.65pt; text-align: center; margin-bottom: 5mm; }
 .ap-block { margin: 0 0 4mm 0; }
-.ap-block > h2 { border-top: 0.5pt solid #E8DCC8; padding-top: 2mm; margin-top: 5mm; }
+.ap-block > h2 { border-top: 0.45pt solid #E8DCC8; padding-top: 2mm; margin-top: 5mm; }
 .ap-ref { margin: 0 0 2mm 0; text-align: left; }
 .mood.ap-q { break-inside: auto; }
 .ap-block > h2, .ap-ref, .mood .ml, .mood .ml2 { break-after: avoid; }
 .ms a { text-decoration: none; }
 .pp .ppage { break-before: page; height: 168mm; display: flex; flex-direction: column; align-items: center; justify-content: center; }
 .pp .pimg img { height: 128mm; width: auto; max-width: 100%; object-fit: contain; display: block; }
-.pp .pcap { font-size: 13pt; line-height: 1.3; margin-top: 6mm; }
-.pp .porn { margin-top: 4mm; font-size: 10pt; }
+.pp .pcap { font-size: 11.7pt; line-height: 1.3; margin-top: 6mm; }
+.pp .porn { margin-top: 4mm; font-size: 9pt; }
 """
 
 

@@ -1,0 +1,12 @@
+warning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+  [PASS] drukas CSS: html font-size = 9pt 
+  [PASS] drukas CSS: vāka bloks ne platāks par teksta lauku (112 mm), citādi Chromium sašaurina visu PDF 
+  [PASS] drukas CSS: platā datumu tabula table.dt sašaurināta ar zoom 
+  [PASS] Арчана-паддхати (рус.) — для печати.pdf: lapa 148 × 210 mm 
+  [PASS] Арчана-паддхати (рус.) — для печати.pdf: biežākais teksta izmērs = 9,0 pt (± 0,1) 
+  [PASS] Арчана-паддхати (рус.) — для печати.pdf: 1. lapas vāka attēls aizpilda visu lapu 
+  [PASS] Арчана-паддхати (рус.) — для печати.pdf: teksts neiziet ārpus teksta lauka 
+  [PASS] Arcana Paddhati (EN) — print.pdf: lapa 148 × 210 mm 
+  [PASS] Arcana Paddhati (EN) — print.pdf: biežākais teksta izmērs = 9,0 pt (± 0,1) 
+  [PASS] Arcana Paddhati (EN) — print.pdf: 1. lapas vāka attēls aizpilda visu lapu 
+  [PASS] Arcana Paddhati (EN) — print.pdf: teksts neiziet ārpus teksta lauka 

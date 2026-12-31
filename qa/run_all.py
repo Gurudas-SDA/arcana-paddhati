@@ -291,6 +291,8 @@ SUITES = [
          devices=None, fast=True, server=False),
     dict(id="a266", file="suites/s_a266_maha_prasada_mood.py", title="A266 Satkirti msg 11470 29.12: 5.17 «Подношение махапрасада», «Настроение Гурудева» — pirmais citāts (CA 49 + pants CC Madhya 8.248) izņemts pilnībā; paliek tikai CA 6028 «Уччхишта означает остатки» kā vienīgais galvenais citāts; ru-iast translation: «śrī-rūpa-mañjarī-karārcita-pāda-padma» IAST; ru, ru-iast, en + moods.json",
          devices=None, fast=True, server=False),
+    dict(id="a247", file="suites/s_a247_print_9pt.py", title="A247 Satkirti msg 12058 31.12: «всю книгу нашу на девять пунктов… все девять пунктов — это стандарт» — drukas PDF pamatteksts 9 pt (CSS: html 9pt, vāks ≤ teksta lauks, table.dt zoom); ar PDF ceļu — izmērs, lapa A5, vāks, teksts lauka robežās",
+         devices=None, fast=True, server=False),
     dict(id="a259", file="suites/s_a259_pujari_sheet.py", title="A259 Satkirti msg 11364/11367 29.12: 7.10 «Памятка пуджари» (checklist bloki) — 7. nodaļas pēdējā apakšnodaļa pēc lapas v13: 6 daļas, mantras (burts burtā kā 7.1–7.8), darbības, 3×/1×/8×/10×, beigu «× — …»; ru, ru-iast, en («Pūjārī’s Quick Reference»); lietotne un PDF/EPUB",
          devices=None, fast=True, server=False),
     dict(id="a254", file="suites/s_a254_round_brackets.py", title="A254 Satkirti msg 11201/11204: «нужно унифицировать всё в скобки или квадрат» — paskaidrojumi, norādījumi un avotu norādes apaļajās iekavās; kvadrātiekavas tikai tulkotāja iespraudumiem pantu/lūgšanu tulkojumos un citātos (ru, ru-iast, en)",
