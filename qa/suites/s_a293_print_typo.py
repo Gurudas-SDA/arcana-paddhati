@@ -126,10 +126,14 @@ for lang in ("ru-iast", "en"):
             pcs = run.split(SHY)
             for a_, b_ in zip(pcs, pcs[1:]):
                 bu = b_.lower()
-                m2 = re.match(r"(kh|gh|ch|jh|ṭh|ḍh|th|dh|ph|bh|.)(.)", bu)
-                if len(a_) < 2 or len(b_) < 2 or not m2 or m2.group(2) not in VOW or m2.group(1)[0] in VOW + "ṁṃḥ" or (a_[-1].lower() + bu[0]) in ("kh", "gh", "ch", "jh", "ṭh", "ḍh", "th", "dh", "ph", "bh"):
+                m2 = re.match(r"(kh|gh|ch|jh|ṭh|ḍh|th|dh|ph|bh|.)(.)(.?)", bu)
+                ok_next = bool(m2) and (m2.group(2) in VOW or (m2.group(2) in "ryvl" and m2.group(3) in VOW))   # C+vowel or C+r/y/v/l+vowel (vi-gra-ha)
+                semi_after_c = bool(m2) and m2.group(1) in ("r", "y", "v", "l") and a_[-1].lower() not in VOW + "ṁṃḥ"
+                if len(a_) < 2 or len(b_) < 2 or not ok_next or semi_after_c or m2.group(1)[0] in VOW + "ṁṃḥ" or (a_[-1].lower() + bu[0]) in ("kh", "gh", "ch", "jh", "ṭh", "ḍh", "th", "dh", "ph", "bh"):
                     iast_bad.append("·".join(pcs))
-    check(f"{lang}: IAST vārdi dalās pēc sanskrita likuma ({n_iast} vārdi; lūzums pirms līdzskaņa + patskaņa, bh/kh… nedala, ≥ 2 burti)", n_iast > 100 and not iast_bad, (n_iast, iast_bad[:4]))
+    hy_comp = [pt for w in words for pt in re.split("[—–]", w) if SHY in pt and re.search(r"[āīūṛṝḷṅñṭḍṇśṣḥṁ]", pt.lower()) and re.search("[a-zāīūṛṝḷṅñṭḍṇśṣḥṁ]-[a-zāīūṛṝḷṅñṭḍṇśṣḥṁ]", pt.lower())]
+    check(f"{lang}: IAST vārdi ar defisi («sac-cid-ānanda-vigraha») nedalās citur kā pie defises", not hy_comp, hy_comp[:3])
+    check(f"{lang}: IAST vārdi dalās pēc sanskrita likuma ({n_iast} vārdi; lūzums pirms līdzskaņa + patskaņa, bh/kh… nedala, ≥ 2 burti)", n_iast > 30 and not iast_bad, (n_iast, iast_bad[:4]))
 
 # datu faili nav mainīti (nekas nerakstīts data/)
 import subprocess

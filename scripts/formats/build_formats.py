@@ -978,7 +978,10 @@ def iast_hyphenate(word: str) -> str:
     for i, u in enumerate(units):
         is_c = u not in _IAST_V and u not in ("ṁ", "ṃ", "ḥ") and u[0].isalpha()
         nxt_v = i + 1 < len(units) and units[i + 1] in _IAST_V
-        if i > 0 and is_c and nxt_v and left >= 2:   # (the right piece has this consonant + a vowel = at least 2 letters)
+        # a consonant + r/y/v/l + vowel is one onset (vi-gra-ha, not vig-ra-ha): a break before the consonant, never before the r/y/v/l after a consonant
+        onset = i + 2 < len(units) and units[i + 1] in ("r", "y", "v", "l") and units[i + 2] in _IAST_V
+        semi_after_c = u in ("r", "y", "v", "l") and i > 0 and units[i - 1] not in _IAST_V and units[i - 1] not in ("ṁ", "ṃ", "ḥ")
+        if i > 0 and is_c and (nxt_v or onset) and not semi_after_c and left >= 2:   # (the right piece has at least 2 letters)
             out.append(SHY_CHAR)
             left = 0
         out.append(u)
@@ -1008,6 +1011,8 @@ def hyphenate_html(body: str, lang: str, nohyph=frozenset()) -> str:
     def part(m):   # a piece between em dashes: a token with a diacritic (IAST word / compound with one) is Sanskrit - syllables by the Sanskrit rule (S msg 1663)
         t = m.group(0)
         if re.search(r"[À-ɏḀ-ỿ̀-ͯ]", t):
+            if re.search(r"[-‑]", t):   # an IAST compound with a hyphen breaks only at its own hyphen (sac-cid-ānanda- / vigraha)
+                return t
             t = unicodedata.normalize("NFC", t)
             return _IAST_RUN.sub(lambda r: iast_hyphenate(r.group(0)) if r.group(0).lower() not in nohyph else r.group(0), t)
         return _WORD.sub(fix, t)
