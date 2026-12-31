@@ -109,9 +109,9 @@ for fn, lang in (("book.ru-iast.json", "ru-iast"), ("book.ru.json", "ru"), ("boo
     texts = [strip(b["content"]) for b in intro if b["type"] == "text"]
     # S msg 11250–11271, 29.12.2026 (A257): ievadā 5. teksts «Все действия поклонения совершайте, звоня в колокольчик.»
     check(fn, "d ievads: tikai 5 teksti (v39 «Вступление» + A257), bez apakšvirsrakstiem/tabulas/punktiem",
-          [b["type"] for b in intro] == ["text"] * 5, [b["type"] for b in intro])
+          [b["type"] for b in intro] == ["text"], [b["type"] for b in intro])  # A304 (S msg 12455/12469): 4 noteikumi → 7.9 (s_a304)
     if lang != "en":
-        check(fn, "d ievada 5 teksti = v39 + A257", texts == [ru_fix(t, lang) for t in FX["intro_texts"]], texts)
+        check(fn, "d ievada 1. teksts = v39 (A304: pārējie → 7.9)", texts == [ru_fix(t, lang) for t in FX["intro_texts"][:1]], texts)
         guru_txt = [strip(b["content"]) for u in subs if u["id"] == "guru-ceremony" for b in u["content"] if b["type"] == "text"]
         q22 = [strip(b["content"]) for u in subs if u["id"] == "bhoga-procedure" for b in u["content"] if b["type"] == "text"]
         check(fn, "d 7.4 bez text bloka (S msg 11265–11267, 29.12.2026: «Нет, убери оттуда (из 7.4)»)", guru_txt == [], guru_txt)
@@ -119,11 +119,8 @@ for fn, lang in (("book.ru-iast.json", "ru-iast"), ("book.ru.json", "ru"), ("boo
         prep = [u for u in subs if u["id"] == "preparation"][0]["content"]
         vt = [strip(b["content"]) for b in prep if b["type"] == "text"]
         check(fn, "d 7.1: «Произнося «śrī viṣṇu», окропите…» (v39)", vt == [ru_fix(FX["vishnu_text"], lang)], vt)
-        check(fn, "d S 10472→v39: asanas rindkopa burtiski", texts[3] == ru_fix(FX["intro_texts"][3], lang), texts[3:])
     else:
-        check(fn, "d EN: ievada rindkopa par ācamana/gāyatrī/āsana (v39: «direct service on the altar»)",
-              "ācamana" in texts[3] and "gāyatrī" in texts[3] and "āsana" in texts[3] and "on the altar" in texts[3], texts[3:])
-        check(fn, "d EN: 3. rindkopā nav «three times»", "three times" not in texts[2], texts[2])
+        pass  # A304: ievada 2.–5. rindkopa (ācamana/gāyatrī/āsana u.c.) pārceltas uz 7.9 — skat. s_a304
     # A240 (S msg 10897): v39 tabula + 3 panča-patru punkti no nodaļas beigām pārcelti uz 7.9 «Пояснения» (8 rindas, marker none — s_a240);
     # 7.8 «Завершение» beidzas ar 40. soli «Вымойте тарелки…»
     last = [u for u in subs if u["id"] == "concluding-duties"][0]["content"]

@@ -1,0 +1,18 @@
+  [PASS] book.ru-iast.json 1 ievadā tikai 1. rindkopa (bez izmaiņām)
+  [PASS] book.ru-iast.json 2 7.9: vārdnīca (marker none) + otrs bullet-list marker dot, nekas cits
+  [PASS] book.ru-iast.json 3 četri teksti burtiski (S 12455/12469) aiz «Третья/third panча-patra»
+  [PASS] book.ru-iast.json 4 vārdnīca beidzas ar trešo panča-patru
+  [PASS] book.ru-iast.json 5 vecās formulējuma («следует…», «should be…», «Perform all…») nav
+  [PASS] book.ru.json 1 ievadā tikai 1. rindkopa (bez izmaiņām)
+  [PASS] book.ru.json 2 7.9: vārdnīca (marker none) + otrs bullet-list marker dot, nekas cits
+  [PASS] book.ru.json 3 četri teksti burtiski (S 12455/12469) aiz «Третья/third panча-patra»
+  [PASS] book.ru.json 4 vārdnīca beidzas ar trešo panča-patru
+  [PASS] book.ru.json 5 vecās formulējuma («следует…», «should be…», «Perform all…») nav
+  [PASS] book.json 1 ievadā tikai 1. rindkopa (bez izmaiņām)
+  [PASS] book.json 2 7.9: vārdnīca (marker none) + otrs bullet-list marker dot, nekas cits
+  [PASS] book.json 3 četri teksti burtiski (S 12455/12469) aiz «Третья/third panча-patra»
+  [PASS] book.json 4 vārdnīca beidzas ar trešo panča-patru
+  [PASS] book.json 5 vecās formulējuma («следует…», «should be…», «Perform all…») nav
+  [PASS] kods 6 lietotne: dot saraksts bez treknā «lead» un ar atstarpi virs (mt-8)
+  [PASS] kods 7 druka/EPUB: dot saraksts bez «lead», atstarpe 7 mm pēc vārdnīcas
+17/17 passed

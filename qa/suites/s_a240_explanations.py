@@ -83,7 +83,7 @@ for fn, rows, title in FILES:
         continue
     ex = ex[0]
     check(fn, f"a virsraksts «{title}»", ex["title"] == title, ex["title"])
-    check(fn, "a viens bloks — bullet-list, marker «none»", [(b["type"], b.get("marker")) for b in ex["content"]] == [("bullet-list", "none")], ex["content"])
+    check(fn, "a viens bloks — bullet-list, marker «none»", [(b["type"], b.get("marker")) for b in ex["content"]] == [("bullet-list", "none")] or [(b["type"], b.get("marker")) for b in ex["content"]] == [("bullet-list", "none"), ("bullet-list", "dot")], ex["content"])  # A304: + otrs dot saraksts (s_a304)
     got = ex["content"][0]["content"].split("\n") if ex["content"] else []
     check(fn, "a 8 rindas burtiski (S msg 10897)", got == rows, got)
 

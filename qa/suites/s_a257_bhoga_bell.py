@@ -80,16 +80,15 @@ for fn, T, lang in (("book.ru.json", RU, "ru"), ("book.ru-iast.json", RU, "ru-ia
     sub = {s["id"]: s for s in ch["subsections"]}
     c = ch["content"]
     t0 = [b for b in c if b.get("type") == "text"]
-    # 1
+    # 1-2: A304 (S msg 12455/12469) — asana / zvaniņa noteikumi pārcelti no ievada uz 7.9 «Пояснения» beigām (jaunie teksti — s_a304)
+    ex9 = sub["explanations"]["content"][-1]["content"].split("\n")
     if lang == "en":
-        ok1 = any(t.endswith("should be performed on an ⟦āsana⟧ (mat).") for t in texts(ch))
+        ok1 = any(t.endswith("are performed on an ⟦āsana⟧ (mat).") for t in ex9)
     else:
-        ok1 = T["r1"] in texts(ch)
-    check(fn, "1 asana (коврике) / (mat), bez «предназначенном для служения»", ok1 and not any(T["old_r1"] in t for t in texts(ch)), texts(ch)[-2:])
-    # 2
-    i1 = next((i for i, b in enumerate(c) if b.get("type") == "text" and b["content"].startswith(("Все действия, связанные", "All activities connected"))), -1)
-    ok2 = i1 >= 0 and len(c) > i1 + 1 and c[i1 + 1].get("type") == "text" and c[i1 + 1]["content"] == T["r2"]
-    check(fn, "2 bloks tieši aiz asana teikuma: " + T["r2"], ok2, [b.get("content") for b in c[i1:i1 + 3]])
+        ok1 = any(t.endswith("совершают на ⟦асане⟧ (коврике).") for t in ex9)
+    check(fn, "1 asana (коврике) / (mat) — 7.9, bez «предназначенном для служения»", ok1 and not any(T["old_r1"] in t for t in texts(ch) + ex9), ex9[-2:])
+    ok2 = ex9[-1] == ("Все действия поклонения совершают, звоня в колокольчик." if lang != "en" else "All acts of worship are performed while ringing the bell.") and not any("звоня в колокольчик" in t and t.startswith("Все действия") for t in texts(ch))
+    check(fn, "2 zvaniņa noteikums — 7.9 pēdējā rinda, ievadā tā nav", ok2, ex9[-2:])
     # 3-4
     pre = [b["content"] for b in sub["preparation"]["content"] if isinstance(b.get("content"), str)]
     check(fn, "3 7.1 ūdens no pañca-pātra labajā delnā", T["r3"] in pre and not any(T["old_r3"] in t for t in pre), pre[:6])

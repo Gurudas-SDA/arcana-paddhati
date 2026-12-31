@@ -66,15 +66,14 @@ OLD = [
     "Закончив читать", "вернуться на", "жестом руки направление", "Окропите водой из ⟦панча-патры⟧ и протрите место", "и другие). Их три.",
     "⟦Гурудев⟧ сопровождает Божества", "вы сопровождаете ⟦Гурудева⟧",  # S msg 12313 «Провожать, не сопровождать»
 ]
-RETELL_PRE = ["⟦Бхога⟧ предлагается с мыслью", "⟦Гаура-мула-мантра⟧ произносится всегда", "Если какого-либо предмета нет",
-              "Все действия, связанные с поклонением", "Все действия поклонения следует совершать"]
+RETELL_PRE = ["⟦Бхога⟧ предлагается с мыслью"]   # A304 (S msg 12455/12469): pārējās 4 ievada rindkopas pārceltas uz 7.9
 SHA77 = {"book.ru.json": "522e1e698d3b", "book.ru-iast.json": "20c5db7cbe51", "book.json": "a71b98934a63"}   # 7.7 bez 6. bloka (Попросите Гурудева…)
 
 for f in ("book.ru.json", "book.ru-iast.json"):
     sec = load(f)
     w = f
-    check(w, "ievads: abi teksti burtiski, katrs tieši vienu reizi",
-          all(count(sec, NEW[k]) == 1 for k in ("intro1", "intro2")), [count(sec, NEW[k]) for k in ("intro1", "intro2")])
+    # A304: intro1/intro2 pārrakstīti un pārcelti uz 7.9 (s_a304) — vecie teksti nav
+    check(w, "ievads: vecie intro1/intro2 teksti nav (A304)", all(count(sec, NEW[k]) == 0 for k in ("intro1", "intro2")), [count(sec, NEW[k]) for k in ("intro1", "intro2")])
     ids = [(k, sid, i) for k, sid, i in (("s74", "guru-ceremony", 1), ("s75", "bhoga-procedure", 16), ("s76", "after-lords-meal", 6),
                                          ("s77", "maha-prasad-distribution", 5), ("s78", "concluding-duties", 1))]
     for k, sid, i in ids:

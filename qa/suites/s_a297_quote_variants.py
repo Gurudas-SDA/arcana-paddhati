@@ -66,7 +66,7 @@ rd = json.loads((REPO / "data" / "pereskaz.ru.json").read_text(encoding="utf-8")
 rt = rd["sections"]["offering-bhoga"]
 RETELL_SHA = "4d3ffbdc827343b2cbb9ad5c0cfaba679944346930c854ffe34f10d4530b78ea"   # sha256 of "\n".join(paragraphs): the text S approved (A295 sample)
 check("pārstāsts data/pereskaz.ru.json: 7 rindkopas, sha256 = apstiprinātais teksts", len(rt["paragraphs"]) == 7 and hashlib.sha256("\n".join(rt["paragraphs"]).encode()).hexdigest() == RETELL_SHA)
-check("piecas izlaižamās rindkopas", len(rt["drop_prefixes"]) == 5)
+check("izlaižamā rindkopa viena (A304: 4 noteikumi pārcelti uz 7.9)", len(rt["drop_prefixes"]) == 1)
 ed_c, h_c = html_of("ru-iast", "current")
 ed_r, h_r = html_of("ru-iast", "retell")
 sid = next(i for i, s in enumerate(ed_r.book["sections"]) if s["id"] == "offering-bhoga")

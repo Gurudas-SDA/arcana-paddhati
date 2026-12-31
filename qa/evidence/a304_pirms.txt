@@ -1,0 +1,18 @@
+  [FAIL] book.ru-iast.json 1 ievadā tikai 1. rindkopa (bez izmaiņām) ['⟦Бхога⟧ предлагается с мыслью, что ⟦Шрила Гурудев⟧ сам предлагает её ⟦Шриману Махапрабху⟧ и ⟦Шри Шри Радха-Кришне⟧, — пуджари лишь ассистирует ему.', '⟦Гаура-мула-мантра⟧ произносится всегда вместе с ⟦мула-мантрой⟧ ⟦Шри Шри Радха-Кришны⟧, даже если Господа Чайтаньи на алтаре нет.', 'Если какого-либо предмета нет, следует медитировать на него и, произнося его ⟦мантру⟧, предложить вместо него воду
+  [FAIL] book.ru-iast.json 2 7.9: vārdnīca (marker none) + otrs bullet-list marker dot, nekas cits [('bullet-list', 'none')]
+  [FAIL] book.ru-iast.json 3 četri teksti burtiski (S 12455/12469) aiz «Третья/third panча-patra» []
+  [PASS] book.ru-iast.json 4 vārdnīca beidzas ar trešo panča-patru
+  [FAIL] book.ru-iast.json 5 vecās formulējuma («следует…», «should be…», «Perform all…») nav ['произносится всегда вместе', 'следует медитировать', 'следует совершать']
+  [FAIL] book.ru.json 1 ievadā tikai 1. rindkopa (bez izmaiņām) ['⟦Бхога⟧ предлагается с мыслью, что ⟦Шрила Гурудев⟧ сам предлагает её ⟦Шриману Махапрабху⟧ и ⟦Шри Шри Радха-Кришне⟧, — пуджари лишь ассистирует ему.', '⟦Гаура-мула-мантра⟧ произносится всегда вместе с ⟦мула-мантрой⟧ ⟦Шри Шри Радха-Кришны⟧, даже если Господа Чайтаньи на алтаре нет.', 'Если какого-либо предмета нет, следует медитировать на него и, произнося его ⟦мантру⟧, предложить вместо него воду
+  [FAIL] book.ru.json 2 7.9: vārdnīca (marker none) + otrs bullet-list marker dot, nekas cits [('bullet-list', 'none')]
+  [FAIL] book.ru.json 3 četri teksti burtiski (S 12455/12469) aiz «Третья/third panча-patra» []
+  [PASS] book.ru.json 4 vārdnīca beidzas ar trešo panča-patru
+  [FAIL] book.ru.json 5 vecās formulējuma («следует…», «should be…», «Perform all…») nav ['произносится всегда вместе', 'следует медитировать', 'следует совершать']
+  [FAIL] book.json 1 ievadā tikai 1. rindkopa (bez izmaiņām) ['Bhoga is offered with the thought that ⟦Śrīla Gurudeva⟧ himself offers it to ⟦Śrīman Mahāprabhu⟧ and ⟦Śrī Śrī Rādhā-Kṛṣṇa⟧ — the pūjārī only assists him.', 'The ⟦gaura-mūla-mantra⟧ is always chanted together with the ⟦mūla-mantra⟧ of ⟦Śrī Śrī Rādhā-Kṛṣṇa⟧, even if Lord Caitanya is not on the altar.', 'If any article is missing, meditate on it and, while speaking its ⟦mantra⟧, offer water from th
+  [FAIL] book.json 2 7.9: vārdnīca (marker none) + otrs bullet-list marker dot, nekas cits [('bullet-list', 'none')]
+  [FAIL] book.json 3 četri teksti burtiski (S 12455/12469) aiz «Третья/third panча-patra» []
+  [PASS] book.json 4 vārdnīca beidzas ar trešo panča-patru
+  [FAIL] book.json 5 vecās formulējuma («следует…», «should be…», «Perform all…») nav ['is always chanted together', 'should be performed', 'Perform all acts']
+  [FAIL] kods 6 lietotne: dot saraksts bez treknā «lead» un ar atstarpi virs (mt-8)
+  [FAIL] kods 7 druka/EPUB: dot saraksts bez «lead», atstarpe 7 mm pēc vārdnīcas
+3/17 passed

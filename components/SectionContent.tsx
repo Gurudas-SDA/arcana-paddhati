@@ -123,7 +123,7 @@ function BulletList({ content, dot = false, plain = false }: { content: string; 
     );
   }
   return (
-    <ul role="list" className={dot ? "my-3 space-y-3 text-[15px] leading-7 text-[#1a1a1a]" : "my-3 ml-5 space-y-0.5 text-[15px] leading-7 text-[#1a1a1a]"}>
+    <ul role="list" className={dot ? "mb-3 mt-8 space-y-3 text-[15px] leading-7 text-[#1a1a1a]" : "my-3 ml-5 space-y-0.5 text-[15px] leading-7 text-[#1a1a1a]"}>
       {items.map((line, i) => (
         <li key={i} className={dot ? "flex gap-2.5" : "flex gap-2"}>
           {/* marker "dot" (A95 v39, Satkirti: «•» as the chapter's steps): the same bullet as an "instruction" block */}
@@ -131,7 +131,7 @@ function BulletList({ content, dot = false, plain = false }: { content: string; 
             {dot ? "\u2022" : "\u2013"}
           </span>
           <span className="min-w-0">
-            <Inline centre text={line} bold="lead" />
+            <Inline centre text={line} bold={dot ? undefined : "lead"} />
           </span>
         </li>
       ))}

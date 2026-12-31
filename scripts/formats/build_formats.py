@@ -632,7 +632,8 @@ class Edition:
             return f'<div class="cl"><h3>{inline(it.get("title", ""))}</h3>{rows}</div>'
         if t == "bullet-list":
             rows = [l for l in (it.get("content") or "").split("\n") if l.strip()]
-            return f'<ul class="bl{" dot" if it.get("marker") == "dot" else " none" if it.get("marker") == "none" else ""}">' + "".join(f"<li>{inline(r, 'lead', True)}</li>" for r in rows) + "</ul>"
+            lead = "" if it.get("marker") == "dot" else "lead"  # A304: the dot list (7.9 general rules) has no bold lead name
+            return f'<ul class="bl{" dot" if it.get("marker") == "dot" else " none" if it.get("marker") == "none" else ""}">' + "".join(f"<li>{inline(r, lead, True)}</li>" for r in rows) + "</ul>"
         if t == "paired-list":
             if it.get("layout") == "vertical":
                 out = []
@@ -890,6 +891,7 @@ ul.bl.dot li::before { content: "•\\00a0\\00a0"; color: #5C3D2E; }
 ul.bl.none li { padding-left: 0; text-indent: 0; margin: 0 0 0.6em; }
 ul.bl.none li::before { content: none; }
 ul.bl.none b.sa { color: inherit; }
+ul.bl.none + ul.bl.dot { margin-top: 7mm; }   /* A304 (S msg 12455): 7.9 — clear gap after the glossary before the four general rules */
 .instr { padding-left: 1.1em; text-indent: -1.1em; }
 .instr::before { content: "•\\00a0\\00a0"; color: #5C3D2E; }
 /* A259 «Памятка пуджари»: the name of a sheet part thin italic at the left (never alone at the bottom of a page); one bullet per mantra (bold) / action (plain); .gap = a wider gap between groups */
@@ -1505,6 +1507,7 @@ h3 { font-size: 1.05em; margin: 1em 0 0.4em 0; page-break-after: avoid; }
 .img { margin: 0.8em 0; }
 .pairs { margin: 0.5em 0; }
 ol.list, ul.bl { margin: 0.5em 0; }
+ul.bl.none + ul.bl.dot { margin-top: 1.4em; }
 .cover { text-align: center; margin: 0; padding: 0; }
 .cover img { max-width: 100%; max-height: 100%; }
 .title { text-align: center; margin-top: 20%; }

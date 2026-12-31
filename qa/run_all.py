@@ -307,6 +307,8 @@ SUITES = [
          devices=None, fast=True, server=False),
     dict(id="a303", file="suites/s_a303_bhoga_prep_obeisance.py", title="A303 Satkirti msg 12441/12445 31.12: 7.1 «Подготовка» — jaunas rindas «Перед входом в комнату Божеств совершите поклон.» + «Очистите руки водой из панча-патры.», «Очистите колокольчик водой…» (ru, ru-iast, en)",
          devices=None, fast=True, server=False),
+    dict(id="a304", file="suites/s_a304_explanations_rules.py", title="A304 Satkirti msg 12455/12469 31.12: 7. nodaļas ievada 4 vispārīgie noteikumi → 7.9 «Пояснения» beigās (bullet-list dot, pēc vārdnīcas atstarpe); ru, ru-iast, en; lietotne, druka, EPUB",
+         devices=None, fast=True, server=False),
     dict(id="a254", file="suites/s_a254_round_brackets.py", title="A254 Satkirti msg 11201/11204: «нужно унифицировать всё в скобки или квадрат» — paskaidrojumi, norādījumi un avotu norādes apaļajās iekavās; kvadrātiekavas tikai tulkotāja iespraudumiem pantu/lūgšanu tulkojumos un citātos (ru, ru-iast, en)",
          devices=None, fast=True, server=False),
     dict(id="a250f", file="suites/s_a250f_neutral_titles.py", title="A250f Satkirti msg 11081-11084 28.12: apakšnodaļu nosaukumi neitrāli (7.6 «После предложения Господу», 7.7 «Предложение махапрасада», EN; «Омовение»), id nemainīti",
