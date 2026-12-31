@@ -23,6 +23,7 @@ PARTS = [
     ("Подготовка", "Preparation", [
         [("m", "oṁ keśavāya namaḥ · oṁ nārāyaṇāya namaḥ · oṁ mādhavāya namaḥ", None),
          ("m", "oṁ apavitraḥ pavitro vā sarvāvasthāṁ gato 'pi vā\nyaḥ smaret puṇḍarīkākṣaṁ sa bāhyābhyantara-śuciḥ\nśrī viṣṇu śrī viṣṇu śrī viṣṇu", None)],
+        [("a", "Совершить поклон", "Offer obeisances", None)],   # A305b (S msg 12481): atsevišķa darbība pēc mantras
         [("a", "Закрыть занавес", "Close the curtain", None)],
         [("m", "oṁ puṣpe puṣpe mahā-puṣpe supuṣpe puṣpa-sambhave\npuṣpa-cayāvakīrṇe ca huṁ phaṭ svāhā", None)],
     ]),

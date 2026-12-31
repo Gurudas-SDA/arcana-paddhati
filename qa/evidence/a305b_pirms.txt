@@ -1,0 +1,33 @@
+  [PASS] book.ru-iast.json 1 7.11 «Подготовка»: praṇāma aiz mānasa-snāna (S msg 12476)
+  [PASS] book.ru-iast.json 2 pilnajā kartītē 7.10 nav «⟦praṇāma⟧» īsās kartītes formā (A305b — atsevišķa darbība, skat. 3)
+  [FAIL] book.ru-iast.json 3 7.10 «Подготовка»: «Совершить поклон» pēc mantras, pirms «Закрыть занавес» (atstarpe kā citām darbībām) ⟦oṁ keśavāya namaḥ · oṁ nārāyaṇāya namaḥ · oṁ mādhavāya namaḥ⟧
+⟦oṁ apavitraḥ pavitro vā sarvāvasthāṁ gato 'pi vā
+yaḥ smaret puṇḍarīkākṣaṁ sa bāhyābhyantara-śuciḥ
+śrī viṣṇu śrī viṣṇu śrī viṣṇu⟧
+
+Закрыть занавес
+
+⟦oṁ puṣpe puṣpe mahā-puṣpe supuṣpe puṣpa-sambhave
+puṣpa-cayāvakīrṇe ca huṁ phaṭ svāhā⟧
+  [PASS] book.ru.json 1 7.11 «Подготовка»: praṇāma aiz mānasa-snāna (S msg 12476)
+  [PASS] book.ru.json 2 pilnajā kartītē 7.10 nav «⟦praṇāma⟧» īsās kartītes formā (A305b — atsevišķa darbība, skat. 3)
+  [FAIL] book.ru.json 3 7.10 «Подготовка»: «Совершить поклон» pēc mantras, pirms «Закрыть занавес» (atstarpe kā citām darbībām) ⟦ом̇ кеш́ава̄йа намах̣ · ом̇ на̄ра̄йан̣а̄йа намах̣ · ом̇ ма̄дхава̄йа намах̣⟧
+⟦ом̇ апавитрах̣ павитро ва̄ сарва̄вастха̄м̇ гато 'пи ва̄
+йах̣ смарет пун̣д̣арӣка̄кш̣ам̇ са ба̄хйа̄бхйантара-ш́учих̣
+ш́рӣ виш̣н̣у ш́рӣ виш̣н̣у ш́рӣ виш̣н̣у⟧
+
+Закрыть занавес
+
+⟦ом̇ пуш̣пе пуш̣пе маха̄-пуш̣пе супуш̣пе пуш̣па-с
+  [PASS] book.json 1 7.11 «Подготовка»: praṇāma aiz mānasa-snāna (S msg 12476)
+  [PASS] book.json 2 pilnajā kartītē 7.10 nav «⟦praṇāma⟧» īsās kartītes formā (A305b — atsevišķa darbība, skat. 3)
+  [FAIL] book.json 3 7.10 «Подготовка»: «Offer obeisances» pēc mantras, pirms «Close the curtain» (atstarpe kā citām darbībām) ⟦oṁ keśavāya namaḥ · oṁ nārāyaṇāya namaḥ · oṁ mādhavāya namaḥ⟧
+⟦oṁ apavitraḥ pavitro vā sarvāvasthāṁ gato 'pi vā
+yaḥ smaret puṇḍarīkākṣaṁ sa bāhyābhyantara-śuciḥ
+śrī viṣṇu śrī viṣṇu śrī viṣṇu⟧
+
+Close the curtain
+
+⟦oṁ puṣpe puṣpe mahā-puṣpe supuṣpe puṣpa-sambhave
+puṣpa-cayāvakīrṇe ca huṁ phaṭ svāhā⟧
+6/9 passed

@@ -1,0 +1,10 @@
+  [PASS] book.ru-iast.json 1 7.11 «Подготовка»: praṇāma aiz mānasa-snāna (S msg 12476)
+  [PASS] book.ru-iast.json 2 pilnajā kartītē 7.10 nav «⟦praṇāma⟧» īsās kartītes formā (A305b — atsevišķa darbība, skat. 3)
+  [PASS] book.ru-iast.json 3 7.10 «Подготовка»: «Совершить поклон» pēc mantras, pirms «Закрыть занавес» (atstarpe kā citām darbībām)
+  [PASS] book.ru.json 1 7.11 «Подготовка»: praṇāma aiz mānasa-snāna (S msg 12476)
+  [PASS] book.ru.json 2 pilnajā kartītē 7.10 nav «⟦praṇāma⟧» īsās kartītes formā (A305b — atsevišķa darbība, skat. 3)
+  [PASS] book.ru.json 3 7.10 «Подготовка»: «Совершить поклон» pēc mantras, pirms «Закрыть занавес» (atstarpe kā citām darbībām)
+  [PASS] book.json 1 7.11 «Подготовка»: praṇāma aiz mānasa-snāna (S msg 12476)
+  [PASS] book.json 2 pilnajā kartītē 7.10 nav «⟦praṇāma⟧» īsās kartītes formā (A305b — atsevišķa darbība, skat. 3)
+  [PASS] book.json 3 7.10 «Подготовка»: «Offer obeisances» pēc mantras, pirms «Close the curtain» (atstarpe kā citām darbībām)
+9/9 passed
