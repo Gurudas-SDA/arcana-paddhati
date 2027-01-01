@@ -21,6 +21,7 @@ _sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), 
 import qa
 from toc import Contents, marks_place
 VERSES = 379  # A316 (S 12823, commit 0f914a7): +1 rendered pants — «Оскорбления» 4. pants in the app is cut into two shlokas (appSplit), the second has its own «пословно» (rendered 329/356 = 328/355 + 1; tehniskais skaitlis Lipikāra, bija 378). A264 (S, 29.12): +16 pantu «Пуруша-сукта» (visi ar «пословно»; bija 362). A95 v39 (S msg 10767, 10809): +1 pants — «śrī viṣṇu śrī viṣṇu śrī viṣṇu» atsevišķi 7.1 (bija 361); tehniskais skaitlis Lipikāra. A95 v32 (S 10431, 10477): +11 mantru «Порядок предложения бхоги» (16 jaunas, 5 vecās izņemtas), visas ar wbw (bija 350). A223 (S 10196): +29 pantu «Брахма-самхита» (5.1, 5.29–5.56), visi ar «пословно» (bija 321). A207 (S 9851): +10 pantu «Падья-панчака» (5) un «Вигьяпти-панчака» (5) apakšsadaļā 16-pranama, visi ar «пословно» (bija 311). A200 (S 9656, 24.12): −2 pantiņi (apakšsadaļa short-version-forgiveness: aṅga-hīnaṁ… un mahā-mantra; commit d0f64e7), bija 313. A112c 05.11 (Tulasi Sundari msg 181/183): +7 verses with wbw in «Ежедневное поклонение Туласи» (was 306). tehniskais skaitlis Lipikāra. A140 04.11 (Satkirti msg 7403): −2 praṇāma verses of «Мангалачарана» (commit 73e9722; was 308). A137 02.11 (Satkirti msg 7293): −1 dhyāna from «Картика» + 8 in «Мангалачарана Гурудева» (7 net). Was 301; A131 02.11 (15667d6): + dāmodara-dhyāna (1 verse with wbw), Satkirti msg 7224/7226. Was 300; A121 26.10: ru-iast verses WITH «пословно» = 274 (305 − 31 «Джая-дхвани», S msg 6828) + 26 (Джхулана-ятра 10, Раджа-бхога 7, Ямунаштака 9);
+VERSES_DATA = VERSES - 1  # A316 appSplit: the data keeps ONE double verse (print/EPUB), only the app renders two; data/book.ru-iast.json = 378 in a326, its base 826212f and n0201 (checked 2027-01-01); tehniskais skaitlis Lipikāra
 VERSES_RU = 282  # A95 v39: +1 (bija 281). A95 v32 (S 10431, 10477): +11 (bija 270). A200 (S 9656): −2 pantiņi (short-version-forgiveness), bija 272. A140 04.11 (Satkirti msg 7403): −2 verses (was 274). A137 02.11 (Satkirti msg 7293): the dhyāna removed from legacy ru. Was 275; A131 02.11 (15667d6): + dāmodara-dhyāna, Satkirti msg 7224/7226. Was 274; legacy book.ru.json (Cyrillic Russian not in the book, S 23.10 Padomnieks 934–941): no A121 bhajans
 NO_WBW_SECTIONS = {"jaya-dhvani-front"}  # S msg 6828 (26.10.2026): «В «Джая-дхвани» убери переводы. Это молитва, в которой перечисляют святых» — 31 calls without translation and without пословно; every other verse still needs пословно
 # (S msg 6151/6152/6155/6239/6281; see the docstring, I). Was 274: 180 + 61 verses of the maṅgala-/gaura-ārati songs (Reader v7.4, Satkirti 07.10 13:07) + 30 Kārtika bhajans (v7.6) + 3 of «Заключение» (22.10, Satkirti msg 6065)
@@ -522,7 +523,7 @@ def cover_pixels():
 
 def data_wbw():
     root = qa.DATA
-    for f, want in (("book.ru-iast.json", VERSES), ("book.ru.json", VERSES_RU)):
+    for f, want in (("book.ru-iast.json", VERSES_DATA), ("book.ru.json", VERSES_RU)):
         b = json.load(open(os.path.join(root, f), encoding="utf-8"))
         vs = []
         exempt = []
