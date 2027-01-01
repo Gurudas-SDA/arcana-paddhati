@@ -445,6 +445,8 @@ SUITES = [
          devices=None, fast=True, server=False),
     dict(id="a314", file="suites/s_a314_sanskrit_gurudev_spelling.py", title="A314 01.01.2027 (S msg 12741/12747): «Гурудев» locījumi (nominatīvs Гурудев, nav «Гурудева,»/«Гурудеве»-datīvs/«Гурудевы»/«Гурудевой») + sanskrita vārdu rakstība kirilicā pēc Vedabase RU (BBT), tad «Арчана-дипика» — ru, ru-iast, pereskaz.ru, moods ru",
          devices=None, fast=True, server=False),
+    dict(id="a316", file="suites/s_a316_aparadha_verse_split_app.py", title="A316 Satkirti msg 12823 01.01.2027: 10. nodaļa «Оскорбления», 4. pants (dubults «ajñānād… / sthitiḥ…») — LIETOTNĒ divas šlokas ar savu pa vārdiem un literāro tulkojumu (visas data/book*.json valodas; vārdi nemainīti, tikai sadalīti; lib/moodApp.mjs), drukas PDF/EPUB (ģeneratora izvade un rādītājs) NEMAINĀS — dubultais pants vienā blokā",
+         devices=None, fast=True, server=False),
 ]
 
 

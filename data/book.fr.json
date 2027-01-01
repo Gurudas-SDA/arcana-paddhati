@@ -4652,7 +4652,11 @@
           "type": "verse",
           "sanskrit": "ajñānād athavā jñānād\naśubhaṁ yan mayā kṛtam\nkṣantum arhasi tat sarvaṁ\ndāsyenaiva gṛhāṇa mām\n\nsthitiḥ sevā gatir yātrā\nsmṛtiś cintā stutir vacaḥ\nbhūyāt sarvātmanā viṣṇo\nmadīyaṁ tvayi ceṣṭitam",
           "translation": "Veuillez pardonner tous les actes funestes que j’ai accomplis par manque de connaissance appropriée ou par inadvertance, et acceptez-moi comme Votre insignifiant serviteur. Que ma condition naturelle soit le service, que chacun de mes déplacements soit un saint pèlerinage, que chacune de mes pensées soit un souvenir de Vous et que chacune de mes paroles soit Votre glorification. Ô Viṣṇu, que toutes les activités de mon mental, de mon corps et de mon âme soient consacrées à Vous.",
-          "wbw": "ajñānād — par manque de connaissance appropriée; athavā — ou; jñānād — par inadvertance; aśubhaṁ — actes funestes; yan — que; mayā — j’ai; kṛtam — accomplis; kṣantum — pardonner; arhasi — veuillez; tat — cela; sarvaṁ — tout; dāsyenaiva — comme Votre insignifiant serviteur; gṛhāṇa — acceptez; mām — moi; sthitiḥ — condition naturelle; sevā — service; gatir — déplacement; yātrā — saint pèlerinage; smṛtiś — souvenir de Vous; cintā — pensée; stutir — glorification; vacaḥ — parole; bhūyāt — que soit; sarvātmanā — de tout mon mental, de mon corps et de mon âme; viṣṇo — Ô Viṣṇu; madīyaṁ — mes; tvayi — à Vous; ceṣṭitam — activités consacrées."
+          "wbw": "ajñānād — par manque de connaissance appropriée; athavā — ou; jñānād — par inadvertance; aśubhaṁ — actes funestes; yan — que; mayā — j’ai; kṛtam — accomplis; kṣantum — pardonner; arhasi — veuillez; tat — cela; sarvaṁ — tout; dāsyenaiva — comme Votre insignifiant serviteur; gṛhāṇa — acceptez; mām — moi; sthitiḥ — condition naturelle; sevā — service; gatir — déplacement; yātrā — saint pèlerinage; smṛtiś — souvenir de Vous; cintā — pensée; stutir — glorification; vacaḥ — parole; bhūyāt — que soit; sarvātmanā — de tout mon mental, de mon corps et de mon âme; viṣṇo — Ô Viṣṇu; madīyaṁ — mes; tvayi — à Vous; ceṣṭitam — activités consacrées.",
+          "appSplit": {
+            "wbw": "sthitiḥ —",
+            "translation": "Que ma condition"
+          }
         },
         {
           "type": "verse",

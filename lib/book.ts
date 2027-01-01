@@ -57,6 +57,9 @@ export interface ContentItem {
   translation?: string;
   /** Word-by-word meanings of a verse: "word — meaning; word — meaning; …". */
   wbw?: string;
+  /** "verse" block with two stanzas (A316, S 12823): in the APP it is shown as two verses, each with its own word-by-word and translation
+   *  (lib/moodApp.mjs splitVerse); print and EPUB read the block as it is. `wbw` / `translation` = the text where the 2nd part begins. */
+  appSplit?: { wbw: string; translation: string };
   /** "verse" block (A143, S msg 7447–7450): the verse is sung to another tune — "up" = ↑ a tone higher,
    *  "shift" = → a different tone. Layout flag (shown next to the verse number), never translated. */
   tone?: "up" | "shift";

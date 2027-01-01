@@ -4720,7 +4720,11 @@
           "type": "verse",
           "sanskrit": "ajñānād athavā jñānād\naśubhaṁ yan mayā kṛtam\nkṣantum arhasi tat sarvaṁ\ndāsyenaiva gṛhāṇa mām\n\nsthitiḥ sevā gatir yātrā\nsmṛtiś cintā stutir vacaḥ\nbhūyāt sarvātmanā viṣṇo\nmadīyaṁ tvayi ceṣṭitam",
           "translation": "Bitte vergib alle unheilvollen Handlungen, die ich aufgrund mangelnden rechten Wissens oder unwissentlich begangen habe, und nimm mich als Deinen unbedeutenden Diener an. Möge mein natürlicher Zustand Dienst sein, möge jede meiner Bewegungen eine heilige Pilgerreise sein, möge mein Denken Erinnerung an Dich sein und mögen meine Worte Deine Verherrlichung sein. O Viṣṇu, mögen alle Tätigkeiten meines Geistes, meines Körpers und meiner Seele Dir gewidmet sein.",
-          "wbw": "ajñānād — aufgrund mangelnden rechten Wissens; athavā — oder; jñānād — unwissentlich; aśubhaṁ — unheilvolle Handlungen; yan — die; mayā — von mir; kṛtam — begangen wurden; kṣantum — zu vergeben; arhasi — Du mögest; tat — das; sarvaṁ — alles; dāsyenaiva — als unbedeutenden Diener; gṛhāṇa — nimm an; mām — mich; sthitiḥ — natürlicher Zustand; sevā — Dienst; gatir — Bewegung; yātrā — heilige Pilgerreise; smṛtiś — Erinnerung an Dich; cintā — Denken; stutir — Verherrlichung; vacaḥ — Worte; bhūyāt — möge sein; sarvātmanā — mit meinem ganzen Geist, Körper und meiner Seele; viṣṇo — O Viṣṇu; madīyaṁ — meine; tvayi — Dir; ceṣṭitam — Tätigkeiten, die gewidmet sind."
+          "wbw": "ajñānād — aufgrund mangelnden rechten Wissens; athavā — oder; jñānād — unwissentlich; aśubhaṁ — unheilvolle Handlungen; yan — die; mayā — von mir; kṛtam — begangen wurden; kṣantum — zu vergeben; arhasi — Du mögest; tat — das; sarvaṁ — alles; dāsyenaiva — als unbedeutenden Diener; gṛhāṇa — nimm an; mām — mich; sthitiḥ — natürlicher Zustand; sevā — Dienst; gatir — Bewegung; yātrā — heilige Pilgerreise; smṛtiś — Erinnerung an Dich; cintā — Denken; stutir — Verherrlichung; vacaḥ — Worte; bhūyāt — möge sein; sarvātmanā — mit meinem ganzen Geist, Körper und meiner Seele; viṣṇo — O Viṣṇu; madīyaṁ — meine; tvayi — Dir; ceṣṭitam — Tätigkeiten, die gewidmet sind.",
+          "appSplit": {
+            "wbw": "sthitiḥ —",
+            "translation": "Möge mein natürlicher"
+          }
         },
         {
           "type": "verse",

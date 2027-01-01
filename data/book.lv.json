@@ -4652,7 +4652,11 @@
           "type": "verse",
           "sanskrit": "ajñānād athavā jñānād\naśubhaṁ yan mayā kṛtam\nkṣantum arhasi tat sarvaṁ\ndāsyenaiva gṛhāṇa mām\n\nsthitiḥ sevā gatir yātrā\nsmṛtiś cintā stutir vacaḥ\nbhūyāt sarvātmanā viṣṇo\nmadīyaṁ tvayi ceṣṭitam",
           "translation": "Lūdzu, piedod visas nelabvēlīgās darbības, kuras esmu veicis pienācīgu zināšanu trūkuma dēļ vai neapzināti, un pieņem mani par Savu nenozīmīgo kalpu. Lai mans dabiskais stāvoklis ir kalpošana, lai ikviens mans solis ir svētceļojums, lai manas domas ir Tevis atcerēšanās un mani vārdi — Tevis slavināšana. Ak, Višnu! Lai visas mana prāta, ķermeņa un dvēseles darbības būtu veltītas Tev.",
-          "wbw": "ajñānād — pienācīgu zināšanu trūkuma dēļ; athavā — vai; jñānād — neapzināti; aśubhaṁ — nelabvēlīgas darbības; yan — kuras; mayā — es; kṛtam — esmu veicis; kṣantum — piedot; arhasi — Tu lūdzams; tat — to; sarvaṁ — visu; dāsyenaiva — par nenozīmīgu kalpu; gṛhāṇa — pieņem; mām — mani; sthitiḥ — dabiskais stāvoklis; sevā — kalpošana; gatir — solis, kustība; yātrā — svētceļojums; smṛtiś — atcerēšanās par Tevi; cintā — doma; stutir — slavināšana; vacaḥ — vārds; bhūyāt — lai ir; sarvātmanā — ar visu prātu, ķermeni un dvēseli; viṣṇo — Ak, Višnu; madīyaṁ — mana; tvayi — Tev; ceṣṭitam — darbība, kas veltīta."
+          "wbw": "ajñānād — pienācīgu zināšanu trūkuma dēļ; athavā — vai; jñānād — neapzināti; aśubhaṁ — nelabvēlīgas darbības; yan — kuras; mayā — es; kṛtam — esmu veicis; kṣantum — piedot; arhasi — Tu lūdzams; tat — to; sarvaṁ — visu; dāsyenaiva — par nenozīmīgu kalpu; gṛhāṇa — pieņem; mām — mani; sthitiḥ — dabiskais stāvoklis; sevā — kalpošana; gatir — solis, kustība; yātrā — svētceļojums; smṛtiś — atcerēšanās par Tevi; cintā — doma; stutir — slavināšana; vacaḥ — vārds; bhūyāt — lai ir; sarvātmanā — ar visu prātu, ķermeni un dvēseli; viṣṇo — Ak, Višnu; madīyaṁ — mana; tvayi — Tev; ceṣṭitam — darbība, kas veltīta.",
+          "appSplit": {
+            "wbw": "sthitiḥ —",
+            "translation": "Lai mans dabiskais"
+          }
         },
         {
           "type": "verse",

@@ -4652,7 +4652,11 @@
           "type": "verse",
           "sanskrit": "ajñānād athavā jñānād\naśubhaṁ yan mayā kṛtam\nkṣantum arhasi tat sarvaṁ\ndāsyenaiva gṛhāṇa mām\n\nsthitiḥ sevā gatir yātrā\nsmṛtiś cintā stutir vacaḥ\nbhūyāt sarvātmanā viṣṇo\nmadīyaṁ tvayi ceṣṭitam",
           "translation": "Por favor, perdoa quaisquer atos inauspiciosos que eu tenha realizado por não possuir o conhecimento adequado ou por tê-los realizado sem saber, e aceita-me como Teu servo insignificante. Que minha condição normal seja o serviço, que meu movimento seja uma peregrinação sagrada, que meu pensamento seja a lembrança de Ti e que minhas palavras sejam a glorificação de Ti. Ó Viṣṇu, que as atividades de toda a minha mente, corpo e alma estejam ocupadas em Ti.",
-          "wbw": "ajñānād — devido à falta de conhecimento adequado; athavā — ou; jñānād — por realizá-los sem saber; aśubhaṁ — atos inauspiciosos; yan — que; mayā — por mim; kṛtam — realizados; kṣantum — perdoar; arhasi — por favor, perdoa; tat — isso; sarvaṁ — tudo; dāsyenaiva — apenas como um servo insignificante; gṛhāṇa — aceita; mām — a mim; sthitiḥ — condição natural; sevā — serviço; gatir — movimento; yātrā — peregrinação sagrada; smṛtiś — lembrança de Ti; cintā — pensamento; stutir — glorificação; vacaḥ — palavra; bhūyāt — que seja; sarvātmanā — com toda a mente, corpo e alma; viṣṇo — ó Viṣṇu; madīyaṁ — minhas; tvayi — em Ti; ceṣṭitam — atividades ocupadas."
+          "wbw": "ajñānād — devido à falta de conhecimento adequado; athavā — ou; jñānād — por realizá-los sem saber; aśubhaṁ — atos inauspiciosos; yan — que; mayā — por mim; kṛtam — realizados; kṣantum — perdoar; arhasi — por favor, perdoa; tat — isso; sarvaṁ — tudo; dāsyenaiva — apenas como um servo insignificante; gṛhāṇa — aceita; mām — a mim; sthitiḥ — condição natural; sevā — serviço; gatir — movimento; yātrā — peregrinação sagrada; smṛtiś — lembrança de Ti; cintā — pensamento; stutir — glorificação; vacaḥ — palavra; bhūyāt — que seja; sarvātmanā — com toda a mente, corpo e alma; viṣṇo — ó Viṣṇu; madīyaṁ — minhas; tvayi — em Ti; ceṣṭitam — atividades ocupadas.",
+          "appSplit": {
+            "wbw": "sthitiḥ —",
+            "translation": "Que minha condição"
+          }
         },
         {
           "type": "verse",

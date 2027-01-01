@@ -4652,7 +4652,11 @@
           "type": "verse",
           "sanskrit": "ajñānād athavā jñānād\naśubhaṁ yan mayā kṛtam\nkṣantum arhasi tat sarvaṁ\ndāsyenaiva gṛhāṇa mām\n\nsthitiḥ sevā gatir yātrā\nsmṛtiś cintā stutir vacaḥ\nbhūyāt sarvātmanā viṣṇo\nmadīyaṁ tvayi ceṣṭitam",
           "translation": "Por favor, perdona todos los actos desfavorables que haya cometido por carecer del conocimiento adecuado o por haberlos realizado sin darme cuenta, y acéptame como Tu insignificante sirviente. Que mi estado natural sea el servicio; que cada uno de mis desplazamientos sea una peregrinación sagrada; que mis pensamientos sean el recuerdo de Ti, y que mis palabras sean Tu glorificación. ¡Oh, Viṣṇu!, que las actividades de toda mi mente, cuerpo y alma estén ocupadas en Ti.",
-          "wbw": "ajñānād — por carecer del conocimiento adecuado; athavā — o; jñānād — sin darme cuenta; aśubhaṁ — actos desfavorables; yan — que; mayā — yo; kṛtam — he cometido; kṣantum — perdonar; arhasi — por favor; tat — eso; sarvaṁ — todo; dāsyenaiva — como Tu insignificante sirviente; gṛhāṇa — acepta; mām — me; sthitiḥ — estado natural; sevā — servicio; gatir — desplazamiento; yātrā — peregrinación sagrada; smṛtiś — recuerdo de Ti; cintā — pensamiento; stutir — glorificación; vacaḥ — palabra; bhūyāt — que sea; sarvātmanā — con toda mi mente, cuerpo y alma; viṣṇo — ¡Oh, Viṣṇu!; madīyaṁ — mis; tvayi — en Ti; ceṣṭitam — actividades ocupadas."
+          "wbw": "ajñānād — por carecer del conocimiento adecuado; athavā — o; jñānād — sin darme cuenta; aśubhaṁ — actos desfavorables; yan — que; mayā — yo; kṛtam — he cometido; kṣantum — perdonar; arhasi — por favor; tat — eso; sarvaṁ — todo; dāsyenaiva — como Tu insignificante sirviente; gṛhāṇa — acepta; mām — me; sthitiḥ — estado natural; sevā — servicio; gatir — desplazamiento; yātrā — peregrinación sagrada; smṛtiś — recuerdo de Ti; cintā — pensamiento; stutir — glorificación; vacaḥ — palabra; bhūyāt — que sea; sarvātmanā — con toda mi mente, cuerpo y alma; viṣṇo — ¡Oh, Viṣṇu!; madīyaṁ — mis; tvayi — en Ti; ceṣṭitam — actividades ocupadas.",
+          "appSplit": {
+            "wbw": "sthitiḥ —",
+            "translation": "Que mi estado"
+          }
         },
         {
           "type": "verse",

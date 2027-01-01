@@ -4720,7 +4720,11 @@
           "type": "verse",
           "sanskrit": "ajñānād athavā jñānād\naśubhaṁ yan mayā kṛtam\nkṣantum arhasi tat sarvaṁ\ndāsyenaiva gṛhāṇa mām\n\nsthitiḥ sevā gatir yātrā\nsmṛtiś cintā stutir vacaḥ\nbhūyāt sarvātmanā viṣṇo\nmadīyaṁ tvayi ceṣṭitam",
           "translation": "Kérlek, bocsásd meg minden kedvezőtlen tettemet, amelyet kellő tudás híján vagy tudtomon kívül követtem el, és fogadj el jelentéktelen szolgádnak. Legyen természetes állapotom a szolgálat, minden utam szent zarándoklat, minden gondolatom a Rád való emlékezés, minden szavam pedig a Te dicsőítésed. Ó, Viṣṇu, hadd szolgáljon Téged elmém, testem és lelkem minden tevékenysége.",
-          "wbw": "ajñānād — a kellő tudás hiánya miatt; athavā — vagy; jñānād — tudtomon kívüli végrehajtás miatt; aśubhaṁ — kedvezőtlen tettek; yan — amelyeket; mayā — általam; kṛtam — elkövettem; kṣantum — megbocsátani; arhasi — kérlek; tat — azt; sarvaṁ — mindent; dāsyenaiva — csupán jelentéktelen szolgaként; gṛhāṇa — fogadj el; mām — engem; sthitiḥ — természetes állapot; sevā — szolgálat; gatir — mozgás; yātrā — szent zarándoklat; smṛtiś — emlékezés Rád; cintā — gondolat; stutir — dicsőítés; vacaḥ — szó; bhūyāt — legyen; sarvātmanā — teljes elmével, testtel és lélekkel; viṣṇo — ó, Viṣṇu; madīyaṁ — az én; tvayi — Benned; ceṣṭitam — végzett tevékenység."
+          "wbw": "ajñānād — a kellő tudás hiánya miatt; athavā — vagy; jñānād — tudtomon kívüli végrehajtás miatt; aśubhaṁ — kedvezőtlen tettek; yan — amelyeket; mayā — általam; kṛtam — elkövettem; kṣantum — megbocsátani; arhasi — kérlek; tat — azt; sarvaṁ — mindent; dāsyenaiva — csupán jelentéktelen szolgaként; gṛhāṇa — fogadj el; mām — engem; sthitiḥ — természetes állapot; sevā — szolgálat; gatir — mozgás; yātrā — szent zarándoklat; smṛtiś — emlékezés Rád; cintā — gondolat; stutir — dicsőítés; vacaḥ — szó; bhūyāt — legyen; sarvātmanā — teljes elmével, testtel és lélekkel; viṣṇo — ó, Viṣṇu; madīyaṁ — az én; tvayi — Benned; ceṣṭitam — végzett tevékenység.",
+          "appSplit": {
+            "wbw": "sthitiḥ —",
+            "translation": "Legyen természetes"
+          }
         },
         {
           "type": "verse",

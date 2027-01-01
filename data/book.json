@@ -5666,7 +5666,11 @@
           "type": "verse",
           "sanskrit": "ajñānād athavā jñānād\naśubhaṁ yan mayā kṛtam\nkṣantum arhasi tat sarvaṁ\ndāsyenaiva gṛhāṇa mām\n\nsthitiḥ sevā gatir yātrā\nsmṛtiś cintā stutir vacaḥ\nbhūyāt sarvātmanā viṣṇo\nmadīyaṁ tvayi ceṣṭitam",
           "translation": "Please forgive whatever inauspicious acts I have performed due to my being without proper knowledge or due to my performing them unknowingly and accept me as Your insignificant servant. Let my normal condition be service, let my movement be holy pilgrimage, let my thought be remembrance of You and let my words be glorification of You. O Viṣṇu, let the activities of my entire mind, body and soul, be engaged in You.",
-          "wbw": "ajñānād — due to lack of proper knowledge; athavā — or; jñānād — due to performing them unknowingly; aśubhaṁ — inauspicious acts; yan — which; mayā — by me; kṛtam — performed; kṣantum — to forgive; arhasi — You please; tat — that; sarvaṁ — everything; dāsyena — as a servant; eva — only; gṛhāṇa — accept; mām — me; sthitiḥ — natural condition; sevā — service; gatir — movement; yātrā — holy pilgrimage; smṛtiś — remembrance of You; cintā — thought; stutir — glorification; vacaḥ — word; bhūyāt — may it be; sarvātmanā — with the entire mind, body and soul; viṣṇo — O Viṣṇu; madīyaṁ — my; tvayi — in You; ceṣṭitam — activities engaged."
+          "wbw": "ajñānād — due to lack of proper knowledge; athavā — or; jñānād — due to performing them unknowingly; aśubhaṁ — inauspicious acts; yan — which; mayā — by me; kṛtam — performed; kṣantum — to forgive; arhasi — You please; tat — that; sarvaṁ — everything; dāsyena — as a servant; eva — only; gṛhāṇa — accept; mām — me; sthitiḥ — natural condition; sevā — service; gatir — movement; yātrā — holy pilgrimage; smṛtiś — remembrance of You; cintā — thought; stutir — glorification; vacaḥ — word; bhūyāt — may it be; sarvātmanā — with the entire mind, body and soul; viṣṇo — O Viṣṇu; madīyaṁ — my; tvayi — in You; ceṣṭitam — activities engaged.",
+          "appSplit": {
+            "wbw": "sthitiḥ —",
+            "translation": "Let my normal"
+          }
         },
         {
           "type": "verse",

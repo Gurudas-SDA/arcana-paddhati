@@ -4720,7 +4720,11 @@
           "type": "verse",
           "sanskrit": "ajñānād athavā jñānād\naśubhaṁ yan mayā kṛtam\nkṣantum arhasi tat sarvaṁ\ndāsyenaiva gṛhāṇa mām\n\nsthitiḥ sevā gatir yātrā\nsmṛtiś cintā stutir vacaḥ\nbhūyāt sarvātmanā viṣṇo\nmadīyaṁ tvayi ceṣṭitam",
           "translation": "Malonėk atleisti už visus nepalankius veiksmus, kuriuos atlikau dėl tinkamų žinių stokos arba nesąmoningai, ir priimk mane kaip nereikšmingą Savo tarną. Tegul mano įprasta būsena būna tarnystė, tegul mano kelionės būna šventos piligrimystės, tegul mano mintys būna Tavęs atminimas, o mano žodžiai – Tavo šlovinimas. O Viṣṇu, tegul visa mano proto, kūno ir sielos veikla būna skirta Tau.",
-          "wbw": "ajñānād — dėl tinkamų žinių stokos; athavā — arba; jñānād — dėl nežinojimo; aśubhaṁ — nepalankius veiksmus; yan — kuriuos; mayā — mano; kṛtam — atlikau; kṣantum — atleisti; arhasi — malonėk; tat — tai; sarvaṁ — viską; dāsyenaiva — kaip nereikšmingą tarną; gṛhāṇa — priimk; mām — mane; sthitiḥ — įprasta būsena; sevā — tarnystė; gatir — judėjimas; yātrā — šventa piligrimystė; smṛtiś — atminimas; cintā — mintis; stutir — šlovinimas; vacaḥ — žodis; bhūyāt — tebūna; sarvātmanā — visu protu, kūnu ir siela; viṣṇo — o Viṣṇu; madīyaṁ — mano; tvayi — Tavyje; ceṣṭitam — veikla"
+          "wbw": "ajñānād — dėl tinkamų žinių stokos; athavā — arba; jñānād — dėl nežinojimo; aśubhaṁ — nepalankius veiksmus; yan — kuriuos; mayā — mano; kṛtam — atlikau; kṣantum — atleisti; arhasi — malonėk; tat — tai; sarvaṁ — viską; dāsyenaiva — kaip nereikšmingą tarną; gṛhāṇa — priimk; mām — mane; sthitiḥ — įprasta būsena; sevā — tarnystė; gatir — judėjimas; yātrā — šventa piligrimystė; smṛtiś — atminimas; cintā — mintis; stutir — šlovinimas; vacaḥ — žodis; bhūyāt — tebūna; sarvātmanā — visu protu, kūnu ir siela; viṣṇo — o Viṣṇu; madīyaṁ — mano; tvayi — Tavyje; ceṣṭitam — veikla",
+          "appSplit": {
+            "wbw": "sthitiḥ —",
+            "translation": "Tegul mano įprasta"
+          }
         },
         {
           "type": "verse",

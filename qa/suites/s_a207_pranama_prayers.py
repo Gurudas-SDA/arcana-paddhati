@@ -76,7 +76,8 @@ for lang, fn in (("en", "book.json"), ("ru-iast", "book.ru-iast.json")):
     for nid in IDS:
         if nid not in by:
             continue
-        cc = [x for x in by[nid]["content"] if x.get("type") != "mood"]
+        # A316 (S msg 12823): lietotnes sadalīšanas atzīme `appSplit` nav teksts — hash bez tās (pamatteksts, wbw, tulkojums nemainīti)
+        cc = [{k: v for k, v in x.items() if k != "appSplit"} for x in by[nid]["content"] if x.get("type") != "mood"]
         h = hashlib.sha1(json.dumps(cc, sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:12]
         check(fn, f"c {nid} nemainīts", h == HASH[lang][nid], h)
 print(f"A207: {sum(res)}/{len(res)} PASS", flush=True)

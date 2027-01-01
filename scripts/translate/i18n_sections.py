@@ -69,7 +69,8 @@ LAYOUT_KEYS = ("numbered",)
 
 
 # Verse-level layout flag (A143, S msg 7447–7450): "tone" = the verse is sung to another tune (↑ / →). Same rules.
-VERSE_LAYOUT_KEYS = ("tone",)
+# A316 (S msg 12823): "appSplit" = where the APP cuts a double verse in two (the text of each language's own 2nd part) — also not text, also left out of en_hash.
+VERSE_LAYOUT_KEYS = ("tone", "appSplit")
 
 
 def _strip_verse_layout(content):
@@ -79,7 +80,10 @@ def _strip_verse_layout(content):
 def _strip_layout(sec):
     subs = [{k: (_strip_verse_layout(v) if k == "content" and isinstance(v, list) else v)
              for k, v in sub.items() if k not in LAYOUT_KEYS} for sub in sec.get("subsections", [])]
-    return dict(sec, subsections=subs) if "subsections" in sec else sec
+    out = dict(sec, subsections=subs) if "subsections" in sec else sec
+    if isinstance(out.get("content"), list):   # A316: a verse of the chapter's own content (not only of a subsection) may carry `appSplit`
+        out = dict(out, content=_strip_verse_layout(out["content"]))
+    return out
 
 
 def copy_layout(sec, en_section):
