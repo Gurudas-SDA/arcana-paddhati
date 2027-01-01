@@ -1707,13 +1707,14 @@ html[data-aa-open] .lang-backdrop.lang-backdrop-out {
   transform: translateX(16px);
 }
 /*@v97*/
-/* V97: «Сбросить настройки» — separator + compact row (Vraja msg 8231-8233) */
-.reader-reset-sep {
+/* V97 → A315 (Satkirti msg 12764/12785): separator + «Закрыть» — the SAME row as the old «Свернуть содержание» (same place, size
+   and spacing; the whole row is the button); only the word, the ✕ and the function changed; panel text colour, not red */
+.reader-aa-close-sep {
   margin: var(--space-12) 0 var(--space-12);
   border: 0;
   border-top: 1px solid var(--rd-border);
 }
-.reader-reset {
+.reader-aa-close {
   display: flex;
   align-items: center;
   gap: var(--space-8);
@@ -1721,13 +1722,10 @@ html[data-aa-open] .lang-backdrop.lang-backdrop-out {
   min-height: var(--target);
   padding: var(--space-4) 0;
   font-size: 14px;
-  color: #B3261E;
+  color: var(--rd-fg);
   -webkit-tap-highlight-color: transparent;
 }
-html[data-reader-theme="night"] .reader-reset {
-  color: #F2A29B;
-}
-.reader-reset svg {
+.reader-aa-close svg {
   flex-shrink: 0;
 }
 /*@/v97*/
@@ -2985,11 +2983,11 @@ html[data-ap-stepping] .reader-history-btn:disabled {
     gap: 0;
   }
   .reader-switch,
-  .reader-reset {
+  .reader-aa-close {
     padding-top: 0;
     padding-bottom: 0;
   }
-  .reader-reset-sep {
+  .reader-aa-close-sep {
     margin: var(--space-4) 0;
   }
 }

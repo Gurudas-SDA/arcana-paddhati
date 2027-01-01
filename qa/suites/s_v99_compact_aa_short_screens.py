@@ -1,6 +1,6 @@
 """V99 Враджа Лила msg 2980: «более компактное меню, но только когда речь идёт о низких экранах... в остальном оно должно оставаться как сейчас».
 Vraja's criteria: (1) on a LOW screen (by height; older Android phones) the «Аа» window is more compact and fits without scrolling,
-the last button «Свернуть содержание» included; (2) iPhone 14, iPad, desktop, Pixel 7 look exactly as before;
+the last button «Закрыть» (A315; V98 «Свернуть содержание» before) included; (2) iPhone 14, iPad, desktop, Pixel 7 look exactly as before;
 (3) every item and the button work as before; light and night themes.
 # tehniskais slieksnis Lipikāra, nav S noteikums: low = viewport height <= 700 px (CSS @media max-height: 700px); fixed tall-device sizes = V98 main (+-1 px);
 # tehniskais slieksnis Lipikāra, nav S noteikums: no font shrinks in the compact window (smallest = 12 px, as on tall screens; caps labels 11 px as before)
@@ -26,12 +26,12 @@ LOW = [("low-360x640", 360, 640), ("low-360x600", 360, 600), ("low-320x568", 320
 TALL_EXPECT = json.loads(os.environ.get("V99_TALL_EXPECT") or open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "s_v99_tall_expect.json")).read())
 
 MEASURE = """() => { const p = document.querySelector('.reader-panel'); const r = p.getBoundingClientRect();
-  const last = document.querySelector('.reader-reset'); const lr = last.getBoundingClientRect();
+  const last = document.querySelector('.reader-aa-close'); const lr = last.getBoundingClientRect();
   const labs = [...p.querySelectorAll('.reader-panel-label')].map(e => getComputedStyle(e).marginTop + '/' + getComputedStyle(e).marginBottom);
   return {top: r.top, bottom: r.bottom, w: r.width, h: r.height, vh: window.innerHeight,
     scrollH: p.scrollHeight, clientH: p.clientHeight, lastBottom: lr.bottom, lastTop: lr.top,
     fontMin: Math.min(...[...p.querySelectorAll('button span, button, .reader-panel-title, .reader-size-value, .lang-field-value')].map(e => parseFloat(getComputedStyle(e).fontSize))),
-    pad: ['Top','Right','Bottom','Left'].map(s => getComputedStyle(p)['padding'+s]).join(' '), labs: labs.join('|'), sepM: getComputedStyle(p.querySelector('.reader-reset-sep')).marginTop}; }"""
+    pad: ['Top','Right','Bottom','Left'].map(s => getComputedStyle(p)['padding'+s]).join(' '), labs: labs.join('|'), sepM: getComputedStyle(p.querySelector('.reader-aa-close-sep')).marginTop}; }"""
 
 
 def check(dev, name, ok, evidence=""):
@@ -79,10 +79,10 @@ def run(p, dev, eng, opts, theme, low):
         check(name, "window fits: bottom <= viewport, no inner scroll, last button visible",
               m["bottom"] <= m["vh"] + 0.5 and m["scrollH"] <= m["clientH"] + 1 and m["lastBottom"] <= m["bottom"] + 0.5 and m["lastTop"] >= m["top"], m)
         check(name, "compact window: no font smaller than on tall screens (>= 12 px)", m["fontMin"] >= 12, m["fontMin"])
-        # the button still works: tap folds contents and goes to the cover
-        pg.evaluate("document.querySelector('.reader-reset').click()")
-        pg.wait_for_timeout(2500)
-        check(name, "«Свернуть содержание» works — reader on the cover", pg.evaluate("location.pathname").rstrip("/").endswith(f"/{LANG}"), pg.evaluate("location.pathname"))
+        # the button still works (A315): tap closes the panel, the reader stays on the same chapter
+        pg.evaluate("document.querySelector('.reader-aa-close').click()")
+        pg.wait_for_timeout(1200)
+        check(name, "«Закрыть» works — panel closed, reader on the same chapter", pg.evaluate("!document.querySelector('.reader-panel')") and CHAP in pg.evaluate("location.pathname"), pg.evaluate("location.pathname"))
     else:
         exp = TALL_EXPECT[dev]
         # engine-neutral: the @media block must NOT be active — computed spacing equals the base CSS values exactly (padding 10px 14px 14px,

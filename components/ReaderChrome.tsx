@@ -52,7 +52,6 @@ import { useRouter } from "next/navigation";
 import { takeEarlyTap } from "@/lib/earlyTap";
 import { exitGhost } from "@/lib/exitGhost";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
-import { collapseContents } from "@/components/Sidebar";
 import { noteReplay, noteStepping, pathReplayUrl, pathStepDistance, stepButtons, usePathSteps, useStepping } from "@/lib/pathSteps";
 import { chapterNeighbours, readingOrder, tocLayout, type TocPart, type TocSection } from "@/lib/book";
 import { localeHref, parsePath, t, type UiDict } from "@/lib/i18n";
@@ -915,13 +914,6 @@ export default function ReaderChrome({
     }
   };
 
-  /** V98 (Vraja Lila msg 2967/2969): the panel's last button folds the whole contents (every opened part / chapter / section
-   *  / subsection - as at the first opening) and leads to the cover. It changes no setting. */
-  const collapseContentsToCover = () => {
-    collapseContents();
-    fromPanelThen(() => goChapter(null));
-  };
-
   /**
    * Leave the «Аа» panel for another step (chapter, language, contents):
    * the panel's history entry stays under the new one, so "back" returns to
@@ -1201,18 +1193,20 @@ export default function ReaderChrome({
                 </button>
               ))}
           </div>
-          {/* V97/V98 (Vraja Lila msg 2947/2949, 2967/2969): divider + «Свернуть содержание». compact row, rotate-cw icon (Vraja msg 8231-8233) */}
-          <hr className="reader-reset-sep" />
+          {/* A315 (Satkirti msg 12764/12768): divider + «Закрыть» (replaces V97/V98 «Свернуть содержание»). The same way out as a tap
+              beside the panel: the panel closes, the reader stays on the same place of the text; nothing is reset or folded. */}
+          <hr className="reader-aa-close-sep" />
           <button
             type="button"
-            className="reader-reset"
-            onClick={collapseContentsToCover}
+            className="reader-aa-close"
+            aria-label={`${t(ui, "reader.close")}: ${t(ui, "reader.textSettings")}`}
+            onClick={() => hide()}
           >
-            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-rotate-cw">
-              <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8" />
-              <path d="M21 3v5h-5" />
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
             </svg>
-            <span>{t(ui, "reader.collapseContents")}</span>
+            <span>{t(ui, "reader.close")}</span>
           </button>
         </div>
       )}
