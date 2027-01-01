@@ -21,6 +21,9 @@ res = []
 #   guru-ceremony = vecā bhoga-procedure[0]; bhoga-procedure = vecā [1, 2, 3, 5]; maha-prasad-distribution = vecā bhoga-procedure[4] + vecā maha-prasad
 #   (secība tāda, kā to dod 24а: no vienkāršiem uz cildenajiem — vecā maha-prasad secība pēc plāna [1, 0]).
 A95_LANGS = ("en", "ru", "ru-iast")
+# A322 (S msg 12872, 01.01.2027 «Цитата хорошая, ставь в 7.7»): maha-prasad-distribution en/ru/ru-iast — ceturtais citāts CA 452 (01:20:29) beigās
+# (pēdējais = cildenākais, 24а); esošie trīs — tā pati secība. Hash = jaunā citāta ieraksta SHA1 (tas pats h()).
+A322_NEW_QUOTE = {"en": "722a3e1a639d", "ru": "e40687a00a93", "ru-iast": "a94dd945169b"}
 _bp = next(x for x in fx["blocks"] if x["target"] == "bhoga-procedure")
 _mp = next(x for x in fx["blocks"] if x["target"] == "maha-prasad-distribution")
 _a95 = []
@@ -29,7 +32,7 @@ for _l in A95_LANGS:
     _mp_new = [_m[i] for i in _mp["new_order"]]
     _a95 += [
         {"target": "guru-ceremony", "old": {_l: [_o[0]]}, "new_order": [0], "changed": False},
-        {"target": "maha-prasad-distribution", "old": {_l: [_o[4]] + _mp_new}, "new_order": [0, 1, 2], "changed": False},
+        {"target": "maha-prasad-distribution", "old": {_l: [_o[4]] + _mp_new + [A322_NEW_QUOTE[_l]]}, "new_order": [0, 1, 2, 3], "changed": False},
     ]
     del _bp["old"][_l], _mp["old"][_l]
 fx["blocks"] += _a95
