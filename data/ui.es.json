@@ -69,6 +69,7 @@
   "reader.chapterOf": "Capítulo {n} de {total}",
   "reader.progress": "Progreso en el capítulo",
   "reader.close": "Cerrar",
+  "reader.collapse": "Contraer",
   "reader.hintTouch": "Toque un espacio vacío para ver el menú",
   "reader.hintMouse": "Haga clic en un espacio vacío para ver el menú",
   "reader.cover": "Portada",

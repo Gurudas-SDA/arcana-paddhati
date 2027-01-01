@@ -71,7 +71,7 @@ def chk(d, n, ok, info=""):
 
 
 LIT = """() => { const nav = document.querySelector('.mobile-menu[data-open] nav'); if (!nav) return {menu: false};
-  const lits = [...nav.querySelectorAll('[data-toc-lit]')]; if (!lits.length) return {menu: true, n: 0};
+  const lits = [...nav.closest('aside').querySelectorAll('[data-toc-lit]')]; if (!lits.length) return {menu: true, n: 0};
   const el = lits[0]; const box = el;  // v7.8: the group heading's button is the whole strip
   const r = box.getBoundingClientRect(), nr = nav.getBoundingClientRect();
   const txt = el.querySelector('span') || el;

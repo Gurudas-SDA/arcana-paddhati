@@ -71,6 +71,7 @@
   "reader.chapterOf": "Chapter {n} of {total}",
   "reader.progress": "Reading progress in the chapter",
   "reader.close": "Close",
+  "reader.collapse": "Collapse",
   "reader.hintTouch": "Tap empty space to show the menu",
   "reader.hintMouse": "Click empty space to show the menu",
   "reader.cover": "Cover",

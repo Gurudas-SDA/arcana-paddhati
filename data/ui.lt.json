@@ -69,6 +69,7 @@
   "reader.chapterOf": "{n} skyrius iš {total}",
   "reader.progress": "Skyriaus skaitymo eiga",
   "reader.close": "Uždaryti",
+  "reader.collapse": "Sutraukti",
   "reader.hintTouch": "Palieskite tuščią vietą, kad būtų rodomas meniu",
   "reader.hintMouse": "Spustelėkite tuščią vietą, kad būtų rodomas meniu",
   "reader.cover": "Viršelis",

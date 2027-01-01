@@ -1077,19 +1077,15 @@ export default function ReaderChrome({
         <div ref={panelNodeRef} className="reader-panel" role="group" aria-label={t(ui, "reader.textSettings")} {...barEvents}>
           <div className="reader-panel-head">
             <p className="reader-panel-title">{t(ui, "reader.textSettings")}</p>
+            {/* A315c (Satkirti msg 12928): the word «Свернуть» instead of the small ✕; the touch area is the whole top row from the
+                end of the title to the panel's right edge. The panel closes, the reader stays on the same place of the text. */}
             <button
               type="button"
               className="reader-panel-close"
-              aria-label={t(ui, "reader.close")}
-              onClick={() => {
-                closePanel();
-                arm();
-              }}
+              aria-label={`${t(ui, "reader.collapse")}: ${t(ui, "reader.textSettings")}`}
+              onClick={() => hide()}
             >
-              <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
-                <line x1="18" y1="6" x2="6" y2="18" />
-                <line x1="6" y1="6" x2="18" y2="18" />
-              </svg>
+              <span>{t(ui, "reader.collapse")}</span>
             </button>
           </div>
           {/* The language first (V27, Vraja Lila msg 5769–5779: «он должен быть первой функцией»). */}
@@ -1193,21 +1189,6 @@ export default function ReaderChrome({
                 </button>
               ))}
           </div>
-          {/* A315 (Satkirti msg 12764/12768): divider + «Закрыть» (replaces V97/V98 «Свернуть содержание»). The same way out as a tap
-              beside the panel: the panel closes, the reader stays on the same place of the text; nothing is reset or folded. */}
-          <hr className="reader-aa-close-sep" />
-          <button
-            type="button"
-            className="reader-aa-close"
-            aria-label={`${t(ui, "reader.close")}: ${t(ui, "reader.textSettings")}`}
-            onClick={() => hide()}
-          >
-            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
-              <line x1="18" y1="6" x2="6" y2="18" />
-              <line x1="6" y1="6" x2="18" y2="18" />
-            </svg>
-            <span>{t(ui, "reader.close")}</span>
-          </button>
         </div>
       )}
 

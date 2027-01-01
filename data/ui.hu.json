@@ -69,6 +69,7 @@
   "reader.chapterOf": "{n}. fejezet / {total}",
   "reader.progress": "Haladás a fejezetben",
   "reader.close": "Bezárás",
+  "reader.collapse": "Összecsukás",
   "reader.hintTouch": "Koppintson egy üres helyre a menühöz",
   "reader.hintMouse": "Kattintson egy üres helyre a menühöz",
   "reader.cover": "Borító",

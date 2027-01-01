@@ -69,6 +69,7 @@
   "reader.chapterOf": "Kapitel {n} von {total}",
   "reader.progress": "Lesefortschritt im Kapitel",
   "reader.close": "Schließen",
+  "reader.collapse": "Einklappen",
   "reader.hintTouch": "Tippen Sie auf eine freie Stelle, um das Menü zu zeigen",
   "reader.hintMouse": "Klicken Sie auf eine freie Stelle, um das Menü zu zeigen",
   "reader.cover": "Umschlag",

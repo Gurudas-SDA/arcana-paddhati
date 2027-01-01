@@ -22,7 +22,7 @@ STATE = """() => {
   return {
     url: location.pathname + location.hash,
     menu: !!nav,
-    lit: nav ? [...nav.querySelectorAll('[data-toc-lit]')]
+    lit: nav ? [...nav.closest('aside').querySelectorAll('[data-toc-lit]')]
       .map(e => e.dataset.tocRow || e.dataset.result) : [],
     open: nav ? [...nav.querySelectorAll('[aria-expanded=true][data-toc-group], [aria-expanded=true][data-toc-toggle], [aria-expanded=true][data-toc-chapter]')]
       .map(e => e.dataset.tocGroup || e.dataset.tocToggle || e.dataset.tocChapter).sort() : [],
@@ -83,7 +83,7 @@ def run(browser, device, options, mode, theme):
     group = lambda: page.locator(f"[data-toc-toggle='{GROUP}']")  # V37: the group expands by its arrow
     chapter = lambda: page.locator(f"[data-toc-chapter='{CHAPTER}']")
     subsection = lambda: page.locator(f"[data-toc-row='sub:{CHAPTER}#{SUBSECTION}']")
-    close = lambda: page.locator(".mobile-menu[data-open] button[aria-label='Закрыть меню']")
+    close = lambda: page.locator(".mobile-menu[data-open] button.sidebar-close")
     try:
         contents()
         for locator in (group, chapter):
@@ -152,7 +152,8 @@ def run(browser, device, options, mode, theme):
         assert state()["menu"] and field.input_value() == "Свагата"
         # Rule 9.2: Back returns to the cover's search, not to the clicked
         # chapter. None of these result rows stands for that reading place.
-        assert state()["url"] == before["url"] and state()["lit"] == [], state()
+        # A325: the header row «В начало» stays visible during the search and, the reader being on the cover, is the lit place
+        assert state()["url"] == before["url"] and state()["lit"] == ["cover"], state()
         assert not errors, errors
         results.append(True)
         print(f"  [PASS] {device} {mode}/{theme}: chapter, Back, collapse, cover, search and full-width taps", flush=True)

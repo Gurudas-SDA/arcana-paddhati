@@ -1,9 +1,9 @@
 """A309 — Satkirti 31.12.2026, burtiski (S msg 12598, 12609, 12612, 12621): saturs (panelis «Содержание»), galva un pirmā rinda.
 
 Noteikums (S 12598/12609/12612/12621, kopsavilkums):
- 1. Paneļa galvas virsraksts (saite ar grāmatas ikonu) = «Обложка»; VIENS pieskāriens aizver paneli un atver obложку. Cilne «Содержание»
-    blakus «Закладки»/«Заметки» paliek.
- 2. Pirmā rinda = «В начало» (EN «Home») ar mājas ikonu:
+ 1. [A325, S 12933/12952/12957: galvā «Обложка» vairs nav; ⌂ «В начало» pārcelta uz galvas kreiso pusi, labajā — «Свернуть»; sk. s_a325]
+    Cilne «Содержание» blakus «Закладки»/«Заметки» paliek.
+ 2. «В начало» (EN «Home») ar mājas ikonu (A325: paneļa augšējās rindas kreisajā pusē, nevis pirmā saraksta rinda):
     - pirmais pieskāriens: viss saturs sakļaujas uz sākuma izskatu (visas daļas un nodaļu saraksti aizvērti, saraksts ritināts augšā), panelis
       PALIEK atvērts, lapa/URL nemainās; izcelta ir TIKAI rinda «В начало» — nodaļai/daļai, kurā lasītājs ir, izcēluma nav;
     - nākamais pieskāriens, kamēr «В начало» izcelta un viss sakļauts: panelis aizveras un atveras obложка;
@@ -29,13 +29,14 @@ res = []
 
 STATE = """() => {
   const nav = document.querySelector('.mobile-menu[data-open] nav');
+  const aside = document.querySelector('.mobile-menu[data-open] aside');
   const sc = nav && nav.querySelector('.toc-scroll');
-  const cov = nav && nav.querySelector('[data-toc-cover]');
+  const cov = aside && aside.querySelector('[data-toc-cover]');
   const title = document.querySelector('.mobile-menu[data-open] .contents-title');
   const tab = document.querySelector('.mobile-menu[data-open] [data-sidebar-tab=contents]');
   return {
     url: location.pathname + location.hash, menu: !!nav, length: history.length,
-    lit: nav ? [...nav.querySelectorAll('[data-toc-lit]')].map(e => e.dataset.tocRow || e.dataset.result) : [],
+    lit: aside ? [...aside.querySelectorAll('[data-toc-lit]')].map(e => e.dataset.tocRow || e.dataset.result) : [],
     open: nav ? [...nav.querySelectorAll('[aria-expanded=true][data-toc-toggle], [aria-expanded=true][data-toc-chapter]')]
       .map(e => e.dataset.tocToggle || e.dataset.tocChapter).sort() : [],
     scrollTop: sc ? Math.round(sc.scrollTop) : null,
@@ -88,14 +89,11 @@ def run_device(p, dev, eng, o):
             tap(pg, f"{MENU} [data-toc-toggle='{GROUP}']", 600)
 
     try:
-        # ---- 1 header = «Обложка», one tap closes the panel and opens the cover; the tab stays «Содержание»
+        # ---- 1 (A325) the header has no «Обложка» any more; the tab stays «Содержание»
         ctx, pg = fresh()
         contents(pg)
         s = st(pg)
-        chk(dev, "1 galvas virsraksts «Обложка», cilne «Содержание»", s["title"] == "Обложка" and s["tab"] == "Содержание", s)
-        tap(pg, f"{MENU} a:has(.contents-title)", 900)
-        s = st(pg)
-        chk(dev, "1 viens pieskāriens galvai: panelis aizvērts, atvērta obложка", not s["menu"] and s["url"].rstrip("/").endswith("/" + LANG), s)
+        chk(dev, "1 galvā «Обложка» nav (A325), cilne «Содержание»", s["title"] is None and s["tab"] == "Содержание", s)
         ctx.close()
 
         # ---- 2 first tap on «В начало»: collapses, panel stays, URL same, only «В начало» lit, list at top, no history entry
@@ -132,7 +130,7 @@ def run_device(p, dev, eng, o):
         chk(dev, "4 nākamais pieskāriens atkal sakļauj (panelis paliek, izcelta «В начало»)", s4["menu"] and s4["open"] == [] and s4["lit"] == ["cover"] and s4["url"] == s3["url"], s4)
 
         # ---- 5 panel closed and opened anew → highlight at the reader's place again
-        tap(pg, f"{MENU} button[aria-label='Закрыть меню']", 700)
+        tap(pg, f"{MENU} button.sidebar-close", 700)
         contents(pg)
         s5 = st(pg)
         chk(dev, "5 panelis aizvērts un atvērts no jauna: izcēlums lasītāja vietā, ne «В начало»", s5["menu"] and len(s5["lit"]) == 1 and s5["lit"] != ["cover"] and s5["url"] == s3["url"], s5)

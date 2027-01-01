@@ -127,7 +127,7 @@ def run(p,dev,eng,kw,mode):
     pg.wait_for_timeout(800)
     # 3: contents order
     open_contents(pg)
-    order = pg.evaluate("[...document.querySelectorAll('aside nav [data-toc-cover], aside nav .toc-scroll > ul > li')].map(l=>l.innerText.trim().split('\\n')[0].trim()).filter(Boolean).slice(0,6)")
+    order = pg.evaluate("[...document.querySelectorAll('aside [data-toc-cover], aside nav .toc-scroll > ul > li')].map(l=>l.innerText.trim().split('\\n')[0].trim()).filter(Boolean).slice(0,6)")
     # v7.4 (Satkirti 06.10 / 07.10.2026): the parampara stands between the cover and the Maṅgalācaraṇa.
     # A105 (23.10): «Эпиграф» right after the cover (S msg 6152 «сразу же после обложки», title msg 6241) and
     # «Джая-дхвани» AFTER «Гуру-парампара», BEFORE «Мангалачарана» (S msg 6180 p.3) — the same order s101 checks in the data

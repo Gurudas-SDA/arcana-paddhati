@@ -19,7 +19,7 @@ DEVICES = qa.devices(["desktop", "pixel7", "iphone14", "ipad-portrait", "ipad-la
 FULL_ON = {"desktop"}
 res = []
 
-LIT = "() => [...document.querySelectorAll('.mobile-menu[data-open] nav [data-toc-lit]')].map(e => e.getAttribute('data-toc-row'))"
+LIT = "() => [...document.querySelectorAll('.mobile-menu[data-open] aside [data-toc-lit]')].map(e => e.getAttribute('data-toc-row'))"
 
 
 def chk(dev, name, ok, info=""):
@@ -65,7 +65,7 @@ def run(p, dev, eng, o, mode):
             for id in ids:
                 loc = pg.locator(f".mobile-menu[data-open] [{attr}='{id}']")
                 if loc.get_attribute("aria-expanded") != "true": flow.activate(loc)
-        rows = pg.locator(".mobile-menu[data-open] nav a[data-toc-row]").evaluate_all("es=>es.map(e=>e.dataset.tocRow).filter(r=>r!=='cover')")
+        rows = pg.locator(".mobile-menu[data-open] aside a[data-toc-row]").evaluate_all("es=>es.map(e=>e.dataset.tocRow).filter(r=>r!=='cover')")
         n_sub = sum(r.startswith("sub:") for r in rows)
         chk(dev, f"setup: all lists open ({len(rows)} leaf rows, {n_sub} subsections)", len(rows)>=100 and n_sub>=100)
         todo = rows if dev in FULL_ON or os.environ.get("QA_ALL_ROWS")=="1" else sample(rows)

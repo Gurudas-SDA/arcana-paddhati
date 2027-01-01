@@ -1,23 +1,21 @@
-"""A315 — Satkirti 01.01.2027, burtiski (S msg 12764, apstiprināts ar «Да» msg 12768):
-«„свернуть содержание“… отменяем эту функцию касательно содержания, она будет функцию выполнять конкретно этого окошка,
-чтобы выйти с него и обратно вернуться оттуда, где я там что-то читал. Потому что чтобы мне выйти с неё, мне надо где-то
-найти маленькое пространство на экране».
-Apstiprinātais:
- 1. paneļa «Аа» apakšā, atdalītāja apakšā, — poga «Закрыть» (EN «Close») ar ✕; krāsa = parastā paneļa teksta krāsa (ne sarkana);
-    vietā, kur bija «Свернуть содержание»; «Свернуть содержание» vairs nav;
- 2. pieskāriens aizver paneli, lasītājs paliek TAJĀ PAŠĀ teksta vietā (Страницы un Лента), uz vāku nemet, saturu nesakļauj,
-    vēstures ierakstu neraksta;
- 3. iestatījumi (izmērs, tēma, režīms, tulkojumi, valoda) paliek;
- 1b. (S msg 12785, 01.01.2027: «эта нижняя панель так и работала… вся панель эта нижняя, она выполняет функцию той кнопки… ничего менять там не надо,
-    только надпись и функцию») — pieskāriena laukums, izmērs un atstarpes TIE PAŠI kā vecajai pogai «Свернуть содержание» (visa rinda paneļa
-    platumā): ierobežojošais rāmis ±1 px (izmērīts uz origin/main: normāli ekrāni kreisā/labā mala 15, platums 290, augstums 44, līdz paneļa
-    apakšai 15; zemie ekrāni (V99) 13 / 294 / 44 / 5); pieskāriens rindas kreisajā malā, vidū un labajā malā aizver paneli; pārējie
-    paneļa elementi paneli neaizver;
- 4. pieskāriens blakus panelim to aizver kā līdz šim (kontrole: gala stāvoklis tāds pats kā ar pogu).
-# tehniskais slieksnis Lipikāra, nav S noteikums: lasīšanas vieta mainās ne vairāk par 4 px («ne vairāk par dažiem px»); 1200 ms pēc pieskāriena;
-#   pogas rinda ≥ 40 px (pieskāriena laukums).
+"""A315c — Satkirti balss 01.01.2027 (msg 12928), burtiski (turpina A315 / S 12764, 12785):
+«В окошке „Аа“: 1) нижнюю кнопку убрать совсем — не „Свернуть содержание“, не „Закрыть“; 2) вверху справа вместо маленького ✕ — слово
+„Свернуть“; 3) область нажатия — вся верхняя строка от правого края до слов „Текст и фон“ (заголовок панели слева). При нажатии панель
+закрывается, читатель остаётся на том же месте текста; настройки остаются. Больше ничего в панели не менять».
+Tas nozīmē:
+ 1. paneļa apakšā NAV pogas (ne «Свернуть содержание», ne «Закрыть», ne atdalītāja); pēdējais paneļa elements = slēdžu bloks;
+ 2. augšā labajā pusē — vārds «Свернуть» (EN «Collapse»), nevis ✕;
+ 3. pieskāriena laukums = no virsraksta «Текст и фон» beigām līdz paneļa labajai malai un augšmalai, >= 44 px augsts;
+    pieskāriens laukuma kreisajā galā, vidū un labajā galā aizver paneli; pieskāriens pašam virsrakstam neaizver;
+ 4. lasītājs paliek TAJĀ PAŠĀ teksta vietā (Страницы un Лента), uz vāku nemet, vēsturi nemaina; iestatījumi (izmērs, tēma, režīms,
+    tulkojumi, valoda) paliek;
+ 5. teksts nepārklājas ar virsrakstu 360 px platumā nevienā no 12 UI valodām;
+ 6. pieskāriens blakus panelim aizver kā līdz šim.
+# tehniskais slieksnis Lipikāra, nav S noteikums: lasīšanas vieta mainās ne vairāk par 4 px («на том же месте»); 1200 ms pēc pieskāriena;
+#   laukums >= 44 px (pieskāriena laukums); teksta rezerve pret virsrakstu >= 4 px.
 usage: python s_a315_aa_close.py <base-url>   (krīt pirms uz iepriekšējās būves, iet pēc); devices: QA_DEVICES
 """
+import glob
 import json
 import os
 import sys
@@ -32,6 +30,7 @@ LANG = "ru-iast"
 CHAP = "arcana-procedure"
 PX = 4
 res = []
+DATA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "data")
 
 STATE = """() => {
   const main = document.querySelector('.app-main');
@@ -54,19 +53,32 @@ STATE = """() => {
 
 BUTTON = """() => {
   const p = document.querySelector('.reader-panel');
-  const b = p && p.querySelector('.reader-aa-close');
-  const sw = p && p.querySelector('.reader-switch-label');
-  const sep = p && p.querySelector('.reader-aa-close-sep');
-  const old = p && [...p.querySelectorAll('button')].filter(x => /Свернуть содержание|Collapse contents/.test(x.innerText));
-  if (!b) return {exists: false, old: old ? old.length : null};
-  const br = b.getBoundingClientRect(), pr = p.getBoundingClientRect();
-  const kids = [...p.children];
-  return {exists: true, label: b.innerText.trim(), aria: b.getAttribute('aria-label'), old: old.length,
-    lines: b.querySelectorAll('svg line').length, rotate: !!b.querySelector('.lucide-rotate-cw'),
-    color: getComputedStyle(b).color, textColor: sw ? getComputedStyle(sw).color : null,
-    h: Math.round(br.height), last: kids[kids.length - 1] === b, sepBefore: !!sep && kids[kids.length - 2] === sep,
-    inside: br.top >= pr.top - 0.5 && br.bottom <= pr.bottom + 0.5,
-    geo: {l: br.left - pr.left, r: pr.right - br.right, b: pr.bottom - br.bottom, gap: sep ? br.top - sep.getBoundingClientRect().bottom : null, x0: br.left, x1: br.right, y0: br.top, y1: br.bottom, panelW: pr.width}, scrolls: p.scrollHeight > p.clientHeight + 1};
+  const b = p && p.querySelector('.reader-panel-close');
+  const t = p && p.querySelector('.reader-panel-title');
+  if (!b) return {exists: false};
+  const bad = [...p.querySelectorAll('button')].filter(x => /Свернуть содержание|Collapse contents|Закрыть|Close/.test(x.innerText)).length;
+  const bottomOld = p.querySelectorAll('.reader-aa-close, .reader-aa-close-sep').length;
+  const br = b.getBoundingClientRect(), pr = p.getBoundingClientRect(), tr = t.getBoundingClientRect();
+  const kids = [...p.children], sp = b.querySelector('span');
+  const sr = (sp || b).getBoundingClientRect();
+  return {exists: true, label: b.innerText.trim(), aria: b.getAttribute('aria-label'), svgs: b.querySelectorAll('svg').length, bad, bottomOld,
+    lastIsSwitches: kids[kids.length - 1].classList.contains('reader-switches'), lastCls: kids[kids.length - 1].className,
+    h: br.height, x0: br.left, x1: br.right, y0: br.top, y1: br.bottom,
+    title: {l: tr.left, r: tr.right, mid: (tr.top + tr.bottom) / 2}, textMid: (sr.top + sr.bottom) / 2,
+    gapTitle: br.left - tr.right, rightToPanel: pr.right - br.right - (parseFloat(getComputedStyle(p).borderRightWidth) || 0),
+    topToPanel: br.top - pr.top - (parseFloat(getComputedStyle(p).borderTopWidth) || 0),
+    text: {l: sr.left, r: sr.right}, scrolls: p.scrollHeight > p.clientHeight + 1};
+}"""
+
+# every UI language: the real strings in the panel at 360 px — the word must not touch / overlap the title
+FIT = """(s) => {
+  const p = document.querySelector('.reader-panel');
+  const t = p.querySelector('.reader-panel-title'), b = p.querySelector('.reader-panel-close'), sp = b.querySelector('span');
+  if (!sp) return {noSpan: true, titleR: 0, wordL: -99, wordR: 9999, panelR: 0, titleH: 0, wordH: 0};
+  t.textContent = s.title; sp.textContent = s.word;
+  const tr = t.getBoundingClientRect(), sr = sp.getBoundingClientRect(), br = b.getBoundingClientRect(), pr = p.getBoundingClientRect();
+  return {titleR: tr.right, wordL: sr.left, wordR: sr.right, btnL: br.left, btnR: br.right, panelR: pr.right, titleLines: Math.round(tr.height / 16),
+          wordH: Math.round(sr.height), titleH: Math.round(tr.height)};
 }"""
 
 OPEN_COUNT = "() => document.querySelectorAll('.mobile-menu[data-open] [aria-expanded=\"true\"]').length"
@@ -114,7 +126,7 @@ def run_device(p, dev, eng, o):
                 return True
         return False
 
-    def fresh(layout, lang=LANG, path=CHAP, extra="", vp=None):
+    def fresh(layout, lang=LANG, path=CHAP, vp=None):
         oo = dict(o, viewport=vp) if vp else o
         ctx = b.new_context(service_workers="block", locale="ru-RU" if lang == LANG else "en-US", **oo)
         ctx.add_init_script("try{localStorage.setItem('ap.readerHintSeen','1');localStorage.setItem('installDismissed','true');"
@@ -142,35 +154,35 @@ def run_device(p, dev, eng, o):
                     pg.evaluate("document.querySelectorAll('.mobile-menu[data-open] [data-toc-group-row]').forEach(e => e.click())")
                     pg.wait_for_timeout(400)
                 opened0 = pg.evaluate(f"({OPEN_COUNT})()")
-                pg.evaluate("(document.querySelector('.mobile-menu[data-open] button[aria-label=\"Закрыть меню\"]') || {click(){}}).click()")
+                pg.evaluate("(document.querySelector('.mobile-menu[data-open] button.sidebar-close') || {click(){}}).click()")
                 pg.wait_for_timeout(900)
                 bars(pg)
                 place = pg.evaluate(STATE)  # the reading place BEFORE the panel opens (with the panel open the dimming is under the point)
                 open_panel(pg)
                 if how == "button":
                     btn = pg.evaluate(f"({BUTTON})()")
-                    chk(dev, f"{layout}: panel has «Закрыть» with ✕ (two lines), no «Свернуть содержание», no rotate icon",
-                        btn["exists"] and btn["label"] == "Закрыть" and btn["lines"] == 2 and not btn["rotate"] and btn["old"] == 0, btn)
-                    chk(dev, f"{layout}: «Закрыть» is the last row under the divider, inside the panel",
-                        btn["exists"] and btn["last"] and btn["sepBefore"] and btn["inside"], btn)
-                    chk(dev, f"{layout}: colour = the panel's ordinary text colour (not red), row >= 40 px, clear aria-label",
-                        btn["exists"] and btn["color"] == btn["textColor"] and btn["h"] >= 40 and "Закрыть" in (btn["aria"] or ""), btn)
-                if how == "button" and btn["exists"]:
-                    g = btn["geo"]
-                    # exactly the old button's box on origin/main (S 12785), +-1 px
-                    chk(dev, f"{layout}: the button has the SAME box as the old «Свернуть содержание» (row at full panel width, 290 x 44, 15 px from the panel's edges)",
-                        abs(g["l"] - 15) <= 1 and abs(g["r"] - 15) <= 1 and abs((g["x1"] - g["x0"]) - 290) <= 1 and abs(btn["h"] - 44) <= 1 and abs(g["b"] - 15) <= 1, btn)
-                    # another panel element does NOT close the panel
-                    pg.evaluate("document.querySelector('.reader-panel-title').click()")
-                    pg.wait_for_timeout(500)
-                    chk(dev, f"{layout}: a tap on another panel element (the title) does not close the panel", pg.evaluate("!!document.querySelector('.reader-panel')"), "")
+                    chk(dev, f"{layout}: no button at the bottom (no «Закрыть», no «Свернуть содержание», no divider); the last element is the switches block",
+                        btn["exists"] and btn["bottomOld"] == 0 and btn["lastIsSwitches"], btn)
+                    chk(dev, f"{layout}: top right — the word «Свернуть» (no ✕, no other button text), clear aria-label",
+                        btn["exists"] and btn["label"] == "Свернуть" and btn["svgs"] == 0 and btn["bad"] == 0 and "Свернуть" in (btn["aria"] or ""), btn)
+                    chk(dev, f"{layout}: the touch area runs from the end of the title «Текст и фон» to the panel's right edge and top edge, >= 44 px high",
+                        btn["exists"] and btn["h"] >= 44 and btn["gapTitle"] >= -0.5 and btn["gapTitle"] <= 14 and abs(btn["rightToPanel"]) <= 1 and abs(btn["topToPanel"]) <= 1, btn)
+                    chk(dev, f"{layout}: the word sits on the title's line and does not touch the title",
+                        btn["exists"] and abs(btn["textMid"] - btn["title"]["mid"]) <= 6 and btn["text"]["l"] >= btn["title"]["r"] + 4, btn)
+                    if btn["exists"]:
+                        # a tap on the title itself does NOT close the panel (real tap, not a script click)
+                        tx = (btn["title"]["l"] + btn["title"]["r"]) / 2
+                        ty = btn["title"]["mid"]
+                        (pg.touchscreen.tap if touch else pg.mouse.click)(tx, ty)
+                        pg.wait_for_timeout(600)
+                        chk(dev, f"{layout}: a tap on the title itself does not close the panel", pg.evaluate("!!document.querySelector('.reader-panel')"), {"x": tx, "y": ty})
                 before = dict(pg.evaluate(STATE), scrollTop=place["scrollTop"], block=place["block"], blockTop=place["blockTop"])
                 if how == "button":
-                    if not pg.locator(".reader-aa-close").count():
-                        chk(dev, f"{layout}: button tap", False, "no .reader-aa-close")
+                    if not pg.locator(".reader-panel-close").count():
+                        chk(dev, f"{layout}: button tap", False, "no .reader-panel-close")
                         ctx.close()
                         continue
-                    tap(pg, ".reader-aa-close", 1300)
+                    tap(pg, ".reader-panel-close", 1300)
                 else:
                     # a tap beside the panel (on the dimming), as before
                     (pg.touchscreen.tap if touch else pg.mouse.click)(8, 200)
@@ -196,8 +208,8 @@ def run_device(p, dev, eng, o):
                 chk(dev, f"{layout}: button ends like a tap beside the panel (path, history length, panel closed)",
                     a["path"] == c["path"] and a["length"] == c["length"] and a["panel"] == c["panel"], {"button": a, "beside": c})
             for vp in ([None] + ([{"width": 360, "height": 600}] if dev == "pixel7" and layout == "page" else [])):
-                # S 12785: a tap on the row's left edge, middle and right edge closes, the reading place stays
-                for pt in ("left edge", "middle", "right edge"):
+                # S 12928: a tap on the area's left end, middle and right end closes, the reading place stays
+                for pt in ("left end", "middle", "right end"):
                     ctx, pg = fresh(layout, vp=vp)
                     qa.scroll_chapter(pg, 0.35)
                     pg.wait_for_timeout(900)
@@ -205,17 +217,17 @@ def run_device(p, dev, eng, o):
                     place = pg.evaluate(STATE)
                     open_panel(pg)
                     g = pg.evaluate(f"({BUTTON})()")
+                    tag = f"{layout}{' LOW 360x600' if vp else ''}"
                     if not g["exists"]:
-                        chk(dev, f"{layout}{" LOW 360x600" if vp else ""}: strip tap {pt}", False, g)
+                        chk(dev, f"{tag}: area tap {pt}", False, g)
                         ctx.close()
                         continue
-                    q = g["geo"]
-                    x = {"left edge": q["x0"] + 3, "middle": (q["x0"] + q["x1"]) / 2, "right edge": q["x1"] - 3}[pt]
-                    y = (q["y0"] + q["y1"]) / 2
+                    x = {"left end": g["x0"] + 3, "middle": (g["x0"] + g["x1"]) / 2, "right end": g["x1"] - 3}[pt]
+                    y = {"left end": g["y0"] + 22, "middle": (g["y0"] + g["y1"]) / 2, "right end": g["y1"] - 6}[pt]
                     (pg.touchscreen.tap if touch else pg.mouse.click)(x, y)
                     pg.wait_for_timeout(1300)
                     af = pg.evaluate(STATE)
-                    chk(dev, f"{layout}{" LOW 360x600" if vp else ""}: strip tap {pt} ({round(x)},{round(y)}) closes the panel, reading place stays",
+                    chk(dev, f"{tag}: area tap {pt} ({round(x)},{round(y)}) closes the panel, reading place stays",
                         not af["panel"] and af["path"] == place["path"] and abs(af["scrollTop"] - place["scrollTop"]) <= PX and af["block"] == place["block"]
                         and abs(af["blockTop"] - place["blockTop"]) <= PX, {"before": place, "after": af})
                     ctx.close()
@@ -223,7 +235,17 @@ def run_device(p, dev, eng, o):
             ctx, pg = fresh("page", lang="en")
             open_panel(pg)
             btn = pg.evaluate(f"({BUTTON})()")
-            chk(dev, "EN label «Close»", btn["exists"] and btn["label"] == "Close" and btn["old"] == 0, btn)
+            chk(dev, "EN label «Collapse»", btn["exists"] and btn["label"] == "Collapse" and btn["bad"] == 0 and btn["bottomOld"] == 0, btn)
+            ctx.close()
+            # 360 px, every UI language: the word next to the title, no overlap, the title stays on one line
+            ctx, pg = fresh("page", vp={"width": 360, "height": 600})
+            open_panel(pg)
+            for f in sorted(glob.glob(os.path.join(DATA, "ui.*.json"))):
+                d = json.load(open(f, encoding="utf-8"))
+                code = os.path.basename(f)[3:-5]
+                r = pg.evaluate(f"({FIT})", {"title": d["reader.textSettings"], "word": d.get("reader.collapse", "")})
+                chk(dev, f"360 px, UI {code}: «{d.get('reader.collapse', '')}» beside «{d['reader.textSettings']}» — no overlap, one line, inside the panel",
+                    bool(d.get("reader.collapse")) and r["wordL"] >= r["titleR"] + 4 and r["wordR"] <= r["panelR"] + 0.5 and r["titleH"] <= 24 and r["wordH"] <= 24, r)
             ctx.close()
     finally:
         b.close()
