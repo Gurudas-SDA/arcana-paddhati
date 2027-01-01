@@ -7,6 +7,8 @@
     «Арчана-дипика» RU 2024 (29 vietas «маха-прасад», t.sk. satura rādītājs «предложение маха-прасада»); «Стандарты» noteikums 14 — rakstība no vedabase.io.
     «махапрасад» vienā vārdā prozā nedrīkst palikt (data/book.ru*.json, data/pereskaz.ru.json, scripts/moods/moods.json ru/ru-iast). Sanskrits ar diakritiku («маха̄-праса̄дам̇») un citu valodu teksti (uk) netiek aiztikti;
     lekciju CA transkripti (public/transcripts) netiek aiztikti.
+(8) Satkirti balss msg 12738: «прасад / маха-прасад» krievu tekstā tiek locīts — nelocītā «…прасадам» vienskaitlī nedrīkst palikt («давая маха-прасад», «предлагают прасад»,
+    «приходили получить прасад», «за прасадом приходят»); sanskrits ar diakritiku un «идам асанам» neskarti. Avots: Vedabase RU («маха-прасадом» Антья 16.59, «маха-прасаду» Антья 11.20).
 # tehniskais slieksnis Lipikāra, nav S noteikums: nav — visas pārbaudes ir uzdevuma A294c punkti.
 usage: python s_a294c_russian_style_ch7.py   (DATA_DIR env = cita data mape)
 """
@@ -22,6 +24,8 @@ results = []
 
 ONEWORD = re.compile(r"(?<![\w\u0304\u0323])[Мм]ахапрасад[а-яё]*")
 HYPHEN = re.compile(r"(?<![\w\u0304\u0323])[Мм]аха-прасад[а-яё]*")
+PRASADAM = re.compile(r"(?<![\w\u0304\u0323])[Пп]расадам(?!\w)")
+WANT8 = ["давая маха-прасад,", "предлагают прасад,", "предлагают прасад и так далее", "приходили получить прасад."]
 OLD6 = "раздать все вайшнавам"
 NEW6 = "раздать всем вайшнавам"
 
@@ -59,6 +63,12 @@ for path, only_ru in targets:
     h = ONEWORD.findall(joined)
     check(fn, f"(7) nav «махапрасад…» vienā vārdā prozā ({len(h)})", not h, h[:3])
     check(fn, "(7) «маха-прасад» (ar defisi, kā Vedabase RU) ir", bool(HYPHEN.search(joined)))
+    pr = PRASADAM.findall(joined)
+    check(fn, f"(8) nav nelocītās «прасадам» ({len(pr)})", not pr)
+    if fn == "pereskaz.ru.json":
+        check(fn, "(8) «за прасадом приходят»", "за прасадом приходят" in joined)
+    else:
+        check(fn, "(8) jaunās formas (маха-прасад / прасад) ir", all(w in joined for w in WANT8), [w for w in WANT8 if w not in joined])
     old = [t for t in texts if OLD6 in t]
     check(fn, f"(6) nav «{OLD6}» ({len(old)})", not old)
     if fn != "pereskaz.ru.json":
