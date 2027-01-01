@@ -61,8 +61,8 @@ def run(p, dev, eng, o, mode):
     menu = lambda: pg.locator(".mobile-menu[data-open]").count() == 1
     chap = lambda sid: pg.locator(f".mobile-menu[data-open] nav button[data-toc-chapter='{sid}']")
     lit = lambda loc: loc.count() == 1 and loc.get_attribute("data-toc-lit") is not None
-    lit_in_emb_now = lambda: pg.locator(".mobile-menu[data-open] nav [data-toc-lit][href$='/gaudiya-emblem/'], .mobile-menu[data-open] nav [data-toc-lit][data-toc-chapter='gaudiya-emblem'], .mobile-menu[data-open] nav li:has(> div > button[data-toc-chapter='gaudiya-emblem']) [data-toc-lit]").count() >= 1
-    nlit = lambda: pg.locator(".mobile-menu[data-open] nav [data-toc-lit]").count()
+    lit_in_emb_now = lambda: pg.locator(".mobile-menu[data-open] aside [data-toc-lit][href$='/gaudiya-emblem/'], .mobile-menu[data-open] aside [data-toc-lit][data-toc-chapter='gaudiya-emblem'], .mobile-menu[data-open] nav li:has(> div > button[data-toc-chapter='gaudiya-emblem']) [data-toc-lit]").count() >= 1
+    nlit = lambda: pg.locator(".mobile-menu[data-open] aside [data-toc-lit]").count()
 
     def show_bars():
         if not shown():
@@ -108,7 +108,7 @@ def run(p, dev, eng, o, mode):
 
     # Finish the menu scenario before measuring unrelated reading controls.
     if menu():
-        flow.tap(pg.locator('.mobile-menu[data-open] button[aria-label="Закрыть меню"]'),wait=700)
+        flow.tap(pg.locator('.mobile-menu[data-open] button.sidebar-close'),wait=700)
     chk(dev,'(2) menu scenario closes before reader geometry checks',not menu())
     # ---- (3) bottom bar ----
     pg.goto(f"{BASE}/{LANG}/{VIG}/", wait_until="networkidle"); pg.wait_for_timeout(900)

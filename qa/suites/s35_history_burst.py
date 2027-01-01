@@ -272,7 +272,7 @@ def start(browser, options, mode, scripts=()):
 
 
 SETTLED = """() => [location.pathname + location.hash, window.__qaFetching || 0,
-  JSON.stringify([...document.querySelectorAll('.mobile-menu[data-open] nav [data-toc-lit], .mobile-menu[data-open] nav [aria-expanded=true]')]
+  JSON.stringify([...document.querySelectorAll('.mobile-menu[data-open] aside [data-toc-lit], .mobile-menu[data-open] nav [aria-expanded=true]')]
     .map(e => e.dataset.tocRow || e.dataset.tocGroup || e.dataset.tocChapter)), history.length]"""
 
 

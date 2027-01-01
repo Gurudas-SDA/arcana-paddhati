@@ -4,7 +4,7 @@ import qa
 STATE = """() => {
  const nav = document.querySelector('.mobile-menu[data-open] nav');
  return {url: location.pathname + location.hash, menu: !!nav,
-   lit: nav ? [...nav.querySelectorAll('[data-toc-lit]')].map(e=>e.dataset.tocRow) : [],
+   lit: nav ? [...nav.closest('aside').querySelectorAll('[data-toc-lit]')].map(e=>e.dataset.tocRow) : [],
    // V37: a group's expanded state is on its arrow ([data-toc-toggle]), its name opens its page
    open: nav ? [...nav.querySelectorAll('[aria-expanded=true][data-toc-group],[aria-expanded=true][data-toc-toggle],[aria-expanded=true][data-toc-chapter]')]
       .map(e=>e.dataset.tocGroup || e.dataset.tocToggle || e.dataset.tocChapter).sort() : [],

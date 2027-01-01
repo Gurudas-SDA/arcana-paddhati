@@ -1477,60 +1477,86 @@ export default function Sidebar({
 
   return (
     <aside className="flex flex-col h-full bg-white border-r border-[color:var(--line-hairline)]">
-      {/* Header */}
-      <div className="px-4 py-4 border-b border-[color:var(--line-hairline)]">
-      <div className="flex items-center justify-between gap-3">
+      {/* Header. A325 (Satkirti msg 12933 / 12952 / 12957): ONE top row — at the left ⌂ «В начало» (the former first row of the list, the same
+          look as the other list rows: not large, not bold, not gold), at the right the word «Свернуть» (instead of ✕; closes the panel,
+          the reader stays on the same place). «Обложка» is no longer here. Touch areas: «В начало» — from the left edge to the end of the
+          word; «Свернуть» — the whole rest of the row to the panel's right edge, the row's full height. */}
+      <div className="sidebar-head flex items-stretch border-b border-[color:var(--line-hairline)]">
         <Link
           href={localeHref(lang)}
-          onClick={(e) => leaveTo(e, localeHref(lang))}
-          title={t(ui, "sidebar.cover")}
-          className="flex items-center gap-2 min-w-0 rounded-sm hover:opacity-80 transition-opacity"
+          onClick={(e) => {
+            // A309 (S 12598 / 12609 / 12612 / 12621) «В начало»: the first tap folds the whole contents to the base view (every group and
+            // chapter list closed, the list at the top) — the panel stays, the page / URL stay, only this row is lit. The next tap, while
+            // it is lit and everything is folded, closes the panel and opens the cover. Folding is not a history step (V89).
+            // A325: the row is always in the header, so the same first tap also brings the «Содержание» start view from «Закладки» / «Заметки»
+            // and from a search text (the search is cleared, the tab is «Содержание»).
+            const fromElsewhere = tab !== "contents" || !!searchQuery.trim();
+            if (fromElsewhere || !(coverLit && allCollapsed)) {
+              e.preventDefault();
+              if (tab !== "contents") chooseTab("contents");
+              if (searchQuery.trim()) onSearchChange("");
+              setHomeArmed(true);
+              step("cover", baseParts(parts, sections));
+              const toTop = () => {
+                if (navRef.current) navRef.current.scrollTop = 0;
+              };
+              toTop();
+              requestAnimationFrame(() => {
+                toTop();
+                saveNavScroll();
+              });
+              return;
+            }
+            setPartsState(baseParts(parts, sections));
+            if (isMenuEntry()) setView({ apParts: partsSnapshot() });
+            leaveTo(e, localeHref(lang));
+          }}
+          aria-current={selectedId === null ? "page" : undefined}
+          data-toc-cover=""
+          data-toc-lit={lit("cover", selectedId === null) ? "" : undefined}
+          data-toc-row="cover"
+          {...loadingProps("cover")}
+          className={`sidebar-link sidebar-home shrink-0 text-left pl-4 pr-3 py-3 flex items-center gap-2 transition-colors ${
+            lit("cover", selectedId === null)
+              ? "bg-[var(--ds-row-lit)] border-l-3 border-[var(--ap-gold)]"
+              : "hover:bg-[#FDF8F0] border-l-3 border-transparent"
+          }`}
         >
           <svg
             aria-hidden="true"
-            width="20"
-            height="20"
+            width="14"
+            height="14"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor" style={{ color: "var(--ap-gold)" }}
             strokeWidth="2"
             strokeLinecap="round"
             strokeLinejoin="round"
+            className="shrink-0"
           >
-            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
-            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+            <path d="M3 10.5 12 3l9 7.5" />
+            <path d="M5 9.5V21h14V9.5" />
           </svg>
-          <h2
-            className="contents-title text-lg font-semibold leading-snug break-words"
-            style={{ color: "var(--ap-gold)" }}
+          <span
+            className={`text-sm leading-snug ${
+              lit("cover", selectedId === null)
+                ? "font-semibold text-[var(--ap-gold)]"
+                : "text-[#2C1810]"
+            }`}
           >
-            {/* A309 (S 12598): the head link is «Обложка» (one tap closes the panel and opens the cover); the tab stays «Содержание» */}
-            {t(ui, "sidebar.cover")}
-          </h2>
+            {t(ui, "sidebar.home")}
+          </span>
+          {loadingNote("cover")}
         </Link>
-        {/* Mobile close button */}
+        {/* «Свернуть» (A325; UI key reader.collapse, as in the «Аа» panel): closes the panel, the reader stays where it was. */}
         <button
+          type="button"
           onClick={onClose}
-          className="sidebar-close p-1 rounded text-[#2C1810] hover:bg-[#F5E6C8] transition-colors"
-          aria-label={t(ui, "sidebar.closeMenu")}
+          className="sidebar-close flex-1 flex items-center justify-end min-h-[44px] pr-4 pl-2 hover:bg-[#F5E6C8] text-sm leading-snug text-[color:var(--rd-muted,#5C3D2E)] transition-colors"
+          aria-label={`${t(ui, "reader.collapse")}: ${t(ui, "sidebar.closeMenu")}`}
         >
-          {/* V33: currentColor, so the dark background repaints it (was a fixed #2C1810: 1.0:1 on the dark panel) */}
-          <svg
-            width="20"
-            height="20"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          >
-            <line x1="18" y1="6" x2="6" y2="18" />
-            <line x1="6" y1="6" x2="18" y2="18" />
-          </svg>
+          <span>{t(ui, "reader.collapse")}</span>
         </button>
-      </div>
-        {/* The language menu is only in the reader's «Аа» panel (Reader v7.8). */}
       </div>
 
       {/* Search. Enter / the keyboard's "Search"/"Go" key submits the form:
@@ -2049,71 +2075,6 @@ export default function Sidebar({
         />
       )}
       <nav className="flex-1 min-h-0 flex flex-col" hidden={showBookmarks || showNotes || undefined}>
-      {!normalizedQuery && (
-        <div className="toc-fixed shrink-0 pt-2 pb-1 border-b border-[color:var(--line-hairline)]">
-          <Link
-            href={localeHref(lang)}
-            onClick={(e) => {
-              // A309 (S 12598 / 12609 / 12612 / 12621) «В начало»: the first tap folds the whole contents to the base view (every group and
-              // chapter list closed, the list at the top) — the panel stays, the page / URL stay, only this row is lit. The next tap, while
-              // it is lit and everything is folded, closes the panel and opens the cover. Folding is not a history step (V89).
-              if (!(coverLit && allCollapsed)) {
-                e.preventDefault();
-                setHomeArmed(true);
-                step("cover", baseParts(parts, sections));
-                const toTop = () => {
-                  if (navRef.current) navRef.current.scrollTop = 0;
-                };
-                toTop();
-                requestAnimationFrame(() => {
-                  toTop();
-                  saveNavScroll();
-                });
-                return;
-              }
-              setPartsState(baseParts(parts, sections));
-              if (isMenuEntry()) setView({ apParts: partsSnapshot() });
-              leaveTo(e, localeHref(lang));
-            }}
-            aria-current={selectedId === null ? "page" : undefined}
-            data-toc-cover=""
-            data-toc-lit={lit("cover", selectedId === null) ? "" : undefined}
-            data-toc-row="cover"
-            {...loadingProps("cover")}
-            className={`sidebar-link w-full text-left px-4 py-3 flex items-center gap-2 transition-colors ${
-              lit("cover", selectedId === null)
-                ? "bg-[var(--ds-row-lit)] border-l-3 border-[var(--ap-gold)]"
-                : "hover:bg-[#FDF8F0] border-l-3 border-transparent"
-            }`}
-          >
-            <svg
-              aria-hidden="true"
-              width="14"
-              height="14"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor" style={{ color: "var(--ap-gold)" }}
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              className="shrink-0"
-            >
-              <path d="M3 10.5 12 3l9 7.5" />
-              <path d="M5 9.5V21h14V9.5" />
-            </svg>
-            <span
-              className={`text-sm leading-snug ${
-                lit("cover", selectedId === null)
-                  ? "font-semibold text-[var(--ap-gold)]"
-                  : "text-[#2C1810]"
-              }`}
-            >
-              {t(ui, "sidebar.home")}
-            </span>
-            {loadingNote("cover")}
-          </Link>
-        </div>
-      )}
       <div ref={navRef as React.RefObject<HTMLDivElement>} className="toc-scroll flex-1 min-h-0 overflow-y-auto sidebar-scroll py-2">
         {results ? (
           results.length === 0 ? (

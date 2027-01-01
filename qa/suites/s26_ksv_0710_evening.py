@@ -73,7 +73,7 @@ def run(p, dev, eng, o):
         pg.wait_for_timeout(ms)
 
     SETTLED = """() => [location.pathname + location.hash, window.__qaFetching || 0, !!document.querySelector('.mobile-menu[data-open] nav'),
-      JSON.stringify([...document.querySelectorAll('.mobile-menu[data-open] nav [data-toc-lit], .mobile-menu[data-open] nav [aria-expanded=true]')]
+      JSON.stringify([...document.querySelectorAll('.mobile-menu[data-open] aside [data-toc-lit], .mobile-menu[data-open] nav [aria-expanded=true]')]
         .map(e => e.dataset.tocRow || e.dataset.tocGroup || e.dataset.tocChapter)), history.length]"""
 
     def settled(before_url, moves, limit=6000):
@@ -132,7 +132,7 @@ def run(p, dev, eng, o):
             flow.bars()
             tap('[data-reader-action=aa]', 500)
 
-    lit = lambda: pg.evaluate("() => [...document.querySelectorAll('.mobile-menu[data-open] nav [data-toc-lit]')].map(e => e.getAttribute('data-toc-row'))")
+    lit = lambda: pg.evaluate("() => [...document.querySelectorAll('.mobile-menu[data-open] aside [data-toc-lit]')].map(e => e.getAttribute('data-toc-row'))")
 
     # ---------- 1 + 2: switches and language only in «Аа» ----------
     goto("kartika-bhajans/")
@@ -173,7 +173,7 @@ def run(p, dev, eng, o):
     #  tehniskais slieksnis Lipikāra, nav S noteikums; was > 50)
     contents()
     f = pg.evaluate("""() => { const nav = document.querySelector('.mobile-menu[data-open] nav'); const sc = nav.querySelector('.toc-scroll');
-        const cov = nav.querySelector('[data-toc-cover]'); const r0 = cov.getBoundingClientRect().top;
+        const cov = nav.closest('aside').querySelector('[data-toc-cover]'); const r0 = cov.getBoundingClientRect().top;
         const fits = sc.scrollHeight <= sc.clientHeight + 2; sc.scrollTop = sc.scrollHeight; const r1 = cov.getBoundingClientRect().top;
         const first = sc.querySelector('[data-toc-row]');
         return {fits, inScroll: sc.contains(cov), moved: Math.abs(r1 - r0), scrolled: sc.scrollTop,
@@ -860,7 +860,7 @@ def run_v781(p, dev, eng, o):
         pg = c.new_page()
         flow = Contents(pg, qa.TocMode("default"), touch)
         tapxy, tap, bars = helpers(pg)
-        LIT = "() => [...document.querySelectorAll('.mobile-menu[data-open] nav [data-toc-lit]')].map(e => e.getAttribute('data-toc-row'))"
+        LIT = "() => [...document.querySelectorAll('.mobile-menu[data-open] aside [data-toc-lit]')].map(e => e.getAttribute('data-toc-row'))"
         ROW = """(r) => { const el = [...document.querySelectorAll('.mobile-menu[data-open] nav [data-toc-row]')].find(e => e.getAttribute('data-toc-row') === r);
             if (!el) return null; el.scrollIntoView({block: 'center'}); const b = el.getBoundingClientRect();
             return {x: b.left + Math.min(40, b.width / 2), y: b.top + b.height / 2, tag: el.tagName, exp: el.getAttribute('aria-expanded'),
