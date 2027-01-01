@@ -195,7 +195,7 @@ def run(p, dev, eng, o):
                 break
             if pg.locator(sel).count():
                 tap(sel)
-    rows = pg.evaluate("""() => [...document.querySelectorAll('.mobile-menu[data-open] nav [data-toc-row]')].map(e => e.getAttribute('data-toc-row'))""")
+    rows = pg.evaluate("""() => [...document.querySelectorAll('.mobile-menu[data-open] aside [data-toc-row]')].map(e => e.getAttribute('data-toc-row'))""")
     kinds = {}
     for r in rows:
         k = r.split(":")[0]
@@ -246,6 +246,11 @@ def run(p, dev, eng, o):
                 if pg.locator(sel).count():
                     tap(sel)
 
+    def need(r, aw):
+        # A325 (S 12933/12952): «В начало» is in the top row, its touch area runs from the left edge to the end of the word («Свернуть» has the
+        # rest of the row); the other rows keep the full-strip thresholds.   # tehniskais slieksnis Lipikāra, nav S noteikums: cover >= 64 px
+        return 64 if r == "cover" else aw * (0.95 if r.startswith("sub:") else 0.6)
+
     bad = []
     for r in sample:
         for side in ("right", "left"):
@@ -256,7 +261,7 @@ def run(p, dev, eng, o):
             # both times, so the check keeps its strength   # tehniskais slieksnis Lipikāra, nav S noteikums
             for attempt in (0, 1):
                 q = pg.evaluate("""async ([r, side]) => {
-                    const el = [...document.querySelectorAll('.mobile-menu[data-open] nav [data-toc-row]')].find(e => e.getAttribute('data-toc-row') === r);
+                    const el = [...document.querySelectorAll('.mobile-menu[data-open] aside [data-toc-row]')].find(e => e.getAttribute('data-toc-row') === r);
                     if (!el) return null;
                     const list = document.querySelector('.mobile-menu[data-open] .toc-scroll');
                     const aside = document.querySelector('.mobile-menu[data-open] aside');
@@ -318,7 +323,7 @@ def run(p, dev, eng, o):
                         reacted = reacted and after['url'] == before['url']
                         if before['lit'] == [r]:
                             reacted = reacted and after['lit'] == [r]
-                if reacted and q["w"] >= q["aw"] * (0.95 if r.startswith("sub:") else 0.6):
+                if reacted and q["w"] >= need(r, q["aw"]):
                     break
                 if attempt == 0:
                     prepare_rows() if r == "cover" else restore_fixture()
@@ -326,7 +331,7 @@ def run(p, dev, eng, o):
                 bad.append((r, side, "row not under the edge tap point"))
                 continue
             # Keep the original full-panel width thresholds at both edges.
-            if not reacted or q["w"] < q["aw"] * (0.95 if r.startswith("sub:") else 0.6):
+            if not reacted or q["w"] < need(r, q["aw"]):
                 bad.append((r, side, after, round(q["w"]), round(q["aw"])))
             if r != 'cover':
                 # V89: Vraja msg 7859/7903 Nr.3 A - the fixture is no longer restored with Back (expanding / collapsing writes no history
@@ -861,7 +866,7 @@ def run_v781(p, dev, eng, o):
         flow = Contents(pg, qa.TocMode("default"), touch)
         tapxy, tap, bars = helpers(pg)
         LIT = "() => [...document.querySelectorAll('.mobile-menu[data-open] aside [data-toc-lit]')].map(e => e.getAttribute('data-toc-row'))"
-        ROW = """(r) => { const el = [...document.querySelectorAll('.mobile-menu[data-open] nav [data-toc-row]')].find(e => e.getAttribute('data-toc-row') === r);
+        ROW = """(r) => { const el = [...document.querySelectorAll('.mobile-menu[data-open] aside [data-toc-row]')].find(e => e.getAttribute('data-toc-row') === r);
             if (!el) return null; el.scrollIntoView({block: 'center'}); const b = el.getBoundingClientRect();
             return {x: b.left + Math.min(40, b.width / 2), y: b.top + b.height / 2, tag: el.tagName, exp: el.getAttribute('aria-expanded'),
                     href: el.getAttribute('href')}; }"""
@@ -886,7 +891,7 @@ def run_v781(p, dev, eng, o):
                         tap(sel)
 
         prepare()
-        rows = pg.evaluate("""() => [...document.querySelectorAll('.mobile-menu[data-open] nav [data-toc-row]')].map(e => ({r: e.getAttribute('data-toc-row'),
+        rows = pg.evaluate("""() => [...document.querySelectorAll('.mobile-menu[data-open] aside [data-toc-row]')].map(e => ({r: e.getAttribute('data-toc-row'),
             tag: e.tagName, exp: e.getAttribute('aria-expanded')}))""")
         pick = {}
         for x in rows:

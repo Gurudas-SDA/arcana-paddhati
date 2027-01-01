@@ -152,7 +152,8 @@ def run(browser, device, options, mode, theme):
         assert state()["menu"] and field.input_value() == "Свагата"
         # Rule 9.2: Back returns to the cover's search, not to the clicked
         # chapter. None of these result rows stands for that reading place.
-        assert state()["url"] == before["url"] and state()["lit"] == [], state()
+        # A325: the header row «В начало» stays visible during the search and, the reader being on the cover, is the lit place
+        assert state()["url"] == before["url"] and state()["lit"] == ["cover"], state()
         assert not errors, errors
         results.append(True)
         print(f"  [PASS] {device} {mode}/{theme}: chapter, Back, collapse, cover, search and full-width taps", flush=True)
