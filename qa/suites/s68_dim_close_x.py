@@ -6,7 +6,7 @@ Task (maket approved: msg 5603 «идеально», 5610 «подтвержда
 2) the window's ✕ sits on the level of the top line («НАСТРОЕНИЕ ГУРУДЕВА · 2») (centre ±6 px) AND, since V61
    (Vraja Lila question 2 «А», 30.10.2026), the ✕ centre is 30/30 px from the card's corner (round 44×44 master ✕);
    the header's top padding is set so the top line's centre is at that same height (phone and desktop);
-   the «Аа» panel's ✕ on its top line at the right.
+   the «Аа» panel's «Свернуть» (A315c; ✕ before) on its top line at the right.
 # tehniskais slieksnis Lipikāra, nav S noteikums: «on the level» = the ✕ glyph's centre within 6 px of the top
 #   line's centre; dimming edge = bar top ±1 px; colour read as computed rgba.
 usage: python s68_dim_close_x.py <base-url>
@@ -93,8 +93,8 @@ with sync_playwright() as p:
         show_bars(pg)
         pg.evaluate("document.querySelector('[data-reader-action=aa]').click()")
         pg.wait_for_timeout(500)
-        x = pg.evaluate(f"({XPOS})(['.reader-panel', '.reader-panel-title', '.reader-panel-close svg'])")
-        check(dev, "«Аа» panel: ✕ on the top line, at the right", x and abs(x["xMid"] - x["lineMid"]) <= 6 and x["closeMarginRight"] == "-14px", x)
+        x = pg.evaluate(f"({XPOS})(['.reader-panel', '.reader-panel-title', '.reader-panel-close span'])")
+        check(dev, "«Аа» panel: «Свернуть» on the top line, at the right", x and abs(x["xMid"] - x["lineMid"]) <= 6 and x["closeMarginRight"] == "-14px", x)
 
         # 4. install window: same dimming (opened by its own button where the page offers one)
         if pg.evaluate("!!document.querySelector('.install-backdrop')") is False:

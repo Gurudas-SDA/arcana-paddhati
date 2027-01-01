@@ -1579,16 +1579,22 @@ html[data-aa-open] .lang-backdrop.lang-backdrop-out {
   font-size: 14px;
   font-weight: 600;
 }
+/* A315c (Satkirti msg 12928): the word «Свернуть» at the right of the top row; the touch area = the whole top row from the end of the
+   title to the panel's right and top edges (negative margins = the panel's padding), >= 44 px high; the row's height stays as it was. */
+.reader-panel-title {
+  flex: 0 0 auto;
+}
 .reader-panel-close {
-  display: inline-flex;
-  width: 36px;
-  height: 36px;
-  margin-right: -14px;
-  margin-top: -8px;
+  display: flex;
+  flex: 1 1 auto;
   align-items: center;
-  justify-content: center;
-  border-radius: 9999px;
+  justify-content: flex-end;
+  min-height: 44px;
+  margin: -10px -14px -6px 0;
+  padding: 0 14px 4px 0;
+  font-size: 14px;
   color: var(--rd-muted);
+  -webkit-tap-highlight-color: transparent;
 }
 .reader-panel-label {
   margin: 10px 0 6px;
@@ -1706,29 +1712,6 @@ html[data-aa-open] .lang-backdrop.lang-backdrop-out {
 .reader-switch-track[data-on] .reader-switch-knob {
   transform: translateX(16px);
 }
-/*@v97*/
-/* V97 → A315 (Satkirti msg 12764/12785): separator + «Закрыть» — the SAME row as the old «Свернуть содержание» (same place, size
-   and spacing; the whole row is the button); only the word, the ✕ and the function changed; panel text colour, not red */
-.reader-aa-close-sep {
-  margin: var(--space-12) 0 var(--space-12);
-  border: 0;
-  border-top: 1px solid var(--rd-border);
-}
-.reader-aa-close {
-  display: flex;
-  align-items: center;
-  gap: var(--space-8);
-  width: 100%;
-  min-height: var(--target);
-  padding: var(--space-4) 0;
-  font-size: 14px;
-  color: var(--rd-fg);
-  -webkit-tap-highlight-color: transparent;
-}
-.reader-aa-close svg {
-  flex-shrink: 0;
-}
-/*@/v97*/
 
 /* Search (Reader v7.8, Satkirti 07.10.2026): the found word stands out — in the
    results and, after opening one, in the text (CSS Custom Highlight API). */
@@ -2982,13 +2965,13 @@ html[data-ap-stepping] .reader-history-btn:disabled {
     margin-top: var(--space-4);
     gap: 0;
   }
-  .reader-switch,
-  .reader-aa-close {
+  .reader-switch {
     padding-top: 0;
     padding-bottom: 0;
   }
-  .reader-aa-close-sep {
-    margin: var(--space-4) 0;
+  .reader-panel-close {
+    margin: -4px -12px -12px 0;
+    padding: 0 12px 16px 0;
   }
 }
 /*@/v99*/

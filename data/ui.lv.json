@@ -69,6 +69,7 @@
   "reader.chapterOf": "{n}. nodaļa no {total}",
   "reader.progress": "Izlasīts nodaļā",
   "reader.close": "Aizvērt",
+  "reader.collapse": "Sakļaut",
   "reader.hintTouch": "Pieskarieties tukšai vietai — parādīsies izvēlne",
   "reader.hintMouse": "Noklikšķiniet tukšā vietā — parādīsies izvēlne",
   "reader.cover": "Vāks",

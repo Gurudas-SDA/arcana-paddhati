@@ -69,6 +69,7 @@
   "reader.chapterOf": "Розділ {n} з {total}",
   "reader.progress": "Прочитано в розділі",
   "reader.close": "Закрити",
+  "reader.collapse": "Згорнути",
   "reader.hintTouch": "Торкніться вільного місця — з’явиться меню",
   "reader.hintMouse": "Натисніть на вільне місце — з’явиться меню",
   "reader.cover": "Обкладинка",

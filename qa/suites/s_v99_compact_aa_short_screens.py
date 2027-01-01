@@ -1,6 +1,6 @@
 """V99 Враджа Лила msg 2980: «более компактное меню, но только когда речь идёт о низких экранах... в остальном оно должно оставаться как сейчас».
 Vraja's criteria: (1) on a LOW screen (by height; older Android phones) the «Аа» window is more compact and fits without scrolling,
-the last button «Закрыть» (A315; V98 «Свернуть содержание» before) included; (2) iPhone 14, iPad, desktop, Pixel 7 look exactly as before;
+the last row of the window (A315c: no bottom button any more; V98 «Свернуть содержание», A315 «Закрыть» before) included; (2) iPhone 14, iPad, desktop, Pixel 7 look exactly as before;
 (3) every item and the button work as before; light and night themes.
 # tehniskais slieksnis Lipikāra, nav S noteikums: low = viewport height <= 700 px (CSS @media max-height: 700px); fixed tall-device sizes = V98 main (+-1 px);
 # tehniskais slieksnis Lipikāra, nav S noteikums: no font shrinks in the compact window (smallest = 12 px, as on tall screens; caps labels 11 px as before)
@@ -26,12 +26,12 @@ LOW = [("low-360x640", 360, 640), ("low-360x600", 360, 600), ("low-320x568", 320
 TALL_EXPECT = json.loads(os.environ.get("V99_TALL_EXPECT") or open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "s_v99_tall_expect.json")).read())
 
 MEASURE = """() => { const p = document.querySelector('.reader-panel'); const r = p.getBoundingClientRect();
-  const last = document.querySelector('.reader-aa-close'); const lr = last.getBoundingClientRect();
+  const last = p.lastElementChild; const lr = last.getBoundingClientRect();
   const labs = [...p.querySelectorAll('.reader-panel-label')].map(e => getComputedStyle(e).marginTop + '/' + getComputedStyle(e).marginBottom);
   return {top: r.top, bottom: r.bottom, w: r.width, h: r.height, vh: window.innerHeight,
     scrollH: p.scrollHeight, clientH: p.clientHeight, lastBottom: lr.bottom, lastTop: lr.top,
     fontMin: Math.min(...[...p.querySelectorAll('button span, button, .reader-panel-title, .reader-size-value, .lang-field-value')].map(e => parseFloat(getComputedStyle(e).fontSize))),
-    pad: ['Top','Right','Bottom','Left'].map(s => getComputedStyle(p)['padding'+s]).join(' '), labs: labs.join('|'), sepM: getComputedStyle(p.querySelector('.reader-aa-close-sep')).marginTop}; }"""
+    pad: ['Top','Right','Bottom','Left'].map(s => getComputedStyle(p)['padding'+s]).join(' '), labs: labs.join('|'), head: p.querySelector('.reader-panel-head').getBoundingClientRect().height}; }"""
 
 
 def check(dev, name, ok, evidence=""):
@@ -80,16 +80,16 @@ def run(p, dev, eng, opts, theme, low):
               m["bottom"] <= m["vh"] + 0.5 and m["scrollH"] <= m["clientH"] + 1 and m["lastBottom"] <= m["bottom"] + 0.5 and m["lastTop"] >= m["top"], m)
         check(name, "compact window: no font smaller than on tall screens (>= 12 px)", m["fontMin"] >= 12, m["fontMin"])
         # the button still works (A315): tap closes the panel, the reader stays on the same chapter
-        pg.evaluate("document.querySelector('.reader-aa-close').click()")
+        pg.evaluate("document.querySelector('.reader-panel-close').click()")
         pg.wait_for_timeout(1200)
-        check(name, "«Закрыть» works — panel closed, reader on the same chapter", pg.evaluate("!document.querySelector('.reader-panel')") and CHAP in pg.evaluate("location.pathname"), pg.evaluate("location.pathname"))
+        check(name, "«Свернуть» (top row) works — panel closed, reader on the same chapter", pg.evaluate("!document.querySelector('.reader-panel')") and CHAP in pg.evaluate("location.pathname"), pg.evaluate("location.pathname"))
     else:
         exp = TALL_EXPECT[dev]
         # engine-neutral: the @media block must NOT be active — computed spacing equals the base CSS values exactly (padding 10px 14px 14px,
-        # label margins, separator margin); the height is a Chromium measurement of main, other engines/fonts differ by a few px
+        # label margins); the height is a Chromium measurement of main, other engines/fonts differ by a few px
         # tehniskais slieksnis Lipikāra, nav S noteikums: height tolerance ±3 px
         ok = (abs(m["h"] - exp["h"]) <= 3 and abs(m["w"] - exp["w"]) <= 1 and abs(m["top"] - exp["top"]) <= 1 and m["labs"] == exp["labs"]
-              and m["sepM"] == exp["sepM"] and m["pad"] == "10px 14px 14px 14px")
+              and m["pad"] == "10px 14px 14px 14px")
         check(name, "tall device: window size/spacing identical to main", ok, {"now": m, "main": exp})
     b.close()
 
