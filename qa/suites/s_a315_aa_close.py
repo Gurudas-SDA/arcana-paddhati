@@ -154,7 +154,7 @@ def run_device(p, dev, eng, o):
                     pg.evaluate("document.querySelectorAll('.mobile-menu[data-open] [data-toc-group-row]').forEach(e => e.click())")
                     pg.wait_for_timeout(400)
                 opened0 = pg.evaluate(f"({OPEN_COUNT})()")
-                pg.evaluate("(document.querySelector('.mobile-menu[data-open] button[aria-label=\"Закрыть меню\"]') || {click(){}}).click()")
+                pg.evaluate("(document.querySelector('.mobile-menu[data-open] button.sidebar-close') || {click(){}}).click()")
                 pg.wait_for_timeout(900)
                 bars(pg)
                 place = pg.evaluate(STATE)  # the reading place BEFORE the panel opens (with the panel open the dimming is under the point)
