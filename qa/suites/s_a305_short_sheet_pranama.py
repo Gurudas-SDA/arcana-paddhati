@@ -30,9 +30,9 @@ for fn, want in WANT.items():
     check(fn, "1 7.11 «Подготовка»: praṇāma aiz mānasa-snāna (S msg 12476)", short["content"] == want, short["content"])
     full = json.dumps(subs["pujari-sheet"], ensure_ascii=False)
     check(fn, "2 pilnajā kartītē 7.10 nav «⟦praṇāma⟧» īsās kartītes formā (A305b — atsevišķa darbība, skat. 3)", "mānasa-snāna⟧ · ⟦praṇāma" not in full and "манаса-снана⟧ · ⟦пранама" not in full, "")
-    # A305b — S msg 12481 («Давай с длинной, полной, там тоже нужно дописать пранам»): 7.10 «Подготовка» — starp mantru (śrī viṣṇu ×3) un «Закрыть занавес» atsevišķa darbība «Совершить поклон»
+    # A305b — S msg 12481 («Давай с длинной, полной, там тоже нужно дописать пранам»): 7.10 «Подготовка» — starp mantru (śrī viṣṇu ×3) un «Закрыть занавес» atsevišķa darbība «Совершить поклон»; «(вне алтаря)» — A321, S msg 12860
     pre = [b for b in subs["pujari-sheet"]["content"] if b.get("type") == "checklist"][0]["content"]
-    act, nxt = ("Offer obeisances", "Close the curtain") if fn == "book.json" else ("Совершить поклон", "Закрыть занавес")
+    act, nxt = ("Offer obeisances (outside the altar)", "Close the curtain") if fn == "book.json" else ("Совершить поклон (вне алтаря)", "Закрыть занавес")
     check(fn, "3 7.10 «Подготовка»: «" + act + "» pēc mantras, pirms «" + nxt + "» (atstarpe kā citām darbībām)", ("⟧\n\n" + act + "\n\n" + nxt + "\n\n⟦") in pre and pre.count(act) == 1, pre)
 print(f"{sum(res)}/{len(res)} passed")
 sys.exit(0 if res and all(res) else 1)

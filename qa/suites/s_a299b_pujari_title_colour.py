@@ -58,7 +58,7 @@ g = m.group(1) if m else ""
 check("build_formats.py", "7.11 nosaukums: svars/slīpums/izmērs nemainīti (700, italic, 115%)", "font-weight: 700" in g and "italic" in g and "115%" in g, g)
 m = re.search(r"^\.cl h3\s*\{([^}]*)\}", bf, re.M)
 g = m.group(1) if m else ""
-check("build_formats.py", "7.10 nosaukums: svars/slīpums nemainīti (400, italic)", "font-weight: 400" in g and "italic" in g, g)
+check("build_formats.py", "7.10 nosaukums: trekns kursīvs kā 7.11 (A321, S msg 12860: «сделать такой же и в полной памятке»)", "font-weight: 700" in g and "italic" in g, g)
 epub = bf.split("EPUB_CSS = ", 1)[1].split('"""', 2)[1] if "EPUB_CSS = " in bf else ""
 check("build_formats.py", "EPUB CSS nepārraksta nosaukumu/numura krāsu atsevišķi", not re.search(r"\.clt|\.cl h3|\.num\b", epub), epub[:100])
 

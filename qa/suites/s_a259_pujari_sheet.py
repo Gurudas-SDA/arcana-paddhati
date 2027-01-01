@@ -23,7 +23,7 @@ PARTS = [
     ("Подготовка", "Preparation", [
         [("m", "oṁ keśavāya namaḥ · oṁ nārāyaṇāya namaḥ · oṁ mādhavāya namaḥ", None),
          ("m", "oṁ apavitraḥ pavitro vā sarvāvasthāṁ gato 'pi vā\nyaḥ smaret puṇḍarīkākṣaṁ sa bāhyābhyantara-śuciḥ\nśrī viṣṇu śrī viṣṇu śrī viṣṇu", None)],
-        [("a", "Совершить поклон", "Offer obeisances", None)],   # A305b (S msg 12481): atsevišķa darbība pēc mantras
+        [("a", "Совершить поклон (вне алтаря)", "Offer obeisances (outside the altar)", None)],   # A305b (S msg 12481): atsevišķa darbība pēc mantras; A321 (S msg 12860): «в скобках обязательно: вне алтаря»
         [("a", "Закрыть занавес", "Close the curtain", None)],
         [("m", "oṁ puṣpe puṣpe mahā-puṣpe supuṣpe puṣpa-sambhave\npuṣpa-cayāvakīrṇe ca huṁ phaṭ svāhā", None)],
     ]),
@@ -171,7 +171,7 @@ sc = read("components/SectionContent.tsx")
 check("SectionContent.tsx", "bloks «checklist» ir (daļas virsraksts + rindas, ⟦⟧ treknrakstā)", 'case "checklist"' in sc and "checklistRows" in sc)
 css = read("app/globals.css")
 m_title = re.search(r"\.checklist-title[^{]*\{([^}]*)\}", css)
-check("globals.css", "daļas nosaukums: tievs kursīvs, pa kreisi", bool(m_title) and "italic" in m_title.group(1) and re.search(r"font-weight:\s*400", m_title.group(1)) and "text-align: left" in m_title.group(1), m_title and m_title.group(1))
+check("globals.css", "daļas nosaukums: trekns kursīvs kā īsajā (A321, S msg 12860), pa kreisi", bool(m_title) and "italic" in m_title.group(1) and re.search(r"font-weight:\s*700", m_title.group(1)) and "text-align: left" in m_title.group(1), m_title and m_title.group(1))
 # A259c (S msg 12394): atsevišķa «grupu» atstarpe atcelta — viena atstarpe starp visām darbībām (saturs s_a259c), ar dizaina mainīgo
 m_gap = re.search(r"\.checklist-rows \.checklist-row \+ \.checklist-row\s*\{([^}]*)\}", css)
 check("globals.css", "atstarpe starp darbībām — ar dizaina mainīgo var(--space-…)", bool(m_gap) and "var(--space-" in m_gap.group(1), m_gap and m_gap.group(1))

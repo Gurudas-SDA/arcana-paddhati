@@ -968,7 +968,7 @@ ul.bl.none + ul.bl.dot { margin-top: 7mm; }   /* A304 (S msg 12455): 7.9 — cle
 .instr { padding-left: 1.1em; text-indent: -1.1em; }
 .instr::before { content: "•\\00a0\\00a0"; color: #5C3D2E; }
 /* A259 «Памятка пуджари»: the name of a sheet part thin italic at the left (never alone at the bottom of a page); one bullet per mantra (bold) / action (plain); .gap = a wider gap between groups */
-.cl h3 { font-style: italic; font-weight: 400; color: #9C7A4E; text-align: left; margin: 5mm 0 2.5mm 0; break-after: avoid; page-break-after: avoid; }
+.cl h3 { font-style: italic; font-weight: 700; color: #9C7A4E; text-align: left; margin: 5mm 0 2.5mm 0; break-after: avoid; page-break-after: avoid; }
 .cl-r { text-align: left; margin: 0.7mm 0 0 0; padding-left: 1.1em; text-indent: -1.1em; break-inside: avoid; page-break-inside: avoid; }
 .cl-r::before { content: "•"; display: inline-block; width: 1.1em; text-indent: 0; color: #5C3D2E; }  /* fixed width = the text of every line (also after a mantra's own line break) begins at one x */
 .cl-r.gap { margin-top: 2.5mm; }   /* A259d (S msg 12488/12494): narrow between rows, larger only around the actions (the sheet is app-only; kept for tests) */
