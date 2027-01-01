@@ -441,6 +441,8 @@ SUITES = [
          devices=None, fast=True, server=False),
     dict(id="a294c", file="suites/s_a294c_russian_style_ch7.py", title="A294c 01.01.2027: 7.7 «раздать всем вайшнавам» (EN «distribute to all the Vaiṣṇavas»); «маха-прасад» vienā rakstībā (Vedabase RU, «Арчана-дипика» RU) — ru, ru-iast, pereskaz.ru, moods ru",
          devices=None, fast=True, server=False),
+    dict(id="a314", file="suites/s_a314_sanskrit_gurudev_spelling.py", title="A314 01.01.2027 (S msg 12741/12747): «Гурудев» locījumi (nominatīvs Гурудев, nav «Гурудева,»/«Гурудеве»-datīvs/«Гурудевы»/«Гурудевой») + sanskrita vārdu rakstība kirilicā pēc Vedabase RU (BBT), tad «Арчана-дипика» — ru, ru-iast, pereskaz.ru, moods ru",
+         devices=None, fast=True, server=False),
 ]
 
 

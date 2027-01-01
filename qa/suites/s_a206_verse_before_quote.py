@@ -19,7 +19,7 @@ DATA = os.path.join(ROOT, "data")
 SA = "prathamaṁ tu guruṁ pūjya tataś caiva mamārcanam\nkurvan siddhim avāpnoti hy anyathā niṣphalaṁ bhavet"
 EN_TR = "One should first worship the preceptor and then also myself. Doing so one attains perfection; doing otherwise will be fruitless."
 RU_TR = "Тот, кто поклоняется сначала духовному учителю, а затем поклоняется Мне (Бхагавану), достигает совершенства. В противном случае его поклонение бесполезно."
-SHA = {"en": "ad0d8deee3be816fa7a24744d7d182f599e3749fe2d7da7e0868049b1698d351", "ru-iast": "08e9aeec7a4116e024f587b87fb20be90d8e09bccd6a188ac7f7f881df2463c0", "ru": "08e9aeec7a4116e024f587b87fb20be90d8e09bccd6a188ac7f7f881df2463c0"}
+SHA = {"en": "ad0d8deee3be816fa7a24744d7d182f599e3749fe2d7da7e0868049b1698d351", "ru-iast": "6610c74334aca7fdf2d107a292d368c39defa11638fd5fdbff9f58271780316b", "ru": "6610c74334aca7fdf2d107a292d368c39defa11638fd5fdbff9f58271780316b"}
 res = []
 
 
