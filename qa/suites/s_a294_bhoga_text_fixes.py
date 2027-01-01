@@ -55,8 +55,9 @@ NEW = dict(  # (apakšnodaļa, bloks) -> jaunais teksts (S msg 12230, 12253, 122
     s75="Выйдите из комнаты Божеств и закройте за собой дверь. Сядьте на ⟦асану⟧ и повторите десять раз ⟦кама-гаятри⟧, затем десять раз ⟦гаура-гаятри⟧. "
         "Если время предложения совпало со временем повторения ваших ⟦мантр⟧, можно повторить все свои ⟦мантры⟧ (⟦дикша-гаятри⟧). "
         "Закончив повторять ⟦мантры⟧, совершите поклон.",
-    s76="Медитируйте на то, как ⟦Гурудев⟧ провожает Божества на алтарь. Укажите путь жестом руки и произнесите:",
-    s77="Медитируйте на то, как вы провожаете ⟦Гурудева⟧ на его место на алтаре. Укажите путь жестом руки и произнесите:",
+    # A319, S 12852/12853 (01.01.2027): «Не укажите… Указывая путь»; «Там же где Гурудев та же самая история: не укажите, а указывая путь»
+    s76="Медитируйте на то, как ⟦Гурудев⟧ провожает Божества на алтарь, указывая путь жестом руки, и произнесите:",
+    s77="Медитируйте на то, как вы провожаете ⟦Гурудева⟧ на его место на алтаре, указывая путь жестом руки, и произнесите:",
     s78="Окропите водой из ⟦панча-патры⟧ место, где было предложение, и протрите его.",
     s79="(Ганга, Ямуна, Годавари, Сарасвати и другие). Таких сосудов три.",
 )
@@ -102,8 +103,8 @@ sec = load("book.json")
 en = {
     "s75": "Leave the Deity room, close the door behind you, sit on the ⟦āsana⟧ and repeat the ⟦kāma-gāyatrī⟧ ten times, then the ⟦gaura-gāyatrī⟧ ten times. "
            "If the time of the offering coincides with the time of your japa, you may repeat all your ⟦mantras⟧ (⟦dīkṣā-gāyatrī⟧). When you finish the ⟦mantras⟧, offer obeisances.",
-    "s76": "Meditate on ⟦Gurudeva⟧ escorting the Deities to the altar. Show the way with a gesture of the hand and say:",
-    "s77": "Meditate on escorting ⟦Gurudeva⟧ to his place on the altar. Show the way with a gesture of the hand and say:",
+    "s76": "Meditate on ⟦Gurudeva⟧ escorting the Deities to the altar, showing the way with a gesture of the hand, and say:",
+    "s77": "Meditate on escorting ⟦Gurudeva⟧ to his place on the altar, showing the way with a gesture of the hand, and say:",
 }
 for k, sid, i in (("s75", "bhoga-procedure", 17), ("s76", "after-lords-meal", 6), ("s77", "maha-prasad-distribution", 5)):
     b = sub(sec, sid)["content"][i]
