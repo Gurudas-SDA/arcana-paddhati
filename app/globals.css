@@ -1554,9 +1554,9 @@ html[data-aa-open] .lang-backdrop.lang-backdrop-out {
   flex: 1 1 auto;
   align-items: center;
   justify-content: flex-end;
-  min-height: 44px;
+  min-height: var(--target);
   margin: -10px -14px -6px 0;
-  padding: 0 14px 4px 0;
+  padding: 0 14px var(--space-4) 0;
   font-size: 14px;
   color: var(--rd-muted);
   -webkit-tap-highlight-color: transparent;
@@ -2851,8 +2851,8 @@ html[data-reader-bars] .hs-peek { --hs-peek-reserve: calc(262px + env(safe-area-
   }
   .mobile-menu aside [data-notes-panel],
   .mobile-menu aside [data-bookmarks-list] {
-    min-height: calc(100dvh - env(safe-area-inset-bottom, 0px));
-    max-height: calc(100dvh - env(safe-area-inset-bottom, 0px));
+    min-height: calc(100dvh - env(safe-area-inset-bottom));
+    max-height: calc(100dvh - env(safe-area-inset-bottom));
   }
 }
 /*@/v87*/

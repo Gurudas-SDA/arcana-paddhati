@@ -64,10 +64,13 @@ def before(path):
     t = t.replace(".home-cover-box {\n  position: relative;\n  width: fit-content;", ".home-cover-box {\n  position: relative;")
     # V82 (Vraja Lila msg 7768, variant A, cancels the V35 part): the rule that hid the bottom bar while the contents are open is gone
     t = t.replace(".reader-chrome[data-menu-open] .reader-bar-bottom {\n  transform: translateY(100%);\n  pointer-events: none;\n  z-index: 30;\n}\n", "")
+    # A315c (Satkirti msg 12928, 01.01.2027): the «Аа» panel's ✕ (36 px round button) is replaced by the word «Свернуть» with a touch area of the whole top row:
+    # the rule of the step-1 commit is swapped for the approved one (values written out; the comparison expands --target / --space-4 to them)
+    t = re.sub(r"(?m)^\.reader-panel-close \{[^}]*\}\n", ".reader-panel-title {\n  flex: 0 0 auto;\n}\n.reader-panel-close {\n  display: flex;\n  flex: 1 1 auto;\n  align-items: center;\n  justify-content: flex-end;\n  min-height: 44px;\n  margin: -10px -14px -6px 0;\n  padding: 0 14px 4px 0;\n  font-size: 14px;\n  color: var(--rd-muted);\n  -webkit-tap-highlight-color: transparent;\n}\n", t, count=1)
     # A326 (Satkirti msg 13068, 01.01.2027): the bottom bar «Вернуться» / «Вперёд» is removed — its rules, and the rules that only reserved its place, are gone
     for sel in (r"\.reader-bar-bottom", r"\.reader-nav-row", r'\.reader-nav-row \[data-reader-nav="forward"\]', r"\.reader-history-btn", r"\.reader-history-arrow",
                 r"html\[data-reader-bars\] \.reader-toast", r"\.reader-chrome\[data-shown\] \.reader-status", r"\.reader-chrome\[data-shown\] \.reader-hint",
-                r"\.reader-chrome\[data-menu\] \.reader-bar-bottom", r":root(?=\s*\{\s*--rd-bottom-bar-h)"):
+                r"\.reader-chrome\[data-menu\] \.reader-bar-bottom", r"\.reader-chrome(?=\s*\{\s*--rd-bottom-bar-h)"):
         t = re.sub(r"(?m)^" + sel + r"\s*\{[^}]*\}\n", "", t)
     # V90 (Vraja Lila msg 7939/7945, variant D): the two ::selection colour rules (day, night) are gone - the system selection colour shows
     t = t.replace("/* Selection color */\n::selection {\n  background-color: #F5E6C8;\n  color: #2C1810;\n}\n", "")
@@ -217,7 +220,7 @@ def static():
     check("src", "E q8 no #E8DCC8 thin line left in tsx / css (allowed: the day value of the token, 2 dead night selectors, the .hs-peek frame)", not left, left[:8])
     n_tok = sum(open(os.path.join(ROOT, c), encoding="utf-8").read().count("border-[color:var(--line-hairline)]")
                 for c in ["components/Sidebar.tsx", "components/SectionContent.tsx", "components/MoodBlock.tsx"])
-    check("src", f"E q8 the 10 + 3 + 3 (+ 1 V71 notes card) thin lines of Sidebar / SectionContent / MoodBlock read the token (now {n_tok}, want 17: +1 the notes card of V71)", n_tok == 17, n_tok)
+    check("src", f"E q8 the 10 + 3 + 3 (+ 1 V71 notes card) thin lines of Sidebar / SectionContent / MoodBlock read the token (now {n_tok}, want 16: +1 the notes card of V71, -1 the row under the tabs removed by A325, S msg 12933 / 12952 / 12957)", n_tok == 16, n_tok)
     # the .hs-peek (floating picture) frame is NOT a sidebar line and has no night rule: it stays #E8DCC8 in all three themes, otherwise night would
     # change from #E8DCC8 to #3A3128 (night must stay 0 px, Vraja's choice «а» concerns the sidebar lines)
     check("src", "E q8 .hs-peek frame stays #E8DCC8 (night 0 px)", re.search(r"\.hs-peek\s*\{[^}]*?border:\s*1px solid #E8DCC8;", g) is not None)
