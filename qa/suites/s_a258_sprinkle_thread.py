@@ -7,6 +7,7 @@ Pieņemšana: 7.5 «Предложение бхоги Божествам» (bhog
 «Окропляя, очень тихо произнесите:» (ru, ru-iast; en — tas pats angliski).
 # tehniskais slieksnis Lipikāra, nav S noteikums: bloks atrasts pēc teksta «устраняют недостатки» / «remove any flaws».
 usage: python s_a258_sprinkle_thread.py   (DATA_DIR env = cita data mape)
+A328 (S msg 13059, 01.01.2027): «…там где-то надо написать, что он одновременно звонит в колокольчик» → «…несколькими каплями, одновременно звоня в колокольчик».
 """
 import json
 import os
@@ -19,10 +20,10 @@ results = []
 # A258b (S msg 11399, 29.12.2026), burtiski: «„Мужчины, у которых есть брахманский шнур“ — здесь очень неправильная формулировка. Пуджари наматывают брахманский шнур на большой палец
 # и берут маленькую раковину с водой или зачерпывают ложечкой воду из панча-патры и кропят подношение несколькими каплями. Это устраняет недостатки, допущенные при приготовлении. Вот так нужно написать.»
 RU = ("Пуджари наматывает брахманский шнур на большой палец правой руки, берёт маленькую раковину (⟦шанкху⟧) с водой "
-      "или зачерпывает ложечкой воду из ⟦панча-патры⟧ и окропляет подношение несколькими каплями. Это устраняет недостатки, допущенные при приготовлении. "
+      "или зачерпывает ложечкой воду из ⟦панча-патры⟧ и окропляет подношение несколькими каплями, одновременно звоня в колокольчик. Это устраняет недостатки, допущенные при приготовлении. "
       "Окропляя, очень тихо произнесите:")
 EN = ("The pūjārī winds the brāhmaṇa thread around the right thumb, takes a small conch (⟦śaṅkha⟧) with water, or a spoonful of water from the ⟦pañca-pātra⟧, "
-      "and sprinkles the offering with a few drops. This removes any faults made during preparation. While sprinkling, very softly chant:")
+      "and sprinkles the offering with a few drops while ringing the bell. This removes any faults made during preparation. While sprinkling, very softly chant:")
 OLD = ("Мужчины, у которых есть брахманский шнур", "Men who wear a brāhmaṇa thread")
 
 
