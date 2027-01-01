@@ -267,7 +267,7 @@ SUITES = [
          devices=None, fast=True, server=False),
     dict(id="a237", file="suites/s_a237_mood_count.py", title="A237 Satkirti msg 10874 28.12: «Настроение Гурудева» — число цитат на кнопке и в шапке окна и при одной цитате («· 1»)",
          devices=["pixel7"], fast=True),
-    dict(id="a306", file="suites/s_a306_mood_retelling.py", title="A306 + A307 Satkirti msg 12544/12568/12574 31.12: nodaļu 7 un 9 sākumā logs «Настроение Гурудева» (pārstāsts), citāti pa apakšnodaļām (7.4=2, 7.5=2, 7.7=4, 9.3=5), visi citātu logi «Цитаты Гурудева · N», poga vienā rindā 360/412/820 px, saglabātie izcēlumi atrodami jaunajā vietā",
+    dict(id="a306", file="suites/s_a306_mood_retelling.py", title="A306 + A307 Satkirti msg 12544/12568/12574 31.12: nodaļu 7 un 9 sākumā logs «Настроение Гурудева» (pārstāsts), citāti pa apakšnodaļām (7.4=2, 7.5=2, 7.7=5 (A322), 9.3=5), visi citātu logi «Цитаты Гурудева · N», poga vienā rindā 360/412/820 px, saglabātie izcēlumi atrodami jaunajā vietā",
          devices=["pixel7", "iphone14", "ipad-portrait", "desktop"], fast=True, fast_devices=["pixel7"], timeout_fast=900),  # S 12630, 12634: Android, iPhone, iPad, dators; 16 nodaļas × 2 valodas pixel7 367 s (a306-t4) — tehniskais slieksnis Lipikāra, nav S noteikums
     dict(id="a309", file="suites/s_a309_toc_home.py", title="A309 Satkirti msg 12598/12609/12612/12621/12630: satura paneļa galva «Обложка» (viens pieskāriens), pirmā rinda «В начало» — 1. pieskāriens sakļauj un izceļ tikai to (panelis un URL paliek, bez vēstures ieraksta), 2. aizver paneli un atver obложку; izvēršana noņem izcēlumu; no jauna atvērts panelis — izcēlums lasītāja vietā; Android, iPhone, iPad, dators",
          devices=["pixel7", "iphone14", "ipad-portrait", "ipad-landscape", "desktop"], fast=True, fast_devices=["pixel7", "iphone14"]),
@@ -446,6 +446,8 @@ SUITES = [
     dict(id="a314", file="suites/s_a314_sanskrit_gurudev_spelling.py", title="A314 01.01.2027 (S msg 12741/12747): «Гурудев» locījumi (nominatīvs Гурудев, nav «Гурудева,»/«Гурудеве»-datīvs/«Гурудевы»/«Гурудевой») + sanskrita vārdu rakstība kirilicā pēc Vedabase RU (BBT), tad «Арчана-дипика» — ru, ru-iast, pereskaz.ru, moods ru",
          devices=None, fast=True, server=False),
     dict(id="a316", file="suites/s_a316_aparadha_verse_split_app.py", title="A316 Satkirti msg 12823 01.01.2027: 10. nodaļa «Оскорбления», 4. pants (dubults «ajñānād… / sthitiḥ…») — LIETOTNĒ divas šlokas ar savu pa vārdiem un literāro tulkojumu (visas data/book*.json valodas; vārdi nemainīti, tikai sadalīti; lib/moodApp.mjs), drukas PDF/EPUB (ģeneratora izvade un rādītājs) NEMAINĀS — dubultais pants vienā blokā",
+         devices=None, fast=True, server=False),
+    dict(id="a322", file="suites/s_a322_maha_prasada_serve.py", title="A322 Satkirti msg 12872 01.01.2027: 7.7 «Предложение маха-прасада», «Настроение Гурудева» — pēdējais citāts CA 452 (01:20:29, «Мы служим маха-прасаду»), nogludināts (r.16), ru/ru-iast/en + moods.json + transkripta lappuse; pārstāsts nemainīts",
          devices=None, fast=True, server=False),
 ]
 

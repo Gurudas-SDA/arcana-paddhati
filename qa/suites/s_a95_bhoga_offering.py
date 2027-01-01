@@ -177,7 +177,7 @@ for fn, lang in (("book.ru-iast.json", "ru-iast"), ("book.ru.json", "ru"), ("boo
         place[uid] = [[i["source"]["nr"], i["source"]["timecode"]] for i in items]
         for i in items:
             hashes[i["source"]["nr"] + "|" + i["source"]["timecode"]] = h({k: v for k, v in i.items() if k not in ("type", "more")})
-    check(fn, "e 8 citāti kopā (S msg 10651: ievadā 4 — otro (CA 565, 00:03:29) neliekam; 7.5 «Подношение Божествам» — nav «Настроение Гурудева»)", sum(len(v) for v in place.values()) == 8, {k: len(v) for k, v in place.items()})
+    check(fn, "e 9 citāti kopā (S msg 10651: ievadā 4 — otro (CA 565, 00:03:29) neliekam; 7.5 «Подношение Божествам» — nav «Настроение Гурудева»; A322 S 12872: +CA 452 7.7 beigās = 9)", sum(len(v) for v in place.values()) == 9, {k: len(v) for k, v in place.items()})
     check(fn, "e citātu izvietojums pa sadaļām", place == FX["mood_placement"], place)
     check(fn, "e citāti nemainīti burtiski (SHA1 pret 8fec99e)", hashes == FX["mood_hash"][lang], [k for k in hashes if hashes.get(k) != FX["mood_hash"][lang].get(k)])
     check(fn, "e mood bloks katras sadaļas sākumā", all((sec["content"] if uid == "" else [u for u in subs if u["id"] == uid][0]["content"])[0] is b for uid, b in moods), "")

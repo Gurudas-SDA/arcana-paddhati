@@ -47,10 +47,10 @@ for _k, _v in MOVES.items():   # the S 12574 placement of 7 and 9 stays fixed in
     assert APP_MAP.get(_k) == _v, f"lib/moodApp.mjs map of {_k} differs from S 12574: {APP_MAP.get(_k)}"
 HL_CASES = {"offering-bhoga": [(0, "guru-ceremony", 0), (1, "bhoga-procedure", 0), (2, "bhoga-procedure", 1), (3, "maha-prasad-distribution", 0)],
             "maha-abhiseka": [(1, "abhiseka-bathing", 1)]}
-EXPECT_COUNT = {("offering-bhoga", "guru-ceremony"): 2, ("offering-bhoga", "bhoga-procedure"): 2, ("offering-bhoga", "maha-prasad-distribution"): 4,
-                ("maha-abhiseka", "abhiseka-bathing"): 5}   # S 12574 / task: 7.4 = 2, 7.5 = 2, 7.7 = 4, 9.3 = 5
+EXPECT_COUNT = {("offering-bhoga", "guru-ceremony"): 2, ("offering-bhoga", "bhoga-procedure"): 2, ("offering-bhoga", "maha-prasad-distribution"): 5,
+                ("maha-abhiseka", "abhiseka-bathing"): 5}   # S 12574 / task: 7.4 = 2, 7.5 = 2, 7.7 = 5 (A322, S 12872: +CA 452; was 4), 9.3 = 5
 RETELL_SHA = {  # sha256 of "\n".join(paragraphs): the texts S approved (7: A295 sample msg 12206; 9: A307 pereskaz9.md)
-    "offering-bhoga": "4d3ffbdc827343b2cbb9ad5c0cfaba679944346930c854ffe34f10d4530b78ea",
+    "offering-bhoga": "349f6c1abd2bffab354313c19fcadbfcfc8d5eca2c3a39c5cc7866d7629069ab",   # A294c (S 12738): «махапрасад» → «маха-прасад» in 3 places, the only change to 4d3ffbdc…; A314 changed nothing here
     "maha-abhiseka": "feabe9e4607be65d5d8f976077279f8ad6c37e925440ce7951ee890c0e8fd09f",
 }
 res = []

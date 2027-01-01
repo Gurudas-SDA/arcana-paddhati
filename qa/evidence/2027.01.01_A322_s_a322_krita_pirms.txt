@@ -1,0 +1,33 @@
+  [PASS] book.json maha-prasad-distribution: viens mood bloks apakšnodaļas sākumā
+  [FAIL] book.json citāti: jaunais CA 452 ir PĒDĒJAIS (aiz esošajiem), pirms tam CA 9854 un 1729 ['', '9854', '1729']
+  [FAIL] book.json citāta EN quote = galīgais teksts (CA 452 EN, nogludināts) So for pure devotees tasting mahā-prasāda is very ecstatic. Because, when Rādhikā is cooking, then all Her ecstatic love goes into those preparations. And when Kṛṣṇa tastes that, then what Rādhikā was feeling appears in His heart. And then He has new love for Rādhikā. Then when Kṛṣṇa's remnants are
+  [PASS] book.json nav «(..)», «[…]», «[...]» un saitvārda «Also» sākumā
+  [PASS] book.json EN: translation tukšs
+  [FAIL] book.json avots = DB dati (title, date, nr, timecode, transcript_url; audio_url nav) {'title': '01 11 16 KadambuKandi', 'date': '2016-11-01', 'nr': '1729', 'timecode': '00:09:20', 'transcript_url': 'https://drive.google.com/file/d/1_TuERH1xYudcgS5qB2FDNGYmNhEmQVa2/view', 'audio_url': 'https://drive.google.com/file/d/1KPXke-VhoY5S8yHmLXoapC9t14JZ2iP8/view'}
+  [FAIL] book.json esošie citāti nav mainīti (CA 9854 00:09:30, CA 1729 00:09:20)
+  [PASS] book.ru.json maha-prasad-distribution: viens mood bloks apakšnodaļas sākumā
+  [FAIL] book.ru.json citāti: jaunais CA 452 ir PĒDĒJAIS (aiz esošajiem), pirms tam CA 9854 un 1729 ['', '9854', '1729']
+  [FAIL] book.ru.json citāta EN quote = galīgais teksts (CA 452 EN, nogludināts) So for pure devotees tasting mahā-prasāda is very ecstatic. Because, when Rādhikā is cooking, then all Her ecstatic love goes into those preparations. And when Kṛṣṇa tastes that, then what Rādhikā was feeling appears in His heart. And then He has new love for Rādhikā. Then when Kṛṣṇa's remnants are
+  [PASS] book.ru.json nav «(..)», «[…]», «[...]» un saitvārda «Also» sākumā
+  [FAIL] book.ru.json translation = galīgais RU teksts (nav «(..)», nav «Также» sākumā) Итак, чистые преданные испытывают огромный экстаз, вкушая маха-прасад. Ведь когда Радхика готовит, вся Её экстатическая любовь входит в эти блюда. А когда Кришна вкушает их, в Его сердце проявляется то, что чувствовала Радхика. И тогда в Нём пробуждается новая любовь к Радхике. Затем остатки пищи Кр
+  [PASS] book.ru.json «маха-прасад» ar defisi (nav «махапрасад»)
+  [PASS] book.ru.json translation bez «translation_note: machine» (S apstiprināts cilvēka teksts)
+  [FAIL] book.ru.json avots = DB dati (title, date, nr, timecode, transcript_url; audio_url nav) {'title': '01 11 16 KadambuKandi', 'date': '2016-11-01', 'nr': '1729', 'timecode': '00:09:20', 'transcript_url': 'https://drive.google.com/file/d/1_TuERH1xYudcgS5qB2FDNGYmNhEmQVa2/view', 'audio_url': 'https://drive.google.com/file/d/1KPXke-VhoY5S8yHmLXoapC9t14JZ2iP8/view'}
+  [FAIL] book.ru.json esošie citāti nav mainīti (CA 9854 00:09:30, CA 1729 00:09:20)
+  [PASS] book.ru-iast.json maha-prasad-distribution: viens mood bloks apakšnodaļas sākumā
+  [FAIL] book.ru-iast.json citāti: jaunais CA 452 ir PĒDĒJAIS (aiz esošajiem), pirms tam CA 9854 un 1729 ['', '9854', '1729']
+  [FAIL] book.ru-iast.json citāta EN quote = galīgais teksts (CA 452 EN, nogludināts) So for pure devotees tasting mahā-prasāda is very ecstatic. Because, when Rādhikā is cooking, then all Her ecstatic love goes into those preparations. And when Kṛṣṇa tastes that, then what Rādhikā was feeling appears in His heart. And then He has new love for Rādhikā. Then when Kṛṣṇa's remnants are
+  [PASS] book.ru-iast.json nav «(..)», «[…]», «[...]» un saitvārda «Also» sākumā
+  [FAIL] book.ru-iast.json translation = galīgais RU teksts (nav «(..)», nav «Также» sākumā) Итак, чистые преданные испытывают огромный экстаз, вкушая маха-прасад. Ведь когда Радхика готовит, вся Её экстатическая любовь входит в эти блюда. А когда Кришна вкушает их, в Его сердце проявляется то, что чувствовала Радхика. И тогда в Нём пробуждается новая любовь к Радхике. Затем остатки пищи Кр
+  [PASS] book.ru-iast.json «маха-прасад» ar defisi (nav «махапрасад»)
+  [PASS] book.ru-iast.json translation bez «translation_note: machine» (S apstiprināts cilvēka teksts)
+  [FAIL] book.ru-iast.json avots = DB dati (title, date, nr, timecode, transcript_url; audio_url nav) {'title': '01 11 16 KadambuKandi', 'date': '2016-11-01', 'nr': '1729', 'timecode': '00:09:20', 'transcript_url': 'https://drive.google.com/file/d/1_TuERH1xYudcgS5qB2FDNGYmNhEmQVa2/view', 'audio_url': 'https://drive.google.com/file/d/1KPXke-VhoY5S8yHmLXoapC9t14JZ2iP8/view'}
+  [FAIL] book.ru-iast.json esošie citāti nav mainīti (CA 9854 00:09:30, CA 1729 00:09:20)
+  [FAIL] moods.json ieraksti maha-prasad-distribution: (Now this plate), 9854, 1729, 452 (pēdējais — CA 452) ['', '9854', '1729']
+  [FAIL] moods.json CA 452: quote un translations ru / ru-iast = galīgais teksts
+  [FAIL] moods.json avots = DB dati {'title': '01 11 16 KadambuKandi', 'date': '2016-11-01', 'nr': '1729', 'timecode': '00:09:20', 'transcript_url': 'https://drive.google.com/file/d/1_TuERH1xYudcgS5qB2FDNGYmNhEmQVa2/view', 'audio_url': 'https://drive.google.com/file/d/1KPXke-VhoY5S8yHmLXoapC9t14JZ2iP8/view'}
+  [FAIL] moods.json CA 452 — tikai RU + EN (citas valodas naktī), nav 'machine' ru/ru-iast ['lv', 'de', 'fr', 'es', 'it', 'uk', 'hu', 'pt', 'lt']
+  [FAIL] transcripts CA 452: kartējums uz 452-en un lappuse ir None
+  [PASS] pereskaz.ru.json pārstāsts nemainīts pret 69a2735 (A322: S vēl nav apstiprinājis)
+  [PASS] pereskaz.en.json pārstāsts nemainīts pret 69a2735 (A322: S vēl nav apstiprinājis)
+13/32 passed

@@ -1155,12 +1155,15 @@
   "en|8-snana|0|3047|00:55:52": "6ba676400ef98123",
   "ru-iast|8-snana|0|3047|00:55:52": "2c84fb3088908f7d",
   "en|maha-abhiseka|3|10200|00:33:03": "b92bdd2944d687a6",
-  "ru-iast|maha-abhiseka|3|10200|00:33:03": "18303e2dcb512b0f"
+  "ru-iast|maha-abhiseka|3|10200|00:33:03": "18303e2dcb512b0f",
+  "en|maha-prasad-distribution|3|452|01:20:29": "ec8d5cf68351d819",
+  "ru-iast|maha-prasad-distribution|3|452|01:20:29": "eb90045114b60f59"
  },
  "_S11467": "S 11467 (29.12.2026): arcana-procedure CA 1940 — pants (CC Madhya 8.69) izņemts un citāta teksts bez atkārtotā «Vaidhi-bhakti.»; records ieraksts izņemts, sha pārrēķināts",
  "_S11470": "S 11470 (29.12.2026): offering-maha-prasada — CA 49 + pants 8.248 izņemti; CA 6028 kļuva par #0; sha pārrēķināts",
  "_S11475": "S 11475 (29.12.2026): «подношение» → «предложение» (3 citātu ru-iast tulkojumi offering-bhoga; atslēgas — vecās pozīcijas), sha pārrēķināts",
  "_S11467_KSV": "S 11467 КСВ (29.12.2026): 4 runas atkārtojumi izņemti (CA 10183 01:31:45, 10183 01:48:58, 7164 01:38:23, 6336 00:38:34); 8 sha pārrēķināti (en, ru-iast)",
  "_S11490": "S 11490 (A269, 29.12.2026): abhiseka-bathing CA 9910 + Manaḥ-śikṣā 11 — record un sha pievienoti",
- "_S11499": "S 11499 (A270): 8-snana CA 3047 — pants Caitanya-bhāgavata 2.9.30 (record pievienots)"
+ "_S11499": "S 11499 (A270): 8-snana CA 3047 — pants Caitanya-bhāgavata 2.9.30 (record pievienots)",
+ "_A322": "S 12872 (01.01.2027): maha-prasad-distribution — jauns pēdējais citāts CA 452 (01:20:29); sha pievienots (en, ru-iast)"
 }

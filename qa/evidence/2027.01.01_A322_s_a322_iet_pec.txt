@@ -1,0 +1,34 @@
+  [PASS] book.json maha-prasad-distribution: viens mood bloks apakšnodaļas sākumā
+  [PASS] book.json citāti: jaunais CA 452 ir PĒDĒJAIS (aiz esošajiem), pirms tam CA 9854 un 1729
+  [PASS] book.json citāta EN quote = galīgais teksts (CA 452 EN, nogludināts)
+  [PASS] book.json nav «(..)», «[…]», «[...]» un saitvārda «Also» sākumā
+  [PASS] book.json EN: translation tukšs
+  [PASS] book.json avots = DB dati (title, date, nr, timecode, transcript_url; audio_url nav)
+  [PASS] book.json esošie citāti nav mainīti (CA 9854 00:09:30, CA 1729 00:09:20)
+  [PASS] book.ru.json maha-prasad-distribution: viens mood bloks apakšnodaļas sākumā
+  [PASS] book.ru.json citāti: jaunais CA 452 ir PĒDĒJAIS (aiz esošajiem), pirms tam CA 9854 un 1729
+  [PASS] book.ru.json citāta EN quote = galīgais teksts (CA 452 EN, nogludināts)
+  [PASS] book.ru.json nav «(..)», «[…]», «[...]» un saitvārda «Also» sākumā
+  [PASS] book.ru.json translation = galīgais RU teksts (nav «(..)», nav «Также» sākumā)
+  [PASS] book.ru.json «маха-прасад» ar defisi (nav «махапрасад»)
+  [PASS] book.ru.json translation bez «translation_note: machine» (S apstiprināts cilvēka teksts)
+  [PASS] book.ru.json avots = DB dati (title, date, nr, timecode, transcript_url; audio_url nav)
+  [PASS] book.ru.json esošie citāti nav mainīti (CA 9854 00:09:30, CA 1729 00:09:20)
+  [PASS] book.ru-iast.json maha-prasad-distribution: viens mood bloks apakšnodaļas sākumā
+  [PASS] book.ru-iast.json citāti: jaunais CA 452 ir PĒDĒJAIS (aiz esošajiem), pirms tam CA 9854 un 1729
+  [PASS] book.ru-iast.json citāta EN quote = galīgais teksts (CA 452 EN, nogludināts)
+  [PASS] book.ru-iast.json nav «(..)», «[…]», «[...]» un saitvārda «Also» sākumā
+  [PASS] book.ru-iast.json translation = galīgais RU teksts (nav «(..)», nav «Также» sākumā)
+  [PASS] book.ru-iast.json «маха-прасад» ar defisi (nav «махапрасад»)
+  [PASS] book.ru-iast.json translation bez «translation_note: machine» (S apstiprināts cilvēka teksts)
+  [PASS] book.ru-iast.json avots = DB dati (title, date, nr, timecode, transcript_url; audio_url nav)
+  [PASS] book.ru-iast.json esošie citāti nav mainīti (CA 9854 00:09:30, CA 1729 00:09:20)
+  [PASS] moods.json ieraksti maha-prasad-distribution: (Now this plate), 9854, 1729, 452 (pēdējais — CA 452)
+  [PASS] moods.json CA 452: quote un translations ru / ru-iast = galīgais teksts
+  [PASS] moods.json avots = DB dati
+  [PASS] moods.json CA 452 — tikai RU + EN (citas valodas naktī), nav 'machine' ru/ru-iast
+  [PASS] transcripts CA 452: kartējums uz 452-en un lappuse ir
+  [PASS] transcripts lappusē ir «We serve mahā-prasāda» (bez HTML tagiem)
+  [PASS] pereskaz.ru.json pārstāsts nemainīts pret 69a2735 (A322: S vēl nav apstiprinājis)
+  [PASS] pereskaz.en.json pārstāsts nemainīts pret 69a2735 (A322: S vēl nav apstiprinājis)
+33/33 passed

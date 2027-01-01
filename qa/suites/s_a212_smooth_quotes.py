@@ -73,6 +73,7 @@ REPEAT_EXC = {
     ("rupa-gosvami-festival#2", "шри шри"): "Dievību pāra nosaukums «Шри Шри»",
     ("raja-bhoga-offering#1", "you, you"): "gramatiski pareizi: «offering one light to You, You offer some light to me» (divi teikumi)",
     ("tulasi-arati#2", "expansion of expansion of"): "«expansion of an expansion» — lektora formulējums, nozīme: paplašinājuma paplašinājums",
+    ("maha-prasad-distribution#3", "it, it"): "gramatiski pareizi: «You cannot even see it, it's looking at you» (divi teikuma daļas; A322, S 12872)",
     ("worship-sixteen-articles#0", "it, it"): "gramatiski pareizi: «why you're doing it, it will also not…»",
     ("arcana-sri-guru#0", "by permission, by permission"): "retorisks akcents «by permission, by permission only»",
     ("brahmacari-sannyasi-vows#0", "no, no"): "citētas iebildes «Oh no, no, no, our ācāryas…» (tiešā runa)",
