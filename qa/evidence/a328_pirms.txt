@@ -1,0 +1,21 @@
+  [FAIL] book.ru.json 1 secība 7.5: soļš «Пуджари наматывает брахманский шнур…» → mantra (verse) → tulkojums (text) → image-row → «Держите правую руку над подношением…» → image-row ["instruction", "verse", "text", "instruction", "image-row", "instruction"]
+  [FAIL] book.ru-iast.json 1 secība 7.5: soļš «Пуджари наматывает брахманский шнур…» → mantra (verse) → tulkojums (text) → image-row → «Держите правую руку над подношением…» → image-row ["instruction", "verse", "text", "instruction", "image-row", "instruction"]
+  [FAIL] book.json 1 secība 7.5: soļš «The pūjārī winds the brāhmaṇa thread…» → mantra (verse) → tulkojums (text) → image-row → «Hold your right hand over the offering…» → image-row ["instruction", "verse", "text", "instruction", "image-row", "instruction"]
+  [PASS] bhoga/gesture-7-hands-over-bhoga-v2.jpg 13 public jpg 1448×1086
+  [PASS] bhoga/gesture-7-hands-over-bhoga-v2.jpg 14 masters jpg
+  [FAIL] bhoga/gesture-7-hands-over-bhoga-v2.jpg 15 webp kartē, fails eksistē 1448×1086 null
+  [PASS] bhoga/gesture-8-conch-sprinkle.jpg 13 public jpg 1448×1086
+  [PASS] bhoga/gesture-8-conch-sprinkle.jpg 14 masters jpg
+  [FAIL] bhoga/gesture-8-conch-sprinkle.jpg 15 webp kartē, fails eksistē 1448×1086 null
+  [FAIL] bhoga/gesture-7-hands-over-bhoga.jpg 16 vecie faili (jpg/webp, public + masters) izņemti, kartē un skriptā nav []
+  [FAIL] images_webp.py 17 abi jaunie attēli ir PICTURES sarakstā ""
+warning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+  [FAIL] druka ru-iast 18 drukas HTML: abi attēli ir, 08 pirms 07, katrs vienreiz [-1, -1]
+  [FAIL] druka ru-iast 19 paraksti drukā ""
+  [FAIL] druka ru-iast 20 veco nosaukumu drukā nav ""
+  [FAIL] druka ru-iast 21 drukā: 08 rinda ir viens attēls centrā (imr n1), pirms tās tulkojums (ne instrukcija) "стухов, возлюбленный гопи и [превыше всего] возлюбленный Шри Радхи. Я приношу Вам пранаму.</p></div></div>\n</body></html"
+  [FAIL] druka en 18 drukas HTML: abi attēli ir, 08 pirms 07, katrs vienreiz [-1, -1]
+  [FAIL] druka en 19 paraksti drukā ""
+  [FAIL] druka en 20 veco nosaukumu drukā nav ""
+  [FAIL] druka en 21 drukā: 08 rinda ir viens attēls centrā (imr n1), pirms tās tulkojums (ne instrukcija) " beloved of the gopīs, and [above all] the beloved of Śrī Rādhā. I offer praṇāma unto You.</p></div></div>\n</body></html"
+4/19 passed

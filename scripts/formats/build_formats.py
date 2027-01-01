@@ -1016,6 +1016,7 @@ def font_face_css(urls: dict) -> str:
 
 PRINT_CSS = """
 @page { size: 148mm 210mm; }
+.imr.n1 .imr-i { width: 60mm; }   /* A328 (S msg 13022; coordinator): print only — the two 7.5 drawings 60 mm (77 % of 78 mm) so that the text with 08 and «Держите…» with 07 fit one page; app and EPUB keep BASE_CSS 78 mm */
 @page :right { margin: 19mm 15mm 19mm 21mm; }
 @page :left { margin: 19mm 21mm 19mm 15mm; }
 @page cover { margin: 0; }

@@ -23,7 +23,7 @@ def check(where, name, ok, info=""):
     print(f"  [{'PASS' if ok else 'FAIL'}] {where} {name} {'' if ok else str(info)[:300]}".rstrip(), flush=True)
 
 
-SRC = "bhoga/gesture-7-hands-over-bhoga.jpg"
+SRC = "bhoga/gesture-7-hands-over-bhoga-v2.jpg"   # A328 (S msg 13022): pabeigtais zīmējums, jauns nosaukums (kešs)
 W = {
     "book.ru-iast.json": ("Держите правую руку над подношением", "повторите ⟦гопала-мантру⟧ восемь раз", "Пуджари держит руки над подношением"),
     "book.ru.json": ("Держите правую руку над подношением", "повторите ⟦гопала-мантру⟧ восемь раз", "Пуджари держит руки над подношением"),
