@@ -64,7 +64,7 @@ for lang in ("ru-iast", "en"):
 # (b) retell
 rd = json.loads((REPO / "data" / "pereskaz.ru.json").read_text(encoding="utf-8"))
 rt = rd["sections"]["offering-bhoga"]
-RETELL_SHA = "4d3ffbdc827343b2cbb9ad5c0cfaba679944346930c854ffe34f10d4530b78ea"   # sha256 of "\n".join(paragraphs): the text S approved (A295 sample)
+RETELL_SHA = "349f6c1abd2bffab354313c19fcadbfcfc8d5eca2c3a39c5cc7866d7629069ab"   # sha256 of "\n".join(paragraphs): the text S approved (A295 sample) + spelling only: A294c (S 12738: маха-прасад, прасадом) and A314 (S 12747: Vedabase RU/BBT: хари-катху, иштадева, махабхавы, Вриндадеви, Лакшмидеви; old 4d3ffbdc…)
 check("pārstāsts data/pereskaz.ru.json: 7 rindkopas, sha256 = apstiprinātais teksts", len(rt["paragraphs"]) == 7 and hashlib.sha256("\n".join(rt["paragraphs"]).encode()).hexdigest() == RETELL_SHA)
 check("izlaižamā rindkopa viena (A304: 4 noteikumi pārcelti uz 7.9)", len(rt["drop_prefixes"]) == 1)
 ed_c, h_c = html_of("ru-iast", "current")
