@@ -50,7 +50,7 @@ HL_CASES = {"offering-bhoga": [(0, "guru-ceremony", 0), (1, "bhoga-procedure", 0
 EXPECT_COUNT = {("offering-bhoga", "guru-ceremony"): 2, ("offering-bhoga", "bhoga-procedure"): 2, ("offering-bhoga", "maha-prasad-distribution"): 5,
                 ("maha-abhiseka", "abhiseka-bathing"): 5}   # S 12574 / task: 7.4 = 2, 7.5 = 2, 7.7 = 5 (A322, S 12872: +CA 452; was 4), 9.3 = 5
 RETELL_SHA = {  # sha256 of "\n".join(paragraphs): the texts S approved (7: A295 sample msg 12206; 9: A307 pereskaz9.md)
-    "offering-bhoga": "349f6c1abd2bffab354313c19fcadbfcfc8d5eca2c3a39c5cc7866d7629069ab",   # A294c (S 12738): «махапрасад» → «маха-прасад» in 3 places, the only change to 4d3ffbdc…; A314 changed nothing here
+    "offering-bhoga": "63cde8717f8e04e9026f5d4d5c7a419a950a14666efc9fd3acb8a478a256c789",   # A322 (S 12875 «Годится, маха прасад»): 7th paragraph + sentence «Маха-прасад — нектар уст Кришны… ему служат.» (was 349f6c1a…)   # A294c (S 12738): «махапрасад» → «маха-прасад» in 3 places, the only change to 4d3ffbdc…; A314 changed nothing here
     "maha-abhiseka": "feabe9e4607be65d5d8f976077279f8ad6c37e925440ce7951ee890c0e8fd09f",
 }
 res = []

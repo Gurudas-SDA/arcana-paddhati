@@ -64,7 +64,7 @@ for lang in ("ru-iast", "en"):
 # (b) retell
 rd = json.loads((REPO / "data" / "pereskaz.ru.json").read_text(encoding="utf-8"))
 rt = rd["sections"]["offering-bhoga"]
-RETELL_SHA = "349f6c1abd2bffab354313c19fcadbfcfc8d5eca2c3a39c5cc7866d7629069ab"   # sha256 of "\n".join(paragraphs): the text S approved (A295 sample) + spelling only: A294c (S 12738: маха-прасад, прасадом) and A314 (S 12747: Vedabase RU/BBT: хари-катху, иштадева, махабхавы, Вриндадеви, Лакшмидеви; old 4d3ffbdc…)
+RETELL_SHA = "63cde8717f8e04e9026f5d4d5c7a419a950a14666efc9fd3acb8a478a256c789"   # A322 (S 12875 «Годится, маха прасад»): 7th paragraph + sentence «Маха-прасад — нектар уст Кришны… ему служат.» (was 349f6c1a…)   # sha256 of "\n".join(paragraphs): the text S approved (A295 sample) + spelling only: A294c (S 12738: маха-прасад, прасадом) and A314 (S 12747: Vedabase RU/BBT: хари-катху, иштадева, махабхавы, Вриндадеви, Лакшмидеви; old 4d3ffbdc…)
 check("pārstāsts data/pereskaz.ru.json: 7 rindkopas, sha256 = apstiprinātais teksts", len(rt["paragraphs"]) == 7 and hashlib.sha256("\n".join(rt["paragraphs"]).encode()).hexdigest() == RETELL_SHA)
 check("izlaižamā rindkopa viena (A304: 4 noteikumi pārcelti uz 7.9)", len(rt["drop_prefixes"]) == 1)
 ed_c, h_c = html_of("ru-iast", "current")
@@ -109,7 +109,7 @@ for n, b in blocks7:
         c = txt_ap.count(flat(t))
         if c != 1:
             bad.append((n, k, c))
-check("retell: 7. nodaļas trīs bloku VISI citāti (pirmais + more, arī 7.4 bez more) beigu sadaļā, katrs tieši vienreiz", not bad and sum(1 + len(b.get("more", [])) for _, b in blocks7) == 8, bad)   # 4 + 1 + 3
+check("retell: 7. nodaļas trīs bloku VISI citāti (pirmais + more, arī 7.4 bez more) beigu sadaļā, katrs tieši vienreiz", not bad and sum(1 + len(b.get("more", [])) for _, b in blocks7) == 9, bad)   # 4 + 1 + 4 (A322, S 12872: 7.7 +CA 452; was 3)
 # the order in a block: first quote, then `more`
 ap7 = [x for x in ap_r.split('<div class="ap-block">') if any(f'href="#{m_}"' in x for m_ in mid7)]
 order_ok = len(ap7) == 3

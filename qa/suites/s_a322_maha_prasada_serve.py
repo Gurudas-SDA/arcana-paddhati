@@ -4,12 +4,11 @@ Pieņemšana: 7. nodaļa «Порядок предложения бхоги» (o
 pievienots PĒDĒJAIS citāts — CA 452, 2010-02-01, 01:20:29 («Avoid the tendency to try to enjoy mahā-prasāda. We serve mahā-prasāda…» — «Мы служим маха-прасаду»),
 aiz esošajiem (Now this plate…, CA 9854, CA 1729). Teksts — no CA 452 EN un RU atšifrējuma (īsais + paplašinātais fragments kopā; pants SB 10.21.9 starp tiem nav ņemts);
 nogludināts pēc «Стандарты» r.16: bez «(..)» un «[…]», bez saitvārda «Also/Также» sākumā; domu secība un vārdi nemainīti, nekas nepievienots.
-ru-iast: sanskrits IAST («aprākṛta-vastu»); ru: kirilica ar diakritiku («апра̄кр̣та-васту»). Pārstāsts (data/pereskaz.*.json) NEMAINĀS.
+ru-iast: sanskrits IAST («aprākṛta-vastu»); ru: kirilica ar diakritiku («апра̄кр̣та-васту»). Pārstāsts (pereskaz.*.json, offering-bhoga 7. rindkopa) — tikai S 12875 teikums (commit 2).
 Faili: data/book.json, data/book.ru.json, data/book.ru-iast.json, scripts/moods/moods.json, lib/transcripts.json, public/transcripts/452-en.html.
 # tehniskais slieksnis Lipikāra, nav S noteikums: nav — visas pārbaudes ir S vārdi.
 usage: python s_a322_maha_prasada_serve.py   (DATA_DIR env = cita data mape)
 """
-import hashlib
 import json
 import os
 import sys
@@ -79,17 +78,22 @@ if os.path.exists(pg):
     import re
     check("transcripts", "lappusē ir «We serve mahā-prasāda» (bez HTML tagiem)", "We serve mahā-prasāda" in re.sub(r"<[^>]+>", "", t), "")
 
-# Pārstāsts nemainīts (S to vēl nav apstiprinājis): data/pereskaz.*.json sha no šī uzdevuma sākuma (commit 69a2735)
-PER = {"pereskaz.ru.json": None, "pereskaz.en.json": None}
-for f in PER:
-    raw = open(os.path.join(DATA, f), "rb").read()
-    PER[f] = hashlib.sha256(raw).hexdigest()
+# Pārstāsts (S 12875 «Годится, маха прасад»): data/pereskaz.{ru,en}.json, offering-bhoga, 7. rindkopa — starp «…пратиштху.» un «В таком настроении…» ievietots jaunais teikums;
+# rindkopu skaits 7, pārējās 6 rindkopas un pārējās nodaļas nemainītas pret 69a2735.
 import subprocess
-for f, h in PER.items():
+ADD = {"pereskaz.ru.json": ("пратиштху. ", "Маха-прасад — нектар уст Кришны, он трансцендентен и выше нас. Поэтому им не наслаждаются, ему служат.", " В таком настроении прасад почитают, а не просто едят."),
+       "pereskaz.en.json": ("pratiṣṭhā. ", "Mahā-prasāda is the nectar of Kṛṣṇa’s lips; it is transcendental and superior to us. Therefore one does not enjoy it, one serves it.", " In this mood, prasāda is honored, not simply eaten.")}
+for f, (pre, add, post) in ADD.items():
+    cur = json.load(open(os.path.join(DATA, f), encoding="utf-8"))["sections"]
+    p7 = cur["offering-bhoga"]["paragraphs"]
+    check(f, "offering-bhoga: 7 rindkopas", len(p7) == 7, len(p7))
+    check(f, "7. rindkopā jaunais teikums TIEŠI starp «…" + pre.strip() + "» un «" + post.strip()[:20] + "…»", (pre + add + post) in p7[6], p7[6])
+    check(f, "jaunais teikums tieši vienu reizi", " ".join(p7).count(add) == 1, "")
     try:
-        base = subprocess.run(["git", "-C", ROOT, "show", "69a2735:data/" + f], capture_output=True, timeout=30).stdout
-        check(f, "pārstāsts nemainīts pret 69a2735 (A322: S vēl nav apstiprinājis)", hashlib.sha256(base).hexdigest() == h if base else True, "")
-    except Exception as ex:  # git unavailable — do not fail
-        check(f, "pārstāsts nemainīts (git nav pieejams)", True, ex)
+        base = json.loads(subprocess.run(["git", "-C", ROOT, "show", "69a2735:data/" + f], capture_output=True, timeout=30, check=True).stdout.decode("utf-8"))["sections"]
+        check(f, "7. rindkopa bez jaunā teikuma = bijušā (69a2735)", p7[6].replace(add + " ", "", 1) == base["offering-bhoga"]["paragraphs"][6], "")
+        check(f, "pirmās 6 rindkopas un citas nodaļas nemainītas pret 69a2735", p7[:6] == base["offering-bhoga"]["paragraphs"][:6] and {k: v for k, v in cur.items() if k != "offering-bhoga"} == {k: v for k, v in base.items() if k != "offering-bhoga"}, "")
+    except Exception as ex:  # git not available — do not fail
+        check(f, "pārējais nemainīts (git nav pieejams)", True, ex)
 print(f"{sum(results)}/{len(results)} passed")
 sys.exit(0 if results and all(results) else 1)
