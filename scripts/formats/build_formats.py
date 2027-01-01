@@ -819,7 +819,7 @@ class Edition:
         """`shown` (the blocks printed) with the references to the quotes window rewritten; `orig` = the whole content list (with the mood blocks),
         `scope` = the other lists of the chapter (a mood block outside this list). Blocks are copied, the data is not changed."""
         mode = self.quotes if getattr(self, "print_mode", False) and not epub else "current"
-        moods = [b for b in orig if b.get("type") == "mood"] or [b for lst in scope for b in lst if b.get("type") == "mood"]
+        moods = [b for lst in (orig, *scope) for b in lst if b.get("type") == "mood"]   # A311b: the whole chapter (frames / appendix blocks of all its subsections)
         retold = mode == "retell" and sid in self.retell
         frame_nrs = {str((b.get("source") or {}).get("nr")) for b in moods}
         more_nrs = {str((m.get("source") or {}).get("nr")) for b in moods for m in b.get("more", [])} - {"None"}
@@ -843,9 +843,10 @@ class Edition:
             def see(m, c=c):
                 par = c[:m.start()]
                 par = par[par.rfind("("):]
-                found = [where(n) for n in re.findall(r"(?:№|no\.) (\d+)", par)]
+                nrs = re.findall(r"(?:№|no\.)\s*(\d+)", par)   # A311b: \s (the number follows a no-break space)
+                found = [where(n) for n in nrs]
                 locs = {x for x in found if x in "FA"}
-                if not locs and "X" not in found:   # no cited lecture is in the window (the data): the chapter's own windows
+                if not nrs:   # no lecture number in the sentence: the chapter's own windows; a cited lecture that is in no window of this output -> the clause is dropped
                     locs = {"none": set(), "first": {"F"}, "all": {"F"}, "retell": {"A"} if retold else {"F", "A"}}.get(mode, {"F", "A"})
                     locs = {x for x in locs if x != "A" or self.appendix}
                 return self._qref_phrase(locs, "see") if locs else ""
@@ -890,7 +891,7 @@ class Edition:
             out.append(f'<section class="subsec{sheet}" id="s{si}-{sj}"><h2>{self.label_html(si, sj)}</h2>')
             if rt:
                 out.append("".join(f'<span id="{self.mood_ids[id(b)]}"></span>' for b in sub.get("content", []) if b.get("type") == "mood" and id(b) in self.mood_ids))
-            out.append(self.blocks_html(self.fix_quote_refs(sub.get("content", []), subc, sec.get("id"), epub, [sec.get("content", [])]), epub, bool(sub.get("numbered"))))
+            out.append(self.blocks_html(self.fix_quote_refs(sub.get("content", []), subc, sec.get("id"), epub, [sec.get("content", [])] + [x.get("content", []) for x in sec.get("subsections", []) if x is not sub]), epub, bool(sub.get("numbered"))))
             out.append("</section>")
         out.append("</section>")
         return "\n".join(out)

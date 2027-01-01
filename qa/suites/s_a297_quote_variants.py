@@ -121,16 +121,24 @@ for (_, b), blk_html in zip(blocks7, sorted(ap7, key=lambda x: min(int(m_[1:]) f
 check("retell: bloka citāti beigu sadaļā sākotnējā secībā (pirmais, tad more)", order_ok)
 
 
+# A308 (S 12592): the retelling is now in 16 sections (data/pereskaz.ru.json), not only offering-bhoga: «the rest» = the sections WITHOUT a retelling (A311b: the test had gone stale)
+retold_si = {i for i, s_ in enumerate(ed_r.book["sections"]) if s_["id"] in rd["sections"]}
+mid_retold = {ed_r.mood_ids[id(b_)] for i in retold_si for nd in [ed_r.book["sections"][i]] + list(ed_r.book["sections"][i].get("subsections", []))
+              for b_ in nd.get("content", []) if b_.get("type") == "mood"}
+
+
 def ap_blocks(ap):
-    return [x for x in ap.split('<div class="ap-block">')[1:] if not any(f'href="#{m_}"' in x for m_ in mid7)]
+    return [x for x in ap.split('<div class="ap-block">')[1:] if not any(f'href="#{m_}"' in x for m_ in mid_retold)]
 
 
-check("retell: pārējās beigu sadaļas daļas (citu nodaļu bloki) = current", ap_blocks(ap_c) == ap_blocks(ap_r) and len(ap_blocks(ap_r)) > 30, (len(ap_blocks(ap_c)), len(ap_blocks(ap_r))))
+n_ap_r = len(ap_r.split('<div class="ap-block">')) - 1
+check("retell: pārējās beigu sadaļas daļas (nodaļu bloki bez pārstāsta) = current; beigu sadaļā ir VISI pārstāstīto nodaļu bloki + bloki ar more citur",
+      ap_blocks(ap_c) == ap_blocks(ap_r) and n_ap_r == len(mid_retold) + len(ap_blocks(ap_r)) and len(mid_retold) > 30, (len(ap_blocks(ap_c)), len(ap_blocks(ap_r)), n_ap_r, len(mid_retold)))   # A308: after A308 all blocks with more are in retold chapters, so «the rest» is 0 = 0
 check("retell: current beigu sadaļā 7. nodaļas bloks bez more (7.4) nav", len([x for x in ap_c.split('<div class="ap-block">') if any(f'href="#{m_}"' in x for m_ in mid7)]) == 2)
 toc_ok = 'href="#ap"' in h_r and 'id="ap"' in h_r
 check("retell: beigu sadaļa ir saturā", toc_ok)
 # the other sections as in current
-others_ok = all(chapter(h_r, i).replace("instr kp", "instr") == chapter(h_c, i) for i in range(len(ed_r.book["sections"])) if i != sid and f'<section class="chap" id="s{i}">' in h_r)
+others_ok = all(chapter(h_r, i).replace("instr kp", "instr") == chapter(h_c, i) for i in range(len(ed_r.book["sections"])) if i not in retold_si and f'<section class="chap" id="s{i}">' in h_r)
 check("retell: pārējās nodaļas identiskas current", others_ok)
 # the instruction with a colon stays with its mantra (only in retell)
 kp_r = len(re.findall(r'<p class="instr kp">', h_r))

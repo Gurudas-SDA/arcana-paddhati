@@ -6,6 +6,8 @@ Kritērijs (neatkarīgs no būves koda — tiek lasīta ĪSTĀ izvade): katra at
   (1) nenosauc veco nosaukumu «Настроение Гурудева» / “Gurudev's Mood” nevienā formā (arī pielikuma ievadā);
   (2) nosauc tikai to, kas tajā pašā formātā un režīmā tiešām ir: rāmi (nodaļā ir rāmis ar šo uzrakstu) un/vai pielikumu (izvadē ir pielikums ar šādu virsrakstu);
   (3) lekciju numuri, ko atsauce min un kas ir nodaļas rāmī, — rāmis ir nosaukts; kas pielikumā (šīs nodaļas bloku) — pielikums ir nosaukts.
+  (4) A311b: nosauktajā vietā ir vismaz viena atsaucē minētā lekcija (rāmis — nodaļas rāmī, pielikums — šīs nodaļas pielikumā); ja neviena minētā lekcija nav
+      ne rāmī, ne pielikumā (12.2: № 5589; № 5488, 2888, 8567 nekur) — atsauce nenosauc neko (teikuma daļa izņemta, lekciju numuri un datumi tekstā paliek).
 Režīmi (druka, --quotes): current|retell|first|all|none; EPUB — vienmēr current.
 # tehniskais slieksnis Lipikāra, nav S noteikums: nav (nav skaitļu sliekšņu).
 usage: python s_a311_print_quote_refs.py"""
@@ -61,7 +63,7 @@ def appendix_nrs(appx):
         h2 = norm(text_of(re.search(r"<h2>(.*?)</h2>", blk, re.S).group(1)))
         ref = text_of(re.search(r'<p class="ap-ref">(.*?)</p>', blk, re.S).group(1))
         ctx = norm(ref.split(" · ")[0]) if " · " in ref else h2
-        out.setdefault(ctx, set()).update(re.findall(r"№ (\d+)", text_of(blk)))
+        out.setdefault(ctx, set()).update(re.findall(r"№\s*(\d+)", text_of(blk)))
     return out
 
 
@@ -77,8 +79,9 @@ def audit(tag, ed, body, appx):
     frame_name, ap_name = norm(ui["mood.words"]), norm(s["appendix"])
     has_ap = bool(appx)
     n_refs = bad = 0
+    n_cited = [0]
     for title, ch in chs.items():
-        fr_nrs = set(re.findall(r"№ (\d+)", "".join(text_of(x) for x in re.findall(r'<p class="ms">.*?</p>', ch, re.S))))
+        fr_nrs = set(re.findall(r"№\s*(\d+)", "".join(text_of(x) for x in re.findall(r'<p class="ms">.*?</p>', ch, re.S))))
         has_frame = any(norm(text_of(x)) == frame_name for x in re.findall(r'<p class="ml">(.*?)</p>', ch, re.S))
         for p in re.findall(r"<p[ >].*?</p>", ch, re.S):
             t = text_of(p)
@@ -91,7 +94,7 @@ def audit(tag, ed, body, appx):
                 n_refs += 1
                 pre = t[:m.start()]
                 par = pre[pre.rfind("("):] if "(" in pre else ""
-                cited = re.findall(r"(?:no\.|№) (\d+)", par)
+                cited = re.findall(r"(?:no\.|№)\s*(\d+)", par)
                 why = []
                 if says_frame and not has_frame:
                     why.append("nosauc rāmi, bet nodaļā rāmja nav")
@@ -108,12 +111,19 @@ def audit(tag, ed, body, appx):
                         why.append(f"№ {n} ir nodaļas rāmī, atsauce rāmi nenosauc")
                     if n in ap_nrs.get(title, set()) and n not in fr_nrs and not says_ap:
                         why.append(f"№ {n} ir pielikumā, atsauce pielikumu nenosauc")
-                if cited and not found and False:
-                    why.append("neviens minētais numurs izvadē nav")
+                # A311b (S-free technical check): the named place must contain a lecture the sentence cites (5589/5488/2888/8567 are in no window)
+                if cited and not found:
+                    why.append(f"neviens minētais numurs {cited} nav ne rāmī, ne pielikumā — atsaucei te nav ko nosaukt")
+                if cited and says_frame and not any(n in fr_nrs for n in cited):
+                    why.append(f"nosauc rāmi, bet neviens no {cited} nav nodaļas rāmī")
+                if cited and says_ap and not any(n in ap_nrs.get(title, set()) for n in cited):
+                    why.append(f"nosauc pielikumu, bet neviens no {cited} nav šīs nodaļas pielikumā")
+                n_cited[0] += bool(cited)
                 if why:
                     bad += 1
                     print(f"      · {title[:40]} | {mention[:110]} | {why}")
     check(f"{tag}: katra atsauce uz citātu logu ved uz to, kas šajā formātā ir (atsauču ar nosaukto vietu: {n_refs})", bad == 0, f"{bad} sliktas")
+    audit.cited = n_cited[0]
     return n_refs
 
 
@@ -132,6 +142,7 @@ for lang in ("ru-iast", "en"):
         n = audit(f"{lang} druka --quotes {mode}", ed, main, appx)
         if mode == "current":
             check(f"{lang} druka current: atsauču ar nosaukto vietu ir vismaz 12 (datos 14)", n >= 12, n)
+            check(f"{lang} druka current: atsaucēs ar lekciju numuriem tie tiek salīdzināti ar izvadi (nav tukša pārbaude)", audit.cited >= 8, audit.cited)
         if mode in ("first", "none"):
             check(f"{lang} druka {mode}: nav pielikuma un atsaucēs uz to nav", not appx)
     # EPUB: always the whole book (current) with the appendix
