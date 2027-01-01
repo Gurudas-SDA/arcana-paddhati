@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """A245 Satkirti msg 10944 (28.12.2026), burtiski: «С тарелки вы можете переложить приготовленные блюда обратно в кастрюли — всё становится
-маха-прасадом. Вот это „и смешать их с тем, что [не] находится на алтаре“ не надо писать. Потому что это такие моменты, их нельзя на публику
+махапрасадом. Вот это „и смешать их с тем, что [не] находится на алтаре“ не надо писать. Потому что это такие моменты, их нельзя на публику
 говорить».
 
 Nod. 7.7, Gurudeva citāts (daršans 25.11.2025, 08:08): nevienā valodā — ne EN oriģinālā, ne tulkojumā (data/book*.json, scripts/moods/moods.json,
@@ -69,3 +69,4 @@ for f in sorted((REPO / "data").glob("book*.json")):
         check(f"c {lang}: «Вымойте тарелку Кришны, уберите ее, а затем можете раздать всем вайшнавам.» paliek", "Вымойте тарелку Кришны, уберите ее, а затем можете раздать всем вайшнавам." in t, "")
 print(f"{sum(results)}/{len(results)} PASS")
 sys.exit(0 if all(results) else 1)
+# rakstība vienādota A294c: sagaidāmajās grāmatas vērtībās «маха-прасад» (ar defisi, pēc Vedabase RU / «Арчана-дипика» RU); S burtiskie citāti docstringā — oriģinālā rakstībā

@@ -1,4 +1,4 @@
-"""A267 — Satkirti msg 11475 (29.12.2026), atbilde uz jautājumu par 5.17 nosaukumu «Предложение маха-прасада»: «Да, везде пишем „предложение“». Turpina viņa lēmumu msg 10859
+"""A267 — Satkirti msg 11475 (29.12.2026), atbilde uz jautājumu par 5.17 nosaukumu «Предложение махапрасада»: «Да, везде пишем „предложение“». Turpina viņa lēmumu msg 10859
 («подношение бхоги» → «предложение бхоги»).
 Noteikums: «подношение» kā DARBĪBA → «предложение» (pareizā locījumā, saskaņojot blakus vārdus); «подношение» kā PRIEKŠMETS (uz šķīvja), vēstules-подношения, panta tulkojums,
 аргхья kā priekšmets un svāhā «возглас подношения» PALIEK. Tikai RU: data/book.ru.json, data/book.ru-iast.json, scripts/moods/moods.json (citātu tulkojumi) un ģeneratoru avoti
@@ -113,3 +113,4 @@ chs = open(ch, encoding="utf-8").read()
 check("ch99 chapter_ru.md", "ģeneratora avots: tāmbūla-arpaṇa / payaḥ-dāna — «предложением»", "tāmbūla-arpaṇa — предложением тамбулы" in chs and "payaḥ-dāna — предложением воды" in chs, "")
 print(f"{sum(results)}/{len(results)} passed")
 sys.exit(0 if results and all(results) else 1)
+# rakstība vienādota A294c: sagaidāmajās grāmatas vērtībās «маха-прасад» (ar defisi, pēc Vedabase RU / «Арчана-дипика» RU); S burtiskie citāti docstringā — oriģinālā rakstībā

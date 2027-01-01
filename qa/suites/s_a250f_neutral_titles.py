@@ -5,7 +5,7 @@
 «77 пиши предложение маха-прасада»
 Satkirti 28.12 msg 11088 neiebilda pret «Омовение» (ru «Омовение», en «Bathing»; id taking-bath, 1.2 «Ежедневные обязанности, совершаемые в брахма-мухурту»).
 Pieņemšana: apakšnodaļu nosaukumi (RU, RU-IAST, EN) — 7.6 «После предложения Господу» / «After the offering to the Lord»,
-7.7 «Предложение маха-прасада» / «Offering mahā-prasād»; id nemainīti; soļu teksts paliek pavēles izteiksmē; vecie nosaukumi grāmatā nekur neparādās.
+7.7 «Предложение махапрасада» / «Offering mahā-prasād»; id nemainīti; soļu teksts paliek pavēles izteiksmē; vecie nosaukumi grāmatā nekur neparādās.
 Citas valodas (lv, uk, de, fr, es, it, hu, pt, lt) nosaukumus tulko nakts izlaidums — šeit netiek pārbaudītas.
 usage: python s_a250f_neutral_titles.py [data-dir]
 """
@@ -61,3 +61,4 @@ for lang, want in WANT.items():
 
 print(f"A250f: {sum(res)}/{len(res)} PASS", flush=True)
 sys.exit(0 if all(res) else 1)
+# rakstība vienādota A294c: sagaidāmajās grāmatas vērtībās «маха-прасад» (ar defisi, pēc Vedabase RU / «Арчана-дипика» RU); S burtiskie citāti docstringā — oriģinālā rakstībā

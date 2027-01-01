@@ -1,7 +1,7 @@
 """А299, S msg 12305 (31.12.2026), burtiski: «памятка пуджари должна быть… в конце главы… полная одна и короткая… в приложении должен быть отдельный пункт:
 памятка пуджари, короткая и полная».
 Pieņemšana: 7. nodaļā «Предложение бхоги» — 7.10 «Памятка пуджари — полная» (id pujari-sheet; saturs nemainīts, EN «Pūjārī’s Quick Reference — full») un tūlīt aiz tās
-PĒDĒJĀ 7.11 «Памятка пуджари — короткая» (id pujari-sheet-short; EN «… — short»): sešas rindas (Подготовка, Гурудев, Божества, Предложение, После предложения, Маха-прасад),
+PĒDĒJĀ 7.11 «Памятка пуджари — короткая» (id pujari-sheet-short; EN «… — short»): sešas rindas (Подготовка, Гурудев, Божества, Предложение, После предложения, Махапрасад),
 saturs burtiski pēc «А281 Памятка пуджари — короткая, версия 10» (S apstiprināts); katra sadaļa vienā rindkopā, nosaukums trekns kursīvs ar kolu, teksts parastā svarā 400,
 atdalītājs «·», bez lodītēm, līnija lūst tikai pie «·» (vienība nedalāma); ru, ru-iast, en (en: IAST, «close/open the curtain»); lietotne, druka, EPUB (viens kods);
 drukā 7.11 seko tūlīt aiz 7.10 (nesāk jaunu lapu); 7.10 izskats nemainās. «Содержание» (lietotnē, drukā) ģenerē no datiem — arī 7.11.
@@ -153,3 +153,4 @@ check("build_formats.py", "druka: 7.10 sākas jaunā lapā kā līdz šim (.subs
 
 print(f"{sum(results)}/{len(results)} passed")
 sys.exit(0 if results and all(results) else 1)
+# rakstība vienādota A294c: sagaidāmajās grāmatas vērtībās «маха-прасад» (ar defisi, pēc Vedabase RU / «Арчана-дипика» RU); S burtiskie citāti docstringā — oriģinālā rakstībā
