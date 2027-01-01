@@ -9,7 +9,9 @@
     Paraksts RU «окропите подношение водой из раковины», alt RU «Пуджари окропляет подношение водой из раковины»;
     EN paraksts «sprinkle the offering with water from the conch», alt «The pūjārī sprinkles the offering with water from the conch»; ru-iast = tas pats RU teksts.
 S msg 13059 (01.01.2027, balss), burtiski: «Это же этот процесс происходит одновременно с колокольчиком. Правильно ты заметил, надо дописать обязательно. … И там где-то надо
-написать, что он одновременно звонит в колокольчик.» → solī «…окропляет подношение несколькими каплями, одновременно звоня в колокольчик»; EN «…while ringing the bell».
+написать, что он одновременно звонит в колокольчик.» .
+S msg 13062 (01.01.2027, balss), burtiski: «берёт маленькую раковину с водой … Звоня в колокольчик, окропляет подношение несколькими каплями. Это правильно … Не надо там зачерпывать
+ложечкой воду из панча-патры, слишком много … А это уже он пусть сам решает» → «…(шанкху) с водой и, звоня в колокольчик, окропляет подношение несколькими каплями».
 Nekāds cits teksts nemainīts (ne soļu skaits, ne pārējie bloki).
 Ar adresi (http://…) — papildus pārlūkā: abi attēli ielādējas (iPhone 14 / Pixel 7 / iPad / dators), secība lapā, paraksti redzami. Druka: print_html satur abus attēlus.
 # tehniskais slieksnis Lipikāra, nav S noteikums: bloki meklēti pēc apakšnodaļas id (bhoga-procedure) un teksta sākuma.
@@ -65,7 +67,7 @@ for fn, start, trans, nxt, cap8, alt8, cap7, alt7 in CASES:
         continue
     check(fn, "2 tulkojums «" + trans[:22] + "…» ir tieši pirms jaunā attēla", c[i + 2]["content"] == trans, c[i + 2]["content"])
     check(fn, "2b mantra no ievada «произнесите:» neatrauta (ievads beidzas ar «:», verse seko tūlīt)", c[i]["content"].rstrip().endswith(":"), c[i]["content"][-40:])
-    bell = "with a few drops while ringing the bell." if fn == "book.json" else "несколькими каплями, одновременно звоня в колокольчик."
+    bell = "and, ringing the bell, sprinkles the offering with a few drops." if fn == "book.json" else "с водой и, звоня в колокольчик, окропляет подношение несколькими каплями."
     check(fn, "2c solī ir zvaniņš (S msg 13059)", bell in c[i]["content"], c[i]["content"])
     im8 = c[i + 3]["images"]
     check(fn, "3 jaunais attēls: viens, src", len(im8) == 1 and im8[0]["src"] == N8, im8)
