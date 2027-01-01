@@ -1,6 +1,6 @@
-"""A266 — Satkirti msg 11470 (balss, 29.12.2026), burtiski: «5.17 „Подношение махапрасада“, „Настроение Гурудева“. Первую цитату нужно убрать полностью.
+"""A266 — Satkirti msg 11470 (balss, 29.12.2026), burtiski: «5.17 „Подношение маха-прасада“, „Настроение Гурудева“. Первую цитату нужно убрать полностью.
 Оставить только вторую, где „Уччхишта означает остатки“. Очень хорошая цитата».
-Pieņemšana: sadaļā «offering-maha-prasada» («Подношение махапрасада») «mood» blokā pirmais citāts (CA 49, 00:37:56, «Out of all the types of suffering…») izņemts pilnībā — ar avotu
+Pieņemšana: sadaļā «offering-maha-prasada» («Подношение маха-прасада») «mood» blokā pirmais citāts (CA 49, 00:37:56, «Out of all the types of suffering…») izņemts pilnībā — ar avotu
 un pantu (verse, CC Madhya 8.248); citāts CA 6028 (01:40:00, «Ucchiṣṭa means remnant…») ir bloka vienīgais galvenais citāts (quote/translation/source augšējā līmenī; «more» nav).
 RU translation: «шри-рупа-манджари-караарчита-пада-падма» → ru-iast: IAST «śrī-rūpa-mañjarī-karārcita-pāda-padma» (kā EN quote); ru: sanskrits kā šajā failā pieņemts (kirilicā, nemainīts).
 Pārējais citāta teksts burtiski nemainīts. Faili: data/book.json, data/book.ru.json, data/book.ru-iast.json un scripts/moods/moods.json (ģenerators).

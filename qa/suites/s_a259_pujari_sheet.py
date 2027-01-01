@@ -1,7 +1,7 @@
 """A259 — Satkirti msg 11364, 11367 (29.12.2026), burtiski: «идеально… это пойдёт в эталон книги… добавим подраздел… туда вставляется вот эта наша разработка»;
 nosaukums «Памятка пуджари»; tāda apakšnodaļa būs arī citās nodaļās. Avots: «2026.12.29_А259 Предложение бхоги — листок, версия 13» (Satkirti apstiprināts vārds vārdā).
 Pieņemšana: 7. nodaļā «Предложение бхоги» jauna PĒDĒJĀ apakšnodaļa 7.10 «Памятка пуджари» (pēc 7.9 «Пояснения»): daļas Подготовка, Гурудев, Божества, Предложение,
-После предложения, Махапрасад; mantras, darbības un «3×/1×/8×/10×» kā lapā v13; beigās «Открыть занавес» un «× — количество предложений воды»; ru, ru-iast un en
+После предложения, Маха-прасад; mantras, darbības un «3×/1×/8×/10×» kā lapā v13; beigās «Открыть занавес» un «× — количество предложений воды»; ru, ru-iast un en
 (en — «Pūjārī’s Quick Reference», daļas un darbības kā EN 7. nodaļā). Mantru teksts burts burtā sakrīt ar 7.1–7.8 mantrām. Izskats pēc lapas: daļas nosaukums tievā kursīvā pa kreisi,
 katrai mantrai un darbībai punkts, mantras treknrakstā, darbības un «— 3×» tievā; Гопала-мантра uzreiz zem idaṁ naivedyaṁ, atstarpe pirms Кама-гаятри; atkārtoti lietojams bloks «checklist»
 (lietotne un drukas PDF/EPUB).
@@ -55,7 +55,7 @@ PARTS = [
         [("a", "Вернуть флейту", "Return the flute", None)],
         [("m", "eṣa veṇuḥ klīṁ kṛṣṇāya namaḥ", None)],
     ]),
-    ("Махапрасад", "Mahā-prasād", [
+    ("Маха-прасад", "Mahā-prasād", [
         [("m", "idaṁ mahā-prasādaṁ aiṁ gurave namaḥ", 1),
          ("m", "idaṁ mahā-prasādaṁ oṁ sarva-sakhībhyo namaḥ", 1),
          ("m", "idaṁ mahā-prasādaṁ oṁ vṛndāyai namaḥ", 1),

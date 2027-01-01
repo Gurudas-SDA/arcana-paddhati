@@ -1,7 +1,7 @@
 """A207 — Satkirti msg 9851 (25.12.2026), burtiski: «апарадха-кшамапана-мантру используем только один раз, вечером, когда Божества уложены отдыхать… В конце пуджи… не надо…
 Падья-панчака и вигьяпти-панчака — в конце пуджи Радхе-Кришне… тоже внеси у нас».
 Pārbaude data/book.json (en), book.ru-iast.json (ru-iast):
-  a) «Подношение махапрасада» (arcana-procedure → offering-maha-prasada): pēdējās instrukcijas «Прочитайте ⟦мантры апарадха-кшамапана⟧…» nav; saturs = mood, instruction, verse;
+  a) «Подношение маха-прасада» (arcana-procedure → offering-maha-prasada): pēdējās instrukcijas «Прочитайте ⟦мантры апарадха-кшамапана⟧…» nav; saturs = mood, instruction, verse;
   b) «Пранама (поклоны)» (16-pranama): aiz trešā panta (mahābhāva-svarūpā…) — instrukcija, subtitle «Padya-pañcaka» + 5 panti, subtitle «Vijñapti-pañcaka» + 5 panti (IAST pēc Arcana-dīpikā 2024 / 2017);
       tulkojumi (RU — Arcana-dīpikā rus. 2024, EN — Arcana-dīpikā 2017) un «пословно» nav tukši; ru-iast: zemsvītras piezīme «* Имеются в виду плоды…» 2. padya tulkojuma beigās (bloku struktūra visās valodās vienāda, L27);
   c) NEAIZTIKTAS vietas (SHA bez mood blokiem): vakara укладывание, Туласи (leaves-flowers, arati), Маха-абхишека, «Молитвы о прощении оскорблений», «Заключение».

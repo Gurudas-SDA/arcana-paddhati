@@ -1,7 +1,7 @@
 """А299, S msg 12305 (31.12.2026), burtiski: «памятка пуджари должна быть… в конце главы… полная одна и короткая… в приложении должен быть отдельный пункт:
 памятка пуджари, короткая и полная».
 Pieņemšana: 7. nodaļā «Предложение бхоги» — 7.10 «Памятка пуджари — полная» (id pujari-sheet; saturs nemainīts, EN «Pūjārī’s Quick Reference — full») un tūlīt aiz tās
-PĒDĒJĀ 7.11 «Памятка пуджари — короткая» (id pujari-sheet-short; EN «… — short»): sešas rindas (Подготовка, Гурудев, Божества, Предложение, После предложения, Махапрасад),
+PĒDĒJĀ 7.11 «Памятка пуджари — короткая» (id pujari-sheet-short; EN «… — short»): sešas rindas (Подготовка, Гурудев, Божества, Предложение, После предложения, Маха-прасад),
 saturs burtiski pēc «А281 Памятка пуджари — короткая, версия 10» (S apstiprināts); katra sadaļa vienā rindkopā, nosaukums trekns kursīvs ar kolu, teksts parastā svarā 400,
 atdalītājs «·», bez lodītēm, līnija lūst tikai pie «·» (vienība nedalāma); ru, ru-iast, en (en: IAST, «close/open the curtain»); lietotne, druka, EPUB (viens kods);
 drukā 7.11 seko tūlīt aiz 7.10 (nesāk jaunu lapu); 7.10 izskats nemainās. «Содержание» (lietotnē, drukā) ģenerē no datiem — arī 7.11.
@@ -24,7 +24,7 @@ PARTS = [
     ("Божества", "Deities", ["veṇu", "eṣa puṣpāñjaliḥ", "idaṁ āsanaṁ", "svāgataṁ", "etat pādyaṁ", "idaṁ ācamanīyaṁ"]),
     ("Предложение", "Offering", ["idaṁ naivedyaṁ", "gopāla-mantra", "kāma-gāyatrī", "gaura-gāyatrī"]),
     ("После предложения", "After the offering", ["idaṁ ācamanīyaṁ", "idaṁ tāmbūlaṁ", "idaṁ āsanaṁ", "veṇu"]),
-    ("Махапрасад", "Mahā-prasād", ["idaṁ mahā-prasādaṁ", "idaṁ ācamanīyaṁ", "idaṁ āsanaṁ", ("открыть занавес", "open the curtain")]),
+    ("Маха-прасад", "Mahā-prasād", ["idaṁ mahā-prasādaṁ", "idaṁ ācamanīyaṁ", "idaṁ āsanaṁ", ("открыть занавес", "open the curtain")]),
 ]
 # ru.json: nosaukumi kirilicē bez diakritikas kā 7.10 («Гопала-мантра», «ачамана»), mantru fragmenti — kā 7.1–7.10 mantrās (kirilica ar diakritiku)
 RU_NAMES = {"ācamana": "ачамана", "mānasa-snāna": "манаса-снана", "praṇāma": "пранама", "puṣpa-śuddhi-mantra": "пушпа-шуддхи-мантра", "veṇu": "вену",

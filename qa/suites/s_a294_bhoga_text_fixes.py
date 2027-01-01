@@ -67,7 +67,7 @@ OLD = [
     "⟦Гурудев⟧ сопровождает Божества", "вы сопровождаете ⟦Гурудева⟧",  # S msg 12313 «Провожать, не сопровождать»
 ]
 RETELL_PRE = ["⟦Бхога⟧ предлагается с мыслью"]   # A304 (S msg 12455/12469): pārējās 4 ievada rindkopas pārceltas uz 7.9
-SHA77 = {"book.ru.json": "522e1e698d3b", "book.ru-iast.json": "20c5db7cbe51", "book.json": "a71b98934a63"}   # 7.7 bez 6. bloka (Попросите Гурудева…)
+SHA77 = {"book.ru.json": "374253a90b18", "book.ru-iast.json": "e1114dcb0195", "book.json": "a71b98934a63"}   # 7.7 bez 6. bloka (Попросите Гурудева…)   # A294c 01.01.2027: jauns sha pēc «маха-прасад» rakstības un «раздать всем вайшнавам» (tikai šīs divas izmaiņas)
 
 for f in ("book.ru.json", "book.ru-iast.json"):
     sec = load(f)

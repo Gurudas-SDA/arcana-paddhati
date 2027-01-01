@@ -165,7 +165,7 @@ if len(sys.argv) > 1:
         if (n.nodeType !== 3 || !n.textContent.trim()) continue;
         const rg = document.createRange(); rg.setStart(n, 0); rg.setEnd(n, 1); lefts.push(rg.getClientRects()[0].left);
       }
-      const h = [...document.querySelectorAll('h2.subchapter-title')].find(x => /Предложение махапрасада|Предложите махапрасад|Offer mah/.test(x.textContent));
+      const h = [...document.querySelectorAll('h2.subchapter-title')].find(x => /Предложение маха-прасада|Предложите маха-прасад|Offer mah/.test(x.textContent));
       return {ml: el.classList.contains('mantra-list'), disp: cs.display, ta: cs.textAlign, nlines: lefts.length, spread: Math.max(...lefts) - Math.min(...lefts), off: (r.left + r.right) / 2 - (art.left + art.right) / 2, right: r.right, vw: innerWidth, w: r.width, aw: art.width,
               gap: h ? h.nextElementSibling.getBoundingClientRect().top - h.getBoundingClientRect().bottom : null};
     }"""

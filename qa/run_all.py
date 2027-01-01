@@ -439,6 +439,8 @@ SUITES = [
          devices=["iphone14", "pixel7"], fast=True, fast_devices=["iphone14", "pixel7"]),
     dict(id="s115", file="suites/s115_das_declension_a124.py", title="A124 S msg 6859 «бери за основу что-то самое авторитетное»: «дас» locījumi RU (Джаганнатхе дасу, Рагхунатхи даса, nav «дасы»), «Гауракишор…» bez defises (Песенник 2015, БР 2005); autora rinda «Кришнадас» paliek",
          devices=None, fast=True, server=False),
+    dict(id="a294c", file="suites/s_a294c_russian_style_ch7.py", title="A294c 01.01.2027: 7.7 «раздать всем вайшнавам» (EN «distribute to all the Vaiṣṇavas»); «маха-прасад» vienā rakstībā (Vedabase RU, «Арчана-дипика» RU) — ru, ru-iast, pereskaz.ru, moods ru",
+         devices=None, fast=True, server=False),
 ]
 
 

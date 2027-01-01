@@ -1,0 +1,19 @@
+  [FAIL] book.ru.json (7) nav «махапрасад…» vienā vārdā prozā (15) ['махапрасада', 'махапрасад', 'махапрасада']
+  [PASS] book.ru.json (7) «маха-прасад» (ar defisi, kā Vedabase RU) ir
+  [FAIL] book.ru.json (6) nav «раздать все вайшнавам» (1)
+  [FAIL] book.ru.json (6) ir «раздать всем вайшнавам»
+  [PASS] book.ru.json (6) 1. frāze «Бхогу Божеству предлагает Гурудев…» nemainīta (ja tāda ir)
+  [FAIL] book.ru-iast.json (7) nav «махапрасад…» vienā vārdā prozā (15) ['махапрасада', 'махапрасад', 'махапрасада']
+  [PASS] book.ru-iast.json (7) «маха-прасад» (ar defisi, kā Vedabase RU) ir
+  [FAIL] book.ru-iast.json (6) nav «раздать все вайшнавам» (1)
+  [FAIL] book.ru-iast.json (6) ir «раздать всем вайшнавам»
+  [PASS] book.ru-iast.json (6) 1. frāze «Бхогу Божеству предлагает Гурудев…» nemainīta (ja tāda ir)
+  [FAIL] pereskaz.ru.json (7) nav «махапрасад…» vienā vārdā prozā (4) ['махапрасад', 'махапрасад', 'махапрасад']
+  [PASS] pereskaz.ru.json (7) «маха-прасад» (ar defisi, kā Vedabase RU) ir
+  [PASS] pereskaz.ru.json (6) nav «раздать все вайшнавам» (0)
+  [FAIL] moods.json (7) nav «махапрасад…» vienā vārdā prozā (10) ['махапрасада', 'махапрасада', 'махапрасадом']
+  [PASS] moods.json (7) «маха-прасад» (ar defisi, kā Vedabase RU) ir
+  [FAIL] moods.json (6) nav «раздать все вайшнавам» (2)
+  [FAIL] moods.json (6) ir «раздать всем вайшнавам»
+  [PASS] moods.json (6) 1. frāze «Бхогу Божеству предлагает Гурудев…» nemainīta (ja tāda ir)
+8/18 passed

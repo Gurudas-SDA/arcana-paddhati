@@ -1,7 +1,7 @@
 """А299b, S msg 12358 / 12363 (31.12.2026), burtiski:
 «Памятка пуджари короткая, там, где подготовка, тем же цветом, что 7 и 11»
 «А сейчас памятка полная, тоже эти названия сделать тем же самым цветом».
-Pieņemšana: abās kartītēs (7.10 pilnā, 7.11 īsā) sešu daļu nosaukumi («Подготовка», «Гурудев», «Божества», «Предложение», «После предложения», «Махапрасад»)
+Pieņemšana: abās kartītēs (7.10 pilnā, 7.11 īsā) sešu daļu nosaukumi («Подготовка», «Гурудев», «Божества», «Предложение», «После предложения», «Маха-прасад»)
 ir TĀDĀ PAŠĀ krāsā kā apakšnodaļas numurs (7.10., 7.11.): lietotnē tā pati krāsa (--ap-num, tātad visās tēmās), drukā/EPUB — tā pati krāsa kā .num.
 Nekas cits nemainās (svars, slīpums, izmērs, teksts).
 # tehniskais slieksnis Lipikāra, nav S noteikums: CSS atlasītāju nosaukumi.

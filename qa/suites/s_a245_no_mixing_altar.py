@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """A245 Satkirti msg 10944 (28.12.2026), burtiski: «С тарелки вы можете переложить приготовленные блюда обратно в кастрюли — всё становится
-махапрасадом. Вот это „и смешать их с тем, что [не] находится на алтаре“ не надо писать. Потому что это такие моменты, их нельзя на публику
+маха-прасадом. Вот это „и смешать их с тем, что [не] находится на алтаре“ не надо писать. Потому что это такие моменты, их нельзя на публику
 говорить».
 
 Nod. 7.7, Gurudeva citāts (daršans 25.11.2025, 08:08): nevienā valodā — ne EN oriģinālā, ne tulkojumā (data/book*.json, scripts/moods/moods.json,
@@ -12,7 +12,7 @@ import sys
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
-RU = "С тарелки вы можете переложить приготовленные блюда обратно в кастрюли — всё становится махапрасадом."
+RU = "С тарелки вы можете переложить приготовленные блюда обратно в кастрюли — всё становится маха-прасадом."
 EN = "put the preparations back into the pots — everything becomes mahā-prasāda."
 # vecais teikuma fragments katrā valodā (nedrīkst palikt) un jaunais (jābūt)
 OLD = {
@@ -66,6 +66,6 @@ for f in sorted((REPO / "data").glob("book*.json")):
         check(f"b {lang}: tulkojuma teikums bez maisīšanas", NEW[lang] in t, "")
     # pārējais citāta teksts nemainīts
     if lang in ("ru", "ru-iast"):
-        check(f"c {lang}: «Вымойте тарелку Кришны, уберите ее, а затем можете раздать все вайшнавам.» paliek", "Вымойте тарелку Кришны, уберите ее, а затем можете раздать все вайшнавам." in t, "")
+        check(f"c {lang}: «Вымойте тарелку Кришны, уберите ее, а затем можете раздать всем вайшнавам.» paliek", "Вымойте тарелку Кришны, уберите ее, а затем можете раздать всем вайшнавам." in t, "")
 print(f"{sum(results)}/{len(results)} PASS")
 sys.exit(0 if all(results) else 1)

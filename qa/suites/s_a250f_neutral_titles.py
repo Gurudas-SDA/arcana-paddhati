@@ -5,7 +5,7 @@
 «77 пиши предложение маха-прасада»
 Satkirti 28.12 msg 11088 neiebilda pret «Омовение» (ru «Омовение», en «Bathing»; id taking-bath, 1.2 «Ежедневные обязанности, совершаемые в брахма-мухурту»).
 Pieņemšana: apakšnodaļu nosaukumi (RU, RU-IAST, EN) — 7.6 «После предложения Господу» / «After the offering to the Lord»,
-7.7 «Предложение махапрасада» / «Offering mahā-prasād»; id nemainīti; soļu teksts paliek pavēles izteiksmē; vecie nosaukumi grāmatā nekur neparādās.
+7.7 «Предложение маха-прасада» / «Offering mahā-prasād»; id nemainīti; soļu teksts paliek pavēles izteiksmē; vecie nosaukumi grāmatā nekur neparādās.
 Citas valodas (lv, uk, de, fr, es, it, hu, pt, lt) nosaukumus tulko nakts izlaidums — šeit netiek pārbaudītas.
 usage: python s_a250f_neutral_titles.py [data-dir]
 """
@@ -18,13 +18,13 @@ DATA = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "..", "..", "dat
 res = []
 
 WANT = {
-    "ru": {"after-lords-meal": "После предложения Господу", "maha-prasad-distribution": "Предложение махапрасада", "taking-bath": "Омовение"},
-    "ru-iast": {"after-lords-meal": "После предложения Господу", "maha-prasad-distribution": "Предложение махапрасада", "taking-bath": "Омовение"},
+    "ru": {"after-lords-meal": "После предложения Господу", "maha-prasad-distribution": "Предложение маха-прасада", "taking-bath": "Омовение"},
+    "ru-iast": {"after-lords-meal": "После предложения Господу", "maha-prasad-distribution": "Предложение маха-прасада", "taking-bath": "Омовение"},
     "en": {"after-lords-meal": "After the offering to the Lord", "maha-prasad-distribution": "Offering mahā-prasād", "taking-bath": "Bathing"},
 }
 OLD = {
-    "ru": ["После трапезы Господа", "Предложите махапрасад Гурудеву и остальным", '"title": "Совершите омовение"'],
-    "ru-iast": ["После трапезы Господа", "Предложите махапрасад Гурудеву и остальным", '"title": "Совершите омовение"'],
+    "ru": ["После трапезы Господа", "Предложите маха-прасад Гурудеву и остальным", '"title": "Совершите омовение"'],
+    "ru-iast": ["После трапезы Господа", "Предложите маха-прасад Гурудеву и остальным", '"title": "Совершите омовение"'],
     "en": ["After the Lord's meal", "Offer mahā-prasād to Gurudev and others", '"title": "Take a bath"'],
 }
 
