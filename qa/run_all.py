@@ -311,7 +311,7 @@ SUITES = [
          devices=None, fast=True, server=False),
     dict(id="a259c", file="suites/s_a259c_pujari_app_only.py", title="А259c Satkirti msg 12394 31.12: «Эти памятки в книгу не включаем. В приложение включаем» — 7.10 un 7.11 (appOnly) tikai lietotnē, ne PDF/EPUB (ru, ru-iast, en); lietotnē pilnajā kartītē viena atstarpe starp visām darbībām (S drukas paraugs 2,1 mm)",
          devices=None, fast=True, server=False),
-    dict(id="a303", file="suites/s_a303_bhoga_prep_obeisance.py", title="A303 Satkirti msg 12441/12445 31.12: 7.1 «Подготовка» — jaunas rindas «Перед входом в комнату Божеств совершите поклон.» + «Очистите руки водой из панча-патры.», «Очистите колокольчик водой…» (ru, ru-iast, en)",
+    dict(id="a303", file="suites/s_a303_bhoga_prep_obeisance.py", title="A303 Satkirti msg 12441/12445 31.12: 7.1 «Подготовка» — jaunas rindas «Совершите поклон перед входом в комнату Божеств.» + «Очистите руки водой из панча-патры.», «Очистите колокольчик водой…» (ru, ru-iast, en)",
          devices=None, fast=True, server=False),
     dict(id="a304", file="suites/s_a304_explanations_rules.py", title="A304 Satkirti msg 12455/12469 31.12: 7. nodaļas ievada 4 vispārīgie noteikumi → 7.9 «Пояснения» beigās (bullet-list dot, pēc vārdnīcas atstarpe); ru, ru-iast, en; lietotne, druka, EPUB",
          devices=None, fast=True, server=False),
