@@ -1,5 +1,5 @@
 {
- "note": "A206 part 2 (S 9833): verses for Gurudev's quotes. records = expected verses (en + ru-iast live languages); sha = SHA-256[:16] of Gurudev's texts BEFORE the change (en: quote, ru-iast: translation). || A95q (S msg 10651, 27.12.2026): izņemti CA 565 00:03:29 (record #76 + sha) un 7.5 «Подношение Божествам» 4 citāti (02:16, 04:46, 05:58, CA 1327 00:08:04). || A314 (S msg 12741/12747, 01.01.2027): sha atjaunots tikai 23 ru-iast citātiem, kur atšķirība = Gurudev/BBT rakstība (saraksts scripts/state/a314/sha_diff.py); verse ru/ru-iast tulkojumi — tā pati rakstība.",
+ "note": "A206 part 2 (S 9833): verses for Gurudev's quotes. records = expected verses (en + ru-iast live languages); sha = SHA-256[:16] of Gurudev's texts BEFORE the change (en: quote, ru-iast: translation). || A95q (S msg 10651, 27.12.2026): izņemti CA 565 00:03:29 (record #76 + sha) un 7.5 «Подношение Божествам» 4 citāti (02:16, 04:46, 05:58, CA 1327 00:08:04). || A314 (S msg 12741/12747, 01.01.2027): sha atjaunots tikai 23 ru-iast citātiem, kur atšķirība = Gurudev/BBT rakstība (saraksts scripts/state/a314/sha_diff.py); verse ru/ru-iast tulkojumi — tā pati rakstība. || A314 (S msg 12741/12747, 01.01.2027): sha atjaunots tikai 23 ru-iast citātiem, kur atšķirība = Gurudev/BBT rakstība (saraksts scripts/state/a314/sha_diff.py); verse ru/ru-iast tulkojumi — tā pati rakstība.",
  "records": [
   {
    "qstart": null,
@@ -1089,7 +1089,7 @@
   "ru-iast|tulasi-arati|0|3332|00:09:46": "b3a55a46edbbf2ba",
   "ru-iast|tulasi-arati|1|895|01:08:26": "77a9efc501d53d9d",
   "ru-iast|tulasi-arati|2|10898|00:32:09": "18a191ad57114f51",
-  "ru-iast|tulasi-arati|3|7603|02:35:58": "0609ed7042c3caec",
+  "ru-iast|tulasi-arati|3|7603|02:35:58": "5d4acf96124ed36a",
   "ru-iast|tulasi-leaves-flowers|0|4730|00:33:43": "dfdee804cb3149e3",
   "ru-iast|tulasi-leaves-flowers|1|5823|01:06:05": "33096740576e4188",
   "ru-iast|upadesha-sara|0|7717|00:37:49": "e267e958c5d8f3d4",
