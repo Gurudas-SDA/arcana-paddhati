@@ -120,6 +120,30 @@
    "file": "app/globals.css",
    "reason": "A305c: width of the single wide drawing in 7.5 (1448x1086) — ~352 px, between the row of gestures (12.5rem) and the phone column; no spacing token of that size",
    "who": "Satkirti msg 12499 (Mantri A305c)"
+  },
+  {
+   "value": "margin:-10px -14px -6px 0",
+   "file": "app/globals.css",
+   "reason": "A315c: the «Свернуть» touch area of the «Аа» panel = the whole top row to the panel's right and top edges; the negative margins equal the panel's own padding (10 / 14 px) and the row's 6 px gap — no token of these sizes; a token would move the touch area",
+   "who": "A315c: S msg 12928"
+  },
+  {
+   "value": "margin:-4px -12px -12px 0",
+   "file": "app/globals.css",
+   "reason": "A315c (V99 compact «Аа»): the same touch area on low screens; the negatives equal that panel's padding (4 / 12 px); --space-12 cannot stand for a negative margin in this guard",
+   "who": "A315c: S msg 12928"
+  },
+  {
+   "value": "padding:0 12px 16px 0",
+   "file": "app/globals.css",
+   "reason": "A315c (V99 compact «Аа»): the padding that puts the word «Свернуть» where it stood before the negative margin above; values as the compact panel's padding",
+   "who": "A315c: S msg 12928"
+  },
+  {
+   "value": "#5C3D2E",
+   "file": "components/Sidebar.tsx",
+   "reason": "A325: the fallback colour of var(--rd-muted, …) on «Свернуть» of the contents panel — the same fallback the neighbouring rows use; --rd-muted is always defined, the fallback never shows",
+   "who": "S msg 12933, 12952, 12957"
   }
  ]
 }

@@ -29,10 +29,10 @@ def check(dev, name, ok, evidence=""):
 
 STATE = """() => { const ms = [...document.querySelectorAll('.mobile-menu')];
   const m = ms[0], a = m && m.querySelector(':scope > .sidebar-transition'), d = m && m.querySelector(':scope > .sidebar-backdrop');
-  const bb = document.querySelector('.reader-bar-bottom');
+  const bb = null;  // A326: no bottom bar
   return {menus: ms.length, open: !!(m && m.hasAttribute('data-open')), closing: !!(m && m.hasAttribute('data-closing')),
     left: a ? +a.getBoundingClientRect().left.toFixed(1) : null, dim: d ? +(+getComputedStyle(d).opacity).toFixed(3) : null,
-    barZ: +getComputedStyle(bb).zIndex || 0, menuZ: m ? +getComputedStyle(m).zIndex || 0 : 0}; }"""
+    barZ: 0, menuZ: m ? +getComputedStyle(m).zIndex || 0 : 0, bars: document.querySelectorAll('.reader-bar-bottom').length}; }"""
 OPEN = "document.querySelector('[data-reader-action=contents]').click()"
 CLOSE = "(() => { const d = document.querySelector('.mobile-menu[data-open] > .sidebar-backdrop'); if (d) d.click(); })()"
 
@@ -41,7 +41,7 @@ def settled_ok(s):
     if s["menus"] == 0:
         return True
     return (s["menus"] == 1 and s["open"] and not s["closing"] and s["left"] is not None and abs(s["left"]) <= 0.5
-            and s["dim"] is not None and s["dim"] >= 0.99 and s["barZ"] > s["menuZ"])
+            and s["dim"] is not None and s["dim"] >= 0.99 and s["bars"] == 0)  # A326: no bottom bar (was: bar above the menu)
     # Vraja msg 7768, cancels the V35 part: the bottom bar stays above the open menu again (s86).
 
 
@@ -99,7 +99,7 @@ with sync_playwright() as p:
             if "ROTATE" in [s[0] for s in steps] and dev == "desktop":
                 continue
             ok, s = run(pg, steps, expect)
-            check(dev, f"{name}: ends fully {'out' if expect == 'open' else 'gone'}, never half-way, bottom bar above the dimming", ok, s)
+            check(dev, f"{name}: ends fully {'out' if expect == 'open' else 'gone'}, never half-way, no bottom bar (A326)", ok, s)
             reset(pg)
         c.close()
         b.close()

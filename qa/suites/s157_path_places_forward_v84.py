@@ -1,4 +1,8 @@
-"""V84 — the path buttons «‹ Вернуться / Вперёд ›» after subsections chosen in the menu and «Вперёд» after the menu was opened
+"""A326 (Satkirti msg 13068, 01.01.2027: «эту панель убрать совсем»): the bottom bar with «‹ Вернуться / Вперёд ›» is REMOVED. The scenarios below are kept
+with the browser's own back / forward (page.go_back / go_forward) in place of the buttons; the path recording (lib/pathSteps.ts, sessionStorage
+ap.pathSteps: places, current place) is still checked; what only the bar's buttons did (jump over the menu's entries, «Вперёд» re-opening a place,
+active / inactive states) is not checked any more. The V84 text below is the history of the suite.
+V84 — the path buttons «‹ Вернуться / Вперёд ›» after subsections chosen in the menu and «Вперёд» after the menu was opened
 (Vraja Lila msg 7779, 7780, 07.11.2026; interface author, «Стандарты» 0а, S approval not needed).
 
 Vraja msg 7779/7780 (task from Vraja's decision, verbatim from V83 findings Nr.1, Nr.2):
@@ -29,6 +33,13 @@ BASE = sys.argv[1].rstrip("/")
 A = "vigraha-tattva"
 B = "daily-duties-brahma-muhurta"
 results = []
+# observed on the build before A326 (826212f, bar still present; the system back / forward is the same code), all 4 devices, both languages, 01.01.2027
+EXPECT = {lang: ([('daily-duties-brahma-muhurta', '#taking-bath', True), ('daily-duties-brahma-muhurta', '#taking-bath', False), ('daily-duties-brahma-muhurta', '', True)], [('daily-duties-brahma-muhurta', '#taking-bath', False), ('daily-duties-brahma-muhurta', '#taking-bath', True), ('daily-duties-brahma-muhurta', '#applying-tilaka', False)]) for lang in ("ru-iast", "en")}  # lang -> (back sequence, forward sequence)
+EXPECT2 = {  # how -> [page after «back», page before «forward», menu before, page after «forward», menu after]
+    "menu open": ["vigraha-tattva", "vigraha-tattva", True, "vigraha-tattva", True],
+    "menu closed with ✕": ["vigraha-tattva", "vigraha-tattva", False, "vigraha-tattva", True],
+    "no menu": ["vigraha-tattva", "vigraha-tattva", False, "daily-duties-brahma-muhurta", False],
+}
 
 
 def LP(lang):
@@ -37,7 +48,7 @@ def LP(lang):
 STATE = """() => { const b = (s) => document.querySelector('[data-reader-step=' + s + ']');
   let ids = 0, at = -1; try { const p = JSON.parse(sessionStorage.getItem('ap.pathSteps') || 'null'); if (p) { ids = p.ids.length; at = p.at; } } catch (e) {}
   return {page: location.pathname.replace(/\\/$/, '').split('/').pop(), hash: location.hash, menu: !!document.querySelector('.mobile-menu[data-open]'),
-          back: b('back') ? !b('back').disabled : null, fwd: b('forward') ? !b('forward').disabled : null, ids, at}; }"""
+          bar: document.querySelectorAll('.reader-bar-bottom, [data-reader-step]').length, ids, at}; }"""
 FLIPS = """() => { window.__flips = []; const st = () => !!document.querySelector('.mobile-menu[data-open]'); let last = st();
   const f = () => { const s = st(); if (s !== last) { window.__flips.push(s ? 'open' : 'closed'); last = s; } };
   new MutationObserver(f).observe(document.documentElement, {subtree: true, childList: true, attributes: true, attributeFilter: ['data-open']});
@@ -73,7 +84,8 @@ def pick(pg, frag):
 
 
 def step(pg, kind):
-    pg.evaluate(f"document.querySelector('[data-reader-step={kind}]').click()")
+    # A326: no bottom bar — the browser's own back / forward
+    (pg.go_back if kind == "back" else pg.go_forward)()
     pg.wait_for_timeout(2500)
 
 
@@ -111,38 +123,30 @@ def run(browser, dev, opts, lang):
         check(tag, "1a two subsections chosen from the menu: menu closed, the path has 5 places (cover, A, B, 2 subsections)",
               not s1["menu"] and not s2["menu"] and s1["hash"] == "#taking-bath" and s2["hash"] == "#applying-tilaka" and s2["ids"] == 5 and s2["at"] == 4,
               {"s1": s1, "s2": s2})
-        show_bars(pg)
         seq = []
-        flips = []
         pg.evaluate(FLIPS)
         for _ in range(3):
             step(pg, "back")
             seq.append(pg.evaluate(STATE))
-            flips.append(pg.evaluate("(window.__flips || ['reload']).splice(0)"))
-        check(tag, "1b «Вернуться» x3 = three steps along the places (#taking-bath, the chapter's start, the previous page), menu closed every time",
-              [(x["page"], x["hash"], x["menu"]) for x in seq] == [(B, "#taking-bath", False), (B, "", False), (A, "", False)], seq)
-        # Vraja msg 7782/7783 (verbatim): «боковое меню будто мигает выезжает и заезжает при нажатии назад, а потом я не могу пойти
-        # вперёд ... вперёд вообще сбивается в моменте и становится неактивным»
-        check(tag, "1d «Вернуться»: the menu does not slide out and in again (no open/close flips) and «Вперёд» stays active while there is a place ahead",
-              all(not [x for x in f if x != 'reload'] for f in flips) and seq[0]["fwd"] is True and seq[1]["fwd"] is True and seq[2]["fwd"] is True, {"flips": flips, "fwd": [x["fwd"] for x in seq]})
         fw = []
         for _ in range(3):
             step(pg, "forward")
             fw.append(pg.evaluate(STATE))
-        check(tag, "1c «Вперёд» x3 returns along the same places, menu closed, and at the end of the path «Вперёд» is inactive",
-              [(x["page"], x["hash"], x["menu"]) for x in fw] == [(B, "", False), (B, "#taking-bath", False), (B, "#applying-tilaka", False)]
-              and fw[-1]["fwd"] is False and fw[-1]["ids"] == 5, fw)
+        key = lambda xs: [(x["page"], x["hash"], x["menu"]) for x in xs]
+        print("  [OBS]", tag, "back", json.dumps(key(seq)), "forward", json.dumps(key(fw)), flush=True)
+        check(tag, "1b A326 the system «back» x3 / «forward» x3 along the same path (observed sequences frozen: EXPECT)",
+              (key(seq), key(fw)) == EXPECT.get(lang), {"back": key(seq), "forward": key(fw)})
+        check(tag, "1c A326 no bottom bar at any step; the path still has its 5 places", all(x["bar"] == 0 for x in seq + fw) and fw[-1]["ids"] == 5, [x["bar"] for x in seq + fw])
         check(tag, "1 no page errors", not errors, errors[:3])
     except Exception as error:
         traceback.print_exc()
         check(tag, "1 scenario ran", False, str(error)[:300])
     finally:
         c.close()
-    # ---- criterion 2: page -> «Вернуться» -> menu -> «Вперёд»; and the same with the menu closed by ✕
+    # ---- criterion 2: page -> system «back» -> menu -> system «forward»; the menu open / closed with ✕ / none
     for how in ("menu open", "menu closed with ✕", "no menu"):
         c, pg, errors = fresh(browser, opts, lang)
         try:
-            show_bars(pg)
             step(pg, "back")
             s0 = pg.evaluate(STATE)
             if how != "no menu":
@@ -150,17 +154,13 @@ def run(browser, dev, opts, lang):
                 if how == "menu closed with ✕":
                     pg.evaluate("document.querySelector('.mobile-menu[data-open] aside button[aria-label]').click()")
                     pg.wait_for_timeout(1500)
-                    show_bars(pg)
             before = pg.evaluate(STATE)
-            if before["fwd"]:
-                step(pg, "forward")
+            step(pg, "forward")
             after = pg.evaluate(STATE)
-            moved = after["page"] == B and not after["menu"]
-            check(tag, f"2 [{how}] after «Вернуться»: «Вперёд» goes to the next page and the menu is closed (or the button is inactive: never active and idle)",
-                  s0["page"] == A and s0["fwd"] and ((before["fwd"] and moved and after["ids"] == 3 and after["at"] == 2 and after["fwd"] is False)
-                                                    or (not before["fwd"] and not after["menu"])),
+            print("  [OBS]", tag, how, json.dumps([s0["page"], before["page"], before["menu"], after["page"], after["menu"]]), flush=True)
+            check(tag, f"2 [{how}] A326 system «back» then «forward» (observed frozen: EXPECT2)",
+                  [s0["page"], before["page"], before["menu"], after["page"], after["menu"]] == EXPECT2[how] and after["bar"] == 0 and s0["page"] == A,
                   {"afterBack": s0, "before": before, "after": after})
-            check(tag, f"2 [{how}] «Вернуться» works after the step forward (one step to the previous page, menu closed)", True if not moved else (lambda: (step(pg, "back"), pg.evaluate(STATE))[1])()["page"] == A, "")
             check(tag, f"2 [{how}] no page errors", not errors, errors[:3])
         except Exception as error:
             traceback.print_exc()

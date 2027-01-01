@@ -37,7 +37,7 @@ def run(p, dev, eng, o):
     chk(dev, "bars hidden at the start", not shown())
     tap(cx, cy); pg.wait_for_timeout(700)
     chk(dev, "a tap on the cover: stays on the cover (no «Эпиграф»)", pg.evaluate("location.pathname") == path0, pg.evaluate("location.pathname"))
-    chk(dev, "a tap on the cover: the top and the bottom bar come out", shown() and pg.locator(".reader-bar-top").count() == 1 and pg.locator(".reader-bar-bottom").count() == 1)
+    chk(dev, "a tap on the cover: the top bar comes out (A326: there is no bottom bar any more, Satkirti msg 13068)", shown() and pg.locator(".reader-bar-top").count() == 1 and pg.locator(".reader-bar-bottom").count() == 0)
     tap(cx, cy); pg.wait_for_timeout(700)
     chk(dev, "a second tap on the cover hides the bars; still the cover", (not shown()) and pg.evaluate("location.pathname") == path0)
     # a tap elsewhere on the page (the field beside / below the cover)

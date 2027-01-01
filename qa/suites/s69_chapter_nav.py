@@ -28,7 +28,7 @@ Bars (Vraja Lila msg 5645, verbatim as passed on: «nodaļas SĀKUMĀ un tuvojot
 josla ir izbīdītas; pārslēdzot nodaļu ar Назад/Вперёд tās PALIEK uz vietas (nekustas, jaunā nodaļa sākas ar
 izbīdītām joslām, nekas neraustās); virzoties pa nodaļu uz priekšu — joslas aiziet; atkal parādās tikai:
 pieskāriens, nodaļas beigas, vai lietotājs atritina atpakaļ uz nodaļas sākumu»):
-  J  Pages: a chapter opened at its start has both bars out (no tap) and they stay (no auto-hide);
+  J  Pages: a chapter opened at its start has the top bar out (no tap) and they stay (no auto-hide);
   K  Pages and Scroll: «Вперёд ›» / «‹ Назад» — the bars never leave during the switch, the new chapter
      starts with them out;
   L  reading on (scrolling down) takes them away;
@@ -74,7 +74,7 @@ BAR_JS = """() => {
   return {
     back: vis(back) ? box(back) : null, fwd: vis(fwd) ? box(fwd) : null,
     backInDom: !!back, fwdInDom: !!fwd,
-    progress: !!q('.reader-bar-bottom .reader-progress-label'),
+    progress: !!q('.reader-progress-label'),
     status: vis(q('.reader-status')),
     shown: !!q('.reader-chrome[data-shown]'),
     vw: innerWidth,
@@ -84,7 +84,7 @@ BAR_JS = """() => {
 
 SHOWN_JS = """() => ({shown: !!document.querySelector('.reader-chrome[data-shown]'),
     top: parseFloat(getComputedStyle(document.querySelector('.reader-bar-top')).opacity),
-    bottom: parseFloat(getComputedStyle(document.querySelector('.reader-bar-bottom')).opacity)})"""
+    bottom: document.querySelectorAll('.reader-bar-bottom').length})  // A326: no bottom bar (Satkirti msg 13068): 0"""
 # counts frames in which the bars are not shown, from now on
 WATCH_JS = """() => { window.__barsGone = 0; const t0 = performance.now();
   const tick = () => { if (!document.querySelector('.reader-chrome[data-shown]')) window.__barsGone++;
@@ -172,7 +172,7 @@ def run(browser, device, options, walk):
         goto(ORDER[mid])
         page.wait_for_timeout(5000)
         st = page.evaluate(SHOWN_JS)
-        check(device, "J Pages: the chapter opened at its start has both bars out without a tap, still after 5 s", st["shown"] and st["top"] > 0.9 and st["bottom"] > 0.9, st)
+        check(device, "J Pages: the chapter opened at its start has the bar out without a tap, still after 5 s", st["shown"] and st["top"] > 0.9, st)
         bars()
         b = page.evaluate(BAR_JS)
         check(device, "A bottom bar: no «where we are / %» line", not b["progress"], b)
@@ -187,7 +187,7 @@ def run(browser, device, options, walk):
             b = page.evaluate(BAR_JS)
             check(device, f"V88 B/C/D {pid}: no «Пред. глава» / «След. глава» card at the chapter's end", not b["backInDom"] and not b["fwdInDom"] and page.locator(".chapter-end-card, .chapter-end-cards").count() == 0, b)
             check(device, f"V88 H {pid}: no own history note", not b["note"], b)
-        check(device, "V88 I: the bar's «Вернуться» / «Вперёд» (history steps) are whole on screen", page.evaluate("""() => [...document.querySelectorAll('.reader-bar-bottom [data-reader-step]')].every(b => { const r = b.getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth && b.scrollWidth <= b.clientWidth + 1; })"""))
+        check(device, "A326 I: no bottom bar with «Вернуться» / «Вперёд» at the chapter's end (Satkirti msg 13068)", page.locator(".reader-bar-bottom, [data-reader-step]").count() == 0)
 
         # L / M / F: reading on, scrolling up in the middle, back at the start, the end
         goto("daily-deity-schedule")
@@ -209,13 +209,13 @@ def run(browser, device, options, walk):
         page.evaluate(f"{m}.dispatchEvent(new Event('touchmove'))"); page.evaluate(f"{m}.scrollTo(0, 0)"); page.wait_for_timeout(100)
         user_scroll(-10, 1)
         st = page.evaluate(SHOWN_JS)
-        check(device, "M back at the chapter's start: both bars out", st["shown"] and st["top"] > 0.9 and st["bottom"] > 0.9, st)
+        check(device, "M back at the chapter's start: the top bar out", st["shown"] and st["top"] > 0.9, st)
         user_scroll(80, 4)
         page.evaluate(f"{m}.scrollTop = {m}.scrollHeight - {m}.clientHeight - 700"); page.wait_for_timeout(1200)
         bars_hidden_first = not page.evaluate(SHOWN_JS)["shown"]
         user_scroll(120, 8)
         st = page.evaluate(SHOWN_JS)
-        check(device, "F Pages: at the very end of the chapter the top and the bottom bar come up", bars_hidden_first and st["shown"] and st["top"] > 0.9 and st["bottom"] > 0.9, {"hidden_before": bars_hidden_first, **st})
+        check(device, "F Pages: at the very end of the chapter the top bar comes up", bars_hidden_first and st["shown"] and st["top"] > 0.9, {"hidden_before": bars_hidden_first, **st})
         page.wait_for_timeout(4500)
         st = page.evaluate(SHOWN_JS)
         check(device, "F Pages: at the end they stay (no auto-hide after 4 s)", st["shown"], st)
@@ -236,7 +236,7 @@ def run(browser, device, options, walk):
             return {off: Math.round(s.getBoundingClientRect().top - m.getBoundingClientRect().top - margin), url: location.pathname}; }"""
         # V81: «Лента» is continuous reading — no chapter cards (they are at a chapter's end in «Страницы»); the bar's steps stay
         check(device, "G Scroll: no chapter cards in the continuous book (V88: none anywhere)", page.locator(".chapter-end-card").count() == 0, page.locator(".chapter-end-card").count())
-        check(device, "G Scroll: the bar has «Вернуться» / «Вперёд» (history steps)", page.locator("[data-reader-step=back]").count() == 1 and page.locator("[data-reader-step=forward]").count() == 1)
+        check(device, "G Scroll: A326 no bottom bar, no «Вернуться» / «Вперёд»", page.locator("[data-reader-step]").count() == 0 and page.locator(".reader-bar-bottom").count() == 0)
         page.evaluate("try{localStorage.removeItem('ap.readerLayout')}catch(e){}")
         check(device, "no page errors", not errors, errors[:3])
     except Exception as error:

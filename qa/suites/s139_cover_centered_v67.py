@@ -31,7 +31,8 @@ CASES = [
 ]
 
 GEOM = """(card) => { const r = (e) => e ? e.getBoundingClientRect() : null;
-  const top = document.querySelector('.reader-bar-top'), bot = document.querySelector('.reader-bar-bottom');
+  // A326 (Satkirti msg 13068): the bottom bar is removed; the cover's place is unchanged (centred as before), so the bottom share stays the old bar's 57 px
+  const top = document.querySelector('.reader-bar-top'), bot = {offsetHeight: 57};
   const cover = r(document.querySelector('img.home-cover')), c = r(document.querySelector(card));
   const topBottom = top.offsetHeight, botTop = window.innerHeight - bot.offsetHeight;
   return {coverTop: cover && cover.top, cardBottom: c && c.bottom, topBarBottom: topBottom, bottomBarTop: botTop,

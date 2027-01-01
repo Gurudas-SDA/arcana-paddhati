@@ -290,11 +290,11 @@ def run_one(DEV):
             side = dict(wbw=pg.evaluate("__qaRoot().querySelectorAll('.verse-panel:not([hidden])').length"), mood=pg.evaluate("!!document.querySelector('.mood-overlay')"), act=active_rows())
             shot(pg, f"{DEV}_menu_shown")
             bb = pg.evaluate("""()=>{const r=s=>{const e=document.querySelector(s); if(!e) return null; const q=e.getBoundingClientRect(); return [Math.round(q.left),Math.round(q.top),Math.round(q.right),Math.round(q.bottom)]};
-                return {back:r('[data-reader-step=back]'),fwd:r('[data-reader-step=forward]'),contents:r('[data-reader-action=contents]'),search:r('[data-reader-action=search]'),aa:r('[data-reader-action=aa]'),vw:innerWidth,vh:innerHeight}}""")
+                return {contents:r('[data-reader-action=contents]'),search:r('[data-reader-action=search]'),aa:r('[data-reader-action=aa]'),vw:innerWidth,vh:innerHeight}}""")
             tap(pt[0], pt[1]); b2 = bars()
             rec("§1 пустое поле → только меню", "тап по пустому полю: меню вкл/выкл, ни одна функция текста не включилась", b1 and not b2 and side["wbw"] == 0 and not side["mood"] and not side["act"], f"pt={pt} bars {b1}->{b2}; side={side}")
-            edge_ok = bb["back"] and bb["back"][0] <= 24 and bb["fwd"] and bb["vw"] - bb["fwd"][2] <= 24 and bb["contents"][0] <= 24 and bb["vw"] - bb["aa"][2] <= 24
-            rec("§7 кнопки у самых краёв", "left «Назад»/«Содержание», right «Вперёд»/«Аа» (≤24px от края)", bool(edge_ok), bb)
+            edge_ok = bb["contents"][0] <= 24 and bb["vw"] - bb["aa"][2] <= 24  # A326: the bottom bar («Вернуться»/«Вперёд») is removed
+            rec("§7 кнопки у самых краёв", "left «Содержание», right «Аа» (≤24px от края); A326: нижней панели нет", bool(edge_ok) and not pg.evaluate("!!document.querySelector('.reader-bar-bottom')"), bb)
             # plain text
             tp = pg.evaluate("""()=>{const NO='a,button,[role=button],img,svg,.hs-text,.mood-toggle,.verse-chips,.sa-inline,b,strong';
                 for(const p of __qaRoot().querySelectorAll('li, p')){const r=p.getBoundingClientRect(); if(r.top<100||r.bottom>innerHeight-80) continue;

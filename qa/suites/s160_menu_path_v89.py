@@ -1,4 +1,7 @@
-"""V89 — Vraja Lila's choices from V85b (msg 7859, 08.11.2026, verbatim):
+"""A326 (Satkirti msg 13068, 01.01.2027: «эту панель убрать совсем»): the bottom bar «Вернуться» / «Вперёд» is REMOVED. Parts 1A (the bar's steps bring the
+highlight into view) and 4C (the bar's buttons stay coloured, the indicator) were about the removed buttons — they are replaced by one check that the bar is
+gone; 2B keeps the path recording of the arrow's choice (pathSteps still notes the places) without the buttons; 3A and 5B are unchanged.
+V89 — Vraja Lila's choices from V85b (msg 7859, 08.11.2026, verbatim):
  «1 A» — when «Вернуться»/«Вперёд» slide the menu out, the list scrolls so that the highlighted chapter (and subsection) is in the visible part;
  «2 B» — choosing a chapter with the arrow (a chapter with subsections): the menu stays open, BUT the choice is written into the path (pathSteps),
          so «Вернуться»/«Вперёд» go along it;
@@ -29,9 +32,7 @@ results = []
 STATE = """() => { const b = (s) => document.querySelector('[data-reader-step=' + s + ']'); let ps = null;
   try { ps = JSON.parse(sessionStorage.getItem('ap.pathSteps') || 'null'); } catch (e) {}
   return {page: location.pathname.replace(/\\/$/, '').split('/').pop(), hash: location.hash, menu: !!document.querySelector('.mobile-menu[data-open]'),
-          back: b('back') ? !b('back').disabled : null, fwd: b('forward') ? !b('forward').disabled : null,
-          stepping: !!document.querySelector('.reader-bar-bottom[data-stepping]'),
-          bc: b('back') ? getComputedStyle(b('back')).color : null, fc: b('forward') ? getComputedStyle(b('forward')).color : null,
+          back: null, fwd: null, stepping: false, bar: document.querySelectorAll('.reader-bar-bottom, [data-reader-step]').length,
           at: ps ? ps.at : null, n: ps && ps.ids ? ps.ids.length : null, pushes: window.__pushes || 0}; }"""
 # the contents list: rows in/out of its visible part; `lit` = rows with aria-current
 ROWS = """() => { const m = document.querySelector('.mobile-menu[data-open]'); if (!m) return null;
@@ -85,7 +86,7 @@ def real_tap(pg, touch, sel, scroll=False):
 
 def go(pg, page):
     pg.goto(f"{BASE}/{LANG}/{page + '/' if page else ''}", wait_until="networkidle")
-    pg.wait_for_function("!!document.querySelector('[data-reader-step=back]')", timeout=20000)
+    pg.wait_for_function("!!document.querySelector('[data-reader-action=contents]')", timeout=20000)
     pg.wait_for_timeout(900)
 
 
@@ -117,19 +118,6 @@ def close_menu(pg, touch):
     wait_state(pg, "!s.menu")
 
 
-def step(pg, touch, which):
-    """A real tap on the button; when the bar is not on screen yet (it is shown by the reader's own tap on the page), show it and tap again."""
-    ok = False
-    for _ in range(3):
-        if not state(pg)["menu"]:
-            bars(pg, touch)
-        ok = real_tap(pg, touch, f"[data-reader-step={which}]")
-        if ok:
-            break
-        pg.wait_for_timeout(400)
-    return ok
-
-
 def lit_visible(pg):
     """Every highlighted row of the open menu is in the visible part, and so is the chapter row of a highlighted subsection."""
     r = pg.evaluate(ROWS)
@@ -153,33 +141,13 @@ def run(browser, dev, opts):
             go(pg, p)
         return c, pg, errors
 
-    # ---- 1 A: the menu slid out by «Вернуться»/«Вперёд» shows the highlighted chapter (and subsection) ---------------------------------
+    # ---- 1 (A326): the bottom bar is gone (was 1 A: the bar's steps bring the highlighted chapter into view) -------------------------------------
     c = None
     try:
         c, pg, errors = fresh(["", A, B])
-        for rid in (f"sec:{C}", f"sec:{D}", f"sec:{C}"):
-            open_menu(pg, touch)
-            real_tap(pg, touch, f'.mobile-menu[data-open] [data-toc-row="{rid}"]', scroll=True)
-            wait_state(pg, f"s.page === {json.dumps(rid[4:])}", 8000)
-            pg.wait_for_timeout(600)
-            close_menu(pg, touch)
-        slid, bad = 0, []
-        for which in ("back", "back", "back", "forward", "forward", "forward"):
-            s = state(pg)
-            if (which == "back" and not s["back"]) or (which == "forward" and not s["fwd"]):
-                bars(pg, touch)
-            before = state(pg)["page"]
-            step(pg, touch, which)
-            s = wait_state(pg, f"s.page !== {json.dumps(before)}", 6000)
-            pg.wait_for_timeout(900)
-            if s["menu"]:
-                slid += 1
-                ok, rows = lit_visible(pg)
-                if not ok:
-                    bad.append({"step": which, "page": s["page"], "rows": rows})
-                close_menu(pg, touch)
-        check(tag, "1A every time «Вернуться»/«Вперёд» slid the menu out, the highlighted chapter (and subsection) is in the visible part of the list", not bad, {"slid": slid, "bad": bad[:2]})
-        # (the system / browser «назад» onto a menu entry keeps the list's exact offset - rule 10, s04 (d); only the buttons bring the highlight into view)
+        bars(pg, touch)
+        open_menu(pg, touch)
+        check(tag, "1 A326 (Satkirti msg 13068): no bottom bar, no «Вернуться» / «Вперёд», also with the contents open", state(pg)["bar"] == 0, state(pg))
         check(tag, "1 no page errors", not errors, errors[:3])
     except Exception as error:
         traceback.print_exc()
@@ -204,14 +172,6 @@ def run(browser, dev, opts):
         s1 = state(pg)
         check(tag, "2B choosing a chapter with the arrow: the page opens and the menu stays open", tapped and s1["page"] == target and s1["menu"], {"target": target, "state": s1})
         check(tag, "2B the choice is written into the path (one step more, the place is the new chapter)", s1["n"] == (n0 or 0) + 1 and s1["at"] == (s1["n"] or 0) - 1, {"n0": n0, "state": s1})
-        bars(pg, touch)
-        step(pg, touch, "back")
-        s2 = wait_state(pg, f"s.page === {json.dumps(B)} && !s.menu", 8000)
-        check(tag, "2B «Вернуться» goes back along the path to the previous page (menu closed)", s2["page"] == B and not s2["menu"], s2)
-        wait_state(pg, "s.fwd === true", 8000)  # the button's state follows ~100 ms after the page changes
-        step(pg, touch, "forward")
-        s3 = wait_state(pg, f"s.page === {json.dumps(target)}", 8000)
-        check(tag, "2B «Вперёд» reaches the chapter chosen with the arrow", s3["page"] == target, s3)
         check(tag, "2 no page errors", not errors, errors[:3])
     except Exception as error:
         traceback.print_exc()
@@ -242,49 +202,6 @@ def run(browser, dev, opts):
     except Exception as error:
         traceback.print_exc()
         check(tag, "3 scenario ran", False, str(error)[:300])
-    finally:
-        if c:
-            c.close()
-
-    # ---- 4 C: after «Вернуться»/«Вперёд» the buttons do not turn grey; a short indicator instead ------------------------------------
-    c = None
-    try:
-        c, pg, errors = fresh(["", A, B, C])
-        # mid-path: «Вернуться» once first (not sampled), then the sampled step has both buttons enabled before AND after it
-        bars(pg, touch)
-        step(pg, touch, "back")
-        wait_state(pg, f"s.page === {json.dumps(B)}", 8000)
-        pg.wait_for_timeout(1200)
-        for mode in ("step", "step after reload"):
-            if mode != "step":
-                pg.reload(wait_until="networkidle")
-                pg.wait_for_timeout(900)
-            bars(pg, touch)
-            s0 = state(pg)
-            which = "back"
-            step(pg, touch, which)
-            t0 = time.time()
-            samples = []
-            while time.time() - t0 < 1.8:
-                try:
-                    samples.append(pg.evaluate(STATE))
-                except Exception:
-                    pass  # the document is being replaced (a step across documents)
-                pg.wait_for_timeout(30)
-            fin = samples[-1] if samples else {}
-            # grey = the button LOOKS inactive (its colour is not the enabled colour of the same button before the step)
-            grey = [x for x in samples if (s0["back"] and fin.get("back") and x["back"] is False and x["bc"] != s0["bc"])
-                    or (s0["fwd"] and fin.get("fwd") and x["fwd"] is False and x["fc"] != s0["fc"])]
-            ind = any(x["stepping"] for x in samples)
-            check(tag, f"4C [{mode}] a button that is enabled before and after the step does not turn grey during it", bool(samples) and not grey and bool(s0["back"]),
-                  {"before": {k: s0.get(k) for k in ("page", "back", "fwd")}, "samples": len(samples), "grey": len(grey), "final": {k: fin.get(k) for k in ("page", "back", "fwd")}})
-            check(tag, f"4C [{mode}] a short transition indicator is shown and is gone when the step is over", ind and not fin.get("stepping"), {"seen": ind, "afterwards": fin.get("stepping")})
-            if mode == "step":
-                pg.wait_for_timeout(500)
-        check(tag, "4 no page errors", not errors, errors[:3])
-    except Exception as error:
-        traceback.print_exc()
-        check(tag, "4 scenario ran", False, str(error)[:300])
     finally:
         if c:
             c.close()

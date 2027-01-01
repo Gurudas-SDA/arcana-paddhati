@@ -1,4 +1,6 @@
-"""V115b — Vraja Lila 03.12 msg 3420 «да» uz jautājumu «Исправить и выпустить так же, как V115 (вариант А)?»
+"""A326 (Satkirti msg 13068, 01.01.2027: «эту панель убрать совсем»): the bottom bar «Вернуться» / «Вперёд» is REMOVED; B1 / B2 were about its buttons, so the suite keeps the
+search from the open contents (B0) and checks that the bar is gone (B1). The V115b text below is the history.
+V115b — Vraja Lila 03.12 msg 3420 «да» uz jautājumu «Исправить и выпустить так же, как V115 (вариант А)?»
 Criteria (scenario B of the V115b analysis): cover -> «I. Храмовый стандарт» -> chapter 7 (contents stay open, apDepth 0) ->
   «Поиск» «абхишека» -> result in chapter 9 (maha-abhiseka):
   B1  «Вернуться» 1 = chapter 7 (not the cover with the open contents)
@@ -92,12 +94,8 @@ with sync_playwright() as p:
             pg.wait_for_timeout(2500)
             s9 = st(pg)
             check(dev, "B0 the search result opened chapter 9", s9["path"] != ch7["path"] and "abhiseka" in s9["path"], s9)
-            click(pg, "[data-reader-step=back]")
-            r1 = st(pg)
-            check(dev, "B1 «Вернуться» 1 = chapter 7", r1["path"] == ch7["path"] and r1["path"] != cover["path"], {"got": r1, "ch7": ch7, "cover": cover})
-            click(pg, "[data-reader-step=forward]")
-            f1 = st(pg)
-            check(dev, "B2 «Вперёд» 1 = chapter 9", f1["path"] == s9["path"], {"got": f1, "want": s9})
+            nbar = pg.evaluate("document.querySelectorAll('.reader-bar-bottom, [data-reader-step]').length")
+            check(dev, "B1 A326: no bottom bar with «Вернуться» / «Вперёд» after the search jump", nbar == 0, nbar)
             b.close()
         except Exception as e:  # noqa: BLE001
             check(dev, "EXCEPTION", False, str(e)[:600])

@@ -1,4 +1,6 @@
-"""V46 — the one-time hint «Tap empty space to show the menu» lies wholly ABOVE the bottom bar
+"""A326 (Satkirti msg 13068): the bottom bar is removed — the hint now rests 40 px above the screen's bottom in every state (no «bar out» position); the checks keep
+asserting that it is wholly on screen and nothing (top bar, status strip) covers it; «above the bottom bar» is then trivially true. The V46 text below is the history.
+V46 — the one-time hint «Tap empty space to show the menu» lies wholly ABOVE the bottom bar
 (Vraja Lila msg 6321, 22.10.2026; saskarnes autors, «Стандарты» 0а).
 
 Vraja Lila (msg 6321, screenshot 1792697323929-AQAD9hBrG5X20VJ8.jpg, iPhone, en, «Maṅgalācaraṇa», bar «‹ Back /
@@ -144,7 +146,7 @@ def run(browser, dev, opts, mode, lang, ch):
             hidden = not pg.evaluate("!!document.querySelector('.reader-chrome[data-shown]')")
             check(tag, "B the bar hid on reading down (scenario ran)", hidden and len(fr) > 5, {"hidden": hidden, "frames": len(fr)})
             rest_top = fr[-1]["hint"]["top"] if fr else None
-            bad_cov = [[round(f["t"]), f["hint"]["bottom"], f["bar"]["top"]] for f in fr if covered_by(f)]
+            bad_cov = [[round(f["t"]), f["hint"]["bottom"], (f["bar"] or {}).get("top")] for f in fr if covered_by(f)]
             check(tag, "B in every frame of the bar hiding the hint is not under the bar", not bad_cov, {"t,hintBottom,barTop": bad_cov[:8]})
             bad_solid = [[round(f["t"]), f["hint"]["top"], f["hint"]["op"], f["hint"]["a"]] for f in fr
                          if abs(f["hint"]["top"] - rest_top) > 0.5 and (f["hint"]["op"] < 0.99 or f["hint"]["a"] < 1)]

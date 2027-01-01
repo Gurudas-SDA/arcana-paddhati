@@ -1,4 +1,6 @@
-"""V82 (Vraja Lila msg 7768, variant A, 06.11.2026; saskarnes autors) — Vraja msg 7768, atceļ V35 daļu: the bottom bar no
+"""A326 (Satkirti msg 13068, 01.01.2027: «эту панель убрать совсем»): the bottom bar is REMOVED — checks A–B now say that the menu panel and the dimming span
+the whole height to the SCREEN's bottom (C: no bottom bar with the menu open; E: after closing, no bottom bar either). The V82 / V35 text below is the history.
+V82 (Vraja Lila msg 7768, variant A, 06.11.2026; saskarnes autors) — Vraja msg 7768, atceļ V35 daļu: the bottom bar no
 longer hides while «Содержание» is open; the side menu and the dimming end ABOVE the full-width bottom bar
 («Вернуться / Вперёд»), which stays visible, undimmed and tappable. Checks A–C below now say that; D (the bar slides
 down) is cancelled, E (the bar is back after closing) stays. Original V35 text follows.
@@ -65,10 +67,10 @@ def check(dev, name, ok, evidence=""):
 
 
 def full_height(s):
-    """V82: the panel and the dimming start at the screen's top and END AT THE BOTTOM BAR's top (not at the screen's bottom)."""
-    top = s["bar"]["top"] if s["bar"] else None
-    return (s["panel"] is not None and top is not None and s["panel"]["top"] <= 1 and abs(s["panel"]["bottom"] - top) <= 1,
-            s["dim"] is not None and top is not None and abs(s["dim"]["bottom"] - top) <= 1)
+    """A326: the panel and the dimming span from the screen's top to the SCREEN's bottom (no bottom bar)."""
+    vh = s["vh"]
+    return (s["panel"] is not None and s["panel"]["top"] <= 1 and abs(s["panel"]["bottom"] - vh) <= 1,
+            s["dim"] is not None and abs(s["dim"]["bottom"] - vh) <= 1)
 
 
 def run(browser, dev, opts):
@@ -98,18 +100,15 @@ def run(browser, dev, opts):
                 pg.wait_for_timeout(700)
             s = state()
             fh, dim = full_height(s)
-            check(dev, f"A {where}: «Содержание» open — the panel spans from the top to the bottom bar", s["menu"] and fh, {"vh": s["vh"], "panel": s["panel"]})
-            check(dev, f"B {where}: the dimming ends at the bottom bar", s["menu"] and dim, {"vh": s["vh"], "dim": s["dim"]})
-            hit = pg.evaluate("""() => { const b = document.querySelector('.reader-bar-bottom'); const r = b.getBoundingClientRect();
-              const e = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return !!(e && e.closest('.reader-bar-bottom')); }""")
-            check(dev, f"C {where}: the bottom bar is on screen, full width, not dimmed and on top of the menu while it is open",
-                  s["menu"] and (s["bar"] or {}).get("on") and hit and (s["bar"] or {}).get("opacity", 0) >= 0.99, {"bar": s["bar"], "hit": hit})
+            check(dev, f"A {where}: «Содержание» open — the panel spans from the top to the bottom of the screen", s["menu"] and fh, {"vh": s["vh"], "panel": s["panel"]})
+            check(dev, f"B {where}: the dimming reaches the bottom of the screen", s["menu"] and dim, {"vh": s["vh"], "dim": s["dim"]})
+            check(dev, f"C {where}: A326 no bottom bar on screen while the menu is open", s["menu"] and s["bar"] is None and pg.locator(".reader-bar-bottom").count() == 0, {"bar": s["bar"]})
             if where == "chapter":
                 pg.evaluate("document.querySelector('.mobile-menu[data-open] > .sidebar-backdrop').click()")
                 pg.wait_for_timeout(900)
                 s = state()
-                check(dev, f"E {where}: menu closed — the bottom bar is back together with the top bar",
-                      not s["menu"] and (s["bar"] or {}).get("on") == s["topOn"], {"bar": s["bar"], "topOn": s["topOn"]})
+                check(dev, f"E {where}: menu closed — still no bottom bar (A326)",
+                      not s["menu"] and s["bar"] is None, {"bar": s["bar"], "topOn": s["topOn"]})
             else:
                 pg.evaluate("(() => { const d = document.querySelector('.mobile-menu[data-open] > .sidebar-backdrop'); if (d) d.click(); })()")
                 pg.wait_for_timeout(700)

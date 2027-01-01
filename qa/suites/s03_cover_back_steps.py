@@ -80,20 +80,19 @@ def run(p, dev, eng, o, mode):
     chk(dev, "(a) cover: tap on the field again -> bars hidden", not shown())
     tap_pt(vwh["width"] / 2, vwh["height"] - 8)
     chk(dev, "(a) cover: tap on the field -> bars", shown())
-    # V81 (Vraja Lila msg 7735): the bottom bar always has both «Вернуться» / «Вперёд»; the buttons exist there
-    chk(dev, "(a) cover: «Вернуться» / «Вперёд» both in the bottom bar (V81)", pg.locator("[data-reader-step=back]").count() == 1 and pg.locator("[data-reader-step=forward]").count() == 1)
+    # A326 (Satkirti msg 13068): the bottom bar «Вернуться» / «Вперёд» is removed
+    chk(dev, "(a) cover: no bottom bar, no «Вернуться» / «Вперёд» buttons (A326)", pg.locator("[data-reader-step]").count() == 0 and pg.locator(".reader-bar-bottom").count() == 0)
 
     # (e) bars span the full width: buttons at the screen edges, >= 44x44
     pg.goto(P, wait_until="networkidle"); pg.wait_for_timeout(900)
     show_bars()
     g = pg.evaluate("""() => { const r = s => { const e = document.querySelector(s); const b = e.getBoundingClientRect(); return {l: b.left, r: b.right, w: b.width, h: b.height}; };
       return {vw: innerWidth, c: r('[data-reader-action=contents]'), s: r('[data-reader-action=search]'), aa: r('[data-reader-action=aa]'),
-              p: r('[data-reader-step=back]'), n: r('[data-reader-step=forward]')}; }""")
+              }; }""")
     vw = g["vw"]
     chk(dev, "(e) «Содержание» at left edge (<=24px)", g["c"]["l"] <= 24, str(g["c"]))
     chk(dev, "(e) «Аа» at right edge (>= vw-24)", g["aa"]["r"] >= vw - 24, f"{g['aa']} vw={vw}")
-    chk(dev, "(e) «Назад» left / «Вперёд» right edge", g["p"]["l"] <= 24 and g["n"]["r"] >= vw - 24, f"{g['p']} {g['n']}")
-    chk(dev, "(e) hit targets >= 44x44", all(g[k]["w"] >= 44 and g[k]["h"] >= 44 for k in "c s aa p n".split()), str(g))
+    chk(dev, "(e) hit targets >= 44x44", all(g[k]["w"] >= 44 and g[k]["h"] >= 44 for k in "c s aa".split()), str(g))  # A326: «Назад» / «Вперёд» removed
     shot("e-bars-edges")
     if SHOTS and dev == "ipad-landscape":
         pg.screenshot(path=os.path.join(SHOTS, "v3-ipad-landscape-e-bars-edges.png"))

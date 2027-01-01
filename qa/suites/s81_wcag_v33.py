@@ -165,13 +165,12 @@ with sync_playwright() as p:
                              " return g && h ? {c: +__wc.ratio(g, h).toFixed(2), gold: v.gold, hover: v.hover} : v; })()")
             check(dev, f"{tag} accent on the finger highlight ≥ 4.5", hv.get("c", 0) >= 4.5, hv)
 
-            # top bar icons + «Вперёд ›» + status line
+            # top bar icons + status line
             bars(pg, touch)
             top = pg.evaluate("""() => [...document.querySelectorAll('.reader-bar-top .reader-btn svg')].filter(s => s.getBoundingClientRect().width)
                 .map(s => { const r = __wc.pair(getComputedStyle(s).color, __wc.bgOf(s.closest('.reader-btn'))); r.need = 3; r.t = 'icon'; return r; })""")
             check(dev, f"{tag} top-bar icons ≥ 3:1", top and not bad(top), bad(top) or top[:4])
-            fw = pg.evaluate("(() => { const e = document.querySelector('[data-reader-step=forward]'); return e ? __wc.textOf(e, 4.5) : null; })()")
-            check(dev, f"{tag} «Вперёд ›» ≥ 4.5", fw and not bad([fw]), fw)
+            # A326 (Satkirti msg 13068): «Вперёд ›» (the bottom bar) is removed — its contrast check is gone
             st = pg.evaluate("(() => { const e = document.querySelector('.reader-status'); return e ? __wc.textOf(e, 4.5) : null; })()")
             check(dev, f"{tag} status line (chapter · %) ≥ 4.5", st and not bad([st]), st)
 
@@ -203,7 +202,8 @@ with sync_playwright() as p:
                 check(dev, f"{tag} a tap on «Содержание» does not focus the search field (no keyboard)", not act, act)
             sw = pg.evaluate("__wc.sweep('.mobile-menu[data-open] aside')")
             check(dev, f"{tag} «Содержание»: every text ≥ AA ({len(sw or [])} measured)", sw and not bad(sw), bad(sw)[:8])
-            ic = pg.evaluate("""() => { const h = document.querySelector('.mobile-menu[data-open] aside h2'); const s = h.parentElement.querySelector('svg');
+            ic = pg.evaluate("""() => { // A325 (S 12933, 12952): the panel head is «⌂ В начало» (left) + «Свернуть» (right) instead of the title «Содержание» with a book icon and ✕
+                const h = document.querySelector('.mobile-menu[data-open] aside [data-toc-cover] span') || document.querySelector('.mobile-menu[data-open] aside [data-toc-cover]'); const s = document.querySelector('.mobile-menu[data-open] aside [data-toc-cover] svg');
                 const f = document.querySelector('.mobile-menu[data-open] form[role=search]'); const m = f.querySelector('svg'); const i = f.querySelector('input');
                 const ab = __wc.bgOf(f.parentElement);
                 const r = {title: getComputedStyle(h).color, book: getComputedStyle(s).stroke === 'none' ? null : getComputedStyle(s).color,
@@ -212,11 +212,10 @@ with sync_playwright() as p:
                 r.frameC = __wc.pair(r.frame, ab); r.lensC = __wc.pair(r.lens, __wc.bgOf(i)); r.bookC = __wc.pair(r.book || r.bookStroke, __wc.bgOf(h));
                 try { r.ph = getComputedStyle(i, '::placeholder').color; r.phC = __wc.pair(r.ph, __wc.bgOf(i)); } catch (e) {}
                 return r; }""")
-            cx = pg.evaluate("""() => { const b = document.querySelector('.mobile-menu[data-open] aside button[aria-label]'); if (!b) return null;
-                const s = b.querySelector('svg'); const st = getComputedStyle(s).stroke; const r = __wc.pair(st === 'none' ? getComputedStyle(s).color : st, __wc.bgOf(b)); r.need = 3; return r; }""")
-            check(dev, f"{tag} ✕ of «Содержание» ≥ 3:1", cx and cx["c"] >= 3, cx)
+            cx = pg.evaluate("""() => { const b = document.querySelector('.mobile-menu[data-open] aside button.sidebar-close'); return b ? __wc.textOf(b, 4.5) : null; }""")
+            check(dev, f"{tag} «Свернуть» of «Содержание» (A325: the word replaced ✕) ≥ 4.5:1", cx and not bad([cx]), cx)
             same = lambda a, b_: (a or "").replace(" ", "") == (b_ or "").replace(" ", "")
-            check(dev, f"{tag} book icon = «Содержание» colour", same(ic["bookStroke"], ic["title"]) and ic["bookC"]["c"] >= 3, ic)
+            check(dev, f"{tag} «⌂ В начало» icon ≥ 3:1 (A325: replaced the book icon of the title «Содержание»)", ic["bookC"]["c"] >= 3, ic)
             check(dev, f"{tag} magnifier = search frame colour, frame ≥ 3:1", same(ic["lensStroke"], ic["frame"]) and ic["frameC"]["c"] >= 3 and ic["lensC"]["c"] >= 3, ic)
             if eng != "webkit":  # WebKit has no getComputedStyle(…, '::placeholder')
                 check(dev, f"{tag} search placeholder ≥ 4.5 and = magnifier colour", ic.get("phC") and ic["phC"]["c"] >= 4.5 and same(ic["ph"], ic["lensStroke"]), ic)

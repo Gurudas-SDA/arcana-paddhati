@@ -216,7 +216,7 @@ def run(p, dev, engine, opts, lang, mode):
     # 8. end of chapter -> bars with next chapter
     pg.evaluate(f"{m}.scrollTop = {m}.scrollHeight - {m}.clientHeight - 300"); pg.wait_for_timeout(1000)
     pg.evaluate(f"{m}.dispatchEvent(new Event('touchmove'))"); pg.evaluate(f"{m}.scrollBy(0, 400)"); pg.wait_for_timeout(500)
-    check(tag, "end of chapter -> bars", shown() and pg.locator("[data-reader-step=back]").count() == 1)
+    check(tag, "end of chapter -> bars (A326: the top bar; no bottom bar)", shown() and pg.locator(".reader-bar-top").count() == 1 and pg.locator(".reader-bar-bottom").count() == 0)
     # 9. Esc hides (keyboard)
     if not touch:
         pg.keyboard.press("Escape"); pg.wait_for_timeout(300)
