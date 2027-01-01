@@ -108,6 +108,11 @@ try:
 except Exception as e:  # noqa: BLE001
     check("druka", "18-21 print_html", False, repr(e))
 
+_bf = open(os.path.join(ROOT, "scripts", "formats", "build_formats.py"), encoding="utf-8").read()
+_pc = _bf[_bf.index('PRINT_CSS = """'):]
+check("build_formats.py", "29 druka: 7.5 attēli 60 mm tikai PRINT_CSS (≥75 % no 78 mm = 58,5 mm; lietotne/EPUB paliek 78 mm BASE_CSS)",
+      ".imr.n1 .imr-i { width: 60mm; }" in _pc[:400] and ".imr.n1 .imr-i { width: 78mm; }" in _bf[:_bf.index('PRINT_CSS = """')], "")  # tehniskais slieksnis Lipikāra (koordinators), nav S noteikums
+
 if BASE:
     sys.path.insert(0, os.path.join(ROOT, "qa", "lib"))
     import qa  # noqa: E402
