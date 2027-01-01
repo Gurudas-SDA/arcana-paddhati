@@ -319,6 +319,8 @@ SUITES = [
          devices=None, fast=True, server=False),
     dict(id="a305c", file="suites/s_a305c_hands_over_offering.py", title="A305c Satkirti msg 12499/12503 31.12: 7.5 — Rasamritas zīmējums «Пуджари держит руки над подношением» tūlīt aiz instrukcijas, paraksts «повторите гопала-мантру восемь раз» (ru, ru-iast, en); druka 78 mm, lietotne",
          devices=None, fast=True, server=False),
+    dict(id="a328", file="suites/s_a328_bhoga_two_pictures.py", title="A328 Satkirti msg 13022 01.01: 7.5 — 07 zīmējums «руки над подношением» aizstāts (jauns nosaukums), jauns 08 «раковина» aiz «…туласи и водой», paraksti RU/EN, druka; attēli ielādējas telefonā/iPad/datorā",
+         devices=["iphone14", "pixel7", "ipad-portrait", "desktop"], fast=True),
     dict(id="a254", file="suites/s_a254_round_brackets.py", title="A254 Satkirti msg 11201/11204: «нужно унифицировать всё в скобки или квадрат» — paskaidrojumi, norādījumi un avotu norādes apaļajās iekavās; kvadrātiekavas tikai tulkotāja iespraudumiem pantu/lūgšanu tulkojumos un citātos (ru, ru-iast, en)",
          devices=None, fast=True, server=False),
     dict(id="a250f", file="suites/s_a250f_neutral_titles.py", title="A250f Satkirti msg 11081-11084 28.12: apakšnodaļu nosaukumi neitrāli (7.6 «После предложения Господу», 7.7 «Предложение махапрасада», EN; «Омовение»), id nemainīti",

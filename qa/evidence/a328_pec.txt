@@ -1,0 +1,57 @@
+  [PASS] book.ru.json 1 secība 7.5: soļš «Пуджари наматывает брахманский шнур…» → mantra (verse) → tulkojums (text) → image-row → «Держите правую руку над подношением…» → image-row
+  [PASS] book.ru.json 2 tulkojums ««Я предлагаю эту пищу …» ir tieši pirms jaunā attēla
+  [PASS] book.ru.json 2b mantra no ievada «произнесите:» neatrauta (ievads beidzas ar «:», verse seko tūlīt)
+  [PASS] book.ru.json 3 jaunais attēls: viens, src
+  [PASS] book.ru.json 4 paraksts burtiski (S: «окропляем подношение водичкой из раковины»)
+  [PASS] book.ru.json 5 alt burtiski
+  [PASS] book.ru.json 6 width/height 1448×1086
+  [PASS] book.ru.json 7 nākamā instrukcija «Держите правую руку над подношением…» nemainīta (aiz attēla)
+  [PASS] book.ru.json 8 esošais attēls aizstāts: src = jaunais nosaukums
+  [PASS] book.ru.json 9 paraksts un alt pie tā NEMAINĪTI
+  [PASS] book.ru.json 10 width/height 1448×1086
+  [PASS] book.ru.json 11 vecā faila nosaukuma datos nav
+  [PASS] book.ru.json 12 7.5: 08 un 07 katrs tieši vienu reizi (7.5 ir vēl viena agrāka rinda — s_a95)
+  [PASS] book.ru-iast.json 1 secība 7.5: soļš «Пуджари наматывает брахманский шнур…» → mantra (verse) → tulkojums (text) → image-row → «Держите правую руку над подношением…» → image-row
+  [PASS] book.ru-iast.json 2 tulkojums ««Я предлагаю эту пищу …» ir tieši pirms jaunā attēla
+  [PASS] book.ru-iast.json 2b mantra no ievada «произнесите:» neatrauta (ievads beidzas ar «:», verse seko tūlīt)
+  [PASS] book.ru-iast.json 3 jaunais attēls: viens, src
+  [PASS] book.ru-iast.json 4 paraksts burtiski (S: «окропляем подношение водичкой из раковины»)
+  [PASS] book.ru-iast.json 5 alt burtiski
+  [PASS] book.ru-iast.json 6 width/height 1448×1086
+  [PASS] book.ru-iast.json 7 nākamā instrukcija «Держите правую руку над подношением…» nemainīta (aiz attēla)
+  [PASS] book.ru-iast.json 8 esošais attēls aizstāts: src = jaunais nosaukums
+  [PASS] book.ru-iast.json 9 paraksts un alt pie tā NEMAINĪTI
+  [PASS] book.ru-iast.json 10 width/height 1448×1086
+  [PASS] book.ru-iast.json 11 vecā faila nosaukuma datos nav
+  [PASS] book.ru-iast.json 12 7.5: 08 un 07 katrs tieši vienu reizi (7.5 ir vēl viena agrāka rinda — s_a95)
+  [PASS] book.json 1 secība 7.5: soļš «The pūjārī winds the brāhmaṇa thread…» → mantra (verse) → tulkojums (text) → image-row → «Hold your right hand over the offering…» → image-row
+  [PASS] book.json 2 tulkojums «“I offer this food tog…» ir tieši pirms jaunā attēla
+  [PASS] book.json 2b mantra no ievada «произнесите:» neatrauta (ievads beidzas ar «:», verse seko tūlīt)
+  [PASS] book.json 3 jaunais attēls: viens, src
+  [PASS] book.json 4 paraksts burtiski (S: «окропляем подношение водичкой из раковины»)
+  [PASS] book.json 5 alt burtiski
+  [PASS] book.json 6 width/height 1448×1086
+  [PASS] book.json 7 nākamā instrukcija «Hold your right hand over the offering…» nemainīta (aiz attēla)
+  [PASS] book.json 8 esošais attēls aizstāts: src = jaunais nosaukums
+  [PASS] book.json 9 paraksts un alt pie tā NEMAINĪTI
+  [PASS] book.json 10 width/height 1448×1086
+  [PASS] book.json 11 vecā faila nosaukuma datos nav
+  [PASS] book.json 12 7.5: 08 un 07 katrs tieši vienu reizi (7.5 ir vēl viena agrāka rinda — s_a95)
+  [PASS] bhoga/gesture-7-hands-over-bhoga-v2.jpg 13 public jpg 1448×1086
+  [PASS] bhoga/gesture-7-hands-over-bhoga-v2.jpg 14 masters jpg
+  [PASS] bhoga/gesture-7-hands-over-bhoga-v2.jpg 15 webp kartē, fails eksistē 1448×1086
+  [PASS] bhoga/gesture-8-conch-sprinkle.jpg 13 public jpg 1448×1086
+  [PASS] bhoga/gesture-8-conch-sprinkle.jpg 14 masters jpg
+  [PASS] bhoga/gesture-8-conch-sprinkle.jpg 15 webp kartē, fails eksistē 1448×1086
+  [PASS] bhoga/gesture-7-hands-over-bhoga.jpg 16 vecie faili (jpg/webp, public + masters) izņemti, kartē un skriptā nav
+  [PASS] images_webp.py 17 abi jaunie attēli ir PICTURES sarakstā
+warning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+  [PASS] druka ru-iast 18 drukas HTML: abi attēli ir, 08 pirms 07, katrs vienreiz
+  [PASS] druka ru-iast 19 paraksti drukā
+  [PASS] druka ru-iast 20 veco nosaukumu drukā nav
+  [PASS] druka ru-iast 21 drukā: 08 rinda ir viens attēls centrā (imr n1), pirms tās tulkojums (ne instrukcija)
+  [PASS] druka en 18 drukas HTML: abi attēli ir, 08 pirms 07, katrs vienreiz
+  [PASS] druka en 19 paraksti drukā
+  [PASS] druka en 20 veco nosaukumu drukā nav
+  [PASS] druka en 21 drukā: 08 rinda ir viens attēls centrā (imr n1), pirms tās tulkojums (ne instrukcija)
+55/55 passed

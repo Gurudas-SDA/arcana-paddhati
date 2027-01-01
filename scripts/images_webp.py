@@ -30,7 +30,8 @@ PICTURES = ["common/gaudiya-emblem.png", "common/paraphernalia.png", "common/til
             # A95 v39: hand-gesture drawings of «Порядок предложения бхоги» (800x600 JPG = the PDF's picture; A282: gestures 5 and 6 are 1086x1448 vertical, new names)
             "bhoga/gesture-1-palms-up.jpg", "bhoga/gesture-2-palms-down.jpg", "bhoga/gesture-4-welcome.jpg",
             "bhoga/gesture-5-water-palm-heart.jpg", "bhoga/gesture-6-drops-on-head.jpg",
-            "bhoga/gesture-7-hands-over-bhoga.jpg"]   # A305c (S msg 12499): 7.5, 1448x1086
+            # A305c (S msg 12499): 7.5, 1448x1086; A328 (S msg 13022): the finished drawing = new name (no stale cache) + the conch drawing
+            "bhoga/gesture-7-hands-over-bhoga-v2.jpg", "bhoga/gesture-8-conch-sprinkle.jpg"]
 # The app's WebP is encoded from a different master where the app draws the numbers itself (Vraja Lila msg 5429/5432,
 # 20.10.2026: emblem numbers 1-12, 2.1-2.6 = HTML tags over the picture). The PNG with the burned-in numbers stays in
 # public/media/ (PDF / EPUB) and masters/media/ (history); the clean master = scripts/emblem_clean_numbers.py output.

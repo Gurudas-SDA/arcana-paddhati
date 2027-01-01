@@ -4737,6 +4737,18 @@
               "content": "“I offer this food together with tulasī leaves and water.”"
             },
             {
+              "type": "image-row",
+              "images": [
+                {
+                  "src": "bhoga/gesture-8-conch-sprinkle.jpg",
+                  "alt": "The pūjārī sprinkles the offering with water from the conch",
+                  "width": 1448,
+                  "height": 1086,
+                  "caption": "sprinkle the offering with water from the conch"
+                }
+              ]
+            },
+            {
               "type": "instruction",
               "content": "Hold your right hand over the offering, covering it from above with your left palm (the hands may be covered with a cādar), and repeat the ⟦gopāla-mantra⟧ eight times."
             },
@@ -4744,7 +4756,7 @@
               "type": "image-row",
               "images": [
                 {
-                  "src": "bhoga/gesture-7-hands-over-bhoga.jpg",
+                  "src": "bhoga/gesture-7-hands-over-bhoga-v2.jpg",
                   "alt": "The pūjārī holds his hands over the offering",
                   "width": 1448,
                   "height": 1086,
