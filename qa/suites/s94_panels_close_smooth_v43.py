@@ -1,4 +1,5 @@
-"""V43 p.3 — panels close as smoothly as they open (Vraja Lila 22.10.2026; saskarnes autors, «Стандарты» 0а).
+"""A326 (Satkirti msg 13068): the bottom bar is removed — A checks the top bar only, E checks that the bottom bar appears in no frame. V43 text follows.
+V43 p.3 — panels close as smoothly as they open (Vraja Lila 22.10.2026; saskarnes autors, «Стандарты» 0а).
 
 Vraja Lila's words (verbatim): «при клике панели выдвигаются с хорошей плавностью ease, но при повторном клике
 задвигаются обратно дёргано и мерцают — исправь (уже говорили об этом)».
@@ -112,7 +113,7 @@ def bars_case(pg, dev, touch):
     on_t = pg.evaluate(TIMING, ".reader-bar-top")
     fr_out = rec(pg, lambda: tap_page(pg, dev, touch), 700)
     check(dev, "A bars: hiding uses the same property / duration / ease as showing", open_t == on_t and "transform" in on_t[0], {"hidden": open_t, "shown": on_t})
-    for k, name in ((1, "top"), (2, "bottom")):
+    for k, name in ((1, "top"),):  # A326 (Satkirti msg 13068): no bottom bar — only the top bar is checked
         for fr, way in ((fr_in, "showing"), (fr_out, "hiding")):
             ys = [f[k][1] for f in fr if f[k]]
             ops = [f[k][2] for f in fr if f[k]]
@@ -172,8 +173,7 @@ def menu_case_once(pg, dev, how, touch, check):
     check(dev, f"D closing by {how}: the panel moves one way (no step back, no jump back in)", one_way(xs, 0.5),
           [round(x, 1) for x in xs][:20])
     by = [f[2][1] for f in fr if f[2]]
-    check(dev, f"E closing by {how}: the bottom bar comes back once and stays (no going down again)",
-          one_way(by, 0.5) and (not by or abs(by[-1]) <= 0.5), by[:24])
+    check(dev, f"E closing by {how}: A326 no bottom bar at any frame (it came back after closing before)", not by, by[:24])
     pg.wait_for_timeout(500)
 
 

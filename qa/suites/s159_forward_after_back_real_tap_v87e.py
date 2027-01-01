@@ -1,4 +1,6 @@
-"""V87e — Vraja Lila's choice Nr.3 B (msg 7789, verbatim: «3 - вариант B …») as a REAL tap, the way a reader does it.
+"""A326 (Satkirti msg 13068, 01.01.2027: «эту панель убрать совсем»): the bottom bar «Вернуться» / «Вперёд» is REMOVED; 3a is kept (menu open over the previous page),
+3b/3c use the browser's own forward / back, their observed result being frozen from the build before A326 (EXPECT). The V87e text below is the history.
+V87e — Vraja Lila's choice Nr.3 B (msg 7789, verbatim: «3 - вариант B …») as a REAL tap, the way a reader does it.
 Menu -> another chapter -> browser «назад»: the menu is open over the previous page and «Вперёд» is ACTIVE; a real tap on «Вперёд»
 (touchscreen tap on phones / iPad, mouse click on desktop, at the button's centre; NO tap anywhere else on the page first —
 while the contents are open the bottom bar is on screen without the bars' `data-shown`, and a tap in the middle of the page
@@ -23,11 +25,13 @@ BASE = sys.argv[1].rstrip("/")
 A = "vigraha-tattva"
 LANG = "ru-iast"
 results = []
+# observed on the build before A326 (826212f), 4 devices, 01.01.2027
+EXPECT = [[True, False, ""], [True, True]]  # [[page == target, menu, hash] after go_forward, [page == A, menu] after go_back] of the build before A326
 
 STATE = """() => { const b = (s) => document.querySelector('[data-reader-step=' + s + ']');
   return {page: location.pathname.replace(/\\/$/, '').split('/').pop(), hash: location.hash, menu: !!document.querySelector('.mobile-menu[data-open]'),
           barsShown: !!document.querySelector('.reader-chrome[data-shown]'),
-          back: b('back') ? !b('back').disabled : null, fwd: b('forward') ? !b('forward').disabled : null}; }"""
+          bar: document.querySelectorAll('.reader-bar-bottom, [data-reader-step]').length}; }"""
 PATH_IDS = "(() => { try { const p = JSON.parse(sessionStorage.getItem('ap.pathSteps') || 'null'); return p ? p.ids.join() + '@' + p.at + '/' + p.ids.length : ''; } catch (e) { return ''; } })()"
 
 
@@ -111,22 +115,20 @@ def run(browser, dev, opts):
         except Exception:
             pass
         pg.go_back()
-        s2 = wait_state(pg, f"s.page === {json.dumps(A)} && s.menu && s.fwd === true")
-        print("s159diag 3a " + json.dumps({"s1": [s1.get("page"), s1.get("menu"), s1.get("fwd")], "s2": [s2.get("page"), s2.get("menu"), s2.get("fwd")], "ids": pg.evaluate(PATH_IDS)[-60:]}, ensure_ascii=False, separators=(",", ":"))[:190], flush=True)
-        check(tag, "3a menu -> other chapter -> browser «назад»: the menu is open over the previous page and «Вперёд» is ACTIVE",
-              opened and target and s1["page"] == target and s2["page"] == A and s2["menu"] and s2["fwd"] is True, {"target": target, "afterPick": s1, "afterBack": s2})
-        # the reader taps «Вперёд» itself — nothing else is tapped on the page before it
-        tapped = real_tap(pg, touch, "[data-reader-step=forward]")
-        s3 = wait_state(pg, f"s.page === {json.dumps(target)} && !s.menu && s.fwd === false")  # V87f: the «Вперёд» button's disabled state follows ~100 ms after the page changes
-        print("s159diag 3b " + json.dumps({"s3": [s3.get("page"), s3.get("menu"), s3.get("fwd"), s3.get("hash")], "tap": tapped, "ids": pg.evaluate(PATH_IDS)[-60:]}, ensure_ascii=False, separators=(",", ":"))[:190], flush=True)
-        check(tag, "3b real tap on «Вперёд»: the menu closes and the page left with «назад» opens, not the previous one",
-              tapped and s3["page"] == target and not s3["menu"] and s3["hash"] == "" and s3["fwd"] is False, {"tapped": tapped, "state": s3})
-        # «Вернуться»: the bars are shown after a step (V82), the button is tapped as it is
-        tapped_b = real_tap(pg, touch, "[data-reader-step=back]")
-        s4 = wait_state(pg, f"s.page === {json.dumps(A)} && !s.menu && s.fwd === true")
-        print("s159diag 3c " + json.dumps({"s4": [s4.get("page"), s4.get("menu"), s4.get("fwd")], "tap": tapped_b, "ids": pg.evaluate(PATH_IDS)[-60:]}, ensure_ascii=False, separators=(",", ":"))[:190], flush=True)
-        check(tag, "3c real tap on «Вернуться»: back to the previous page, menu closed, «Вперёд» active again",
-              tapped_b and s4["page"] == A and not s4["menu"] and s4["fwd"] is True, {"tapped": tapped_b, "state": s4})
+        s2 = wait_state(pg, f"s.page === {json.dumps(A)} && s.menu")
+        check(tag, "3a menu -> other chapter -> browser «назад»: the menu is open over the previous page",
+              opened and target and s1["page"] == target and s2["page"] == A and s2["menu"], {"target": target, "afterPick": s1, "afterBack": s2})
+        # A326: no bottom bar — the reader's own «вперёд» / «назад» (the browser's): what they do is frozen from the build before A326
+        pg.go_forward()
+        pg.wait_for_timeout(2500)
+        s3 = pg.evaluate(STATE)
+        pg.go_back()
+        pg.wait_for_timeout(2500)
+        s4 = pg.evaluate(STATE)
+        obs = [[s3["page"] == target, s3["menu"], s3["hash"]], [s4["page"] == A, s4["menu"]]]
+        print("  [OBS] s159", tag, json.dumps(obs), flush=True)
+        check(tag, "3b browser «вперёд» then «назад» (observed sequence frozen: EXPECT); no bottom bar",
+              obs == EXPECT and s3["bar"] == 0 and s4["bar"] == 0, {"s3": s3, "s4": s4, "target": target})
         check(tag, "3 no page errors", not errors, errors[:3])
     except Exception as error:
         traceback.print_exc()

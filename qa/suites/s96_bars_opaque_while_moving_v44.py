@@ -1,4 +1,5 @@
-"""V44 — the bars' background is never see-through while they slide (Vraja Lila 22.10.2026; saskarnes autors, «Стандарты» 0а).
+"""A326 (Satkirti msg 13068): the bottom bar is removed — the checks A (bars) cover the top bar only, and B / C assert that no bottom bar shows up in any frame. V44 text follows.
+V44 — the bars' background is never see-through while they slide (Vraja Lila 22.10.2026; saskarnes autors, «Стандарты» 0а).
 
 Vraja Lila (msg 6163–6168, screen recording on iPhone, en, «Maṅgalācaraṇa»): while the bottom bar slides out / back
 its background is half transparent — the next verse shows through «‹ Back / Forward ›» and the line
@@ -129,7 +130,7 @@ def bars_case(pg, dev, touch):
     tr_in = rec.tr
     fr_out = rec(pg, lambda: tap_page(pg, touch))
     tr_out = rec.tr
-    for k, name in ((1, "top"), (2, "bottom")):
+    for k, name in ((1, "top"),):  # A326 (Satkirti msg 13068): no bottom bar
         for fr, tr, way in ((fr_in, tr_in, "showing"), (fr_out, tr_out, "hiding")):
             bad = see_through(fr, k)
             ys = {f[k][0] for f in fr if f[k] and f[k][3]}
@@ -141,13 +142,13 @@ def bars_case(pg, dev, touch):
     for fr, way in ((fr_in, "showing"), (fr_out, "hiding")):
         bad = status_uncovered_see_through(fr)
         seen = sum(1 for f in fr if f[4] and f[4][3])
-        check(dev, f"C status line «… · N %» while the bottom bar is {way}: its uncovered part opaque in every frame "
+        check(dev, f"C status line «… · N %» while the top bar is {way} (A326: no bottom bar, the strip is never covered): opaque in every frame "
                    "(no book text through it, no faded «… · %» doubling the bar)",
               not bad and seen > 0, {"seeThrough[t,statusTop,barTop,opacity,bgAlpha]": bad[:8], "framesWithStatus": seen})
     last = fr_in[-1]
     st, bar = last[4], last[2]
     peek = bool(st and st[3] and bar and bar[3] and st[0] < bar[0] - 0.5)
-    check(dev, "C bottom bar fully out: no part of the status strip above it (the «… · %» line not doubled)",
+    check(dev, "C A326: no bottom bar, so no part of the status strip stands above one (the «… · %» line not doubled)",
           not peek, {"statusTop": st and st[0], "barTop": bar and bar[0]})
 
 
@@ -181,7 +182,7 @@ def menu_case_once(pg, dev, touch, check):
           not bad_open and not bad_close and slides,
           {"open": bad_open[:6], "close": bad_close[:6], "positions": len(xs), "css": [tr_open[:3], tr_close[:3]]})
     bad_bar = see_through(fr_close, 2)
-    check(dev, "B the bottom bar coming back after «Содержание» closes: opaque in every frame", not bad_bar, bad_bar[:8])
+    check(dev, "B A326: no bottom bar comes back after «Содержание» closes (nothing see-through)", not bad_bar and not [f for f in fr_close if f[2]], bad_bar[:8])
 
 
 def run(browser, dev, opts, lang, ch):

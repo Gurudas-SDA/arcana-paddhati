@@ -165,13 +165,12 @@ with sync_playwright() as p:
                              " return g && h ? {c: +__wc.ratio(g, h).toFixed(2), gold: v.gold, hover: v.hover} : v; })()")
             check(dev, f"{tag} accent on the finger highlight ≥ 4.5", hv.get("c", 0) >= 4.5, hv)
 
-            # top bar icons + «Вперёд ›» + status line
+            # top bar icons + status line
             bars(pg, touch)
             top = pg.evaluate("""() => [...document.querySelectorAll('.reader-bar-top .reader-btn svg')].filter(s => s.getBoundingClientRect().width)
                 .map(s => { const r = __wc.pair(getComputedStyle(s).color, __wc.bgOf(s.closest('.reader-btn'))); r.need = 3; r.t = 'icon'; return r; })""")
             check(dev, f"{tag} top-bar icons ≥ 3:1", top and not bad(top), bad(top) or top[:4])
-            fw = pg.evaluate("(() => { const e = document.querySelector('[data-reader-step=forward]'); return e ? __wc.textOf(e, 4.5) : null; })()")
-            check(dev, f"{tag} «Вперёд ›» ≥ 4.5", fw and not bad([fw]), fw)
+            # A326 (Satkirti msg 13068): «Вперёд ›» (the bottom bar) is removed — its contrast check is gone
             st = pg.evaluate("(() => { const e = document.querySelector('.reader-status'); return e ? __wc.textOf(e, 4.5) : null; })()")
             check(dev, f"{tag} status line (chapter · %) ≥ 4.5", st and not bad([st]), st)
 

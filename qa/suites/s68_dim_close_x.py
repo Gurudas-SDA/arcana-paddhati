@@ -61,18 +61,16 @@ with sync_playwright() as p:
         pg.wait_for_timeout(900)
         desk = pg.viewport_size["width"] >= 1024
 
-        # 1. «Содержание»: dimming black 60 %, no blur, ends at the bottom bar's top; the bar not under it
+        # 1. «Содержание»: dimming black 60 %, no blur, reaches the bottom of the screen (A326: no bottom bar)
         show_bars(pg)
         pg.evaluate("document.querySelector('[data-reader-action=contents]').click()")
         pg.wait_for_timeout(600)
         d = pg.evaluate(f"({DIMMING})('.mobile-menu[data-open] > .sidebar-backdrop')")
-        bar_top = pg.evaluate("document.querySelector('.reader-bar-bottom').getBoundingClientRect().top")
-        hit = pg.evaluate("""() => { const r = document.querySelector('.reader-bar-bottom').getBoundingClientRect();
-          const e = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return !!(e && e.closest('.reader-bar-bottom')); }""")
+        vh = pg.evaluate("innerHeight")
         check(dev, "«Содержание»: dimming black 60 %, no blur", d and d["bg"] == DIM and d["filter"] in ("none", ""), d)
-        # Vraja msg 7768, cancels the V35 part (back to msg 5606): the dimming ends at the bottom bar, the bar is not dimmed.
-        check(dev, "«Содержание»: the dimming ends at the bottom bar — the bar is not dimmed", d and abs(d["bottom"] - bar_top) <= 1 and hit,
-              {"dimBottom": d and d["bottom"], "barTop": bar_top, "barOnTop": hit})
+        # A326 (Satkirti msg 13068): no bottom bar — the dimming reaches the bottom of the screen (was: ends at the bottom bar's top)
+        check(dev, "«Содержание»: the dimming reaches the bottom of the screen (no bottom bar)", d and abs(d["bottom"] - vh) <= 1 and pg.locator(".reader-bar-bottom").count() == 0,
+              {"dimBottom": d and d["bottom"], "vh": vh})
         pg.evaluate("document.querySelector('.mobile-menu[data-open] > .sidebar-backdrop').click()")
         pg.wait_for_timeout(700)
 

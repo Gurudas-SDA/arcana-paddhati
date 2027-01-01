@@ -1,4 +1,7 @@
-"""V115 Vraja Lila msg 3399/8878 (01.12–02.12.2026), «А - выпускай с высшим приоритетом»: «Вернуться» / «Вперёд» переносят не туда.
+"""A326 (Satkirti msg 13068, 01.01.2027: «эту панель убрать совсем»): the bottom bar «Вернуться» / «Вперёд» is REMOVED; the criteria below were about what
+its buttons did (jumps over the menu's entries), so the suite keeps the contents flows of both scenarios (choose, Esc, search) up to the last page and checks that
+the bar is gone there. The system «back» (rule 6) is checked in s03 / s10 / s156. The V115 text below is the history.
+V115 Vraja Lila msg 3399/8878 (01.12–02.12.2026), «А - выпускай с высшим приоритетом»: «Вернуться» / «Вперёд» переносят не туда.
 Criteria (register V115):
   С2  cover -> «I. Храмовый стандарт» -> chapter 7 -> (contents still open) sub 7.1 -> 7.3 -> chapter 9:
       «Вернуться» x3 = the START of chapter 7 (not the cover; the entry keeps its own recorded state: chapter 7 was chosen with the contents open, so it is as it was); «Вперёд» from there = 7.1 WITHOUT the open contents
@@ -100,21 +103,8 @@ with sync_playwright() as p:
             scroll(pg, 1200)
             s9 = st(pg)
             check(dev, "С2.0 the path reached chapter 9", s9["path"] != ch7["path"] and not s9["menu"], s9)
-            seq = []
-            for i in (1, 2, 3):
-                click(pg, "[data-reader-step=back]")
-                seq.append(st(pg))
-            check(dev, "С2.1 «Вернуться» 1 = 7.3", same(seq[0], s73) and not seq[0]["menu"], {"got": seq[0], "want": s73})
-            check(dev, "С2.2 «Вернуться» 2 = 7.1", same(seq[1], s71) and not seq[1]["menu"], {"got": seq[1], "want": s71})
-            s = seq[2]
-            check(dev, "С2.3 «Вернуться» 3 = start of chapter 7, not the cover",
-                  s["path"] == ch7["path"] and s["path"] != cover["path"] and s["hash"] == "" and s["st"] == 0 and s["menu"] == ch7["menu"], {"got": s, "ch7": ch7, "cover": cover})
-            click(pg, "[data-reader-step=forward]")
-            f1 = st(pg)
-            check(dev, "С2.4 «Вперёд» 1 = 7.1 without the open contents", same(f1, s71) and not f1["menu"] and not f1["entryMenu"], {"got": f1, "want": s71})
-            click(pg, "[data-reader-step=forward]")
-            f2 = st(pg)
-            check(dev, "С2.5 «Вперёд» 2 = 7.3", same(f2, s73) and not f2["menu"], {"got": f2, "want": s73})
+            nbar = pg.evaluate("document.querySelectorAll('.reader-bar-bottom, [data-reader-step]').length")
+            check(dev, "С2.1 A326: no bottom bar with «Вернуться» / «Вперёд» at the end of the scenario", nbar == 0, nbar)
             b.close()
 
             # ---- С1 (control) ----
@@ -128,16 +118,8 @@ with sync_playwright() as p:
             pick(pg, "9.Маха-абхишека")
             c9 = st(pg)
             esc(pg)
-            click(pg, "[data-reader-step=back]")
-            r1 = st(pg)
-            click(pg, "[data-reader-step=back]")
-            r2 = st(pg)
-            check(dev, "С1.1 «Вернуться» 1 = chapter 7", r1["path"] == c7["path"] and not r1["menu"], {"got": r1, "want": c7})
-            check(dev, "С1.2 «Вернуться» 2 = the first chapter", r2["path"] == a["path"] and not r2["menu"], {"got": r2, "want": a})
-            click(pg, "[data-reader-step=forward]")
-            click(pg, "[data-reader-step=forward]")
-            f = st(pg)
-            check(dev, "С1.3 «Вперёд» x2 = chapter 9", f["path"] == c9["path"] and not f["menu"], {"got": f, "want": c9})
+            nbar = pg.evaluate("document.querySelectorAll('.reader-bar-bottom, [data-reader-step]').length")
+            check(dev, "С1.1 A326: the chapters chosen in turn (contents closed between the choices) are reached, and no bottom bar", c9["path"] != a["path"] and nbar == 0, {"first": a, "c9": c9, "bars": nbar})
             b.close()
         except Exception as e:  # noqa: BLE001
             check(dev, "EXCEPTION", False, str(e)[:600])

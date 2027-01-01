@@ -46,7 +46,7 @@ chk("static", "ui.en: reader.back / reader.forward kept (other «Back» places)"
 GEO = """() => { const q = s => { const a = document.querySelector(s); if (!a) return null; const r = a.getBoundingClientRect();
   return {t: a.textContent.replace(/\\s+/g,' ').trim(), gap: (() => { const sp = a.querySelectorAll('span'); if (sp.length < 2) return null; const x = sp[0].getBoundingClientRect(), y = sp[1].getBoundingClientRect(); return Math.round(Math.max(y.left - x.right, x.left - y.right) * 10) / 10; })(), l: r.left, r: r.right, top: r.top, bottom: r.bottom, w: r.width, h: r.height, target: a.getAttribute('data-chapter-target')}; };
   return {vw: innerWidth, vh: innerHeight, b: q('[data-reader-step=back]'), f: q('[data-reader-step=forward]'),
-    shown: !!document.querySelector('.reader-chrome[data-shown]'), bar: document.querySelector('.reader-bar-bottom').textContent.replace(/\\s+/g,' ').trim()}; }"""
+    shown: !!document.querySelector('.reader-chrome[data-shown]'), bar: document.querySelectorAll('.reader-bar-bottom').length}; }  // A326: no bottom bar"""
 
 
 def run(p, dev, eng, o):
@@ -78,16 +78,12 @@ def run(p, dev, eng, o):
         last = pages[-1]
         url = f"{BASE}/{lang}/{mid}/" if lang != "en" else f"{BASE}/{mid}/"
         g = geo(url)
-        chk(dev, f"{lang} {mid}: bar «‹ {bk}»", bool(g["b"]) and nrm(g["b"]["t"]) == nrm(f"‹ {bk}"), str(g["b"]))
-        chk(dev, f"{lang} {mid}: bar «{fw} ›»", bool(g["f"]) and nrm(g["f"]["t"]) == nrm(f"{fw} ›"), str(g["f"]))
-        chk(dev, f"{lang} {mid}: on screen a gap between each arrow and its text (computed)", all(x and x["gap"] is not None and x["gap"] > 0 for x in (g["b"], g["f"])), str(g))
-        chk(dev, f"{lang} {mid}: no chapter buttons «{pv}» / «{nx}» in the bar (V88: the cards at the chapter end are removed too, s155)", not any(w in g["bar"] for w in (pv, nx)), g["bar"])
-        chk(dev, f"{lang} {mid}: both buttons inside the screen, >= 44 px, not overlapping",
-            all(x and x["l"] >= 0 and x["r"] <= g["vw"] and x["h"] >= 44 - 0.5 for x in (g["b"], g["f"])) and g["b"]["r"] <= g["f"]["l"], str(g))
+        # A326 (Satkirti msg 13068): the bottom bar «‹ Вернуться» / «Вперёд ›» is removed — it is nowhere; the ui keys stay (checked above) for the time it comes back
+        chk(dev, f"{lang} {mid}: no bottom bar, no «{bk}» / «{fw}» buttons (A326)", g["bar"] == 0 and g["b"] is None and g["f"] is None, str(g))
         g = geo(f"{BASE}/{lang}/" if lang != "en" else f"{BASE}/")
-        chk(dev, f"{lang} cover: both bar buttons present (always both)", bool(g["b"]) and bool(g["f"]), str((g["b"], g["f"])))
+        chk(dev, f"{lang} cover: no bottom bar buttons (A326)", g["bar"] == 0 and g["b"] is None and g["f"] is None, str((g["b"], g["f"])))
         g = geo(url.replace(f"/{mid}/", f"/{last}/"))
-        chk(dev, f"{lang} last page {last}: both bar buttons present (always both)", bool(g["b"]) and bool(g["f"]), str((g["b"], g["f"])))
+        chk(dev, f"{lang} last page {last}: no bottom bar buttons (A326)", g["bar"] == 0 and g["b"] is None and g["f"] is None, str((g["b"], g["f"])))
     chk(dev, "no page errors", not errs, str(errs[:2]))
     br.close()
 

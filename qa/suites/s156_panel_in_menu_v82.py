@@ -1,4 +1,8 @@
-"""V82 — the bottom bar «‹ Вернуться / Вперёд ›» stays visible and active with «Содержание» open (Vraja Lila msg 7768,
+"""A326 (Satkirti msg 13068, 01.01.2027: «эту панель убрать совсем»): the bottom bar «‹ Вернуться / Вперёд ›» is REMOVED, so this suite now checks that with
+«Содержание» open there is no bar and the menu reaches the bottom of the screen (the V82 criteria 1–2 turned round), and that the system «back»
+(the browser's own) still closes the open menu and steps back along the path (criteria 3–4: the bar's buttons are replaced by page.go_back()).
+Criterion 5 (the bars' stay after the bar's steps) is about the removed buttons and is dropped.
+Original text, V82 — the bottom bar «‹ Вернуться / Вперёд ›» stays visible and active with «Содержание» open (Vraja Lila msg 7768,
 variant A, 06.11.2026; saskarnes autors, «Стандарты» 0а, S approval not needed).
 
 Vraja msg 7768, atceļ V35 daļu («panelis izvēlnē paslēpts»). Rule text (task from Vraja's choice, verbatim): «sānu izvēlne
@@ -47,9 +51,9 @@ LAST = """() => { const m = document.querySelector('.mobile-menu[data-open]'); c
   let sc = null; for (const e of aside.querySelectorAll('*')) { const o = getComputedStyle(e).overflowY; if ((o === 'auto' || o === 'scroll') && e.scrollHeight > e.clientHeight + 2) { sc = e; break; } }
   if (!sc) sc = aside; sc.scrollTop = sc.scrollHeight;
   return new Promise((done) => setTimeout(() => { const rows = [...aside.querySelectorAll('a,button')].filter((e) => { const q = e.getBoundingClientRect(); return q.height > 0 && q.width > 0; });
-    const last = rows[rows.length - 1]; const q = last.getBoundingClientRect(); const bar = document.querySelector('.reader-bar-bottom').getBoundingClientRect();
-    const e = document.elementFromPoint(q.left + q.width / 2, Math.min(q.top + q.height / 2, bar.top - 1));
-    done({atEnd: sc.scrollTop + sc.clientHeight >= sc.scrollHeight - 2, lastBottom: Math.round(q.bottom), lastTop: Math.round(q.top), barTop: Math.round(bar.top),
+    const last = rows[rows.length - 1]; const q = last.getBoundingClientRect();
+    const e = document.elementFromPoint(q.left + q.width / 2, Math.min(q.top + q.height / 2, innerHeight - 1));
+    done({atEnd: sc.scrollTop + sc.clientHeight >= sc.scrollHeight - 2, lastBottom: Math.round(q.bottom), lastTop: Math.round(q.top), vh: innerHeight, asideBottom: Math.round(aside.getBoundingClientRect().bottom),
           hitMenu: !!(e && e.closest('.mobile-menu aside')), text: last.textContent.trim().slice(0, 40)}); }, 300)); }"""
 
 
@@ -113,24 +117,21 @@ def run(browser, dev, opts):
         visit(pg)
         open_menu(pg)
         s = pg.evaluate(STATE)
-        bar = s["bar"] or {}
-        w = s["vw"]
-        check(dev, "1 menu open: bottom bar on screen, full width, not dimmed, on top, both buttons tappable",
-              s["menu"] and bar.get("opacity", 0) >= 0.99 and bar.get("bottom", 0) <= s["vh"] + 1 and abs(bar.get("left", 9)) <= 1 and abs(bar.get("right", 0) - w) <= 1
-              and bar.get("hit") and not bar.get("dimmed") and bar.get("back") and bar["back"]["hit"] and not bar["back"]["disabled"]
-              and bar.get("forward") and bar["forward"]["hit"], s)
+        check(dev, "1 A326 menu open: there is no bottom bar (Satkirti msg 13068); the menu and its dimming reach the bottom of the screen",
+              s["menu"] and s["bar"] is None and pg.evaluate("document.querySelectorAll('[data-reader-step]').length") == 0
+              and pg.evaluate("(() => { const m = document.querySelector('.mobile-menu[data-open]'); const d = m.querySelector(':scope > .sidebar-backdrop'); return Math.abs(m.querySelector('aside').getBoundingClientRect().bottom - innerHeight) <= 2 && (!d || Math.abs(d.getBoundingClientRect().bottom - innerHeight) <= 2); })()"), s)
         last = pg.evaluate(LAST)
-        check(dev, "2 menu open: the last item of the contents scrolls to the end and is not covered by the bar",
-              last["atEnd"] and last["lastBottom"] <= last["barTop"] + 1 and last["hitMenu"], last)
+        check(dev, "2 menu open: the last item of the contents scrolls to the end, inside the screen and not covered (nothing below it)",
+              last["atEnd"] and last["lastBottom"] <= last["vh"] + 1 and last["lastTop"] >= 0 and last["hitMenu"], last)
         pg.evaluate("document.querySelector('.mobile-menu[data-open] aside').scrollTop = 0")
-        # 3 «Вернуться» with the menu open: closes it and makes ONE step back
+        # 3 the system «back» with the menu open: closes it (the menu's own history entry), the reader stays on the page
         before = pg.evaluate(STATE)
-        pg.evaluate("document.querySelector('[data-reader-step=back]').click()")
+        pg.go_back()
         pg.wait_for_timeout(2200)
         after = pg.evaluate(STATE)
-        check(dev, "3 «Вернуться» with the menu open closes the menu and goes one step back (the menu stays closed)",
-              not after["menu"] and path_of(after) == A and path_of(before) == B, {"before": before["url"], "after": after["url"], "menu": after["menu"]})
-        # 4 related bug: a chapter chosen in the menu -> menu closes, «Вернуться» active, leads to the previous page
+        check(dev, "3 system «back» with the menu open closes the menu; the page stays",
+              not after["menu"] and path_of(after) == B and path_of(before) == B, {"before": before["url"], "after": after["url"], "menu": after["menu"]})
+        # 4 a chapter chosen in the menu -> the menu closes; the system «back» goes back (as before A326: to the place under the menu's entries)
         go(pg, f"{BASE}/{LANG}/{B}/")
         pg.wait_for_timeout(900)
         open_menu(pg)
@@ -138,54 +139,12 @@ def run(browser, dev, opts):
         pg.wait_for_timeout(2500)
         s = pg.evaluate(STATE)
         picked_url = s["url"]
-        show_bars(pg)
-        s = pg.evaluate(STATE)
-        back = (s["bar"] or {}).get("back") or {}
-        check(dev, "4a after a chapter is chosen in the menu: the menu is closed, «Вернуться» is active",
-              not s["menu"] and back and not back["disabled"], {"url": s["url"], "menu": s["menu"], "back": back})
-        pg.evaluate("document.querySelector('[data-reader-step=back]').click()")
+        check(dev, "4a after a chapter is chosen in the menu: the menu is closed, no bottom bar", not s["menu"] and s["bar"] is None, {"url": s["url"], "menu": s["menu"]})
+        pg.go_back()
         pg.wait_for_timeout(2500)
         s2 = pg.evaluate(STATE)
-        check(dev, "4b «Вернуться» after the choice leads to the previous page and does not open the menu",
-              not s2["menu"] and s2["url"] != picked_url and path_of(s2) == B, {"picked": picked_url, "now": s2["url"], "menu": s2["menu"]})
-        # 5 (msg 7769): bars stay after steps; go away on the reader's scroll / tap
-        go(pg, f"{BASE}/{LANG}/{B}/")
-        pg.wait_for_timeout(900)
-        for t in PICKS:
-            open_menu(pg)
-            pg.evaluate("""(t) => { const a = [...document.querySelectorAll('.mobile-menu[data-open] aside nav a[href]')].find(x => x.getAttribute('href').replace(/\\/$/, '').endsWith('/' + t)); a.scrollIntoView(); a.click(); }""", t)
-            pg.wait_for_timeout(2500)
-        shown = "!!document.querySelector('.reader-chrome[data-shown]')"
-        seq = []
-        for i, (kind, wait) in enumerate((("back", 1200), ("back", 4800), ("back", 1200), ("forward", 1200))):
-            if i == 0:
-                show_bars(pg)  # only the first time: later the bars must still be there, nobody reopens them
-            btn = pg.locator(f"[data-reader-step={kind}]")
-            ok_before = pg.evaluate(shown) and btn.is_enabled()
-            btn.click(timeout=3000)
-            pg.wait_for_timeout(wait)
-            st = pg.evaluate(STATE)
-            seq.append({"step": f"{i + 1} {kind}", "enabledBefore": ok_before, "url": path_of(st), "shownAfter": pg.evaluate(shown), "menu": st["menu"]})
-        check(dev, "5a 3x «Вернуться» then «Вперёд»: the bars stay on every page (also after 4.8 s), the next step is pressable at once",
-              all(x["enabledBefore"] and x["shownAfter"] and not x["menu"] for x in seq) and [x["url"] for x in seq] == ["mangalacarana", "parampara", B, "parampara"][:4],
-              seq)
-        pg.wait_for_timeout(5000)
-        check(dev, "5b the bars are still there 5 s after the last step (no auto-hide)", pg.evaluate(shown), None)
-        # the reader's scroll: a wheel event (the reader's gesture, as the app sees it) and the scroll itself
-        # (mobile WebKit has no Mouse.wheel)
-        pg.evaluate("""() => { const m = document.querySelector('.app-main'); m.dispatchEvent(new WheelEvent('wheel', {deltaY: 120, bubbles: true}));
-          m.scrollTop += 150; }""")
-        pg.wait_for_timeout(120)
-        pg.evaluate("document.querySelector('.app-main').scrollTop += 400")
-        pg.wait_for_timeout(1800)
-        check(dev, "5c the reader's own scroll takes the bars away", not pg.evaluate(shown), None)
-        show_bars(pg)
-        pg.locator("[data-reader-step=back]").click(timeout=3000)
-        pg.wait_for_timeout(1500)
-        st_shown = pg.evaluate(shown)
-        pg.mouse.click(pg.viewport_size["width"] // 2, pg.viewport_size["height"] // 2)
-        pg.wait_for_timeout(900)
-        check(dev, "5d after a step the bars stay; a tap takes them away", st_shown and not pg.evaluate(shown), {"afterStep": st_shown})
+        check(dev, "4b system «back» after the choice leaves the chosen chapter (the menu's entry under it: rule 6, the menu is open over the previous page)",
+              s2["url"] != picked_url and path_of(s2) == B, {"picked": picked_url, "now": s2["url"], "menu": s2["menu"]})
         check(dev, "no page errors", not errors, errors[:3])
     except Exception as error:
         traceback.print_exc()

@@ -1,4 +1,5 @@
-"""V103, Vraja msg 3074/8451, 18.11: the cover is NO button — a tap on it does not open «Эпиграф»; the first page opens through «Содержание»; the checks below follow this.
+"""A326 (Satkirti msg 13068): the bottom bar «Вернуться» / «Вперёд» is removed — part D checks that it is gone and steps back with the browser's own «back». The text below is the history.
+V103, Vraja msg 3074/8451, 18.11: the cover is NO button — a tap on it does not open «Эпиграф»; the first page opens through «Содержание»; the checks below follow this.
 V45 — a section's row in «Содержание» is ONE button; no section pages; the cover's bottom bar has «Вперёд ›»
 (Vraja Lila msg 6178 / 6185 / 6188 / 6191, 22.10.2026; nodots-izpildei 22.10 17:10 msg 1412 + 1419/1422;
 saskarnes autors, «Стандарты» 0а).
@@ -207,9 +208,9 @@ def run(browser, dev, opts, mode, mode_ru):
         pg.wait_for_timeout(400)
         bottom = pg.evaluate(BAR, ".reader-bar-bottom")
         nav = pg.evaluate(NAV)
-        check(tag, "D cover: a tap brings out the bottom bar", bottom["on"], bottom)
-        check(tag, "D cover (V81): the bottom bar has both «Вернуться» / «Вперёд»", nav["back"] is not None and nav["forward"] is not None, nav)
-        rep["обложка: нижняя панель"] = "выезжает" if bottom["on"] else "НЕ выезжает"
+        check(tag, "D cover: a tap brings out the top bar", pg.locator(".reader-chrome[data-shown] .reader-bar-top").count() == 1)
+        check(tag, "D cover (A326, Satkirti msg 13068): no bottom bar, no «Вернуться» / «Вперёд»", not bottom["on"] and nav["back"] is None and nav["forward"] is None, nav)
+        rep["обложка: нижняя панель"] = "нет (A326)"
         rep["обложка: кнопки"] = nav
         shot("обложка, нижняя панель")
         # V103: a tap on the cover does not open the page after it; «Содержание» does
@@ -231,14 +232,12 @@ def run(browser, dev, opts, mode, mode_ru):
             qa.wait_for_book_chapter(pg, PAGES[0])
         bars()
         nav = pg.evaluate(NAV)
-        check(tag, "D the page after the cover: «‹ Вернуться» active (a step back to the cover), «Вперёд ›» inactive",
-              nav["back"] == "on" and nav["forward"] == "off", nav)
+        check(tag, "D the page after the cover: A326 no «Вернуться» / «Вперёд» buttons", nav["back"] is None and nav["forward"] is None, nav)
         rep["страница после обложки"] = {"id": page_id(), "title": book_order.title(LANG, page_id()), "кнопки": nav}
         shot("страница после обложки, обе кнопки")
-        loc = pg.locator("[data-reader-step=back]")
-        (loc.tap if touch else loc.click)()
+        pg.go_back()  # A326: the browser's own «back» instead of the removed «‹ Вернуться»
         pg.wait_for_timeout(1500)
-        check(tag, "D «‹ Вернуться» there returns to the cover", at_cover(), pg.url)
+        check(tag, "D system «back» there returns to the cover", at_cover(), pg.url)
 
         # ---------- A + C: the section rows of «Содержание» ----------
         goto(CH)

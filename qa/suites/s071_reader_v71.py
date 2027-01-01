@@ -136,10 +136,10 @@ def run(p,dev,eng,kw,mode):
     # 1: the bottom bar on screen and on top while the menu is open. V17 (Vraja Lila msg 796): its
     # buttons are the previous / next chapter — the cover has none (it is not a chapter), so the bar itself.
     # Vraja msg 7768, cancels the V35 part: the bar is back (V35 had hidden it); the menu ends above it.
-    fb = pg.locator('.reader-bar-bottom').bounding_box()
+    # A326 (Satkirti msg 13068): the bottom bar is removed — with the menu open there is no bar and the menu reaches the screen's bottom.
     vh = pg.viewport_size['height']
-    hit = pg.evaluate(f"(()=>{{const e=document.elementFromPoint({fb['x'] + fb['width'] / 2},{fb['y'] + fb['height'] / 2});return !!(e&&e.closest('.reader-bar-bottom'))}})()")
-    ck(dev, '1/2 bottom bar on screen and on top with menu open', fb['y'] + fb['height'] <= vh and hit, fb)
+    ab = pg.evaluate("document.querySelector('.mobile-menu[data-open] aside').getBoundingClientRect().bottom")
+    ck(dev, '1/2 A326: no bottom bar with menu open; the menu reaches the bottom of the screen', pg.locator('.reader-bar-bottom').count() == 0 and abs(ab - vh) <= 2, [ab, vh])
     go_row(pg, 'Мангалачарана', 'mangalacarana')
     pg.wait_for_timeout(1200)
     h1 = qa.reading_eval(pg, "root => root.querySelector('h1').innerText.trim()")

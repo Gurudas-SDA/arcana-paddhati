@@ -1,4 +1,7 @@
-"""The bottom bar does not flicker while «Содержание» slides out and back (Vraja Lila, 20.10.2026).
+"""A326 (Satkirti msg 13068, 01.01.2027: «эту панель убрать совсем»): the bottom bar is REMOVED, so what this suite now checks, on every animation frame while
+«Содержание» slides out and back (✕ / backdrop, and a chapter picked): there is NO bottom bar in any frame and nothing like it shows up (no fixed sheet on the bottom
+edge other than the menu's own panel and dimming), and the dimming reaches the bottom of the screen. The V16 / V35 / V82 text below is the history.
+The bottom bar does not flicker while «Содержание» slides out and back (Vraja Lila, 20.10.2026).
 
 Task (Vraja Lila 20.10.2026, after V16 — iPhone video): «нижняя панель не должна мерцать при выдвижении боковой
 панели и её задвижении». Seen in the video: on closing, the dimming of the slide-back covered the bottom bar
@@ -36,13 +39,10 @@ def check(dev, name, ok, evidence=""):
 
 
 # One sample of the bottom bar: [t, top, bottom, opacity, covered by the dimming?, back opacity, forward opacity, menu in DOM]
-SAMPLE = """() => { const b = document.querySelector('.reader-bar-bottom'); const r = b.getBoundingClientRect(); const cb = getComputedStyle(b);
-  const m = document.querySelector('.mobile-menu'), d = m && m.querySelector(':scope > .sidebar-backdrop');
-  const dz = m ? +getComputedStyle(m).zIndex || 0 : 0, bz = +cb.zIndex || 0;
+SAMPLE = """() => { const vh = innerHeight; const m = document.querySelector('.mobile-menu'), d = m && m.querySelector(':scope > .sidebar-backdrop');
   const dimOn = !!d && +getComputedStyle(d).opacity > 0.01;
-  const op = (s) => { const e = b.querySelector(s); return e ? +(+getComputedStyle(e).opacity).toFixed(2) : null; };
-  return [Math.round(performance.now()), +r.top.toFixed(1), +r.bottom.toFixed(1), +(+cb.opacity).toFixed(3), dimOn && bz <= dz,
-          op('[data-reader-step=back]'), op('[data-reader-step=forward]'), !!m]; }"""
+  const bars = document.querySelectorAll('.reader-bar-bottom, [data-reader-step], .reader-history-btn').length;
+  return [Math.round(performance.now()), bars, dimOn ? +Math.abs(d.getBoundingClientRect().bottom - vh).toFixed(1) : 0, 0, false, 0, 0, !!m]; }"""
 # 28.12.2026 (push-a250h): on a slow server only 1–2 frames fitted into 900 ms and the last one was still mid-close (bad = []).
 # On closing the recording therefore goes on until the menu is gone, at most CLOSE_CAP; still there at the cap = FAIL as before.
 CLOSE_CAP = 3000  # ms, tehniskais slieksnis Lipikāra, nav S noteikums
@@ -68,29 +68,8 @@ def record(pg, action, ms=900, closing=False):
 
 
 def still(fr, ref, buttons=True):
-    """Frames where the bar moved, faded, was covered, or (buttons) a nav button changed its look."""
-    bad = []
-    for f in fr:
-        moved = abs(f[1] - ref[1]) > 0.5 or abs(f[2] - ref[2]) > 0.5
-        faded = f[3] < 0.99
-        btn = buttons and (f[5] != ref[5] or f[6] != ref[6])
-        if moved or faded or f[4] or btn:
-            bad.append(f)
-    return bad
-
-
-def slide(fr, ref, down, buttons=True, covered_ok=False, vh=1e9):
-    """V35: frames that break one smooth slide (down on opening / up on closing): a step against the direction,
-    a fade, the dimming over it (closing), a nav button changed. Returns the bad frames."""
-    bad = []
-    for a, f in zip([ref] + fr, fr):
-        back = (f[1] < a[1] - 0.5) if down else (f[1] > a[1] + 0.5)
-        btn = buttons and (f[5] != ref[5] or f[6] != ref[6])
-        # «under the dimming» only counts while the bar is on the screen (its top above the screen's bottom)
-        covered = f[4] and f[1] < vh - 0.5
-        if back or f[3] < 0.99 or (covered and not covered_ok) or btn:
-            bad.append(f)
-    return bad
+    """Frames with a bottom bar (A326: there must be none) or with the dimming short of the screen's bottom (> 2 px)."""
+    return [f for f in fr if f[1] != 0 or f[2] > 2]
 
 
 def open_contents(pg):
@@ -118,13 +97,13 @@ with sync_playwright() as p:
         ref, fr = open_contents(pg)
         vh = pg.evaluate("innerHeight")
         bad = still(fr, ref)
-        check(dev, "opening «Содержание»: bottom bar stays in place, never faded or dimmed, «Назад»/«Вперёд» unchanged",
+        check(dev, "A326 opening «Содержание»: no bottom bar in any frame; the dimming reaches the bottom of the screen",
               fr and fr[-1][7] and not bad, {"ref": ref, "bad": bad[:4], "frames": len(fr)})
 
         # 2. closing by the dimming (✕ / backdrop): the bar stays, above the fading dimming
         fr = record(pg, "document.querySelector('.mobile-menu[data-open] > .sidebar-backdrop').click()", closing=True)
         bad = still(fr, ref)
-        check(dev, "closing «Содержание» (backdrop): bottom bar stays in place, never faded or under the fading dimming",
+        check(dev, "A326 closing «Содержание» (backdrop): no bottom bar in any frame; the dimming reaches the bottom of the screen",
               fr and not fr[-1][7] and not bad, {"ref": ref, "bad": bad[:4], "frames": len(fr), "menuSeen": any(f[7] for f in fr)})
 
         # 3. a chapter picked: new page, the panel slides back — the bar stays in place and above the dimming
@@ -133,7 +112,7 @@ with sync_playwright() as p:
                     % json.dumps(PICK), 1800, closing=True)
         menu_fr = [f for f in fr if f[7]]
         bad = still(menu_fr, ref, buttons=False)
-        check(dev, "chapter picked: while the panel slides back, the bottom bar stays in place — never faded, never dimmed",
+        check(dev, "A326 chapter picked: while the panel slides back, no bottom bar in any frame",
               menu_fr and not fr[-1][7] and not bad, {"ref": ref, "bad": bad[:4], "frames": len(menu_fr)})
         c.close()
         b.close()

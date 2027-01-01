@@ -340,7 +340,7 @@ def run(p, dev, eng, o):
     goto(f"/{L}/offering-bhoga/")
     u0 = pg.url
     bars()
-    sel = pg.evaluate("(() => { const b = document.querySelector('.reader-bar-bottom'); const s = getComputedStyle(b); return s.userSelect || s.webkitUserSelect; })()")
+    sel = pg.evaluate("(() => { const b = document.querySelector('.reader-bar-top'); const s = getComputedStyle(b); return s.userSelect || s.webkitUserSelect; })()")
     chk(dev, "B bars' text is not selectable (no look-up bar on Android)", sel == "none", str(sel))
     # V88 (Vraja msg 7791/7792): no chapter-end cards - nothing to step the chapters with at the chapter's end
     pg.evaluate("() => { const m = document.querySelector('.app-main'); m.scrollTop = m.scrollHeight; }"); pg.wait_for_timeout(700)

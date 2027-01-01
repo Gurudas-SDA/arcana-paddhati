@@ -69,32 +69,23 @@ def run(p, dev, eng, o):
     pg.goto(f"{BASE}/{LANG}/", wait_until="networkidle"); pg.wait_for_timeout(700)
     (pg.touchscreen.tap if touch else pg.mouse.click)(box["x"] + box["width"] / 2, box["y"] + box["height"] / 2); pg.wait_for_timeout(700)
     chk(dev, "V103 cover: a tap on the cover does not open «Эпиграф» (stays on the cover) and brings out the bars", pg.url.rstrip("/").endswith(f"/{LANG}") and pg.locator(".reader-chrome[data-shown]").count() == 1, pg.url)
-    chk(dev, "V103 cover: «Вперёд ›» on a freshly opened cover is inactive", pg.evaluate("() => { const f = document.querySelector('[data-reader-step=forward]'); return !!f && f.disabled; }"))
+    chk(dev, "A326 cover: no bottom bar, no «Вернуться» / «Вперёд» buttons (Satkirti msg 13068)", pg.locator("[data-reader-step], .reader-bar-bottom").count() == 0)
     # the first page opens through «Содержание»
     pg.evaluate("() => document.querySelector('[data-reader-action=contents]').click()"); pg.wait_for_timeout(900)
     clicked = pg.evaluate(OPEN_FIRST, FIRST); pg.wait_for_timeout(1800)
     chk(dev, f"cover: «Содержание» opens the first page «{FIRST}»", clicked and pg.url.rstrip("/").endswith(f"/{LANG}/{FIRST}"), pg.url)
 
-    # ---- 4. the bottom bar: steps of the path --------------------------------------------------------------------
-    BAR = """() => [...document.querySelectorAll('.reader-bar-bottom [data-reader-step]')].map(b => ({k: b.getAttribute('data-reader-step'), off: b.disabled, t: b.textContent.replace(/\\s+/g, ''), c: getComputedStyle(b).color}))"""
+    # ---- 4. (A326, Satkirti msg 13068) the bottom bar «Вернуться» / «Вперёд» is removed; the browser's own back / forward still step along the path
     pg.wait_for_timeout(500)
-    b = {x["k"]: x for x in pg.evaluate(BAR)}
-    chk(dev, "bar: after the cover «Вернуться» active, «Вперёд» inactive and pale", bool(b) and not b["back"]["off"] and b["forward"]["off"] and b["back"]["t"] == "‹Вернуться" and b["forward"]["t"] == "Вперёд›", str(b))
-    pg.evaluate("() => document.querySelector('[data-reader-step=back]').click()"); pg.wait_for_timeout(1200)
-    b = {x["k"]: x for x in pg.evaluate(BAR)}
-    chk(dev, "bar: «Вернуться» goes back to the cover; there «Вернуться» is inactive and pale, «Вперёд» active", pg.url.rstrip("/").endswith(f"/{LANG}") and b["back"]["off"] and not b["forward"]["off"] and b["back"]["c"] != b["forward"]["c"], str((pg.url, b)))
-    pg.evaluate("() => document.querySelector('[data-reader-step=forward]').click()"); pg.wait_for_timeout(1200)
-    chk(dev, "bar: «Вперёд» steps to the first page again", pg.url.rstrip("/").endswith(f"/{LANG}/{FIRST}"), pg.url)
+    chk(dev, "A326: no bottom bar on the first page", pg.locator("[data-reader-step], .reader-bar-bottom").count() == 0)
+    pg.go_back(); pg.wait_for_timeout(1500)
+    chk(dev, "system «back» from the first page goes back to the cover", pg.url.rstrip("/").endswith(f"/{LANG}"), pg.url)
+    pg.go_forward(); pg.wait_for_timeout(1500)
+    chk(dev, "system «forward» steps to the first page again", pg.url.rstrip("/").endswith(f"/{LANG}/{FIRST}"), pg.url)
     pg.goto(f"{BASE}/{LANG}/{MID}/", wait_until="networkidle"); pg.wait_for_timeout(900)
-    pg.evaluate("() => { try { sessionStorage.clear(); } catch (e) {} }")
-    pg.goto(f"{BASE}/{LANG}/{MID}/", wait_until="networkidle"); pg.wait_for_timeout(900)
-    b = {x["k"]: x for x in pg.evaluate(BAR)}
-    chk(dev, "bar: opened directly — both inactive and pale", bool(b) and b["back"]["off"] and b["forward"]["off"] and b["back"]["c"] == b["forward"]["c"], str(b))
-    pg.goto(f"{BASE}/{MID}/", wait_until="networkidle"); pg.wait_for_timeout(700)
-    pg.evaluate("() => { try { sessionStorage.clear(); } catch (e) {} }")
+    chk(dev, "A326: no bottom bar when a chapter is opened directly", pg.locator("[data-reader-step], .reader-bar-bottom").count() == 0)
     pg.goto(f"{BASE}/{MID}/", wait_until="networkidle"); pg.wait_for_timeout(900)
-    b = {x["k"]: x for x in pg.evaluate(BAR)}
-    chk(dev, "bar EN: «‹ Back» / «Forward ›»", bool(b) and b["back"]["t"] == "‹Back" and b["forward"]["t"] == "Forward›", str(b))
+    chk(dev, "A326 EN: no bottom bar", pg.locator("[data-reader-step], .reader-bar-bottom").count() == 0)
 
     # ---- 2/3. V88 (Vraja msg 7791/7792): no chapter-end cards any more -------------------------------------------
     for pid in (FIRST, MID, LAST):

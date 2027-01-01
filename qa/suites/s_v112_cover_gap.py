@@ -48,7 +48,8 @@ def check(dev, name, ok, evidence=""):
 GEOM = """() => { const vis = (e) => { if (!e) return null; const b = e.getBoundingClientRect(); return b.height > 0 && b.width > 0 ? b : null; };
   const strips = [...document.querySelectorAll('[data-update-banner]')].map(vis).filter(Boolean);
   const s = strips[0] || null, c = vis(document.querySelector('a.home-resume')), v = vis(document.querySelector('img.home-cover'));
-  const top = document.querySelector('.reader-bar-top'), bot = document.querySelector('.reader-bar-bottom');
+  // A326 (Satkirti msg 13068): the bottom bar is removed; the cover block's place is unchanged, so the bottom share stays the old bar's 57 px
+  const top = document.querySelector('.reader-bar-top'), bot = {offsetHeight: 57};
   const m = document.querySelector('main.app-main'), hp = document.querySelector('.home-page'), cs = hp ? getComputedStyle(hp) : null;
   const blocks = [['cover', 'img.home-cover'], ['resume', 'a.home-resume'], ['save', '.home-save'], ['strip', null]].map(([n, q]) => {
     const e = q ? document.querySelector(q) : null; const b = q ? vis(e) : s; if (!b) return null;

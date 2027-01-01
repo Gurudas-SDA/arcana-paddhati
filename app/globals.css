@@ -1349,12 +1349,6 @@ body,
   padding-top: env(safe-area-inset-top, 0px);
   transform: translateY(-100%);
 }
-.reader-bar-bottom {
-  bottom: 0;
-  border-top: 1px solid var(--rd-border);
-  padding-bottom: env(safe-area-inset-bottom, 0px);
-  transform: translateY(100%);
-}
 .reader-chrome[data-shown] .reader-bar,
 .reader-bar:has(:focus-visible) {
   pointer-events: auto;
@@ -1407,28 +1401,6 @@ body,
 .reader-aa-big {
   font-size: 20px;
 }
-/* Bottom bar: «‹ Назад» at the left edge, «Вперёд ›» at the right edge — the
-   previous / next page of the contents (V17, Vraja Lila 20.10.2026). On the
-   first page only «Вперёд ›» (still at the right), on the last only «‹ Назад». */
-.reader-nav-row {
-  justify-content: space-between;
-  gap: var(--space-8);
-}
-.reader-nav-row [data-reader-step="forward"] {
-  margin-left: auto;
-}
-.reader-history-btn {
-  flex: 0 0 auto;
-  min-width: 88px;
-  font-size: 15px;
-  color: var(--accent);
-  gap: var(--space-4);
-}
-.reader-history-arrow {
-  font-size: 24px;
-  line-height: 1;
-  margin-top: -3px;
-}
 /* No selectable words in the bars (Chrome on Android would offer to look
    them up in its own bottom bar — Reader v7). */
 .reader-bar,
@@ -1469,9 +1441,6 @@ body,
   user-select: none;
   animation: reader-hint-in var(--dur-slide) ease-out;
 }
-html[data-reader-bars] .reader-toast {
-  bottom: calc(68px + env(safe-area-inset-bottom, 0px));
-}
 .reader-toast-undo {
   min-height: 40px;
   padding: var(--space-4) var(--space-12) var(--space-4) var(--space-4);
@@ -1504,10 +1473,6 @@ html[data-reader-bars] .reader-toast {
      can never peek above a short bar) and is back at once, still under the bar, when the bar starts to slide away.
      design-system/README.md «Solid while moving». */
   transition: transform 0s linear 0s;
-}
-.reader-chrome[data-shown] .reader-status {
-  transform: translateY(100%);
-  transition: transform 0s linear var(--dur-slide);
 }
 
 /* «Аа» panel (.reader-panel-out = its closing copy, lib/exitGhost.ts) */
@@ -1914,9 +1879,6 @@ html[data-reader-theme="night"] {
    bar (bar height + 12 px) and moves with the bar (same 220 ms ease, so it never goes under it); bar hidden — 40 px
    as before (above the faint «… · N %» line). «Solid while moving» (design-system/README.md): an opaque sheet (no
    see-through background); it only fades in where it stands, never while it moves. Test qa/suites/s98. */
-:root {
-  --rd-bottom-bar-h: 57px; /* .reader-bar-bottom: border 1 + padding 6 + 6 + .reader-btn min-height 44 */
-}
 .reader-hint {
   position: fixed;
   z-index: 25;
@@ -1936,9 +1898,6 @@ html[data-reader-theme="night"] {
   pointer-events: none;
   transition: bottom var(--dur-slide) ease;
   animation: reader-hint-fade var(--dur-slide) ease-out;
-}
-.reader-chrome[data-shown] .reader-hint {
-  bottom: calc(var(--rd-bottom-bar-h) + 12px + env(safe-area-inset-bottom, 0px));
 }
 @keyframes reader-hint-fade {
   from { opacity: 0; }
@@ -2083,18 +2042,7 @@ html[data-reader-theme="night"] .home-cover-logo {
 /* =====================================================================
    Reader v7.1 (Satkirti, 06.10.2026)
    ===================================================================== */
-/* While the contents / search menu is open, «‹ Назад / Вперёд ›» are always
-   on screen and above the menu's backdrop (iPad has no system Back; on
-   Android a tap there closed the menu instead). The menu panel ends above
-   the bar. [data-menu] stays while the panel slides back too (V16 «closing»),
-   so the bar never goes under the fading dimming (Vraja Lila 20.10.2026,
-   «нижняя панель не должна мерцать … не должна затемняться»). */
-.reader-chrome[data-menu] .reader-bar-bottom {
-  opacity: 1;
-  pointer-events: auto;
-  transform: none;
-  z-index: 60;
-}
+/* A326 (Satkirti msg 13068): the bottom bar «‹ Вернуться» / «Вперёд ›» is removed; the contents / search menu reaches the bottom of the screen. */
 /* V35 «the bottom bar hides while the contents are open» is cancelled by V82 (Vraja Lila msg 7768, variant A, end of file). */
 /* V45 (Vraja Lila msg 6191, replaces V38b «only the top bar»): on the cover a tap brings out
    both bars; the bottom one holds only «Вперёд ›» (components/ReaderChrome.tsx). */
@@ -2868,36 +2816,11 @@ html[data-reader-bars] .hs-peek { --hs-peek-reserve: calc(262px + env(safe-area-
 /*@/v71*/
 
 /*@v81*/
-/* V81 (Vraja Lila msg 7706 / 7729 / 7735, mockup 6).
-   (1) (removed by V103, Vraja Lila msg 8446: a tap on the cover only shows/hides the bars, as before V81)
-   (2) Bottom bar «‹ Вернуться» / «Вперёд ›»: a step along the path that does not exist = inactive and pale (--rd-faint).
-   (3) V88 (Vraja Lila msg 7791/7792): the cards «Пред. глава» / «След. глава» at a chapter's end are removed. */
-.reader-history-btn:disabled {
-  color: var(--rd-faint);
-  cursor: default;
-  background: none;
-}
-/* V89 (Vraja Lila msg 7859, Nr.4 C): the buttons keep their colour while a step is under way (dot removed — V114). */
-.reader-history-btn {
-  position: relative;
-}
-/* a page loaded in the middle of a step (html[data-ap-stepping], app/layout.tsx): its buttons keep their colour until its script takes over */
-html[data-ap-stepping] .reader-history-btn:disabled {
-  color: var(--accent);
-}
-/* V114 (Vraja Lila msg 3397, 01.12): the pulsing dot under the pressed button is removed. */
+/* A326 (Satkirti msg 13068): the bottom bar «‹ Вернуться» / «Вперёд ›» is removed; its rules are gone (V81, V89, V114). */
 /*@/v81*/
 
 /*@v82*/
-/* V82 (Vraja Lila msg 7768, variant A; cancels the V35 part «the bottom bar hides while the contents are open»):
-   «Содержание» / search end ABOVE the bottom bar «‹ Вернуться / Вперёд ›»; the bar keeps its full width and stays
-   visible and active ([data-menu] rule above); the dimming ends above it too, so the bar is never dimmed. The last
-   row of the contents scrolls to the end above the bar. «Вернуться» closes the menu first, then steps back
-   (components/ReaderChrome.tsx stepPath). */
-.mobile-menu > .sidebar-transition,
-.mobile-menu > .sidebar-backdrop {
-  bottom: calc(var(--rd-bottom-bar-h) + env(safe-area-inset-bottom, 0px));
-}
+/* A326 (Satkirti msg 13068): no bottom bar — «Содержание» / search reach the bottom of the screen (V82 rule removed). */
 /*@/v82*/
 
 /*@v87*/
@@ -2905,19 +2828,10 @@ html[data-ap-stepping] .reader-history-btn:disabled {
    Nr.5 (B): with the «Аа» panel open the bottom bar «‹ Вернуться / Вперёд ›» is above the dimming and not dimmed (the dimming
    ends above it, like the contents' in V82); the rest of the page stays dimmed, a tap on the dimming closes the panel as before.
    The panel ends above the bar (components/ReaderChrome.tsx stepPath closes it, then makes the step). */
-.reader-chrome[data-panel] .reader-bar-bottom {
-  opacity: 1;
-  pointer-events: auto;
-  transform: none;
-  z-index: 60;
-}
-.reader-panel-backdrop {
-  bottom: calc(var(--rd-bottom-bar-h, 57px) + env(safe-area-inset-bottom, 0px));
-}
 .reader-panel,
 .reader-panel-out {
-  max-height: calc(100vh - 70px - var(--rd-bottom-bar-h, 57px));
-  max-height: calc(100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) - 70px - var(--rd-bottom-bar-h, 57px));
+  max-height: calc(100vh - 70px);
+  max-height: calc(100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) - 70px);
 }
 /* Nr.6 (C): a phone held sideways (the screen is low): the contents' head, search, tabs and «Обложка» scroll together with
    the list, so after scrolling the whole menu height is the list. The bottom bar stays visible (V82), the last row scrolls to
@@ -2937,8 +2851,8 @@ html[data-ap-stepping] .reader-history-btn:disabled {
   }
   .mobile-menu aside [data-notes-panel],
   .mobile-menu aside [data-bookmarks-list] {
-    min-height: calc(100dvh - var(--rd-bottom-bar-h, 57px) - env(safe-area-inset-bottom, 0px));
-    max-height: calc(100dvh - var(--rd-bottom-bar-h, 57px) - env(safe-area-inset-bottom, 0px));
+    min-height: calc(100dvh - env(safe-area-inset-bottom, 0px));
+    max-height: calc(100dvh - env(safe-area-inset-bottom, 0px));
   }
 }
 /*@/v87*/

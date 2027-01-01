@@ -70,14 +70,15 @@ def run(p, dev, eng, o):
     pg.evaluate("try{localStorage.setItem('ap.readerHintSeen','1')}catch(e){}")
     PROBE = """() => ({nav: document.querySelectorAll('[data-reader-nav]').length, block: document.querySelectorAll('.chapter-next, .chapter-next-link, .chapter-end-cards, .chapter-end-card').length,
       txt: /(След|Пред)\\. глава|Next chapter|Prev chapter/.test(document.querySelector('.app-main').innerText),
-      steps: [...document.querySelectorAll('.reader-bar-bottom [data-reader-step]')].map(b => b.getAttribute('data-reader-step'))})"""
+      bar: document.querySelectorAll('.reader-bar-bottom').length,
+      steps: [...document.querySelectorAll('[data-reader-step]')].map(b => b.getAttribute('data-reader-step'))})"""
     pages = [c[0] for c in CASES] + [LAST]
     for cid in pages:
         pg.goto(f"{BASE}/{LANG}/{cid}/", wait_until="networkidle"); pg.wait_for_timeout(700)
         pg.evaluate("() => { const m = document.querySelector('.app-main'); m.scrollTop = m.scrollHeight; m.dispatchEvent(new Event('scroll')); }"); pg.wait_for_timeout(500)
         g = pg.evaluate(PROBE)
         chk(dev, f"V88 {cid}: no next/previous chapter control at the chapter end", g["nav"] == 0 and g["block"] == 0 and not g["txt"], str(g))
-        chk(dev, f"V88 {cid}: the bottom bar still has «Вернуться» / «Вперёд»", g["steps"] == ["back", "forward"], str(g))
+        chk(dev, f"A326 {cid}: no bottom bar with «Вернуться» / «Вперёд» at the chapter end (Satkirti msg 13068)", g["steps"] == [] and g["bar"] == 0, str(g))
     pg.goto(f"{BASE}/vigraha-tattva/", wait_until="networkidle"); pg.wait_for_timeout(700)
     pg.evaluate("() => { const m = document.querySelector('.app-main'); m.scrollTop = m.scrollHeight; }"); pg.wait_for_timeout(500)
     g = pg.evaluate(PROBE)

@@ -1,4 +1,8 @@
-"""V87 — Vraja Lila's choices for the small places of V83 (V86 file «Варианты по мелким местам»; Vraja msg 7789, verbatim:
+"""A326 (Satkirti msg 13068, 01.01.2027: «эту панель убрать совсем»): the bottom bar «‹ Вернуться / Вперёд ›» is REMOVED. Nr.3 is kept with the browser's own
+back / forward (page.go_back / go_forward; the observed sequences of the build before A326 are frozen in EXPECT3); Nr.5 now checks that with «Аа» open there
+is no bar, the dimming reaches the bottom of the screen and the system «back» closes «Аа»; Nr.6 (phone in landscape) checks that the last row of the contents
+scrolls to the end of the SCREEN (nothing is below it). The V87 text below is the history of the suite.
+V87 — Vraja Lila's choices for the small places of V83 (V86 file «Варианты по мелким местам»; Vraja msg 7789, verbatim:
 «3 - вариант B; 4 - вариант A; 5 - вариант B; 6 - вариант C»). Interface author, «Стандарты» 0а, S approval not needed.
 
 Nr.3 (B). Menu -> another chapter -> browser «назад»: the menu opens over the previous page and «Вперёд» is ACTIVE. Pressing it:
@@ -26,6 +30,8 @@ BASE = sys.argv[1].rstrip("/")
 A = "vigraha-tattva"
 B = "daily-duties-brahma-muhurta"
 results = []
+# observed on the build before A326 (826212f), 4 devices, both languages, 01.01.2027
+EXPECT3 = {lang: [("upadesha-sara", False), ("vigraha-tattva", True)] for lang in ("ru-iast", "en")}  # lang -> [(page, menu) after go_forward, (page, menu) after go_back]
 
 
 def LP(lang):
@@ -36,7 +42,7 @@ STATE = """() => { const b = (s) => document.querySelector('[data-reader-step=' 
   let ids = 0, at = -1; try { const p = JSON.parse(sessionStorage.getItem('ap.pathSteps') || 'null'); if (p) { ids = p.ids.length; at = p.at; } } catch (e) {}
   return {page: location.pathname.replace(/\\/$/, '').split('/').pop(), hash: location.hash, menu: !!document.querySelector('.mobile-menu[data-open]'),
           panel: !!document.querySelector('.reader-panel'),
-          back: b('back') ? !b('back').disabled : null, fwd: b('forward') ? !b('forward').disabled : null, ids, at}; }"""
+          bar: document.querySelectorAll('.reader-bar-bottom, [data-reader-step]').length, ids, at}; }"""
 PATH_IDS = "(() => { try { const p = JSON.parse(sessionStorage.getItem('ap.pathSteps') || 'null'); return p ? p.ids.join() + '@' + p.at + '/' + p.ids.length : ''; } catch (e) { return ''; } })()"
 
 
@@ -78,7 +84,8 @@ def pick_other(pg):
 
 
 def step(pg, kind):
-    pg.evaluate(f"document.querySelector('[data-reader-step={kind}]').click()")
+    # A326: no bottom bar — the browser's own back / forward
+    (pg.go_back if kind == "back" else pg.go_forward)()
     pg.wait_for_timeout(2500)
 
 
@@ -117,45 +124,27 @@ def run_nr3(browser, dev, opts, lang):
         pg.go_back()
         pg.wait_for_timeout(2500)
         s2 = pg.evaluate(STATE)
-        check(tag, "3a menu -> other chapter -> browser «назад»: the menu is open over the previous page and «Вперёд» is ACTIVE",
-              T and s1["page"] == T and s2["page"] == A and s2["menu"] and s2["fwd"] is True, {"target": T, "afterPick": s1, "afterBack": s2})
+        check(tag, "3a menu -> other chapter -> system «назад»: the menu is open over the previous page",
+              T and s1["page"] == T and s2["page"] == A and s2["menu"], {"target": T, "afterPick": s1, "afterBack": s2})
         step(pg, "forward")
         s3 = pg.evaluate(STATE)
-        check(tag, "3b «Вперёд»: the menu closes and the page left with «назад» opens",
-              s3["page"] == T and not s3["menu"] and s3["fwd"] is False, s3)
-        show_bars(pg)
         step(pg, "back")
         s4 = pg.evaluate(STATE)
-        check(tag, "3c «Вернуться» goes back the same way: previous page, menu closed, no extra step in the path",
-              s4["page"] == A and not s4["menu"] and s4["ids"] == s3["ids"] and s4["fwd"] is True, {"s3": s3, "s4": s4})
+        obs = [(s3["page"], s3["menu"]), (s4["page"], s4["menu"])]
+        print("  [OBS]", tag, "forward/back", json.dumps(obs), flush=True)
+        check(tag, "3b system «вперёд» / «назад» after that (observed sequence frozen: EXPECT3); no bottom bar",
+              obs == [tuple(x) for x in EXPECT3.get(lang, [])] and s3["bar"] == 0 and s4["bar"] == 0, {"s3": s3, "s4": s4, "T": T})
         check(tag, "3 no page errors", not errors, errors[:3])
     except Exception as error:
         traceback.print_exc()
         check(tag, "3 scenario ran", False, str(error)[:300])
     finally:
         c.close()
-    # nothing ahead: opened directly -> menu -> browser back is not possible; the button is inactive
-    c, pg, errors = ctx(browser, opts)
-    try:
-        go(pg, f"{BASE}{LP(lang)}/{B}/")
-        pg.wait_for_timeout(900)
-        show_bars(pg)
-        open_menu(pg)
-        s = pg.evaluate(STATE)
-        check(tag, "3d nothing ahead (opened directly), menu open: «Вперёд» is inactive", s["fwd"] is False, s)
-    except Exception as error:
-        traceback.print_exc()
-        check(tag, "3d scenario ran", False, str(error)[:300])
-    finally:
-        c.close()
 
 
-BAR_OVER = """(sel) => { const b = document.querySelector(sel); if (!b) return null; const r = b.getBoundingClientRect();
-  const e = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
-  const bar = document.querySelector('.reader-bar-bottom'); const bd = document.querySelector('.reader-panel-backdrop');
-  const mid = document.elementFromPoint(window.innerWidth / 2, 20);
-  return {onButton: !!e && (e === b || b.contains(e)), backdrop: !!bd, pageDimmed: !!bd && (mid === bd || bd.contains(mid)),
-          barBottomAboveBackdrop: !!bd && bd.getBoundingClientRect().bottom <= bar.getBoundingClientRect().top + 2}; }"""
+BAR_OVER = """() => { const bd = document.querySelector('.reader-panel-backdrop'); const mid = document.querySelector('.app-main') && document.elementFromPoint(window.innerWidth / 2, 20);
+  return {backdrop: !!bd, pageDimmed: !!bd && (mid === bd || bd.contains(mid)), backdropBottom: bd ? Math.round(bd.getBoundingClientRect().bottom) : null, vh: innerHeight,
+          bar: document.querySelectorAll('.reader-bar-bottom, [data-reader-step]').length}; }"""
 
 
 def open_aa(pg):
@@ -166,37 +155,20 @@ def open_aa(pg):
     pg.wait_for_timeout(600)
 
 
-def click_btn(pg, kind):
-    r = pg.evaluate(f"(() => {{ const r = document.querySelector('[data-reader-step={kind}]').getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }})()")
-    pg.mouse.click(r[0], r[1])
-    pg.wait_for_timeout(2500)
-
-
 def run_nr5(browser, dev, opts, lang):
     tag = f"{dev}/{lang}"
     c, pg, errors = fresh(browser, opts, lang)
     try:
         show_bars(pg)
-        step(pg, "back")  # on A, «Вперёд» active
         open_aa(pg)
-        o = pg.evaluate(BAR_OVER, "[data-reader-step=back]")
+        o = pg.evaluate(BAR_OVER)
         s0 = pg.evaluate(STATE)
-        check(tag, "5a «Аа» open: the bottom bar is above the dimming (not dimmed), the rest of the page is still dimmed",
-              o and o["onButton"] and o["backdrop"] and o["pageDimmed"] and o["barBottomAboveBackdrop"] and s0["panel"], {"o": o, "s0": s0})
-        click_btn(pg, "forward")
+        check(tag, "5a «Аа» open: no bottom bar; the dimming reaches the bottom of the screen; the rest of the page is dimmed",
+              o and o["bar"] == 0 and o["backdrop"] and o["pageDimmed"] and abs(o["backdropBottom"] - o["vh"]) <= 2 and s0["panel"], {"o": o, "s0": s0})
+        pg.go_back()
+        pg.wait_for_timeout(1500)
         s1 = pg.evaluate(STATE)
-        check(tag, "5b «Вперёд» with «Аа» open: «Аа» closes and ONE step is made (to the next page)", s1["page"] == B and not s1["panel"] and not s1["menu"], s1)
-        show_bars(pg)
-        open_aa(pg)
-        s2 = pg.evaluate(STATE)
-        check(tag, "5c inactive «Вперёд» with «Аа» open: tap does nothing, «Аа» stays open", s2["fwd"] is False and s2["panel"], s2)
-        click_btn(pg, "forward")
-        s3 = pg.evaluate(STATE)
-        check(tag, "5d after the tap on the inactive button: same page, «Аа» still open", s3["page"] == B and s3["panel"], s3)
-        click_btn(pg, "back")
-        s4 = pg.evaluate(STATE)
-        check(tag, "5e «Вернуться» with «Аа» open: «Аа» closes and one step back (previous page), path not longer",
-              s4["page"] == A and not s4["panel"] and s4["ids"] == s1["ids"] and s4["fwd"] is True, {"s1": s1, "s4": s4})
+        check(tag, "5b system «back» with «Аа» open closes «Аа»; the page stays", not s1["panel"] and s1["page"] == B, s1)
         check(tag, "5 no page errors", not errors, errors[:3])
     except Exception as error:
         traceback.print_exc()
@@ -207,7 +179,7 @@ def run_nr5(browser, dev, opts, lang):
 
 MENU_RECTS = """() => {
   const asideEl = document.querySelector('.mobile-menu[data-open] aside'); const bar = document.querySelector('.reader-bar-bottom');
-  const r = (e) => e ? e.getBoundingClientRect() : null; const a = r(asideEl); const bb = r(bar);
+  const r = (e) => e ? e.getBoundingClientRect() : null; const a = r(asideEl); const bb = r(bar);  // A326: bar = null
   const scroller = [asideEl, ...asideEl.querySelectorAll('*')].filter((e) => e.scrollHeight > e.clientHeight + 4 && /(auto|scroll)/.test(getComputedStyle(e).overflowY));
   const rows = [...asideEl.querySelectorAll('.toc-scroll > ul > li')]; const last = rows[rows.length - 1];
   return {aside: a && [a.top, a.bottom], bar: bb && [bb.top, bb.bottom], vh: innerHeight,
@@ -234,8 +206,8 @@ def run_nr6(browser, dev, opts, lang, land):
             top = m["aside"][0]
             check(tag, "6a after scrolling the head, search, tabs and «Обложка» are scrolled away (the whole menu height is the list)",
                   m["search"] <= top + 2 and m["tabs"] <= top + 2 and m["cover"] <= top + 2, m)
-            check(tag, "6b the bottom bar is visible, the last row scrolls to the end and is not covered by it",
-                  m["bar"][0] < m["vh"] and m["aside"][1] <= m["bar"][0] + 2 and m["last"][1] <= m["bar"][0] + 2 and m["last"][1] >= m["aside"][1] - 80, m)
+            check(tag, "6b A326: no bottom bar; the menu reaches the bottom of the screen, the last row scrolls to the end of the SCREEN and is not covered",
+                  m["bar"] is None and abs(m["aside"][1] - m["vh"]) <= 2 and m["last"][1] <= m["vh"] + 2 and m["last"][1] >= m["aside"][1] - 80, m)
             pg.evaluate(SCROLL_ALL, "top")
             pg.wait_for_timeout(500)
             m2 = pg.evaluate(MENU_RECTS)

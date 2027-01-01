@@ -45,7 +45,7 @@ def check(device, name, ok, info=""):
 
 SHOWN_JS = """() => { const c = document.querySelector('.reader-chrome');
   const op = s => { const e = document.querySelector(s); return e ? parseFloat(getComputedStyle(e).opacity) : 0; };
-  return {shown: !!(c && c.hasAttribute('data-shown')), top: op('.reader-bar-top'), bottom: op('.reader-bar-bottom')}; }"""
+  return {shown: !!(c && c.hasAttribute('data-shown')), top: op('.reader-bar-top'), bottom: op('.reader-bar-bottom')}; }  // bottom = 0: A326, no bottom bar"""
 
 # The chapter's start / end as scroll positions of .app-main («Страницы»: the page; «Лента»: its section).
 EDGES_JS = """id => {
@@ -125,7 +125,7 @@ def run(browser, device, options, engine):
         return page.evaluate(SHOWN_JS)
 
     def out(st):
-        return st["shown"] and st["top"] > 0.9 and st["bottom"] > 0.9
+        return st["shown"] and st["top"] > 0.9  # A326: no bottom bar (Satkirti msg 13068) — only the top bar
 
     def rounds(mode, chapter):
         e = page.evaluate(EDGES_JS, chapter)

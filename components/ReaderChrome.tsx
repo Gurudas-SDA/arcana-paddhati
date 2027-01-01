@@ -52,7 +52,7 @@ import { useRouter } from "next/navigation";
 import { takeEarlyTap } from "@/lib/earlyTap";
 import { exitGhost } from "@/lib/exitGhost";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
-import { noteReplay, noteStepping, pathReplayUrl, pathStepDistance, stepButtons, usePathSteps, useStepping } from "@/lib/pathSteps";
+import { usePathSteps } from "@/lib/pathSteps";
 import { chapterNeighbours, readingOrder, tocLayout, type TocPart, type TocSection } from "@/lib/book";
 import { localeHref, parsePath, t, type UiDict } from "@/lib/i18n";
 import {
@@ -227,77 +227,6 @@ export default function ReaderChrome({
   /** The drawer is on screen (open, or sliding back): the bottom bar stays above
    *  its dimming (V19, Vraja Lila 20.10.2026). */
   const menuShown = menuOpen || menuClosing;
-  /** V82 (Vraja Lila 06.11.2026): «‹ Вернуться» / «Вперёд ›» also work with «Содержание» open. The drawer is a history
-   *  entry on top of the place, so a bare history.back() would only pop it: the drawer is closed first (its own entries
-   *  are popped), then the path step is made. */
-  const replayPlace = (href: string) => {
-    noteReplay();
-    const to = new URL(href, window.location.href);
-    if (followBookLink(to.pathname + to.search + to.hash)) return;
-    if (to.pathname === window.location.pathname) {
-      pushPlace(to.pathname + to.search + to.hash);
-      window.dispatchEvent(new HashChangeEvent("hashchange"));
-      let anchor = "";
-      try { anchor = decodeURIComponent(to.hash.slice(1)); } catch { anchor = ""; }
-      const target = anchor ? document.getElementById(anchor) : null;
-      if (target) target.scrollIntoView({ block: "start" });
-      else mainEl()?.scrollTo({ top: 0 });
-      return;
-    }
-    router.push(stripBasePath(to.pathname) + to.search + to.hash, { scroll: false });
-  };
-  const stepPath = (dir: "back" | "forward") => {
-    noteStepping(dir);
-    stepSticky.current = true;
-    clearTimer();
-    setChapterSwitch(true);
-    // One step of the path may span several history entries (the contents' entries under a chosen place, V82).
-    // V84 (Vraja Lila msg 7779/7780): opening a menu / panel threw the browser's «forward» entries away: «Вперёд ›» then opens
-    // the next place of the path again (a new entry in its place) instead of a step the browser cannot make.
-    const go = () => {
-      const again = dir === "forward" ? pathReplayUrl() : null;
-      if (again) replayPlace(again);
-      else window.history.go(dir === "back" ? -pathStepDistance("back") : pathStepDistance("forward"));
-    };
-    // V87 (Vraja Lila msg 7789, Nr.5 B): with the «Аа» panel open the bottom bar is above its dimming: the panel is closed first
-    // (its history entry popped), then the one step is made — the same order as for the contents.
-    if (panelRef.current) {
-      const wasPanelEntry = isPanelEntry();
-      closePanel();
-      if (!wasPanelEntry) {
-        window.setTimeout(go, 0);
-        return;
-      }
-      let doneP = false;
-      const onceP = () => {
-        if (doneP) return;
-        doneP = true;
-        window.setTimeout(go, 0);
-      };
-      window.addEventListener("popstate", onceP, { once: true });
-      window.setTimeout(onceP, 700);
-      return;
-    }
-    if (!menuOpen || !onCloseMenu) {
-      go();
-      return;
-    }
-    const wasEntry = isMenuEntry();
-    const sync = wasEntry && window.history.state?.apDepth === 0; // closed in place, no popstate
-    onCloseMenu();
-    if (!wasEntry || sync) {
-      window.setTimeout(go, 0);
-      return;
-    }
-    let done = false;
-    const once = () => {
-      if (done) return;
-      done = true;
-      window.setTimeout(go, 0);
-    };
-    window.addEventListener("popstate", once, { once: true });
-    window.setTimeout(once, 700);
-  };
   const router = useRouter();
   /** The contents' pages in order, and this page's neighbours (V17). V45: no
    *  section pages (parts, a section without own text); the cover's «Вперёд ›» =
@@ -309,11 +238,9 @@ export default function ReaderChrome({
   );
   const layoutIds = useMemo(() => tocLayout(ids, parts).map((item) => item.id), [ids, parts]);
   const { prev: prevPage } = chapterNeighbours(order, sectionId, layoutIds);
-  /** The steps of the reader's path for the bottom bar (V81). */
-  const steps = usePathSteps(`${lang}/${sectionId ?? ""}`);
-  /** V89 (Vraja Lila msg 7859, Nr.4 C): a step is under way - a short indicator on the pressed button, the buttons do not turn grey. */
-  const stepping = useStepping();
-  const btn = stepButtons(steps, stepping);
+  /** A326 (Satkirti msg 13068): the bottom bar «‹ Вернуться» / «Вперёд ›» is removed; the path of the reader (lib/pathSteps.ts) is still
+   *  noted (the menu's gaps, the history), so the bar can come back later. */
+  usePathSteps(`${lang}/${sectionId ?? ""}`);
 
   // Mirrors of the state for the (long-lived) event listeners.
   const shownRef = useRef(false);
@@ -1191,40 +1118,6 @@ export default function ReaderChrome({
           </div>
         </div>
       )}
-
-      {/* Bottom bar: «‹ Вернуться» · «Вперёд ›» (V81, Vraja Lila msg 7706 / 7735) — steps along the reader's path (the browser
-          history); with no such step the button is inactive and pale (--rd-faint). (V88: the chapter-end cards are removed.) */}
-      <div className="reader-bar reader-bar-bottom" data-stepping={stepping ?? undefined} {...barEvents}>
-        <div className="reader-bar-inner reader-nav-row">
-          <button
-            type="button"
-            className="reader-btn reader-history-btn"
-            disabled={!btn.back}
-            onClick={() => {
-              arm();
-              stepPath("back");
-            }}
-            data-reader-step="back"
-          >
-            <span aria-hidden="true" className="reader-history-arrow">‹</span>
-            <span>{t(ui, "reader.historyBack")}</span>
-          </button>
-          <button
-            type="button"
-            className="reader-btn reader-history-btn"
-            disabled={!btn.forward}
-            onClick={() => {
-              arm();
-              stepPath("forward");
-            }}
-            data-reader-step="forward"
-          >
-            <span>{t(ui, "reader.historyForward")}</span>
-            <span aria-hidden="true" className="reader-history-arrow">›</span>
-          </button>
-        </div>
-      </div>
-
 
       {/* Faint status line while reading */}
       {!isHome && (
